@@ -1,0 +1,51 @@
+# This is a PUBLIC repository (Nortif/Documentation). Only user-facing documentation
+# and the site source are published. Development artifacts stay local.
+
+# Agent and development artifacts
+CLAUDE.md
+**/CLAUDE.md
+AGENTS.md
+**/AGENTS.md
+.claude/
+.cursor/
+.aider*
+backlog/
+TASKS.md
+notes/
+drafts/
+*.draft.md
+internal/
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Third-party material with restrictive licences (root CLAUDE.md §2)
+References/
+third_party_private/
+
+# dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js / Fumadocs build output
+.next/
+out/
+.source/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
