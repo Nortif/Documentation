@@ -1,0 +1,31 @@
+---
+title: "Vista general"
+description: "Los productos Nortif y dónde encontrar su documentación."
+---
+
+import { Gauge, Compass, MonitorSmartphone, Network, Plug, LifeBuoy } from 'lucide-react';
+
+Nortif fabrica control de rotores de antena para radioaficionados. La gama tiene tres partes que funcionan juntas:
+
+<Cards>
+  <Card icon={<Gauge />} title="Nortif Drive" href="/es/drive">
+    El controlador de rotores. Mueve hasta dos rotores, muestra el rumbo en su pantalla y se conecta a Nortif Control por wifi.
+  </Card>
+  <Card icon={<Compass />} title="Nortif Sense" href="/es/sense">
+    El sensor de rumbo. Va junto a la antena e indica hacia dónde apunta, para que el rumbo no dependa solo del rotor.
+  </Card>
+  <Card icon={<MonitorSmartphone />} title="Nortif Control" href="/es/control">
+    La aplicación web y la API. Consulta y mueve tus rotores desde cualquier navegador, comparte una estación y conecta tu propio software.
+  </Card>
+  <Card icon={<Network />} title="Arquitectura" href="/es/architecture">
+    Cómo se conectan el Drive, el Sense y Nortif Control.
+  </Card>
+  <Card icon={<Plug />} title="Interfaces" href="/es/interfaces">
+    Especificaciones para integradores: la interfaz Modbus RTU del Sense y la API REST de Nortif Control.
+  </Card>
+  <Card icon={<LifeBuoy />} title="Soporte" href="/es/support">
+    Dónde conseguir ayuda con un producto Nortif.
+  </Card>
+</Cards>
+
+La documentación está disponible en inglés, español, alemán y francés. Usa el menú de idioma para cambiar.

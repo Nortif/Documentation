@@ -1,0 +1,31 @@
+---
+title: "Überblick"
+description: "Die Nortif-Produkte und wo ihre Dokumentation zu finden ist."
+---
+
+import { Gauge, Compass, MonitorSmartphone, Network, Plug, LifeBuoy } from 'lucide-react';
+
+Nortif entwickelt Rotorsteuerungen für Funkamateure. Die Produktlinie besteht aus drei Teilen, die zusammenarbeiten:
+
+<Cards>
+  <Card icon={<Gauge />} title="Nortif Drive" href="/de/drive">
+    Die Rotorsteuerung. Sie bewegt bis zu zwei Rotoren, zeigt die Richtung auf ihrem Bildschirm und verbindet sich per WLAN mit Nortif Control.
+  </Card>
+  <Card icon={<Compass />} title="Nortif Sense" href="/de/sense">
+    Der Richtungssensor. Er sitzt an der Antenne und meldet, wohin sie zeigt, damit die Richtung nicht nur vom Rotor abhängt.
+  </Card>
+  <Card icon={<MonitorSmartphone />} title="Nortif Control" href="/de/control">
+    Die Web-App und die API. Sieh und drehe deine Rotoren in jedem Browser, teile eine Station und verbinde deine eigene Software.
+  </Card>
+  <Card icon={<Network />} title="Architektur" href="/de/architecture">
+    Wie Drive, Sense und Nortif Control zusammenhängen.
+  </Card>
+  <Card icon={<Plug />} title="Schnittstellen" href="/de/interfaces">
+    Spezifikationen für Integratoren: die Modbus-RTU-Schnittstelle des Sense und die REST-API von Nortif Control.
+  </Card>
+  <Card icon={<LifeBuoy />} title="Support" href="/de/support">
+    Wo du Hilfe zu einem Nortif-Produkt bekommst.
+  </Card>
+</Cards>
+
+Die Dokumentation gibt es auf Englisch, Spanisch, Deutsch und Französisch. Wechsle die Sprache im Sprachmenü.

@@ -1,0 +1,12 @@
+---
+title: "API REST de Nortif Control"
+description: "Conecta tu software de registro o de concursos a tus rotores."
+---
+
+Nortif Control tiene una API REST en `https://api.nortif.com/v1`. El software de registro y de concursos puede leer tus estaciones y rumbos y mover tus rotores con ella.
+
+- **Autenticación:** crea un token de API personal en Nortif Control (Cuenta → Tokens de API) y envíalo como `Authorization: Bearer <token>`. El token se muestra una sola vez; eliges acceso de solo lectura o de lectura y control, las estaciones que puede usar y cuándo caduca (como máximo un año). Puedes revocarlo en cualquier momento.
+- **Permisos:** un token nunca hace más de lo que permite tu propio rol en la estación.
+- **Límites:** 120 peticiones y 60 órdenes por minuto por token, y dos transmisiones en directo abiertas. Por encima del límite, la API responde `429` con una cabecera `Retry-After`.
+
+La referencia completa de los endpoints se publicará aquí.

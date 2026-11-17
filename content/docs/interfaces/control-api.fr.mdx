@@ -1,0 +1,12 @@
+---
+title: "API REST de Nortif Control"
+description: "Connectez votre logiciel de log ou de concours à vos rotors."
+---
+
+Nortif Control dispose d’une API REST à l’adresse `https://api.nortif.com/v1`. Les logiciels de log et de concours peuvent lire vos stations et azimuts et tourner vos rotors avec elle.
+
+- **Authentification :** créez un jeton d’API personnel dans Nortif Control (Compte → Jetons d’API) et envoyez-le comme `Authorization: Bearer <jeton>`. Le jeton n’est affiché qu’une fois ; vous choisissez l’accès en lecture seule ou en lecture et commande, les stations qu’il peut utiliser et sa date d’expiration (un an au maximum). Vous pouvez le révoquer à tout moment.
+- **Droits :** un jeton ne fait jamais plus que ce que permet votre propre rôle dans la station.
+- **Limites :** 120 requêtes et 60 commandes par minute et par jeton, et deux flux en direct ouverts. Au-delà, l’API répond `429` avec un en-tête `Retry-After`.
+
+La référence complète des endpoints sera publiée ici.

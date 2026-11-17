@@ -1,0 +1,16 @@
+# Development image for the local Docker environment (root repo dev/docker-compose.yml).
+# The source is bind-mounted at /app; node_modules and .next live in named volumes.
+FROM node:24.12.0-alpine
+
+WORKDIR /app
+
+ENV NEXT_TELEMETRY_DISABLED=1 \
+    WATCHPACK_POLLING=true \
+    CHOKIDAR_USEPOLLING=true \
+    NODE_OPTIONS=--max-old-space-size=4096
+
+EXPOSE 3000
+
+# Reinstall dependencies only when package-lock.json changed, then start the dev server.
+# --webpack: Turbopack does not poll, and file events from a Windows bind mount do not reach the container.
+CMD ["sh", "-c", "H=$(sha1sum package-lock.json | cut -d' ' -f1); if [ \"$(cat node_modules/.lock-hash 2>/dev/null)\" != \"$H\" ]; then npm ci --no-audit --no-fund && echo $H > node_modules/.lock-hash; fi && exec npm run dev -- --webpack --hostname 0.0.0.0 --port 3000"]

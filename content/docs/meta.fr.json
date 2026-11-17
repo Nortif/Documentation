@@ -1,0 +1,12 @@
+{
+  "title": "Documentation Nortif",
+  "pages": [
+    "index",
+    "drive",
+    "sense",
+    "control",
+    "architecture",
+    "interfaces",
+    "support"
+  ]
+}

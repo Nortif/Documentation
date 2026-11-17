@@ -1,0 +1,179 @@
+/* Nortif design tokens from the Nortif brand style guide. Copied verbatim from the guide: never edit here. */
+:root {
+  color-scheme: light;
+
+  /* Brand (fixed, from the logo artwork) */
+  --nt-navy: #042143;
+  --nt-blue: #01a0e9;
+  --nt-mist: #dde0e3;
+  --nt-white: #ffffff;
+
+  /* Blue scale (500 = Nortif Blue) */
+  --nt-blue-50: #f0f8fe;
+  --nt-blue-100: #ddf0fe;
+  --nt-blue-200: #b8e1fe;
+  --nt-blue-300: #85cdff;
+  --nt-blue-400: #45b5f9;
+  --nt-blue-500: #01a0e9;
+  --nt-blue-600: #0476ad;
+  --nt-blue-700: #04618f;
+  --nt-blue-800: #004a6f;
+  --nt-blue-900: #003754;
+  --nt-blue-950: #00253a;
+
+  /* Gray scale, navy-tinted (200 = Nortif Mist) */
+  --nt-gray-50: #f5f7fa;
+  --nt-gray-100: #eaedf0;
+  --nt-gray-200: #dde0e3;
+  --nt-gray-300: #c1c4c9;
+  --nt-gray-400: #a7abb1;
+  --nt-gray-500: #91969d;
+  --nt-gray-600: #6c727a;
+  --nt-gray-700: #555b64;
+  --nt-gray-800: #3f464e;
+  --nt-gray-900: #2c333d;
+  --nt-gray-950: #1b222b;
+
+  /* Navy scale for dark surfaces (900 = Nortif Navy) */
+  --nt-navy-600: #3e5471;
+  --nt-navy-700: #243e5f;
+  --nt-navy-800: #132e50;
+  --nt-navy-900: #042143;
+  --nt-navy-950: #00122c;
+
+  /* Semantic: light theme */
+  --nt-bg: var(--nt-gray-50);
+  --nt-surface: var(--nt-white);
+  --nt-surface-raised: var(--nt-white);
+  --nt-border: var(--nt-gray-200);
+  --nt-border-strong: var(--nt-gray-300);
+  --nt-text: var(--nt-navy-900);
+  --nt-text-secondary: var(--nt-gray-700);
+  --nt-text-muted: var(--nt-gray-600);
+  --nt-primary: var(--nt-blue-600);
+  --nt-primary-hover: var(--nt-blue-700);
+  --nt-on-primary: var(--nt-white);
+  --nt-focus: var(--nt-blue-600);
+  --nt-success: #047b60;
+  --nt-warning: #9d6304;
+  --nt-danger: #c9302d;
+  --nt-info: var(--nt-primary);
+  --nt-subtle-mix: 12%;
+  --nt-primary-subtle: color-mix(in srgb, var(--nt-primary) var(--nt-subtle-mix), var(--nt-surface));
+  --nt-success-subtle: color-mix(in srgb, var(--nt-success) var(--nt-subtle-mix), var(--nt-surface));
+  --nt-warning-subtle: color-mix(in srgb, var(--nt-warning) var(--nt-subtle-mix), var(--nt-surface));
+  --nt-danger-subtle: color-mix(in srgb, var(--nt-danger) var(--nt-subtle-mix), var(--nt-surface));
+  --nt-scrim: rgb(0 18 44 / 0.6);
+
+  /* Charts: categorical, assign in order */
+  --nt-chart-1: #0a8bd0;
+  --nt-chart-2: #e8692a;
+  --nt-chart-3: #11a889;
+  --nt-chart-4: #c08400;
+  --nt-chart-5: #d9548c;
+  --nt-chart-6: #6a5ad6;
+
+  /* Typography */
+  --nt-font-brand: "Montserrat", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --nt-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --nt-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
+
+  /* Spacing (4 px grid) */
+  --nt-space-1: 0.25rem;
+  --nt-space-2: 0.5rem;
+  --nt-space-3: 0.75rem;
+  --nt-space-4: 1rem;
+  --nt-space-6: 1.5rem;
+  --nt-space-8: 2rem;
+  --nt-space-12: 3rem;
+  --nt-space-16: 4rem;
+  --nt-space-24: 6rem;
+
+  /* Radius */
+  --nt-radius-sm: 4px;
+  --nt-radius-md: 8px;
+  --nt-radius-lg: 12px;
+  --nt-radius-xl: 16px;
+  --nt-radius-full: 9999px;
+
+  /* Elevation (light) */
+  --nt-shadow-1: 0 1px 2px rgb(4 33 67 / 0.06), 0 1px 3px rgb(4 33 67 / 0.1);
+  --nt-shadow-2: 0 4px 12px rgb(4 33 67 / 0.1), 0 2px 4px rgb(4 33 67 / 0.06);
+  --nt-shadow-3: 0 16px 40px rgb(4 33 67 / 0.18);
+
+  /* Motion */
+  --nt-duration-fast: 100ms;
+  --nt-duration-base: 150ms;
+  --nt-duration-slow: 250ms;
+  --nt-ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --nt-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Dark theme: values shared by the OS preference and the explicit choice */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --nt-bg: var(--nt-navy-950);
+    --nt-surface: var(--nt-navy-900);
+    --nt-surface-raised: var(--nt-navy-800);
+    --nt-border: var(--nt-navy-700);
+    --nt-border-strong: var(--nt-navy-600);
+    --nt-text: var(--nt-gray-50);
+    --nt-text-secondary: var(--nt-gray-300);
+    --nt-text-muted: var(--nt-gray-400);
+    --nt-primary: var(--nt-blue-500);
+    --nt-primary-hover: var(--nt-blue-400);
+    --nt-on-primary: var(--nt-navy-950);
+    --nt-focus: var(--nt-blue-400);
+    --nt-success: #4cd2ab;
+    --nt-warning: #eca851;
+    --nt-danger: #f47b74;
+    --nt-subtle-mix: 18%;
+    --nt-chart-1: #0496da;
+    --nt-chart-2: #d96526;
+    --nt-chart-3: #059679;
+    --nt-chart-4: #ba8904;
+    --nt-chart-5: #d1598d;
+    --nt-chart-6: #867be4;
+    --nt-shadow-1: none;
+    --nt-shadow-2: none;
+    --nt-shadow-3: none;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --nt-bg: var(--nt-navy-950);
+  --nt-surface: var(--nt-navy-900);
+  --nt-surface-raised: var(--nt-navy-800);
+  --nt-border: var(--nt-navy-700);
+  --nt-border-strong: var(--nt-navy-600);
+  --nt-text: var(--nt-gray-50);
+  --nt-text-secondary: var(--nt-gray-300);
+  --nt-text-muted: var(--nt-gray-400);
+  --nt-primary: var(--nt-blue-500);
+  --nt-primary-hover: var(--nt-blue-400);
+  --nt-on-primary: var(--nt-navy-950);
+  --nt-focus: var(--nt-blue-400);
+  --nt-success: #4cd2ab;
+  --nt-warning: #eca851;
+  --nt-danger: #f47b74;
+  --nt-subtle-mix: 18%;
+  --nt-chart-1: #0496da;
+  --nt-chart-2: #d96526;
+  --nt-chart-3: #059679;
+  --nt-chart-4: #ba8904;
+  --nt-chart-5: #d1598d;
+  --nt-chart-6: #867be4;
+  --nt-shadow-1: none;
+  --nt-shadow-2: none;
+  --nt-shadow-3: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --nt-duration-fast: 0ms;
+    --nt-duration-base: 0ms;
+    --nt-duration-slow: 0ms;
+  }
+}

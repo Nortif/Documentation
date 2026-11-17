@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 450 175">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+
+      .cls-2 {
+        clip-path: url(#clippath-1);
+      }
+
+      .cls-3 {
+        fill: #fff;
+        font-family: Montserrat-SemiBold, Montserrat;
+        font-size: 119.09px;
+        font-variation-settings: 'wght' 600;
+        font-weight: 600;
+      }
+
+      .cls-4 {
+        letter-spacing: .01em;
+      }
+
+      .cls-5 {
+        fill: url(#Degradado_sin_nombre_10);
+      }
+
+      .cls-6 {
+        clip-path: url(#clippath-2);
+      }
+
+      .cls-7 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <polygon class="cls-1" points="125.22 88.78 36.34 37.5 34.73 40.67 33.42 43.94 32.46 47.42 31.86 50.9 31.61 54.47 31.71 58.05 32.11 61.58 32.92 65.05 34.08 68.43 35.54 71.65 37.35 74.78 39.42 77.65 41.78 80.32 44.4 82.74 47.28 84.91 49.44 86.27 138.27 137.55 139.88 134.38 141.19 131.06 142.15 127.63 142.8 124.1 143.05 120.53 142.95 117 142.5 113.42 141.69 109.95 140.58 106.57 139.07 103.34 137.31 100.27 135.19 97.35 132.83 94.68 130.21 92.26 127.38 90.14 125.22 88.78"/>
+    </clipPath>
+    <linearGradient id="Degradado_sin_nombre_10" data-name="Degradado sin nombre 10" x1="87.33" y1="154.14" x2="87.33" y2="20.86" gradientUnits="userSpaceOnUse">
+      <stop offset=".31" stop-color="#dde0e3"/>
+      <stop offset=".71" stop-color="#01a0e9"/>
+    </linearGradient>
+    <clipPath id="clippath-1">
+      <polygon class="cls-1" points="37.2 85.81 49.44 144.26 49.44 94.28 48.84 93.97 45.66 92.31 42.69 90.4 39.82 88.23 37.2 85.81"/>
+    </clipPath>
+    <clipPath id="clippath-2">
+      <polygon class="cls-1" points="137.46 89.19 125.22 30.74 125.22 80.72 125.82 81.03 128.95 82.69 131.97 84.6 134.79 86.77 137.46 89.19"/>
+    </clipPath>
+  </defs>
+  <g>
+    <g class="cls-7">
+      <rect class="cls-5" x="7.42" y="20.86" width="159.83" height="133.28"/>
+    </g>
+    <g class="cls-2">
+      <rect class="cls-5" x="7.42" y="20.86" width="159.83" height="133.28"/>
+    </g>
+    <g class="cls-6">
+      <rect class="cls-5" x="7.42" y="20.86" width="159.83" height="133.28"/>
+    </g>
+  </g>
+  <text class="cls-3" transform="translate(156.99 138.11)"><tspan x="0" y="0">o</tspan><tspan class="cls-4" x="76.81" y="0">r</tspan><tspan x="128.62" y="0">tif</tspan></text>
+</svg>

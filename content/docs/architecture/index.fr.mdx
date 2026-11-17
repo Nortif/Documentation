@@ -1,0 +1,10 @@
+---
+title: "Architecture"
+description: "Comment les produits Nortif fonctionnent ensemble."
+---
+
+- **Nortif Sense** est monté avec l’antenne et transmet son azimut au Drive par RS-485 (Modbus RTU).
+- **Nortif Drive** se trouve dans la station. Il pilote les moteurs du rotor, affiche l’azimut et continue de fonctionner seul, avec son écran et son bouton, sans connexion Internet.
+- **Nortif Control** est la plateforme en ligne. Le Drive s’y connecte en Wi-Fi par une connexion chiffrée ; vous l’utilisez dans le navigateur ou depuis vos propres logiciels via l’API REST.
+
+Les commandes locales du Drive sont toujours prioritaires sur les commandes à distance.

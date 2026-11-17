@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 175 175">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+
+      .cls-2 {
+        clip-path: url(#clippath-1);
+      }
+
+      .cls-3 {
+        clip-path: url(#clippath-2);
+      }
+
+      .cls-4 {
+        fill: url(#Degradado_sin_nombre_8);
+      }
+
+      .cls-5 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <polygon class="cls-1" points="125.39 88.78 36.51 37.5 34.9 40.67 33.59 43.94 32.63 47.42 32.03 50.9 31.78 54.47 31.88 58.05 32.28 61.58 33.09 65.05 34.25 68.43 35.71 71.65 37.52 74.78 39.59 77.65 41.95 80.32 44.57 82.74 47.45 84.91 49.61 86.27 138.44 137.55 140.05 134.38 141.36 131.06 142.32 127.63 142.97 124.1 143.22 120.53 143.12 117 142.67 113.42 141.86 109.95 140.75 106.57 139.24 103.34 137.48 100.27 135.36 97.35 132.99 94.68 130.37 92.26 127.55 90.14 125.39 88.78"/>
+    </clipPath>
+    <linearGradient id="Degradado_sin_nombre_8" data-name="Degradado sin nombre 8" x1="87.5" y1="154.14" x2="87.5" y2="20.86" gradientUnits="userSpaceOnUse">
+      <stop offset=".31" stop-color="#042143"/>
+      <stop offset=".71" stop-color="#01a0e9"/>
+    </linearGradient>
+    <clipPath id="clippath-1">
+      <polygon class="cls-1" points="37.37 85.81 49.61 144.26 49.61 94.28 49.01 93.97 45.83 92.31 42.86 90.4 39.99 88.23 37.37 85.81"/>
+    </clipPath>
+    <clipPath id="clippath-2">
+      <polygon class="cls-1" points="137.63 89.19 125.39 30.74 125.39 80.72 125.99 81.03 129.12 82.69 132.14 84.6 134.96 86.77 137.63 89.19"/>
+    </clipPath>
+  </defs>
+  <g class="cls-5">
+    <rect class="cls-4" x="7.59" y="20.86" width="159.83" height="133.28"/>
+  </g>
+  <g class="cls-2">
+    <rect class="cls-4" x="7.59" y="20.86" width="159.83" height="133.28"/>
+  </g>
+  <g class="cls-3">
+    <rect class="cls-4" x="7.59" y="20.86" width="159.83" height="133.28"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+---
+title: "REST-API von Nortif Control"
+description: "Verbinde Log- oder Contest-Software mit deinen Rotoren."
+---
+
+Nortif Control hat eine REST-API unter `https://api.nortif.com/v1`. Log- und Contest-Software kann damit deine Stationen und Richtungen lesen und deine Rotoren drehen.
+
+- **Authentifizierung:** Erstelle in Nortif Control einen persönlichen API-Token (Konto → API-Tokens) und sende ihn als `Authorization: Bearer <token>`. Der Token wird nur einmal angezeigt; du wählst Lesezugriff oder Lesen und Steuern, die Stationen, die er nutzen darf, und wann er abläuft (höchstens ein Jahr). Du kannst ihn jederzeit widerrufen.
+- **Rechte:** Ein Token darf nie mehr, als deine eigene Rolle in der Station erlaubt.
+- **Limits:** 120 Anfragen und 60 Befehle pro Minute und Token sowie zwei offene Live-Streams. Darüber antwortet die API mit `429` und einem `Retry-After`-Header.
+
+Die vollständige Referenz der Endpunkte wird hier veröffentlicht.

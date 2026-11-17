@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+@import './nortif-tokens.css';
+
+/* Nortif brand colours and fonts mapped onto the Fumadocs theme. */
+:root {
+  /* next/font variables (app/layout.tsx) in front of the brand fallback stacks */
+  --nt-font-brand: var(--font-montserrat), 'Montserrat', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --nt-font-sans: var(--font-inter), 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --nt-font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+
+  --color-fd-background: var(--nt-bg);
+  --color-fd-foreground: var(--nt-text);
+  --color-fd-muted: var(--nt-gray-100);
+  --color-fd-muted-foreground: var(--nt-text-muted);
+  --color-fd-popover: var(--nt-surface-raised);
+  --color-fd-popover-foreground: var(--nt-text);
+  --color-fd-card: var(--nt-surface);
+  --color-fd-card-foreground: var(--nt-text);
+  --color-fd-border: var(--nt-border);
+  --color-fd-primary: var(--nt-primary);
+  --color-fd-primary-foreground: var(--nt-on-primary);
+  --color-fd-secondary: var(--nt-gray-100);
+  --color-fd-secondary-foreground: var(--nt-text);
+  --color-fd-accent: var(--nt-primary-subtle);
+  --color-fd-accent-foreground: var(--nt-text);
+  --color-fd-ring: var(--nt-focus);
+  --color-fd-info: var(--nt-primary);
+  --color-fd-warning: var(--nt-warning);
+  --color-fd-error: var(--nt-danger);
+  --color-fd-success: var(--nt-success);
+}
+
+/* nortif-tokens.css follows the OS through @media (prefers-color-scheme: dark) unless
+   data-theme="light" is set, but Fumadocs (next-themes) marks the choice with a .light/.dark
+   class. Restore the light semantic values whenever the site is not in .dark. */
+:root:not(.dark) {
+  color-scheme: light;
+  --nt-bg: var(--nt-gray-50);
+  --nt-surface: var(--nt-white);
+  --nt-surface-raised: var(--nt-white);
+  --nt-border: var(--nt-gray-200);
+  --nt-border-strong: var(--nt-gray-300);
+  --nt-text: var(--nt-navy-900);
+  --nt-text-secondary: var(--nt-gray-700);
+  --nt-text-muted: var(--nt-gray-600);
+  --nt-primary: var(--nt-blue-600);
+  --nt-primary-hover: var(--nt-blue-700);
+  --nt-on-primary: var(--nt-white);
+  --nt-focus: var(--nt-blue-600);
+  --nt-success: #047b60;
+  --nt-warning: #9d6304;
+  --nt-danger: #c9302d;
+  --nt-subtle-mix: 12%;
+  --nt-chart-1: #0a8bd0;
+  --nt-chart-2: #e8692a;
+  --nt-chart-3: #11a889;
+  --nt-chart-4: #c08400;
+  --nt-chart-5: #d9548c;
+  --nt-chart-6: #6a5ad6;
+  --nt-shadow-1: 0 1px 2px rgb(4 33 67 / 0.06), 0 1px 3px rgb(4 33 67 / 0.1);
+  --nt-shadow-2: 0 4px 12px rgb(4 33 67 / 0.1), 0 2px 4px rgb(4 33 67 / 0.06);
+  --nt-shadow-3: 0 16px 40px rgb(4 33 67 / 0.18);
+}
+
+/* Fumadocs switches theme with the .dark class (next-themes) */
+.dark {
+  color-scheme: dark;
+  --nt-bg: var(--nt-navy-950);
+  --nt-surface: var(--nt-navy-900);
+  --nt-surface-raised: var(--nt-navy-800);
+  --nt-border: var(--nt-navy-700);
+  --nt-border-strong: var(--nt-navy-600);
+  --nt-text: var(--nt-gray-50);
+  --nt-text-secondary: var(--nt-gray-300);
+  --nt-text-muted: var(--nt-gray-400);
+  --nt-primary: var(--nt-blue-500);
+  --nt-primary-hover: var(--nt-blue-400);
+  --nt-on-primary: var(--nt-navy-950);
+  --nt-focus: var(--nt-blue-400);
+  --nt-success: #4cd2ab;
+  --nt-warning: #eca851;
+  --nt-danger: #f47b74;
+  --nt-subtle-mix: 18%;
+  --color-fd-muted: var(--nt-navy-800);
+  --color-fd-secondary: var(--nt-navy-800);
+}
+
+body {
+  font-family: var(--nt-font-sans);
+}
+
+:root h1,
+.prose h2,
+.prose h3 {
+  font-family: var(--nt-font-brand);
+}
+
+.prose code,
+.prose pre {
+  font-family: var(--nt-font-mono);
+}
+
+/* Logo in the navigation: one file per theme, never inverted */
+.nt-logo-dark {
+  display: none;
+}
+.dark .nt-logo-light {
+  display: none;
+}
+.dark .nt-logo-dark {
+  display: block;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+/* Language picker on / and the 404 page (no docs layout) */
+.nt-picker {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 32px 16px;
+  background: var(--nt-bg);
+  color: var(--nt-text);
+  font-family: var(--nt-font-sans);
+}
+.nt-picker img {
+  height: 40px;
+  width: auto;
+}
+.nt-picker ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  width: min(100%, 420px);
+}
+.nt-picker li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border: 1px solid var(--nt-border);
+  border-radius: 8px;
+  background: var(--nt-surface);
+}
+.nt-picker a {
+  font: 600 16px / 24px var(--nt-font-brand);
+  color: var(--nt-primary);
+}
+.nt-picker span {
+  font-size: 14px;
+  color: var(--nt-text-muted);
+}

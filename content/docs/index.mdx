@@ -1,0 +1,31 @@
+---
+title: "Overview"
+description: "The Nortif products and where to find their documentation."
+---
+
+import { Gauge, Compass, MonitorSmartphone, Network, Plug, LifeBuoy } from 'lucide-react';
+
+Nortif makes antenna rotator control for radio amateurs. The product line has three parts that work together:
+
+<Cards>
+  <Card icon={<Gauge />} title="Nortif Drive" href="/en/drive">
+    The rotator controller. It drives up to two rotators, shows the heading on its screen and connects to Nortif Control over Wi-Fi.
+  </Card>
+  <Card icon={<Compass />} title="Nortif Sense" href="/en/sense">
+    The heading sensor. It sits with the antenna and reports where the antenna points, so the heading does not depend on the rotator alone.
+  </Card>
+  <Card icon={<MonitorSmartphone />} title="Nortif Control" href="/en/control">
+    The web app and API. See and turn your rotators from any browser, share a station and connect your own software.
+  </Card>
+  <Card icon={<Network />} title="Architecture" href="/en/architecture">
+    How the Drive, the Sense and Nortif Control connect.
+  </Card>
+  <Card icon={<Plug />} title="Interfaces" href="/en/interfaces">
+    Specifications for integrators: the Sense Modbus RTU interface and the Nortif Control REST API.
+  </Card>
+  <Card icon={<LifeBuoy />} title="Support" href="/en/support">
+    Where to get help with a Nortif product.
+  </Card>
+</Cards>
+
+The documentation is available in English, Spanish, German and French. Use the language menu to switch.

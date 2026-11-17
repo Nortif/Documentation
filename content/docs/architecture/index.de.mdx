@@ -1,0 +1,10 @@
+---
+title: "Architektur"
+description: "Wie die Nortif-Produkte zusammenarbeiten."
+---
+
+- **Nortif Sense** wird an der Antenne montiert und meldet ihre Richtung über RS-485 (Modbus RTU) an das Drive.
+- **Nortif Drive** steht im Shack. Es treibt die Rotormotoren an, zeigt die Richtung und arbeitet ohne Internetverbindung mit Bildschirm und Drehknopf selbstständig weiter.
+- **Nortif Control** ist die Online-Plattform. Das Drive verbindet sich per WLAN über eine verschlüsselte Verbindung; du nutzt sie im Browser oder aus deiner eigenen Software über die REST-API.
+
+Die Bedienung am Drive hat immer Vorrang vor Fernbefehlen.

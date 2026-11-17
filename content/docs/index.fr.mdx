@@ -1,0 +1,31 @@
+---
+title: "Vue d’ensemble"
+description: "Les produits Nortif et où trouver leur documentation."
+---
+
+import { Gauge, Compass, MonitorSmartphone, Network, Plug, LifeBuoy } from 'lucide-react';
+
+Nortif conçoit la commande de rotors d’antenne pour les radioamateurs. La gamme comprend trois éléments qui fonctionnent ensemble :
+
+<Cards>
+  <Card icon={<Gauge />} title="Nortif Drive" href="/fr/drive">
+    Le contrôleur de rotors. Il pilote jusqu’à deux rotors, affiche l’azimut sur son écran et se connecte à Nortif Control en Wi-Fi.
+  </Card>
+  <Card icon={<Compass />} title="Nortif Sense" href="/fr/sense">
+    Le capteur d’azimut. Il se place avec l’antenne et indique où elle pointe, pour que l’azimut ne dépende pas que du rotor.
+  </Card>
+  <Card icon={<MonitorSmartphone />} title="Nortif Control" href="/fr/control">
+    L’application web et l’API. Consultez et tournez vos rotors depuis n’importe quel navigateur, partagez une station et connectez vos propres logiciels.
+  </Card>
+  <Card icon={<Network />} title="Architecture" href="/fr/architecture">
+    Comment le Drive, le Sense et Nortif Control sont reliés.
+  </Card>
+  <Card icon={<Plug />} title="Interfaces" href="/fr/interfaces">
+    Spécifications pour les intégrateurs : l’interface Modbus RTU du Sense et l’API REST de Nortif Control.
+  </Card>
+  <Card icon={<LifeBuoy />} title="Assistance" href="/fr/support">
+    Où obtenir de l’aide pour un produit Nortif.
+  </Card>
+</Cards>
+
+La documentation est disponible en anglais, espagnol, allemand et français. Changez de langue avec le menu des langues.
