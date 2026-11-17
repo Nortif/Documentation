@@ -9,4 +9,11 @@ Nortif Control dispose d’une API REST à l’adresse `https://api.nortif.com/v
 - **Droits :** un jeton ne fait jamais plus que ce que permet votre propre rôle dans la station.
 - **Limites :** 120 requêtes et 60 commandes par minute et par jeton, et deux flux en direct ouverts. Au-delà, l’API répond `429` avec un en-tête `Retry-After`.
 
-La référence complète des endpoints sera publiée ici.
+Chaque réponse contient les en-têtes `RateLimit-Limit`, `RateLimit-Remaining` et `RateLimit-Reset` avec le budget de requêtes du jeton, et un `X-Request-Id` à communiquer à l’assistance.
+
+## Référence
+
+- [Stations](/fr/interfaces/control-api/stations)
+- [Drives](/fr/interfaces/control-api/devices)
+- [Erreurs](/fr/interfaces/control-api/errors)
+- [Exemple : passerelle rotctld](/fr/interfaces/control-api/rotctld)

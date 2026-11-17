@@ -9,4 +9,11 @@ Nortif Control hat eine REST-API unter `https://api.nortif.com/v1`. Log- und Con
 - **Rechte:** Ein Token darf nie mehr, als deine eigene Rolle in der Station erlaubt.
 - **Limits:** 120 Anfragen und 60 Befehle pro Minute und Token sowie zwei offene Live-Streams. Darüber antwortet die API mit `429` und einem `Retry-After`-Header.
 
-Die vollständige Referenz der Endpunkte wird hier veröffentlicht.
+Jede Antwort enthält die Header `RateLimit-Limit`, `RateLimit-Remaining` und `RateLimit-Reset` mit dem Anfragebudget des Tokens sowie eine `X-Request-Id` für den Support.
+
+## Referenz
+
+- [Stationen](/de/interfaces/control-api/stations)
+- [Drives](/de/interfaces/control-api/devices)
+- [Fehler](/de/interfaces/control-api/errors)
+- [Beispiel: rotctld-Brücke](/de/interfaces/control-api/rotctld)

@@ -3,11 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "api:sync": "node scripts/api/sync.mjs",
+    "api:generate": "node scripts/api/generate.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
-    "build": "npm run check:i18n && next build",
+    "predev": "npm run api:generate",
+    "build": "npm run api:generate && npm run check:i18n && next build",
     "dev": "next dev",
     "start": "serve out",
-    "types:check": "next typegen && tsc --noEmit",
+    "types:check": "npm run api:generate && next typegen && tsc --noEmit",
     "lint": "eslint"
   },
   "dependencies": {

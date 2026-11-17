@@ -1,0 +1,259 @@
+{
+  "labels": {
+    "scope": "Token-Bereich",
+    "scopeRead": "Lesen (read)",
+    "scopeControl": "Steuern (control)",
+    "parameters": "Parameter",
+    "name": "Name",
+    "in": "Ort",
+    "type": "Typ",
+    "required": "Pflicht",
+    "description": "Beschreibung",
+    "yes": "ja",
+    "no": "nein",
+    "in_path": "Pfad",
+    "in_query": "Query",
+    "in_header": "Header",
+    "requestBody": "Request-Body",
+    "response": "Antwort",
+    "example": "Beispiel",
+    "request": "Anfrage",
+    "field": "Feld",
+    "eventStream": "Ein `text/event-stream`: Jedes Ereignis hat einen Typ (`event:`) und JSON-Daten (`data:`). Beispiel:",
+    "stationsTitle": "Stationen",
+    "stationsDescription": "Deine Stationen auflisten und eine abrufen.",
+    "stationsIntro": "Eine Station ist der Ort, an dem deine Antennen stehen. Ein Token sieht die Stationen, für die er erstellt wurde, höchstens mit der Rolle Beobachter (read) oder Operator (control).",
+    "devicesTitle": "Drives",
+    "devicesDescription": "Drives und ihren Zustand abrufen, dem Live-Stream folgen und Befehle senden.",
+    "devicesIntro": "Jedes Drive gehört zu einer Station. Lesende Endpunkte brauchen den Bereich `read`; Befehle brauchen den Bereich `control` und mindestens die Rolle Operator in der Station.",
+    "errorsTitle": "Fehler",
+    "errorsDescription": "Fehlerantworten und Fehlercodes der Nortif Control API.",
+    "errorsIntro": "Fehler werden als Problem Details (RFC 9457) mit dem Medientyp `application/problem+json` beantwortet. Das Feld `code` ist stabil; verwende es in deiner Software. Der `title` folgt dem Header `Accept-Language` (Englisch, Spanisch, Deutsch oder Französisch).",
+    "errorCodes": "Fehlercodes",
+    "arrayOf": "Eine Liste; jedes Element:",
+    "idStation": "Stations-ID",
+    "idDevice": "Drive-ID",
+    "idCommand": "Befehls-ID",
+    "rotctldTitle": "Beispiel: rotctld-Brücke",
+    "rotctldDescription": "Einen Nortif-Rotor aus Log- und Contest-Software mit Hamlib rotctld drehen.",
+    "rotctldIntro": "Viele Log- und Contest-Programme steuern Rotoren über Hamlib rotctld. Dieses Python-Skript arbeitet auf deinem Computer als rotctld-Server und gibt die Befehle an Nortif Control weiter: Das Programm liest die Richtung und dreht den Rotor wie jeden anderen Hamlib-Rotor.",
+    "rotctldSetup": "Einrichten",
+    "rotctldStep1": "Erstelle in Nortif Control einen API-Token mit Lese- und Steuerzugriff für die Station (Konto → API-Tokens).",
+    "rotctldStep2": "Kopiere die Drive-ID: Sie steht in der Adresse der Drive-Seite oder ist die `id` aus `GET /v1/stations/{id}/devices`.",
+    "rotctldStep3": "Starte das Skript mit Python 3.9 oder neuer (keine weiteren Pakete nötig):",
+    "rotctldStep4": "Wähle in deiner Log- oder Contest-Software den Hamlib-Rotor „NET rotctl“ (Modell 2) unter `localhost:4533`.",
+    "rotctldNotes": "Das Skript dreht einen Rotor (`--channel 1` oder `2`). Es liest die Richtung mit einer Anfrage, sobald das Programm fragt; die meisten fragen etwa einmal pro Sekunde, deutlich unter dem Token-Limit von 120 Anfragen pro Minute. Befehle an ein Drive ohne Verbindung schlagen sofort fehl, und das Programm erhält einen Fehler. Stopp am Drive funktioniert immer, egal was die Software sendet.",
+    "rotctldScript": "Skript",
+    "rotctldDownload": "Herunterladen:"
+  },
+  "openapi": {
+    "op.getCommand.response": {
+      "source": "The command",
+      "text": "Der Befehl"
+    },
+    "op.getCommand.summary": {
+      "source": "A command and its status",
+      "text": "Ein Befehl und sein Status"
+    },
+    "op.getDevice.description": {
+      "source": "Viewer or above on its station.",
+      "text": "Beobachter oder höher in seiner Station."
+    },
+    "op.getDevice.response": {
+      "source": "The Drive",
+      "text": "Das Drive"
+    },
+    "op.getDevice.summary": {
+      "source": "A Drive: details and configuration",
+      "text": "Ein Drive: Details und Konfiguration"
+    },
+    "op.getDeviceState.description": {
+      "source": "Viewer or above. Online status, firmware, the last telemetry message and configuration revisions.",
+      "text": "Beobachter oder höher. Online-Status, Firmware, die letzte Telemetrienachricht und die Konfigurationsrevisionen."
+    },
+    "op.getDeviceState.response": {
+      "source": "Latest state",
+      "text": "Letzter Zustand"
+    },
+    "op.getDeviceState.summary": {
+      "source": "Latest state of a Drive",
+      "text": "Letzter Zustand eines Drive"
+    },
+    "op.getStation.param.If-None-Match": {
+      "source": "ETag from a previous response",
+      "text": "ETag einer früheren Antwort"
+    },
+    "op.getStation.response": {
+      "source": "The station",
+      "text": "Die Station"
+    },
+    "op.getStation.summary": {
+      "source": "A station",
+      "text": "Eine Station"
+    },
+    "op.listStationDevices.param.If-None-Match": {
+      "source": "ETag from a previous response",
+      "text": "ETag einer früheren Antwort"
+    },
+    "op.listStationDevices.response": {
+      "source": "Devices",
+      "text": "Geräte"
+    },
+    "op.listStationDevices.summary": {
+      "source": "Devices of a station",
+      "text": "Geräte einer Station"
+    },
+    "op.listStations.param.If-None-Match": {
+      "source": "ETag from a previous response",
+      "text": "ETag einer früheren Antwort"
+    },
+    "op.listStations.response": {
+      "source": "Stations where the caller is a member",
+      "text": "Stationen, in denen der Benutzer Mitglied ist"
+    },
+    "op.listStations.summary": {
+      "source": "My stations",
+      "text": "Meine Stationen"
+    },
+    "op.sendCommand.description": {
+      "source": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `reboot` is reserved for Nortif platform administrators and is not available here.",
+      "text": "Operator oder höher in der Station des Drive. Antwortet 202, sobald der Befehl unterwegs ist; verfolge seinen Status mit GET oder dem Live-Stream der Station. Ein Drive ohne Verbindung antwortet sofort mit 409 device_offline: Befehle werden nie zwischengespeichert. `reboot` ist den Nortif-Plattformadministratoren vorbehalten und hier nicht verfügbar."
+    },
+    "op.sendCommand.param.Idempotency-Key": {
+      "source": "Unique key per logical request (e.g. a UUID); retries reuse it",
+      "text": "Eindeutiger Schlüssel pro logischer Anfrage (z. B. eine UUID); Wiederholungen verwenden ihn erneut"
+    },
+    "op.sendCommand.response": {
+      "source": "Sent",
+      "text": "Gesendet"
+    },
+    "op.sendCommand.summary": {
+      "source": "Send a command to a Drive",
+      "text": "Einen Befehl an ein Drive senden"
+    },
+    "op.streamStation.description": {
+      "source": "Viewer or above. API tokens keep at most 2 streams open. A `text/event-stream` with the events `state` (telemetry), `status` (online, firmware), `command` (lifecycle), `event` (Drive events) and `config` (revisions); each `data` is JSON. The stream starts with a `status` and `state` snapshot of every Drive, also after a reconnect (Last-Event-ID is accepted, the snapshot replaces replay). A comment line every 20 s keeps proxies open.",
+      "text": "Beobachter oder höher. API-Tokens halten höchstens 2 Streams offen. Ein `text/event-stream` mit den Ereignissen `state` (Telemetrie), `status` (online, Firmware), `command` (Lebenszyklus), `event` (Drive-Ereignisse) und `config` (Revisionen); jedes `data` ist JSON. Der Stream beginnt mit einem `status`- und `state`-Schnappschuss jedes Drive, auch nach einer Neuverbindung (Last-Event-ID wird akzeptiert, der Schnappschuss ersetzt die Wiederholung). Eine Kommentarzeile alle 20 s hält Proxys offen."
+    },
+    "op.streamStation.response": {
+      "source": "Event stream",
+      "text": "Ereignisstream"
+    },
+    "op.streamStation.summary": {
+      "source": "Live updates of a station (Server-Sent Events)",
+      "text": "Live-Updates einer Station (Server-Sent Events)"
+    },
+    "schema.Command.code": {
+      "source": "Rejection or failure code reported by the Drive",
+      "text": "Ablehnungs- oder Fehlercode, den das Drive meldet"
+    },
+    "schema.Command.id": {
+      "source": "Command ID, also sent to the Drive",
+      "text": "Befehls-ID, auch an das Drive gesendet"
+    },
+    "schema.CommandRequest.goto_preset.args.ch": {
+      "source": "Rotator channel",
+      "text": "Rotorkanal"
+    },
+    "schema.CommandRequest.goto_preset.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Sekunden bis zur Frist; danach weist das Drive den Befehl als abgelaufen zurück (Standard 10)"
+    },
+    "schema.CommandRequest.identify.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Sekunden bis zur Frist; danach weist das Drive den Befehl als abgelaufen zurück (Standard 10)"
+    },
+    "schema.CommandRequest.rotate.args.ch": {
+      "source": "Rotator channel",
+      "text": "Rotorkanal"
+    },
+    "schema.CommandRequest.rotate.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Sekunden bis zur Frist; danach weist das Drive den Befehl als abgelaufen zurück (Standard 10)"
+    },
+    "schema.CommandRequest.stop.args.ch": {
+      "source": "Rotator channel",
+      "text": "Rotorkanal"
+    },
+    "schema.CommandRequest.stop.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Sekunden bis zur Frist; danach weist das Drive den Befehl als abgelaufen zurück (Standard 10)"
+    },
+    "schema.DeviceDetail.config": {
+      "source": "Latest configuration of the Drive: name, rotators with limits and presets, calibration and Sense",
+      "text": "Aktuelle Konfiguration des Drive: Name, Rotoren mit Grenzen und Presets, Kalibrierung und Sense"
+    },
+    "schema.DeviceDetail.name": {
+      "source": "Name of the Drive, from its configuration",
+      "text": "Name des Drive, aus seiner Konfiguration"
+    },
+    "schema.DeviceDetail.sense": {
+      "source": "From the last telemetry; null without a Sense",
+      "text": "Aus der letzten Telemetrie; null ohne Sense"
+    },
+    "schema.DeviceDetail.sync": {
+      "source": "waiting: the Drive has not applied the latest revision yet (it gets it when online); rejected: see rejection",
+      "text": "waiting: Das Drive hat die neueste Revision noch nicht übernommen (es erhält sie, sobald es online ist); rejected: siehe rejection"
+    },
+    "schema.DeviceState.invalid_messages": {
+      "source": "Messages dropped because they failed their JSON Schema",
+      "text": "Verworfene Nachrichten, die ihr JSON Schema nicht erfüllten"
+    },
+    "schema.DeviceState.rate_faults": {
+      "source": "Seconds in which the Drive sent more than 10 messages",
+      "text": "Sekunden, in denen das Drive mehr als 10 Nachrichten gesendet hat"
+    },
+    "schema.DeviceState.telemetry": {
+      "source": "Last telemetry message from the Drive",
+      "text": "Letzte Telemetrienachricht des Drive"
+    },
+    "schema.Problem._": {
+      "source": "RFC 9457 problem details",
+      "text": "RFC-9457-Problem-Details"
+    },
+    "schema.Problem.code": {
+      "source": "Stable machine-readable error code",
+      "text": "Stabiler, maschinenlesbarer Fehlercode"
+    },
+    "schema.Problem.detail": {
+      "source": "Explanation of this occurrence (English)",
+      "text": "Erklärung dieses Falls (Englisch)"
+    },
+    "schema.Problem.errors": {
+      "source": "Field errors for validation_failed",
+      "text": "Feldfehler bei validation_failed"
+    },
+    "schema.Problem.errors.path": {
+      "source": "Dotted path of the invalid field",
+      "text": "Punktierter Pfad des ungültigen Felds"
+    },
+    "schema.Problem.instance": {
+      "source": "Request path",
+      "text": "Pfad der Anfrage"
+    },
+    "schema.Problem.request_id": {
+      "source": "Correlates with the server logs; quote it to support",
+      "text": "Entspricht den Serverprotokollen; nenne sie dem Support"
+    },
+    "schema.Problem.title": {
+      "source": "Short summary, localised from Accept-Language",
+      "text": "Kurze Zusammenfassung, übersetzt nach Accept-Language"
+    },
+    "schema.Problem.type": {
+      "source": "URI of the error type documentation",
+      "text": "URI der Dokumentation des Fehlertyps"
+    },
+    "schema.Station.latitude": {
+      "source": "Exact location; home-location data, members only",
+      "text": "Genauer Standort; Wohnortdaten, nur für Mitglieder"
+    },
+    "schema.Station.locator": {
+      "source": "Maidenhead locator, 10 characters",
+      "text": "Maidenhead-Locator, 10 Zeichen"
+    },
+    "schema.Station.role": {
+      "source": "The caller's role in this station",
+      "text": "Deine Rolle in dieser Station"
+    }
+  }
+}

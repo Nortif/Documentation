@@ -1,0 +1,10 @@
+{
+  "title": "API REST de Nortif Control",
+  "pages": [
+    "index",
+    "stations",
+    "devices",
+    "errors",
+    "rotctld"
+  ]
+}
