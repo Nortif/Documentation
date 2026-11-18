@@ -56,7 +56,7 @@ class Rotator:
 
     def rotate(self, azimuth):
         call("POST", f"/v1/devices/{self.drive}/commands",
-             {"name": "rotate", "args": {"ch": self.channel, "az_deg": round(azimuth % 360, 1)}})
+             {"name": "rotate", "args": {"ch": self.channel, "deg": round(azimuth % 360, 1)}})
 
     def stop(self):
         call("POST", f"/v1/devices/{self.drive}/commands", {"name": "stop", "args": {"ch": self.channel}})

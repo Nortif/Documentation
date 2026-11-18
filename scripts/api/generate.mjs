@@ -214,7 +214,7 @@ const STRINGS = {
   title: 'Not found',
   detail: 'No such station on your account',
   instance: '/v1/stations',
-  path: 'args.az_deg',
+  path: 'args.deg',
   message: 'Too big',
   request_id: 'req_01H8Z',
   preset: 'EU',

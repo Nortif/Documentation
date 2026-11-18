@@ -151,10 +151,6 @@
       "source": "Command ID, also sent to the Drive",
       "text": "ID de la commande, également envoyé au Drive"
     },
-    "schema.CommandRequest.goto_preset.args.ch": {
-      "source": "Rotator channel",
-      "text": "Canal du rotor"
-    },
     "schema.CommandRequest.goto_preset.expires_in_s": {
       "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
       "text": "Secondes avant l’échéance ; ensuite, le Drive la rejette comme expirée (10 par défaut)"
@@ -180,8 +176,8 @@
       "text": "Secondes avant l’échéance ; ensuite, le Drive la rejette comme expirée (10 par défaut)"
     },
     "schema.DeviceDetail.config": {
-      "source": "Latest configuration of the Drive: name, rotators with limits and presets, calibration and Sense",
-      "text": "Dernière configuration du Drive : nom, rotors avec limites et presets, étalonnage et Sense"
+      "source": "Latest configuration of the Drive: name, rotators (role, feedback, limits, calibration, motion), presets and Sense",
+      "text": "Dernière configuration du Drive : nom, rotors (axe, retour de position, limites, étalonnage, mouvement), presets et Sense"
     },
     "schema.DeviceDetail.name": {
       "source": "Name of the Drive, from its configuration",
@@ -254,6 +250,14 @@
     "schema.Station.role": {
       "source": "The caller's role in this station",
       "text": "Votre rôle dans cette station"
+    },
+    "schema.CommandRequest.rotate.args.deg": {
+      "source": "Target in the rotator's own axis: azimuth, or elevation for an elevation rotator",
+      "text": "Cible dans l’axe propre du rotor : azimut, ou élévation pour un rotor d’élévation"
+    },
+    "schema.CommandRequest.goto_preset.args.preset": {
+      "source": "Preset ID; moves every rotator in the preset",
+      "text": "ID du preset ; déplace tous les rotors du preset"
     }
   }
 }
