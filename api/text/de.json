@@ -262,6 +262,78 @@
     "schema.CommandRequest.goto_preset.args.preset": {
       "source": "Preset ID; moves every rotator in the preset",
       "text": "Preset-ID; bewegt alle Rotoren des Presets"
+    },
+    "op.getDeviceLog.summary": {
+      "source": "Log of a Drive",
+      "text": "Protokoll eines Drive"
+    },
+    "op.getDeviceLog.description": {
+      "source": "Viewer or above. The commands sent to the Drive (with their status and who sent them) and the events the Drive reported, newest first, since the Drive joined its current station.",
+      "text": "Betrachter oder höher. Die an den Drive gesendeten Befehle (mit Status und Absender) und die vom Drive gemeldeten Ereignisse, die neuesten zuerst, seit der Drive zu seiner aktuellen Station gehört."
+    },
+    "op.getDeviceLog.param.limit": {
+      "source": "Items per page (1-100)",
+      "text": "Einträge pro Seite (1-100)"
+    },
+    "op.getDeviceLog.param.cursor": {
+      "source": "Opaque cursor from next_cursor of the previous page",
+      "text": "Undurchsichtiger Cursor aus next_cursor der vorherigen Seite"
+    },
+    "op.getDeviceLog.param.kind": {
+      "source": "Only commands or only Drive events",
+      "text": "Nur Befehle oder nur Drive-Ereignisse"
+    },
+    "op.getDeviceLog.param.ch": {
+      "source": "Only entries for this rotator (entries for the whole Drive are kept)",
+      "text": "Nur Einträge dieses Rotors (Einträge für den ganzen Drive bleiben)"
+    },
+    "op.getDeviceLog.param.from": {
+      "source": "Only entries at or after this time",
+      "text": "Nur Einträge ab diesem Zeitpunkt"
+    },
+    "op.getDeviceLog.response": {
+      "source": "A page of the log",
+      "text": "Eine Seite des Protokolls"
+    },
+    "schema.DeviceLogEntry.time": {
+      "source": "When the command was sent, or when the Drive reported the event",
+      "text": "Wann der Befehl gesendet wurde oder wann der Drive das Ereignis meldete"
+    },
+    "schema.DeviceLogEntry.name": {
+      "source": "Command name (interface v1) or event type",
+      "text": "Befehlsname (Schnittstelle v1) oder Ereignistyp"
+    },
+    "schema.DeviceLogEntry.ch": {
+      "source": "The rotator, or null for the whole Drive",
+      "text": "Der Rotor, oder null für den ganzen Drive"
+    },
+    "schema.DeviceLogEntry.status": {
+      "source": "Command status; null for events",
+      "text": "Befehlsstatus; null bei Ereignissen"
+    },
+    "schema.DeviceLogEntry.code": {
+      "source": "Rejection or failure code of a command",
+      "text": "Ablehnungs- oder Fehlercode eines Befehls"
+    },
+    "schema.DeviceLogEntry.data": {
+      "source": "Command arguments, or the event details reported by the Drive",
+      "text": "Befehlsargumente oder die vom Drive gemeldeten Ereignisdetails"
+    },
+    "schema.DeviceLogEntry.finished_at": {
+      "source": "When a command finished",
+      "text": "Wann ein Befehl beendet wurde"
+    },
+    "schema.DeviceLogEntry.by": {
+      "source": "Who sent a command: call sign or name of the station member; null for events",
+      "text": "Wer einen Befehl gesendet hat: Rufzeichen oder Name des Stationsmitglieds; null bei Ereignissen"
+    },
+    "schema.DeviceLogEntry.via_token": {
+      "source": "The command came through a personal API token",
+      "text": "Der Befehl kam über ein persönliches API-Token"
+    },
+    "schema.DeviceLogPage.next_cursor": {
+      "source": "Cursor of the next page; null on the last page",
+      "text": "Cursor der nächsten Seite; null auf der letzten Seite"
     }
   }
 }
