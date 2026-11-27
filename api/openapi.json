@@ -715,6 +715,18 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Photo of the station (512 px square WebP), valid for an hour; null when there is none"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -734,6 +746,7 @@
           "locator",
           "role",
           "member_count",
+          "image_url",
           "created_at",
           "updated_at"
         ],

@@ -247,6 +247,10 @@
       "source": "Maidenhead locator, 10 characters",
       "text": "Localizador Maidenhead, 10 caracteres"
     },
+    "schema.Station.image_url": {
+      "source": "Photo of the station (512 px square WebP), valid for an hour; null when there is none",
+      "text": "Foto de la estación (WebP cuadrado de 512 px), válida durante una hora; null si no hay"
+    },
     "schema.Station.role": {
       "source": "The caller's role in this station",
       "text": "Tu rol en esta estación"

@@ -247,6 +247,10 @@
       "source": "Maidenhead locator, 10 characters",
       "text": "Maidenhead-Locator, 10 Zeichen"
     },
+    "schema.Station.image_url": {
+      "source": "Photo of the station (512 px square WebP), valid for an hour; null when there is none",
+      "text": "Foto der Station (quadratisches WebP mit 512 px), eine Stunde gültig; null, wenn es keines gibt"
+    },
     "schema.Station.role": {
       "source": "The caller's role in this station",
       "text": "Deine Rolle in dieser Station"
