@@ -334,6 +334,22 @@
     "schema.DeviceLogPage.next_cursor": {
       "source": "Cursor of the next page; null on the last page",
       "text": "Cursor der nächsten Seite; null auf der letzten Seite"
+    },
+    "schema.CommandRequest.clear_fault.args": {
+      "source": "Clears a stall, over-current or frozen fault so the rotator accepts moves again; nothing moves. Without ch, every rotator.",
+      "text": "Löscht einen Blockade-, Überstrom- oder Einfrierfehler, damit der Rotor wieder Bewegungen annimmt; nichts bewegt sich. Ohne ch alle Rotoren."
+    },
+    "schema.CommandRequest.clear_fault.args._": {
+      "source": "Clears a stall, over-current or frozen fault so the rotator accepts moves again; nothing moves. Without ch, every rotator.",
+      "text": "Löscht einen Blockade-, Überstrom- oder Einfrierfehler, damit der Rotor wieder Bewegungen annimmt; nichts bewegt sich. Ohne ch alle Rotoren."
+    },
+    "schema.CommandRequest.clear_fault.args.ch": {
+      "source": "Rotator channel",
+      "text": "Rotorkanal"
+    },
+    "schema.CommandRequest.clear_fault.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Sekunden bis zur Frist; danach weist das Drive den Befehl als abgelaufen zurück (Standard 10)"
     }
   }
 }

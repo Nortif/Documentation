@@ -334,6 +334,22 @@
     "schema.DeviceLogPage.next_cursor": {
       "source": "Cursor of the next page; null on the last page",
       "text": "Curseur de la page suivante ; null sur la dernière page"
+    },
+    "schema.CommandRequest.clear_fault.args": {
+      "source": "Clears a stall, over-current or frozen fault so the rotator accepts moves again; nothing moves. Without ch, every rotator.",
+      "text": "Efface un défaut de blocage, de surintensité ou de gel pour que le rotor accepte à nouveau les mouvements ; rien ne bouge. Sans ch, tous les rotors."
+    },
+    "schema.CommandRequest.clear_fault.args._": {
+      "source": "Clears a stall, over-current or frozen fault so the rotator accepts moves again; nothing moves. Without ch, every rotator.",
+      "text": "Efface un défaut de blocage, de surintensité ou de gel pour que le rotor accepte à nouveau les mouvements ; rien ne bouge. Sans ch, tous les rotors."
+    },
+    "schema.CommandRequest.clear_fault.args.ch": {
+      "source": "Rotator channel",
+      "text": "Canal du rotor"
+    },
+    "schema.CommandRequest.clear_fault.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Secondes avant l’échéance ; ensuite, le Drive la rejette comme expirée (10 par défaut)"
     }
   }
 }
