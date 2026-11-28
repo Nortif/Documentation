@@ -742,7 +742,7 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "Seconds in which the Drive sent more than 10 messages"
+            "description": "Times the Drive sent messages faster than allowed (10 per second, bursts of 40)"
           }
         },
         "required": [

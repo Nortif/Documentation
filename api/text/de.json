@@ -196,8 +196,8 @@
       "text": "Verworfene Nachrichten, die ihr JSON Schema nicht erfüllten"
     },
     "schema.DeviceState.rate_faults": {
-      "source": "Seconds in which the Drive sent more than 10 messages",
-      "text": "Sekunden, in denen das Drive mehr als 10 Nachrichten gesendet hat"
+      "source": "Times the Drive sent messages faster than allowed (10 per second, bursts of 40)",
+      "text": "Wie oft der Drive Nachrichten schneller als erlaubt gesendet hat (10 pro Sekunde, Bursts von 40)"
     },
     "schema.DeviceState.telemetry": {
       "source": "Last telemetry message from the Drive",
