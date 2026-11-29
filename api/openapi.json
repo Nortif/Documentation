@@ -2004,7 +2004,7 @@
       "get": {
         "operationId": "streamStation",
         "summary": "Live updates of a station (Server-Sent Events)",
-        "description": "Viewer or above. API tokens keep at most 2 streams open. A `text/event-stream` with the events `state` (telemetry), `status` (online, firmware), `command` (lifecycle), `event` (Drive events) and `config` (revisions); each `data` is JSON. The stream starts with a `status` and `state` snapshot of every Drive, also after a reconnect (Last-Event-ID is accepted, the snapshot replaces replay). A comment line every 20 s keeps proxies open.",
+        "description": "Viewer or above. API tokens keep at most 2 streams open. A `text/event-stream` with the events `state` (telemetry), `status` (online, firmware), `command` (lifecycle), `event` (Drive events), `config` (revisions) and `removed` (the Drive left the station); each `data` is JSON. The stream starts with a `status` and `state` snapshot of every Drive, also after a reconnect (Last-Event-ID is accepted, the snapshot replaces replay). A comment line every 20 s keeps proxies open.",
         "tags": [
           "Devices"
         ],
