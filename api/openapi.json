@@ -42,7 +42,12 @@
               "goto_preset",
               "clear_fault",
               "identify",
-              "reboot"
+              "reboot",
+              "sense_raw",
+              "proc_start",
+              "proc_input",
+              "proc_cancel",
+              "jog"
             ]
           },
           "args": {
@@ -314,6 +319,282 @@
               "name"
             ],
             "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "const": "sense_raw"
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "duration_s": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 120,
+                    "description": "Seconds during which the telemetry carries the raw Nortif Sense vectors"
+                  }
+                },
+                "required": [
+                  "duration_s"
+                ],
+                "additionalProperties": false
+              },
+              "expires_in_s": {
+                "default": 10,
+                "description": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 60
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "const": "proc_start"
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "proc": {
+                    "type": "string",
+                    "enum": [
+                      "pot_cal",
+                      "sense_cal_rotor",
+                      "sense_cal_3d",
+                      "sense_mounting",
+                      "sense_update",
+                      "factory_reset"
+                    ],
+                    "description": "The procedure; the Drive opens the same screen as locally"
+                  },
+                  "args": {
+                    "default": {},
+                    "type": "object",
+                    "properties": {
+                      "ch": {
+                        "description": "Rotator channel (pot_cal only)",
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "const": 1
+                          },
+                          {
+                            "type": "number",
+                            "const": 2
+                          }
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "proc"
+                ],
+                "additionalProperties": false
+              },
+              "expires_in_s": {
+                "default": 10,
+                "description": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 60
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "const": "proc_input"
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "run": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "description": "The procedure run: the id of its proc_start command"
+                  },
+                  "input": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16,
+                    "description": "One of the inputs the current step offers"
+                  },
+                  "value": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 8
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "span_deg": {
+                            "type": "number",
+                            "minimum": 1,
+                            "maximum": 450
+                          }
+                        },
+                        "required": [
+                          "span_deg"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "offset_deg": {
+                            "type": "number",
+                            "minimum": -180,
+                            "maximum": 180
+                          }
+                        },
+                        "required": [
+                          "offset_deg"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "run",
+                  "input"
+                ],
+                "additionalProperties": false
+              },
+              "expires_in_s": {
+                "default": 10,
+                "description": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 60
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "const": "proc_cancel"
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "run": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "description": "The procedure run: the id of its proc_start command"
+                  }
+                },
+                "required": [
+                  "run"
+                ],
+                "additionalProperties": false
+              },
+              "expires_in_s": {
+                "default": 10,
+                "description": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 60
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "const": "jog"
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "ch": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "const": 1
+                      },
+                      {
+                        "type": "number",
+                        "const": 2
+                      }
+                    ],
+                    "description": "Rotator channel"
+                  },
+                  "dir": {
+                    "type": "string",
+                    "enum": [
+                      "cw",
+                      "ccw"
+                    ]
+                  },
+                  "ms": {
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 1000,
+                    "description": "Hold-to-run: the rotator stops after ms"
+                  }
+                },
+                "required": [
+                  "ch",
+                  "dir",
+                  "ms"
+                ],
+                "additionalProperties": false
+              },
+              "expires_in_s": {
+                "default": 10,
+                "description": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 60
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
           }
         ],
         "type": "object"
@@ -373,9 +654,17 @@
             ]
           },
           "station_id": {
-            "type": "string",
-            "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Its station; null when the Drive is on your account but on no station (unassigned)"
           },
           "name": {
             "description": "Name of the Drive, from its configuration",
@@ -500,6 +789,281 @@
               }
             ],
             "description": "From the last telemetry; null without a Sense"
+          },
+          "callsign": {
+            "description": "The Drive's callsign, kept in Nortif Control only",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "A note about the Drive, kept in Nortif Control only",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rotator_models": {
+            "type": "object",
+            "properties": {
+              "1": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "2": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "1",
+              "2"
+            ],
+            "additionalProperties": false,
+            "description": "The rotator model chosen per channel, kept in Nortif Control only; null: none chosen"
+          },
+          "settings_supported": {
+            "type": "boolean",
+            "description": "The Drive firmware supports display, language, time and cold-start in the configuration, the raw Sense vectors and the procedures"
+          },
+          "settings_v6_supported": {
+            "type": "boolean",
+            "description": "The Drive firmware takes the cold-start maximum power coldstart.max_power_pct (configuration v6): it reported it"
+          },
+          "settings_v5_supported": {
+            "type": "boolean",
+            "description": "The Drive firmware takes the temperature calibration coldstart.temp_cal (configuration v5): it reported it"
+          },
+          "settings_v4_supported": {
+            "type": "boolean",
+            "description": "The Drive firmware takes time.dst and the cold-start ramps (configuration v4): it reported them"
+          },
+          "sense_info": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "fw": {
+                    "type": "string"
+                  },
+                  "build": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "map": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "hw": {
+                    "type": "string"
+                  },
+                  "boot": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "baud": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "format": {
+                    "type": "string"
+                  },
+                  "axis": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "elevation_axle": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "bundled": {
+                    "type": "object",
+                    "properties": {
+                      "fw": {
+                        "type": "string"
+                      },
+                      "build": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "fw",
+                      "build"
+                    ],
+                    "additionalProperties": false,
+                    "description": "The Nortif Sense firmware image inside the running Drive firmware"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The Nortif Sense identity and mounting as the Drive reports them; null without a Sense"
+          },
+          "clock": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "gnss",
+                      "sntp",
+                      "none"
+                    ]
+                  },
+                  "utc_offset_min": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where the Drive's clock comes from, and its local offset"
+          },
+          "procedure": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The latest progress message of a procedure running on the Drive, or null"
+          },
+          "calibrations": {
+            "type": "object",
+            "properties": {
+              "sense_cal_3d": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "sense_cal_rotor": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "pot_cal": {
+                "type": "object",
+                "properties": {
+                  "1": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "2": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "1",
+                  "2"
+                ],
+                "additionalProperties": false
+              },
+              "temp_cal": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                        "description": "When the points last changed"
+                      },
+                      "points_at": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                        },
+                        "description": "When each point of coldstart.temp_cal first appeared, in the same order"
+                      }
+                    },
+                    "required": [
+                      "at",
+                      "points_at"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "sense_cal_3d",
+              "sense_cal_rotor",
+              "pot_cal",
+              "temp_cal"
+            ],
+            "additionalProperties": false,
+            "description": "When each calibration was last done, from Nortif Control's records: procedure runs started from Control that ended done, and the configuration revisions that changed the temperature points; null when not recorded"
           }
         },
         "required": [
@@ -518,7 +1082,18 @@
           "reported_rev",
           "sync",
           "rejection",
-          "sense"
+          "sense",
+          "callsign",
+          "description",
+          "rotator_models",
+          "settings_supported",
+          "settings_v6_supported",
+          "settings_v5_supported",
+          "settings_v4_supported",
+          "sense_info",
+          "clock",
+          "procedure",
+          "calibrations"
         ],
         "additionalProperties": false
       },
@@ -895,6 +1470,24 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
+          "callsign": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "image_url": {
             "anyOf": [
               {
@@ -926,6 +1519,9 @@
           "locator",
           "role",
           "member_count",
+          "callsign",
+          "website",
+          "description",
           "image_url",
           "created_at",
           "updated_at"
@@ -1116,7 +1712,7 @@
       "post": {
         "operationId": "sendCommand",
         "summary": "Send a command to a Drive",
-        "description": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `reboot` is reserved for Nortif platform administrators and is not available here.",
+        "description": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `reboot` is reserved for Nortif platform administrators and is not available here. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while. `proc_start`, `proc_input`, `proc_cancel` and `jog` run a guided procedure (calibrations, mounting setup, Sense firmware update, factory reset) on the Drive's own screen; they need a signed-in session, and the Sense firmware update and the factory reset need the station owner or an admin. These commands need current Drive firmware (409 otherwise). A `rotate`, `jog`, `stop`, `goto_preset` or `proc_start` that moves a rotator under satellite tracking ends that tracking first, so the new aim is not overridden.",
         "tags": [
           "Devices"
         ],
@@ -2004,7 +2600,7 @@
       "get": {
         "operationId": "streamStation",
         "summary": "Live updates of a station (Server-Sent Events)",
-        "description": "Viewer or above. API tokens keep at most 2 streams open. A `text/event-stream` with the events `state` (telemetry), `status` (online, firmware), `command` (lifecycle), `event` (Drive events), `config` (revisions) and `removed` (the Drive left the station); each `data` is JSON. The stream starts with a `status` and `state` snapshot of every Drive, also after a reconnect (Last-Event-ID is accepted, the snapshot replaces replay). A comment line every 20 s keeps proxies open.",
+        "description": "Viewer or above. API tokens keep at most 2 streams open. A `text/event-stream` with the events `state` (telemetry), `status` (online, firmware), `command` (lifecycle), `event` (Drive events), `config` (revisions), `proc` (progress of a remote procedure) and `removed` (the Drive left the station); each `data` is JSON. The stream starts with a `status` and `state` snapshot of every Drive (and `proc` while a procedure runs), also after a reconnect (Last-Event-ID is accepted, the snapshot replaces replay). A comment line every 20 s keeps proxies open.",
         "tags": [
           "Devices"
         ],

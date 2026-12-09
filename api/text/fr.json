@@ -116,8 +116,8 @@
       "text": "Mes stations"
     },
     "op.sendCommand.description": {
-      "source": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `reboot` is reserved for Nortif platform administrators and is not available here.",
-      "text": "Opérateur ou plus dans la station du Drive. Répond 202 dès que la commande est en route ; suivez son état avec GET ou le flux en direct de la station. Un Drive hors ligne répond immédiatement 409 device_offline : les commandes ne sont jamais mises en file d’attente. `reboot` est réservé aux administrateurs de la plateforme Nortif et n’est pas disponible ici."
+      "source": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `reboot` is reserved for Nortif platform administrators and is not available here. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while. `proc_start`, `proc_input`, `proc_cancel` and `jog` run a guided procedure (calibrations, mounting setup, Sense firmware update, factory reset) on the Drive's own screen; they need a signed-in session, and the Sense firmware update and the factory reset need the station owner or an admin. These commands need current Drive firmware (409 otherwise). A `rotate`, `jog`, `stop`, `goto_preset` or `proc_start` that moves a rotator under satellite tracking ends that tracking first, so the new aim is not overridden.",
+      "text": "Opérateur ou plus sur la station du Drive. Répond 202 dès que la commande est en route ; suivez son état avec GET ou le flux en direct de la station. Un Drive hors ligne répond 409 device_offline immédiatement : les commandes ne sont jamais mises en file d’attente. `reboot` est réservé aux administrateurs de la plateforme Nortif et n’est pas disponible ici. `sense_raw` ajoute pendant un moment les vecteurs bruts du Nortif Sense à la télémétrie. `proc_start`, `proc_input`, `proc_cancel` et `jog` lancent une procédure guidée (calibrages, configuration du montage, mise à jour du firmware du Sense, réinitialisation d’usine) sur l’écran même du Drive ; elles nécessitent une session connectée, et la mise à jour du firmware du Sense et la réinitialisation d’usine nécessitent le propriétaire ou un administrateur de la station. Ces commandes nécessitent un firmware du Drive à jour (409 sinon). Un `rotate`, `jog`, `stop`, `goto_preset` ou `proc_start` qui déplace un rotor en suivi de satellite met d’abord fin à ce suivi, afin que le nouveau pointage ne soit pas écrasé."
     },
     "op.sendCommand.param.Idempotency-Key": {
       "source": "Unique key per logical request (e.g. a UUID); retries reuse it",
@@ -132,8 +132,8 @@
       "text": "Envoyer une commande à un Drive"
     },
     "op.streamStation.description": {
-      "source": "Viewer or above. API tokens keep at most 2 streams open. A `text/event-stream` with the events `state` (telemetry), `status` (online, firmware), `command` (lifecycle), `event` (Drive events), `config` (revisions) and `removed` (the Drive left the station); each `data` is JSON. The stream starts with a `status` and `state` snapshot of every Drive, also after a reconnect (Last-Event-ID is accepted, the snapshot replaces replay). A comment line every 20 s keeps proxies open.",
-      "text": "Observateur ou plus. Les jetons d’API gardent au plus 2 flux ouverts. Un `text/event-stream` avec les événements `state` (télémesure), `status` (en ligne, firmware), `command` (cycle de vie), `event` (événements du Drive), `config` (révisions) et `removed` (le Drive a quitté la station) ; chaque `data` est en JSON. Le flux commence par un instantané `status` et `state` de chaque Drive, y compris après une reconnexion (Last-Event-ID est accepté, l’instantané remplace la relecture). Une ligne de commentaire toutes les 20 s garde les proxys ouverts."
+      "source": "Viewer or above. API tokens keep at most 2 streams open. A `text/event-stream` with the events `state` (telemetry), `status` (online, firmware), `command` (lifecycle), `event` (Drive events), `config` (revisions), `proc` (progress of a remote procedure) and `removed` (the Drive left the station); each `data` is JSON. The stream starts with a `status` and `state` snapshot of every Drive (and `proc` while a procedure runs), also after a reconnect (Last-Event-ID is accepted, the snapshot replaces replay). A comment line every 20 s keeps proxies open.",
+      "text": "Lecteur ou plus. Les jetons d’API gardent au plus 2 flux ouverts. Un `text/event-stream` avec les événements `state` (télémétrie), `status` (en ligne, firmware), `command` (cycle de vie), `event` (événements du Drive), `config` (révisions), `proc` (progression d’une procédure à distance) et `removed` (le Drive a quitté la station) ; chaque `data` est du JSON. Le flux commence par un instantané `status` et `state` de chaque Drive (et `proc` pendant qu’une procédure s’exécute), aussi après une reconnexion (Last-Event-ID est accepté, l’instantané remplace la relecture). Une ligne de commentaire toutes les 20 s garde les proxys ouverts."
     },
     "op.streamStation.response": {
       "source": "Event stream",
@@ -350,6 +350,130 @@
     "schema.CommandRequest.clear_fault.expires_in_s": {
       "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
       "text": "Secondes avant l’échéance ; ensuite, le Drive la rejette comme expirée (10 par défaut)"
+    },
+    "schema.DeviceDetail.station_id": {
+      "source": "Its station; null when the Drive is on your account but on no station (unassigned)",
+      "text": "Sa station ; null quand le Drive est sur votre compte mais sur aucune station (non attribué)"
+    },
+    "schema.DeviceDetail.callsign": {
+      "source": "The Drive's callsign, kept in Nortif Control only",
+      "text": "L’indicatif du Drive, conservé uniquement dans Nortif Control"
+    },
+    "schema.DeviceDetail.description": {
+      "source": "A note about the Drive, kept in Nortif Control only",
+      "text": "Une note sur le Drive, conservée uniquement dans Nortif Control"
+    },
+    "schema.DeviceDetail.rotator_models": {
+      "source": "The rotator model chosen per channel, kept in Nortif Control only; null: none chosen",
+      "text": "Le modèle de rotor choisi par canal, conservé uniquement dans Nortif Control ; null : aucun choisi"
+    },
+    "schema.DeviceDetail.rotator_models._": {
+      "source": "The rotator model chosen per channel, kept in Nortif Control only; null: none chosen",
+      "text": "Le modèle de rotor choisi par canal, conservé uniquement dans Nortif Control ; null : aucun choisi"
+    },
+    "schema.DeviceDetail.settings_supported": {
+      "source": "The Drive firmware supports display, language, time and cold-start in the configuration, the raw Sense vectors and the procedures",
+      "text": "Le firmware du Drive prend en charge l’affichage, la langue, l’heure et le démarrage à froid dans la configuration, les vecteurs bruts du Sense et les procédures"
+    },
+    "schema.DeviceDetail.settings_v6_supported": {
+      "source": "The Drive firmware takes the cold-start maximum power coldstart.max_power_pct (configuration v6): it reported it",
+      "text": "Le firmware du Drive prend en charge la puissance maximale au démarrage à froid coldstart.max_power_pct (configuration v6) : il l’a signalée"
+    },
+    "schema.DeviceDetail.settings_v5_supported": {
+      "source": "The Drive firmware takes the temperature calibration coldstart.temp_cal (configuration v5): it reported it",
+      "text": "Le firmware du Drive prend en charge le calibrage de la température coldstart.temp_cal (configuration v5) : il l’a signalé"
+    },
+    "schema.DeviceDetail.settings_v4_supported": {
+      "source": "The Drive firmware takes time.dst and the cold-start ramps (configuration v4): it reported them",
+      "text": "Le firmware du Drive prend en charge time.dst et les rampes de démarrage à froid (configuration v4) : il les a signalées"
+    },
+    "schema.DeviceDetail.sense_info": {
+      "source": "The Nortif Sense identity and mounting as the Drive reports them; null without a Sense",
+      "text": "L’identité et le montage du Nortif Sense tels que le Drive les signale ; null sans Sense"
+    },
+    "schema.DeviceDetail.sense_info.bundled": {
+      "source": "The Nortif Sense firmware image inside the running Drive firmware",
+      "text": "L’image du firmware du Nortif Sense incluse dans le firmware du Drive en cours"
+    },
+    "schema.DeviceDetail.sense_info.bundled._": {
+      "source": "The Nortif Sense firmware image inside the running Drive firmware",
+      "text": "L’image du firmware du Nortif Sense incluse dans le firmware du Drive en cours"
+    },
+    "schema.DeviceDetail.clock": {
+      "source": "Where the Drive's clock comes from, and its local offset",
+      "text": "D’où l’horloge du Drive tient son heure, et son décalage local"
+    },
+    "schema.DeviceDetail.procedure": {
+      "source": "The latest progress message of a procedure running on the Drive, or null",
+      "text": "Le dernier message de progression d’une procédure en cours sur le Drive, ou null"
+    },
+    "schema.DeviceDetail.calibrations": {
+      "source": "When each calibration was last done, from Nortif Control's records: procedure runs started from Control that ended done, and the configuration revisions that changed the temperature points; null when not recorded",
+      "text": "Quand chaque calibrage a été fait pour la dernière fois, d’après les enregistrements de Nortif Control : les procédures lancées depuis Control terminées par done, et les révisions de configuration qui ont modifié les points de température ; null si rien n’est enregistré"
+    },
+    "schema.DeviceDetail.calibrations._": {
+      "source": "When each calibration was last done, from Nortif Control's records: procedure runs started from Control that ended done, and the configuration revisions that changed the temperature points; null when not recorded",
+      "text": "Quand chaque calibrage a été fait pour la dernière fois, d’après les enregistrements de Nortif Control : les procédures lancées depuis Control terminées par done, et les révisions de configuration qui ont modifié les points de température ; null si rien n’est enregistré"
+    },
+    "schema.DeviceDetail.calibrations.temp_cal.at": {
+      "source": "When the points last changed",
+      "text": "Quand les points ont changé pour la dernière fois"
+    },
+    "schema.DeviceDetail.calibrations.temp_cal.points_at": {
+      "source": "When each point of coldstart.temp_cal first appeared, in the same order",
+      "text": "Quand chaque point de coldstart.temp_cal est apparu pour la première fois, dans le même ordre"
+    },
+    "schema.CommandRequest.sense_raw.args.duration_s": {
+      "source": "Seconds during which the telemetry carries the raw Nortif Sense vectors",
+      "text": "Secondes pendant lesquelles la télémétrie contient les vecteurs bruts du Nortif Sense"
+    },
+    "schema.CommandRequest.sense_raw.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Secondes jusqu’à l’échéance ; ensuite le Drive la rejette comme expirée (10 par défaut)"
+    },
+    "schema.CommandRequest.proc_start.args.proc": {
+      "source": "The procedure; the Drive opens the same screen as locally",
+      "text": "La procédure ; le Drive ouvre le même écran qu’en local"
+    },
+    "schema.CommandRequest.proc_start.args.args.ch": {
+      "source": "Rotator channel (pot_cal only)",
+      "text": "Canal du rotor (pot_cal uniquement)"
+    },
+    "schema.CommandRequest.proc_start.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Secondes jusqu’à l’échéance ; ensuite le Drive la rejette comme expirée (10 par défaut)"
+    },
+    "schema.CommandRequest.proc_input.args.run": {
+      "source": "The procedure run: the id of its proc_start command",
+      "text": "L’exécution de la procédure : l’id de sa commande proc_start"
+    },
+    "schema.CommandRequest.proc_input.args.input": {
+      "source": "One of the inputs the current step offers",
+      "text": "L’une des entrées que propose l’étape en cours"
+    },
+    "schema.CommandRequest.proc_input.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Secondes jusqu’à l’échéance ; ensuite le Drive la rejette comme expirée (10 par défaut)"
+    },
+    "schema.CommandRequest.proc_cancel.args.run": {
+      "source": "The procedure run: the id of its proc_start command",
+      "text": "L’exécution de la procédure : l’id de sa commande proc_start"
+    },
+    "schema.CommandRequest.proc_cancel.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Secondes jusqu’à l’échéance ; ensuite le Drive la rejette comme expirée (10 par défaut)"
+    },
+    "schema.CommandRequest.jog.args.ch": {
+      "source": "Rotator channel",
+      "text": "Canal du rotor"
+    },
+    "schema.CommandRequest.jog.args.ms": {
+      "source": "Hold-to-run: the rotator stops after ms",
+      "text": "Maintenir pour bouger : le rotor s’arrête après ms"
+    },
+    "schema.CommandRequest.jog.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Secondes jusqu’à l’échéance ; ensuite le Drive la rejette comme expirée (10 par défaut)"
     }
   }
 }
