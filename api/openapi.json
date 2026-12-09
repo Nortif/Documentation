@@ -962,6 +962,10 @@
             ],
             "description": "The latest progress message of a procedure running on the Drive, or null"
           },
+          "can_manage": {
+            "type": "boolean",
+            "description": "You may see and change the Drive's settings: an admin or the owner of its station, or the account that added the Drive"
+          },
           "calibrations": {
             "type": "object",
             "properties": {
@@ -1093,6 +1097,7 @@
           "sense_info",
           "clock",
           "procedure",
+          "can_manage",
           "calibrations"
         ],
         "additionalProperties": false
@@ -1574,6 +1579,10 @@
           "revoked": {
             "type": "boolean",
             "description": "Refused by the broker; only Nortif support can restore it"
+          },
+          "can_manage": {
+            "type": "boolean",
+            "description": "You may see and change the Drive's settings: an admin or the owner of the station, or the account that added the Drive"
           }
         },
         "required": [
@@ -1584,7 +1593,8 @@
           "claimed_at",
           "online",
           "fw_version",
-          "revoked"
+          "revoked",
+          "can_manage"
         ],
         "additionalProperties": false
       },

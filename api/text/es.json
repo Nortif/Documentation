@@ -474,6 +474,10 @@
     "schema.CommandRequest.jog.expires_in_s": {
       "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
       "text": "Segundos hasta el plazo; después el Drive la rechaza como caducada (por defecto 10)"
+    },
+    "schema.DeviceDetail.can_manage": {
+      "source": "You may see and change the Drive's settings: an admin or the owner of its station, or the account that added the Drive",
+      "text": "Puedes ver y cambiar los ajustes del Drive: un administrador o el propietario de su estación, o la cuenta que añadió el Drive"
     }
   }
 }
