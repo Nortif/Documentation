@@ -1,0 +1,11 @@
+# Nortif security contact (RFC 9116). Policy: how to report a vulnerability, and what we promise.
+Contact: mailto:hello@nortif.com
+Expires: 2027-11-30T23:00:00.000Z
+Preferred-Languages: en, es, de, fr
+Policy: https://docs.nortif.com/en/support/security
+Canonical: https://nortif.com/.well-known/security.txt
+Canonical: https://docs.nortif.com/.well-known/security.txt
+Canonical: https://control.nortif.com/.well-known/security.txt
+Canonical: https://api.nortif.com/.well-known/security.txt
+Canonical: https://files.nortif.com/.well-known/security.txt
+Canonical: https://tiles.nortif.com/.well-known/security.txt

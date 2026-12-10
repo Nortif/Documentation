@@ -1,6 +1,7 @@
 {
   "title": "Assistance",
   "pages": [
-    "index"
+    "index",
+    "security"
   ]
 }
