@@ -1,0 +1,58 @@
+---
+title: "Connections and your data"
+description: "What your Nortif Drive connects to, what it senses, and how to erase your data."
+---
+
+## Wi-Fi
+
+The Drive connects to your home Wi-Fi (2.4 GHz). Wi-Fi is optional: without it, the Drive works with its own knob and screen. Bluetooth is not used.
+
+To disconnect it, go to **Settings › Network › Forget this network**.
+
+## What the Drive connects to
+
+| For | Address | Port |
+|---|---|---|
+| Nortif Control | `mqtt.nortif.com` | TCP 8883, encrypted |
+| Firmware updates | The address Nortif Control sends | TCP 443, encrypted |
+| The time | `pool.ntp.org` | UDP 123 |
+
+The Drive opens these connections itself, so you don't need to open any port on your router.
+
+## The setup hotspot
+
+You can set up the Wi-Fi from your phone: **Settings › Network › Set up from my phone (hotspot)**. The Drive then creates its own Wi-Fi network, `Nortif-Drive-` followed by four characters.
+
+- It's **off** until you start it, and stops after 10 minutes or once the Drive is connected.
+- It has a new password every time, shown only on the Drive's screen.
+- While it's on, the Drive offers a setup page (TCP 80), and the name and address services phones need (UDP 53 and 67).
+
+At any other time, the Drive offers no network services.
+
+## USB
+
+The USB-C port is for service: firmware and diagnostics. You don't need it for normal use.
+
+## What it senses
+
+| Device | Senses |
+|---|---|
+| Nortif Drive | The position of your rotators, and its supply voltage and current |
+| Nortif Sense | Compass heading, tilt, temperature, and **its position by satellite (GNSS)** |
+
+The position from a Nortif Sense usually shows **where you live**. The Drive uses it to set the clock and time zone and to correct the compass, and shows it on its screen. It doesn't send it to Nortif Control: the position of your station there is the one you enter yourself.
+
+There is no microphone or camera.
+
+## Erase your data
+
+1. Remove the Drive from your account in Nortif Control.
+2. On the Drive, go to **Settings › Factory reset** and hold the knob for 3 seconds.
+
+This erases the Wi-Fi networks and their passwords, the rotator settings, the calibration and the presets. Do it before you sell or give away your Drive. A Nortif Sense keeps its own calibration.
+
+For the data kept in Nortif Control, see the [privacy notice](https://nortif.com/privacy/).
+
+## Security updates
+
+Your Drive gets security updates for **5 years** from the date you buy it. Found a vulnerability? See [Security](/en/support/security).

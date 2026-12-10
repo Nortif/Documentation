@@ -1,0 +1,58 @@
+---
+title: "Verbindungen und deine Daten"
+description: "Womit sich dein Nortif Drive verbindet, was er misst und wie du deine Daten löschst."
+---
+
+## WLAN
+
+Der Drive verbindet sich mit deinem WLAN zu Hause (2,4 GHz). Das WLAN ist freiwillig: Ohne WLAN bedienst du den Drive mit Drehknopf und Bildschirm. Bluetooth wird nicht verwendet.
+
+Zum Trennen gehe zu **Einstellungen › Netzwerk › Dieses Netz vergessen**.
+
+## Womit sich der Drive verbindet
+
+| Wofür | Adresse | Port |
+|---|---|---|
+| Nortif Control | `mqtt.nortif.com` | TCP 8883, verschlüsselt |
+| Firmware-Updates | Die Adresse, die Nortif Control sendet | TCP 443, verschlüsselt |
+| Die Uhrzeit | `pool.ntp.org` | UDP 123 |
+
+Der Drive baut diese Verbindungen selbst auf. Du musst an deinem Router keinen Port öffnen.
+
+## Der Hotspot zur Einrichtung
+
+Du kannst das WLAN mit dem Smartphone einrichten: **Einstellungen › Netzwerk › Per Smartphone einrichten (Hotspot)**. Der Drive erstellt dann ein eigenes WLAN, `Nortif-Drive-` mit vier weiteren Zeichen.
+
+- Er ist **aus**, bis du ihn startest, und endet nach 10 Minuten oder sobald der Drive verbunden ist.
+- Er hat jedes Mal ein neues Passwort, das nur auf dem Bildschirm des Drive steht.
+- Solange er an ist, bietet der Drive eine Einrichtungsseite (TCP 80) und die Namens- und Adressdienste, die Smartphones brauchen (UDP 53 und 67).
+
+Sonst bietet der Drive keine Netzwerkdienste an.
+
+## USB
+
+Der USB-C-Anschluss ist für den Service: Firmware und Diagnose. Im normalen Betrieb brauchst du ihn nicht.
+
+## Was gemessen wird
+
+| Gerät | Misst |
+|---|---|
+| Nortif Drive | Die Position deiner Rotoren sowie Versorgungsspannung und -strom |
+| Nortif Sense | Kompasskurs, Neigung, Temperatur und **seine Position per Satellit (GNSS)** |
+
+Die Position eines Nortif Sense zeigt meist, **wo du wohnst**. Der Drive stellt damit Uhr und Zeitzone ein, korrigiert den Kompass und zeigt sie auf seinem Bildschirm. Er sendet sie nicht an Nortif Control: Dort gilt die Position, die du selbst für deine Station einträgst.
+
+Es gibt weder Mikrofon noch Kamera.
+
+## Deine Daten löschen
+
+1. Entferne den Drive in Nortif Control aus deinem Konto.
+2. Gehe am Drive zu **Einstellungen › Werkseinstellungen** und halte den Drehknopf 3 Sekunden gedrückt.
+
+Das löscht die WLAN-Netze mit ihren Passwörtern, die Rotoreinstellungen, die Kalibrierung und die Presets. Mach das, bevor du deinen Drive verkaufst oder verschenkst. Ein Nortif Sense behält seine eigene Kalibrierung.
+
+Zu den Daten in Nortif Control siehe die [Datenschutzerklärung](https://nortif.com/de/privacy/).
+
+## Sicherheitsupdates
+
+Dein Drive bekommt ab dem Kaufdatum **5 Jahre** lang Sicherheitsupdates. Eine Sicherheitslücke gefunden? Siehe [Sicherheit](/de/support/security).
