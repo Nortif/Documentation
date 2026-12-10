@@ -478,6 +478,10 @@
     "schema.DeviceDetail.can_manage": {
       "source": "You may see and change the Drive's settings: an admin or the owner of its station, or the account that added the Drive",
       "text": "Vous pouvez voir et modifier les réglages du Drive : un administrateur ou le propriétaire de sa station, ou le compte qui a ajouté le Drive"
+    },
+    "schema.DeviceDetail.settings_v7_supported": {
+      "source": "The Drive firmware takes the satellites list (configuration v7): it reported it",
+      "text": "Le firmware du Drive prend en charge la liste des satellites (configuration v7) : il l’a signalée"
     }
   }
 }

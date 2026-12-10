@@ -47,7 +47,8 @@
               "proc_start",
               "proc_input",
               "proc_cancel",
-              "jog"
+              "jog",
+              "track_state"
             ]
           },
           "args": {
@@ -835,6 +836,10 @@
             "type": "boolean",
             "description": "The Drive firmware takes the cold-start maximum power coldstart.max_power_pct (configuration v6): it reported it"
           },
+          "settings_v7_supported": {
+            "type": "boolean",
+            "description": "The Drive firmware takes the satellites list (configuration v7): it reported it"
+          },
           "settings_v5_supported": {
             "type": "boolean",
             "description": "The Drive firmware takes the temperature calibration coldstart.temp_cal (configuration v5): it reported it"
@@ -1092,6 +1097,7 @@
           "rotator_models",
           "settings_supported",
           "settings_v6_supported",
+          "settings_v7_supported",
           "settings_v5_supported",
           "settings_v4_supported",
           "sense_info",
