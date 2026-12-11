@@ -5,7 +5,7 @@ description: "Connect logging or contest software to your rotators."
 
 Nortif Control has a REST API at `https://api.nortif.com/v1`. Logging and contest software can read your stations and headings and turn your rotators with it.
 
-- **Authentication:** create a personal API token in Nortif Control (Account → API tokens) and send it as `Authorization: Bearer <token>`. A token is shown once; you choose read-only or read and control access, the stations it may use and when it expires (at most one year). Revoke it at any time.
+- **Authentication:** create a personal API token in Nortif Control (Settings → API) and send it as `Authorization: Bearer <token>`. A token is shown once; you choose read-only or read and control access, the stations it may use and when it expires (at most one year). Revoke it at any time.
 - **Rights:** a token never does more than your own role on the station allows.
 - **Limits:** 120 requests and 60 commands per minute per token, and two open live streams. Over the limit the API answers `429` with a `Retry-After` header.
 
