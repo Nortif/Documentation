@@ -482,6 +482,14 @@
     "schema.DeviceDetail.settings_v7_supported": {
       "source": "The Drive firmware takes the satellites list (configuration v7): it reported it",
       "text": "Le firmware du Drive prend en charge la liste des satellites (configuration v7) : il l’a signalée"
+    },
+    "schema.DeviceDetail.settings_v8_supported": {
+      "source": "The Drive firmware takes moving presets, preset categories and auto park, with at most five presets (configuration v8): it reported auto park",
+      "text": "Le firmware du Drive prend en charge les presets mobiles, les catégories de preset et le parcage automatique, avec cinq presets au plus (configuration v8) : il a signalé le parcage automatique"
+    },
+    "schema.DeviceDetail.settings_v9_supported": {
+      "source": "The Drive firmware takes the Sense movement alarm and the rotator statistics (configuration v9): it reported them",
+      "text": "Le firmware du Drive prend en charge l’alarme de mouvement du Sense et les statistiques des rotors (configuration v9) : il les a signalées"
     }
   }
 }

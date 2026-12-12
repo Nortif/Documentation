@@ -840,6 +840,14 @@
             "type": "boolean",
             "description": "The Drive firmware takes the satellites list (configuration v7): it reported it"
           },
+          "settings_v8_supported": {
+            "type": "boolean",
+            "description": "The Drive firmware takes moving presets, preset categories and auto park, with at most five presets (configuration v8): it reported auto park"
+          },
+          "settings_v9_supported": {
+            "type": "boolean",
+            "description": "The Drive firmware takes the Sense movement alarm and the rotator statistics (configuration v9): it reported them"
+          },
           "settings_v5_supported": {
             "type": "boolean",
             "description": "The Drive firmware takes the temperature calibration coldstart.temp_cal (configuration v5): it reported it"
@@ -1098,6 +1106,8 @@
           "settings_supported",
           "settings_v6_supported",
           "settings_v7_supported",
+          "settings_v8_supported",
+          "settings_v9_supported",
           "settings_v5_supported",
           "settings_v4_supported",
           "sense_info",
