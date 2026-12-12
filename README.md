@@ -71,11 +71,14 @@ npm run types:check
 
 ## Deployment
 
-The site is a static export (`out/`) served by **Cloudflare Pages** at **docs.nortif.com**:
+The site is a static export (`out/`) served by **Cloudflare Pages** (project `nortif-docs`) at **docs.nortif.com**. `scripts/deploy.sh` builds it and uploads `out/` with Wrangler (Node.js 24):
 
-- Build command: `npm ci && npm run build`
-- Build output directory: `out`
-- Environment: `NODE_VERSION=24`
-- Custom domain: `docs.nortif.com`
+```sh
+bash scripts/deploy.sh --create   # once: create the Pages project, deploy nothing
+bash scripts/deploy.sh            # build and deploy
+bash scripts/deploy.sh --launch   # build and deploy without "noindex", when the site goes public
+```
+
+Sign in once with `npx -y wrangler@4.166.0 login`, or set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the environment. Until launch the site is behind Cloudflare Access and every page sends `X-Robots-Tag: noindex, nofollow`; add the custom domain and the Access application before the first deploy.
 
 Cloudflare Pages serves `/en/drive` from `en/drive.html` and uses `404.html` for unknown paths. No server functions or secrets are needed.
