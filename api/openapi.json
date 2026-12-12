@@ -48,7 +48,8 @@
               "proc_input",
               "proc_cancel",
               "jog",
-              "track_state"
+              "track_state",
+              "stats_reset"
             ]
           },
           "args": {

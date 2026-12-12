@@ -1,0 +1,27 @@
+---
+title: "Alarme de mouvement"
+description: "Soyez averti quand l’antenne bouge alors qu’elle devrait être au repos."
+---
+
+L’alarme de mouvement vous avertit quand le Nortif Sense bouge alors que l’antenne est au repos, par exemple quand le collier du mât glisse, que le mât penche après une tempête ou que quelqu’un heurte l’antenne.
+
+## L’activer
+
+Dans Nortif Control, ouvrez les **Réglages** du Drive, puis **Nortif Sense › Options**, et activez **Alarme de mouvement**. Indiquez de combien de degrés chaque direction peut varier :
+
+| Direction | Ce qu’elle surveille |
+|---|---|
+| **Cap** | La direction vers laquelle pointe l’antenne (azimut). |
+| **Tangage** | L’inclinaison vers l’avant ou l’arrière. |
+| **Roulis** | L’inclinaison sur le côté. |
+
+Chaque limite va de 1° à 45° (5° par défaut). Mettez **0** pour ignorer une direction. L’alarme reste désactivée tant que vous ne l’activez pas. Elle nécessite un firmware récent sur le Drive : Nortif Control vous prévient si celui du Drive est trop ancien.
+
+## Fonctionnement
+
+- L’alarme ne surveille que lorsque tous les rotors du Drive sont au repos, ni pendant un mouvement, ni pendant une procédure, ni dans les secondes qui suivent un mouvement.
+- Le Drive retient la position du Sense à la fin du dernier mouvement. L’alarme se déclenche quand le Sense reste au-delà d’une limite par rapport à cette position pendant quelques secondes ; les rafales brèves ne la déclenchent pas.
+- Le Drive affiche l’alarme sur son écran jusqu’à ce que vous l’acquittiez. Nortif Control prévient les membres de la station dans la cloche et, pour ceux qui reçoivent les e-mails **État des Drives**, par e-mail, avec la direction et le nombre de degrés. L’événement apparaît aussi dans le journal du Drive.
+- L’alarme ne fait jamais bouger un rotor. Après l’acquittement, ou après le mouvement suivant, le Drive prend la nouvelle position comme référence.
+
+Si l’alarme revient, vérifiez la fixation du Sense et le mât avant de bouger à nouveau l’antenne.

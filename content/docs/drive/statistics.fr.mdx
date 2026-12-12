@@ -1,0 +1,52 @@
+---
+title: "Statistiques"
+description: "Le travail de vos rotors, leur façon habituelle de tourner et l’avertissement en cas de mouvement inhabituel."
+---
+
+Nortif Control tient des statistiques pour chaque rotor d’un Drive. Ouvrez les **Réglages** du Drive puis l’onglet **Infos et statistiques**. Les réglages sont réservés au propriétaire et aux administrateurs de la station, ainsi qu’à la personne qui a ajouté le Drive.
+
+## Ce qui est compté
+
+Les compteurs démarrent à l’ajout du Drive à votre station, ou à la dernière remise à zéro. La ligne sous **Statistiques** indique lequel, et combien de temps le Drive a été en ligne pendant cette période.
+
+| Ligne | Signification |
+|---|---|
+| **Heures de fonctionnement** | Durée pendant laquelle le rotor a tourné. |
+| **Mouvements** | Mouvements lancés. |
+| **Blocages** | Le rotor n’a pas tourné alors qu’il était alimenté, et le Drive l’a arrêté. |
+| **Surintensités** | Le courant moteur a dépassé la limite du Drive, et le Drive l’a arrêté. |
+
+Un Drive doté d’un firmware récent compte lui-même, y compris hors ligne, et Nortif Control affiche ses chiffres. Il indique aussi sa durée de mise sous tension (**Sous tension**). Avec un firmware plus ancien, Nortif Control compte à partir de l’historique du Drive tant qu’il est en ligne. La ligne sous **Statistiques** indique le cas qui s’applique.
+
+La liste **Maintenant** montre ce que fait chaque rotor à cet instant : en mouvement (avec le sens, la vitesse et le courant), au repos, en défaut ou hors ligne.
+
+## Vitesse et courant habituels
+
+Pendant que le rotor tourne régulièrement, le Drive apprend sa vitesse et son courant moteur habituels dans chaque sens (horaire et anti-horaire, ou haut et bas en élévation). Il écarte le début et la fin de chaque mouvement, où le rotor accélère ou ralentit, ainsi que les mouvements pendant la **Protection au démarrage à froid**.
+
+- **Vitesse habituelle** et **Courant habituel** affichent la valeur apprise ± sa dispersion habituelle.
+- *apprentissage (6 sur 10 mouvements)* signifie que le Drive a besoin de plus de mouvements dans ce sens avant de pouvoir comparer.
+- *pas encore appris* signifie qu’il n’y a encore aucun mouvement dans ce sens.
+
+Ces lignes nécessitent un firmware récent sur le Drive.
+
+## Avertissement en cas de mouvement inhabituel
+
+Dès qu’un sens compte 10 mouvements appris, le Drive compare chaque mouvement régulier à ce qu’il a appris. Si un mouvement est nettement plus lent que d’habitude, ou demande nettement plus de courant, le Drive affiche un avertissement sur son écran. Nortif Control prévient alors les membres de la station dans la cloche et, pour ceux qui reçoivent les e-mails **État des Drives**, par e-mail. Le message donne la vitesse et le courant mesurés et habituels.
+
+L’avertissement n’arrête jamais le rotor. Les protections contre le blocage et la surintensité l’arrêtent toujours comme avant. Un rotor plus lent ou plus chargé peut signaler du givre, un problème mécanique, un moteur fatigué ou un câble desserré : vérifiez le rotor si l’avertissement se répète.
+
+## Graphiques
+
+**Vitesse et courant** affiche, pour un rotor, **Par jour** (30 derniers jours), **Par semaine** (26 dernières semaines) ou **Par mois** (12 derniers mois), en UTC :
+
+- **Vitesse moyenne en mouvement**, en °/s. Une ligne pointillée marque la vitesse habituelle apprise par le Drive.
+- **Courant moteur en mouvement**, en A : la moyenne et le maximum.
+
+Un point rouge marque un jour, une semaine ou un mois avec un blocage ou une surintensité. Pointez le graphique ou touchez-le pour voir les valeurs.
+
+## Remise à zéro
+
+**Remettre à zéro…** fait repartir les compteurs et les graphiques de maintenant, pour tous les membres. Si le Drive est en ligne et dispose d’un firmware récent, il efface aussi ses propres compteurs et ce qu’il a appris. S’il est hors ligne, il conserve ce qu’il a appris ; remettez à zéro une nouvelle fois une fois qu’il est en ligne pour l’effacer aussi. Le journal du Drive et ses réglages ne changent pas.
+
+Quand un Drive change de propriétaire, les statistiques repartent de zéro : le nouveau propriétaire ne voit jamais les chiffres du précédent.

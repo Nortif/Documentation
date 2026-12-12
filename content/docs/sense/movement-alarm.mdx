@@ -1,0 +1,27 @@
+---
+title: "Movement alarm"
+description: "Get warned when the antenna moves while it should be at rest."
+---
+
+The movement alarm warns you when the Nortif Sense moves while the antenna is at rest, for example when the mast clamp slips, the mast leans after a storm, or someone knocks the antenna.
+
+## Turn it on
+
+In Nortif Control, open the Drive's **Settings**, then **Nortif Sense › Options** and turn on **Movement alarm**. Set how many degrees each direction may change:
+
+| Direction | What it watches |
+|---|---|
+| **Heading** | The direction the antenna points (azimuth). |
+| **Pitch** | Tilt forwards or backwards. |
+| **Roll** | Tilt to the side. |
+
+Each limit is 1° to 45° (5° by default). Set **0** to leave a direction out. The alarm is off until you turn it on. It needs recent Drive firmware: Nortif Control tells you when the Drive's firmware is too old.
+
+## How it works
+
+- The alarm watches only while every rotator of the Drive is at rest, not during a move, a procedure or the few seconds after a move.
+- The Drive remembers where the Sense was when the last move ended. The alarm starts when the Sense stays beyond a limit from that position for a few seconds; short gusts don't trigger it.
+- The Drive shows the alarm on its screen until you acknowledge it. Nortif Control notifies the station's members in the bell and, for those who receive **Drive status** e-mails, by e-mail, with the direction and how many degrees it moved. The event also appears in the Drive's log.
+- The alarm never moves a rotator. After you acknowledge it, or after the next move, the Drive takes the new position as its reference.
+
+If the alarm comes back, check the mounting of the Sense and the mast before you move the antenna again.

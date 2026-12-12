@@ -1,0 +1,52 @@
+---
+title: "Statistik"
+description: "Wie viel deine Rotoren arbeiten, wie sie sich üblicherweise bewegen, und die Warnung bei einer ungewöhnlichen Bewegung."
+---
+
+Nortif Control führt für jeden Rotor eines Drive eine Statistik. Öffne die **Einstellungen** des Drive und den Tab **Info und Statistik**. Die Einstellungen sind für den Eigentümer und die Admins der Station und für die Person, die den Drive hinzugefügt hat.
+
+## Was gezählt wird
+
+Die Zähler beginnen, als der Drive zu deiner Station hinzugefügt wurde, oder beim letzten Zurücksetzen. Die Zeile unter **Statistik** sagt, was davon gilt und wie lange der Drive in dieser Zeit online war.
+
+| Zeile | Bedeutung |
+|---|---|
+| **Betriebsstunden** | Zeit, in der sich der Rotor bewegt hat. |
+| **Bewegungen** | Gestartete Bewegungen. |
+| **Blockierungen** | Der Rotor drehte sich trotz Strom nicht, und der Drive hat ihn gestoppt. |
+| **Überströme** | Der Motorstrom überschritt die Grenze des Drive, und der Drive hat ihn gestoppt. |
+
+Ein Drive mit aktueller Firmware zählt selbst, auch während er offline ist, und Nortif Control zeigt seine Werte. Er meldet auch, wie lange er eingeschaltet war (**Eingeschaltet**). Mit älterer Firmware zählt Nortif Control aus dem Verlauf des Drive, solange er online ist. Die Zeile unter **Statistik** sagt, was zutrifft.
+
+Die Liste **Jetzt** zeigt, was jeder Rotor gerade tut: in Bewegung (mit Richtung, Geschwindigkeit und Strom), in Ruhe, gestört oder offline.
+
+## Übliche Geschwindigkeit und üblicher Strom
+
+Während sich der Rotor gleichmäßig bewegt, lernt der Drive seine übliche Geschwindigkeit und seinen üblichen Motorstrom in jeder Richtung (rechts und links, bei der Elevation hoch und runter). Er lässt Anfang und Ende jeder Bewegung aus, wo der Rotor beschleunigt oder bremst, sowie Bewegungen bei aktivem **Kaltstartschutz**.
+
+- **Übliche Geschwindigkeit** und **Üblicher Strom** zeigen den gelernten Wert ± seine übliche Streuung.
+- *lernt (6 von 10 Bewegungen)* heißt, dass der Drive in dieser Richtung mehr Bewegungen braucht, bevor er vergleichen kann.
+- *noch nicht gelernt* heißt, dass es in dieser Richtung noch keine Bewegung gibt.
+
+Diese Zeilen brauchen aktuelle Firmware im Drive.
+
+## Warnung bei einer ungewöhnlichen Bewegung
+
+Sobald eine Richtung 10 gelernte Bewegungen hat, vergleicht der Drive jede gleichmäßige Bewegung mit dem Gelernten. Ist eine Bewegung deutlich langsamer als üblich oder braucht sie deutlich mehr Strom, zeigt der Drive eine Warnung auf seinem Bildschirm. Nortif Control benachrichtigt dann die Mitglieder der Station über die Glocke und alle, die **Drive-Status**-E-Mails erhalten, per E-Mail. Die Nachricht nennt die gemessene und die übliche Geschwindigkeit und den Strom.
+
+Die Warnung stoppt den Rotor nie. Blockier- und Überstromschutz stoppen ihn weiterhin wie bisher. Ein langsamerer oder schwerer laufender Rotor kann auf Eis, ein mechanisches Problem, einen schwächelnden Motor oder ein loses Kabel hindeuten: Prüfe den Rotor, wenn die Warnung wiederkommt.
+
+## Diagramme
+
+**Geschwindigkeit und Strom** zeigt für einen Rotor **Pro Tag** (letzte 30 Tage), **Pro Woche** (letzte 26 Wochen) oder **Pro Monat** (letzte 12 Monate), in UTC:
+
+- **Mittlere Geschwindigkeit in Bewegung**, in °/s. Eine gestrichelte Linie zeigt die übliche Geschwindigkeit, die der Drive gelernt hat.
+- **Motorstrom in Bewegung**, in A: Mittelwert und Maximum.
+
+Ein roter Punkt markiert einen Tag, eine Woche oder einen Monat mit einer Blockierung oder einem Überstrom. Zeige auf das Diagramm oder tippe darauf, um die Werte zu sehen.
+
+## Zurücksetzen
+
+**Statistik zurücksetzen…** lässt Zähler und Diagramme ab jetzt neu beginnen, für alle Mitglieder. Ist der Drive online und hat aktuelle Firmware, löscht er auch seine eigenen Zähler und das Gelernte. Ist er offline, behält er das Gelernte; setze erneut zurück, sobald er online ist, um auch das zu löschen. Das Protokoll des Drive und seine Einstellungen ändern sich nicht.
+
+Wechselt ein Drive den Eigentümer, beginnt die Statistik neu: Der neue Eigentümer sieht nie die Werte des vorherigen.

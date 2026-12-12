@@ -1,0 +1,27 @@
+---
+title: "Bewegungsalarm"
+description: "Lass dich warnen, wenn sich die Antenne bewegt, obwohl sie ruhen sollte."
+---
+
+Der Bewegungsalarm warnt dich, wenn sich der Nortif Sense bewegt, während die Antenne ruht, zum Beispiel wenn die Mastschelle rutscht, der Mast sich nach einem Sturm neigt oder jemand an die Antenne stößt.
+
+## Einschalten
+
+Öffne in Nortif Control die **Einstellungen** des Drive, dann **Nortif Sense › Optionen**, und schalte **Bewegungsalarm** ein. Lege fest, um wie viel Grad sich jede Richtung ändern darf:
+
+| Richtung | Was überwacht wird |
+|---|---|
+| **Kurs** | Wohin die Antenne zeigt (Azimut). |
+| **Neigung** | Neigung nach vorn oder hinten. |
+| **Rollen** | Neigung zur Seite. |
+
+Jede Grenze liegt zwischen 1° und 45° (Standard 5°). Mit **0** bleibt eine Richtung außen vor. Der Alarm ist aus, bis du ihn einschaltest. Er braucht aktuelle Firmware im Drive: Nortif Control sagt dir, wenn die Firmware des Drive zu alt ist.
+
+## So funktioniert er
+
+- Der Alarm überwacht nur, solange alle Rotoren des Drive ruhen, nicht während einer Bewegung, einer Prozedur oder in den Sekunden nach einer Bewegung.
+- Der Drive merkt sich, wo der Sense am Ende der letzten Bewegung war. Der Alarm löst aus, wenn der Sense einige Sekunden lang mehr als eine Grenze von dieser Lage abweicht; kurze Böen lösen ihn nicht aus.
+- Der Drive zeigt den Alarm auf seinem Bildschirm, bis du ihn bestätigst. Nortif Control benachrichtigt die Mitglieder der Station über die Glocke und alle, die **Drive-Status**-E-Mails erhalten, per E-Mail, mit der Richtung und wie viele Grad es waren. Das Ereignis steht auch im Protokoll des Drive.
+- Der Alarm bewegt nie einen Rotor. Nach dem Bestätigen oder nach der nächsten Bewegung nimmt der Drive die neue Lage als Bezug.
+
+Kommt der Alarm wieder, prüfe die Montage des Sense und den Mast, bevor du die Antenne wieder bewegst.

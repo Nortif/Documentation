@@ -2,6 +2,7 @@
   "title": "Nortif Drive",
   "pages": [
     "index",
-    "connections"
+    "connections",
+    "statistics"
   ]
 }

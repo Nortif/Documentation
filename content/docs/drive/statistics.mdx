@@ -1,0 +1,52 @@
+---
+title: "Statistics"
+description: "How much your rotators work, how they usually move, and the warning when a move is unusual."
+---
+
+Nortif Control keeps statistics for each rotator of a Drive. Open the Drive's **Settings** and the **Info and statistics** tab. The settings are for the station's owner and admins and for the person who added the Drive.
+
+## What is counted
+
+The counters start when the Drive was added to your station, or at the last reset. The line under **Statistics** says which, and how long the Drive was online in that time.
+
+| Row | Meaning |
+|---|---|
+| **Hours of operation** | Time the rotator was moving. |
+| **Moves** | Moves started. |
+| **Stalls** | The rotator did not turn while powered, and the Drive stopped it. |
+| **Over-currents** | The motor current went above the Drive's limit, and the Drive stopped it. |
+
+A Drive with recent firmware counts by itself, also while it is offline, and Nortif Control shows its figures. It also reports how long it was powered (**Powered**). With older firmware, Nortif Control counts from the Drive's history while the Drive is online. The line under **Statistics** says which applies.
+
+The **Now** list shows what each rotator is doing at this moment: moving (with direction, speed and current), idle, in fault, or offline.
+
+## Usual speed and current
+
+While the rotator moves steadily, the Drive learns its usual speed and motor current in each direction (CW and CCW, or up and down for elevation). It leaves out the start and the end of each move, where the rotator speeds up or slows down, and moves while **Cold-start protection** is active.
+
+- **Usual speed** and **Usual current** show the learned value ± its usual spread.
+- *learning (6 of 10 moves)* means the Drive needs more moves in that direction before it can compare.
+- *not learned yet* means there is no move in that direction yet.
+
+These rows need recent Drive firmware.
+
+## Warning on an unusual move
+
+Once a direction has 10 learned moves, the Drive compares every steady move with what it learned. When a move is clearly slower than usual, or takes clearly more current, the Drive shows a warning on its screen. Nortif Control then notifies the station's members in the bell and, for those who receive **Drive status** e-mails, by e-mail. The message gives the measured and the usual speed and current.
+
+The warning never stops the rotator. Stall and over-current protection still stop it as before. A slower or heavier rotator can mean ice, a mechanical problem, a failing motor or a loose cable: check the rotator when the warning repeats.
+
+## Charts
+
+**Speed and current** shows, for one rotator, **Per day** (last 30 days), **Per week** (last 26 weeks) or **Per month** (last 12 months), in UTC:
+
+- **Average speed while moving**, in °/s. A dashed line marks the usual speed the Drive learned.
+- **Motor current while moving**, in A: the average and the maximum.
+
+A red dot marks a day, week or month with a stall or an over-current. Point at the chart or tap it to see the values.
+
+## Reset
+
+**Reset statistics…** starts the counters and charts again from now, for every member. When the Drive is online and has recent firmware, the Drive also clears its own counters and what it learned. If it is offline, it keeps what it learned; reset again once it is online to clear that too. The Drive's log and its settings do not change.
+
+When a Drive moves to a new owner, the statistics start again: the new owner never sees the previous owner's figures.

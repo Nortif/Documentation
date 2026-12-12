@@ -1,6 +1,7 @@
 {
   "title": "Nortif Sense",
   "pages": [
-    "index"
+    "index",
+    "movement-alarm"
   ]
 }
