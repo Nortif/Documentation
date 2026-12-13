@@ -1,0 +1,69 @@
+---
+title: "Stationen und Antennen"
+description: "Sehen, wohin Ihre Antennen zeigen, sie drehen, Ziele und Presets nutzen und Satelliten verfolgen."
+---
+
+## Die Stationsseite
+
+![Eine Stationsseite mit drei Antennen](/images/control/station.de.webp)
+
+Die Seitenleiste zeigt Ihre Stationen mit Ihrer Rolle in jeder. Wählen Sie eine, um ihre Seite zu öffnen. Der Pfeil neben einer Station zeigt ihre Antennen: Wählen Sie eine, um ihre Details zu öffnen.
+
+Die Stationsseite zeigt:
+
+- Name, Locator und Ihre Rolle sowie **Stationseinstellungen**;
+- das Wetter und die Sonnenaktivität, wenn die Station sie anzeigt;
+- eine Karte pro Antenne. Ein Drive, der eine Antenne in Azimut und Elevation dreht, ergibt eine Karte; ein Drive, der zwei Antennen dreht, ergibt zwei.
+
+Jede Karte zeigt in Blau, wohin die Antenne gerade zeigt, und ihren Zustand: **Bereit**, **In Bewegung**, **Verfolgt** einen Satelliten, einen Fehler, oder **Offline** mit der Zeit seit dem letzten Kontakt zum Drive. Eine Karte offline ist grau: Ihre Werte sind nicht live.
+
+## Eine Antenne drehen
+
+Wenn Sie in der Station **Operator** oder mehr sind:
+
+1. Geben Sie die Richtung im Zielfeld der Karte ein, oder tippen oder ziehen Sie auf der Kompassrose (und auf dem Elevationsbogen). Noch bewegt sich nichts.
+2. Wählen Sie **Los**. Nortif Control prüft vorher die Grenzen des Rotors.
+3. Während sich die Antenne bewegt, wird aus **Los** **Stopp**.
+
+Am Smartphone bleibt unten eine Schaltfläche **Stopp**; sie stoppt alle Antennen der Station.
+
+Wenn jemand den Drehknopf oder die Tasten am Drive selbst benutzt, nimmt der Drive erst 30 Sekunden später wieder Befehle von Nortif Control an: Wer am Drive steht, hat immer Vorrang.
+
+## Antennendetails
+
+![Die Details einer Azimut-Elevations-Antenne](/images/control/antenna.de.webp)
+
+**Details** auf einer Karte öffnet die Seite der Antenne:
+
+- Die **Ansicht**: eine Kompassrose mit Ihren Stationen und Zielen, ein Polarglobus, ein 3D-Globus oder eine Weltkarte. Klicken oder ziehen Sie darauf, um das Ziel zu setzen. Die Trichter-Schaltfläche filtert, was angezeigt wird.
+- **Status**: wohin die Antenne jetzt zeigt. Während einer Bewegung: das Ziel, der Fortschritt, die Richtung, die Geschwindigkeit, der Motorstrom und die Restzeit.
+- **Steuerung**: die Zielfelder, Pfeile, die sie um die gewählte Schrittweite ändern (1° bis 30°), und **Los** / **Stopp**. **Aktuelle Richtung speichern** speichert die jetzige Richtung als Preset des Drive.
+- **Protokoll**: jeder Befehl, jede Bewegung und jedes Ereignis des Drive, seit er zu Ihrem Konto gehört. Sie können es als CSV-Datei herunterladen.
+- **Einstellungen**: die Einstellungen des Drive, für Eigentümer und Administratoren seiner Station und für die Person, die ihn hinzugefügt hat.
+
+## Ziele und Presets
+
+**Ziele** sind Ihre eigenen Richtungen: ein Ort, ein Locator, ein Rufzeichen, eine andere Station, ein Satellit oder ein Himmelskörper wie der Mond. Fügen Sie sie mit dem Menü neben **Ziele** in der Seitenleiste hinzu. Sie gehören Ihnen: Andere Mitglieder sehen sie nicht.
+
+**Presets** sind im Drive selbst gespeichert und funktionieren daher auch an seinem Bildschirm ohne Netz. Ein Drive speichert bis zu fünf. Die Seitenleiste zeigt sie unter **Presets** mit dem Namen des Drive.
+
+So schicken Sie eine Antenne zu einem Ziel oder Preset:
+
+- in einer Station mit mehreren Antennen deren Karten mit dem Kästchen auswählen und dann in der Seitenleiste auf das Ziel tippen;
+- in einer Station mit einer Antenne oder auf der Seite einer Antenne einfach auf das Ziel tippen.
+
+Nortif Control berechnet die Richtung von der Station aus. Ein Ziel außerhalb der Grenzen des Rotors wird nicht gesendet.
+
+## Einen Satelliten oder Himmelskörper verfolgen
+
+Tippen Sie auf einen Satelliten oder Himmelskörper als Ziel. Nortif Control verfolgt ihn vom Server aus: Vor dem Aufgang wartet die Antenne beim Azimut, an dem er aufgeht; während des Überflugs dreht sie mit, auch bei geschlossenem Browser. Die Karte zeigt **Verfolgt** und seinen Namen.
+
+**Verfolgung beenden** beendet sie. Auch ein Befehl einer anderen Person an dieselbe Antenne, ein Fehler oder das Ende des Überflugs beenden sie. Auf der Seite der Antenne startet **Verfolgen** sie für den gewählten Satelliten.
+
+Die Verfolgung braucht den Drive online. Ein bewegliches Preset, das am Bildschirm des Drive gewählt wird, lässt Nortif Control es auf dieselbe Weise verfolgen.
+
+## Meldungen
+
+Ein Fehler (zum Beispiel ein blockierter Rotor), eine ungewöhnliche Drehung oder eine Bewegung des Nortif Sense erscheinen nur dann als Fenster, wenn sie passieren, während Sie auf der Seite sind. Sonst erscheinen sie als Hinweis unter dem Namen der Station. Das **x** blendet diesen Hinweis in diesem Browser aus, bis ein neuer kommt. Bei einem Fehler aus einem Befehl von Nortif Control kann ein Operator **Fehler quittieren**; ein Fehler aus einer am Drive gestarteten Bewegung wird am Drive quittiert.
+
+Die Glocke oben zeigt 90 Tage lang Benachrichtigungen zu Ihren Stationen. Siehe [Statistik](/de/drive/statistics) und [Bewegungsalarm](/de/sense/movement-alarm).

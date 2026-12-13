@@ -7,6 +7,8 @@ const config = {
   // Static export for Cloudflare Pages (docs.nortif.com).
   output: 'export',
   reactStrictMode: true,
+  // A static export has no image optimizer: page images are served as they are.
+  images: { unoptimized: true },
   experimental: {
     // One 404 page for every language (the site has a root layout per language).
     globalNotFound: true,

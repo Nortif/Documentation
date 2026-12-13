@@ -1,0 +1,69 @@
+---
+title: "Estaciones y antenas"
+description: "Mira hacia dónde apuntan tus antenas, gíralas, usa objetivos y presets, y sigue satélites."
+---
+
+## La página de la estación
+
+![Una página de estación con tres antenas](/images/control/station.es.webp)
+
+La barra lateral muestra tus estaciones con tu rol en cada una. Elige una para abrir su página. La flecha junto a una estación muestra sus antenas: elige una para abrir sus detalles.
+
+La página de la estación tiene:
+
+- el nombre de la estación, su locator y tu rol, y **Ajustes de la estación**;
+- el tiempo y la actividad solar, si la estación los muestra;
+- una tarjeta por antena. Un Drive que gira una antena en acimut y elevación da una tarjeta; un Drive que gira dos antenas da dos.
+
+Cada tarjeta muestra hacia dónde apunta la antena ahora, en azul, y su estado: **En reposo**, **En movimiento**, **Siguiendo** un satélite, un fallo, o **Sin conexión** con el tiempo desde que se vio el Drive por última vez. Una tarjeta sin conexión aparece en gris: sus valores no son en directo.
+
+## Girar una antena
+
+Si eres **Operador** o más en la estación:
+
+1. Escribe la dirección en el campo de objetivo de la tarjeta, o toca o arrastra en la rosa de los vientos (y en el arco de elevación). Todavía no se mueve nada.
+2. Elige **Ir**. Nortif Control comprueba antes los límites del rotor.
+3. Mientras la antena se mueve, **Ir** pasa a ser **Parar**.
+
+En el móvil, un botón **Parar** queda fijo abajo y para todas las antenas de la estación.
+
+Cuando alguien usa el mando o los botones del propio Drive, el Drive vuelve a aceptar órdenes de Nortif Control 30 segundos después: la persona que está en el Drive siempre tiene prioridad.
+
+## Detalles de la antena
+
+![Los detalles de una antena de acimut y elevación](/images/control/antenna.es.webp)
+
+**Detalles** en una tarjeta abre la página de la antena:
+
+- La **vista**: una rosa de los vientos con tus estaciones y objetivos, un globo polar, un globo 3D o un mapa del mundo. Haz clic o arrastra sobre ella para fijar el objetivo. El botón del embudo filtra lo que se muestra.
+- **Estado**: hacia dónde apunta la antena ahora. Durante un movimiento: el objetivo, el progreso, el sentido, la velocidad, la corriente del motor y el tiempo restante.
+- **Controles**: los campos de objetivo, flechas que los cambian con el paso que elijas (de 1° a 30°) e **Ir** / **Parar**. **Guardar el rumbo actual** guarda hacia dónde apunta ahora la antena como preset del Drive.
+- **Registro**: cada orden, movimiento y evento del Drive desde que está en tu cuenta. Puedes descargarlo como archivo CSV.
+- **Ajustes**: los ajustes del Drive, para el propietario y los administradores de su estación y para quien lo añadió.
+
+## Objetivos y presets
+
+Los **objetivos** son tus propios lugares a los que apuntar: una ubicación, un locator, un indicativo, otra estación, un satélite o un cuerpo celeste como la Luna. Añádelos con el menú junto a **Objetivos** en la barra lateral. Son tuyos: los demás miembros no los ven.
+
+Los **presets** se guardan en el propio Drive, así que también funcionan en su pantalla sin red. Un Drive guarda hasta cinco. La barra lateral los muestra bajo **Presets** con el nombre del Drive.
+
+Para enviar una antena a un objetivo o a un preset:
+
+- en una estación con varias antenas, selecciona sus tarjetas con la casilla y toca el objetivo en la barra lateral;
+- en una estación con una sola antena, o en la página de una antena, basta con tocar el objetivo.
+
+Nortif Control calcula el rumbo desde la estación. Un objetivo fuera de los límites del rotor no se envía.
+
+## Seguir un satélite o un cuerpo celeste
+
+Toca un satélite o un cuerpo celeste como objetivo. Nortif Control lo sigue desde el servidor: antes de que aparezca, la antena espera en el acimut por donde saldrá; durante el paso gira con él, también con el navegador cerrado. La tarjeta muestra **Siguiendo** y su nombre.
+
+**Dejar de seguir** lo termina. También lo terminan una orden de otra persona a la misma antena, un fallo o el final del paso. En la página de la antena, **Seguir** lo empieza para el satélite elegido.
+
+Seguir necesita el Drive en línea. Un preset móvil elegido en la pantalla del propio Drive pide a Nortif Control que lo siga de la misma manera.
+
+## Avisos
+
+Un fallo (por ejemplo un rotor bloqueado), un giro inusual o un movimiento del Nortif Sense solo aparecen en una ventana cuando ocurren mientras estás en la página. Si no, se muestran como un aviso bajo el nombre de la estación. La **x** oculta ese aviso en este navegador hasta que llegue uno nuevo. En un fallo de una orden enviada desde Nortif Control, un operador puede **Borrar el fallo**; un fallo de un movimiento iniciado en el Drive se borra en el Drive.
+
+La campana de arriba muestra las notificaciones de tus estaciones durante 90 días. Consulta [Estadísticas](/es/drive/statistics) y [Alarma de movimiento](/es/sense/movement-alarm).
