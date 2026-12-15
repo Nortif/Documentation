@@ -849,6 +849,10 @@
             "type": "boolean",
             "description": "The Drive firmware takes the Sense movement alarm and the rotator statistics (configuration v9): it reported them"
           },
+          "settings_v10_supported": {
+            "type": "boolean",
+            "description": "The Drive firmware takes presets and auto park per rotator, 10-character names and number icons (configuration v10): it reported auto park on its rotators"
+          },
           "settings_v5_supported": {
             "type": "boolean",
             "description": "The Drive firmware takes the temperature calibration coldstart.temp_cal (configuration v5): it reported it"
@@ -1109,6 +1113,7 @@
           "settings_v7_supported",
           "settings_v8_supported",
           "settings_v9_supported",
+          "settings_v10_supported",
           "settings_v5_supported",
           "settings_v4_supported",
           "sense_info",

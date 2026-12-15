@@ -490,6 +490,10 @@
     "schema.DeviceDetail.settings_v9_supported": {
       "source": "The Drive firmware takes the Sense movement alarm and the rotator statistics (configuration v9): it reported them",
       "text": "Die Drive-Firmware unterstützt den Bewegungsalarm des Sense und die Rotorstatistiken (Konfiguration v9): Sie hat sie gemeldet"
+    },
+    "schema.DeviceDetail.settings_v10_supported": {
+      "source": "The Drive firmware takes presets and auto park per rotator, 10-character names and number icons (configuration v10): it reported auto park on its rotators",
+      "text": "Die Drive-Firmware unterstützt Presets und automatisches Parken pro Rotor, Namen mit 10 Zeichen und Zahlensymbole (Konfiguration v10): Sie hat das automatische Parken an ihren Rotoren gemeldet"
     }
   }
 }
