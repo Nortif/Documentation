@@ -1,31 +1,64 @@
 ---
 title: "Vue d’ensemble"
-description: "Les produits Nortif et où trouver leur documentation."
+description: "Les produits Nortif, comment ils fonctionnent ensemble et où trouver leur documentation."
 ---
 
-import { Gauge, Compass, MonitorSmartphone, Network, Plug, LifeBuoy } from 'lucide-react';
+import { Gauge, Compass, MonitorSmartphone, Rocket, Plug, LifeBuoy } from 'lucide-react';
 
-Nortif conçoit la commande de rotors d’antenne pour les radioamateurs. La gamme comprend trois éléments qui fonctionnent ensemble :
+Nortif fabrique la commande de rotors d’antenne pour les radioamateurs : orientez vos antennes depuis la station, depuis un navigateur ou depuis votre propre logiciel, et sachez où elles pointent vraiment.
 
 <Cards>
+  <Card icon={<Rocket />} title="Démarrage rapide" href="/fr/quickstart">
+    Du carton à votre premier mouvement à distance en six étapes.
+  </Card>
   <Card icon={<Gauge />} title="Nortif Drive" href="/fr/drive">
-    Le contrôleur de rotors. Il pilote jusqu’à deux rotors, affiche l’azimut sur son écran et se connecte à Nortif Control en Wi-Fi.
+    Le contrôleur de rotors. Il pilote jusqu’à deux rotors, affiche le cap sur son écran et se connecte à Nortif Control en Wi-Fi.
   </Card>
   <Card icon={<Compass />} title="Nortif Sense" href="/fr/sense">
-    Le capteur d’azimut. Il se place avec l’antenne et indique où elle pointe, pour que l’azimut ne dépende pas que du rotor.
+    Le capteur de cap. Il se place avec l’antenne et indique où elle pointe, pour que le cap ne dépende pas du seul rotor.
   </Card>
   <Card icon={<MonitorSmartphone />} title="Nortif Control" href="/fr/control">
-    L’application web et l’API. Consultez et tournez vos rotors depuis n’importe quel navigateur, partagez une station et connectez vos propres logiciels.
-  </Card>
-  <Card icon={<Network />} title="Architecture" href="/fr/architecture">
-    Comment le Drive, le Sense et Nortif Control sont reliés.
+    L’application web et l’API. Voyez et tournez vos rotors depuis n’importe quel navigateur, partagez une station et connectez votre propre logiciel.
   </Card>
   <Card icon={<Plug />} title="Interfaces" href="/fr/interfaces">
-    Spécifications pour les intégrateurs : l’interface Modbus RTU du Sense et l’API REST de Nortif Control.
+    Spécifications pour intégrateurs : l’interface Modbus RTU du Nortif Sense et l’API REST de Nortif Control.
   </Card>
   <Card icon={<LifeBuoy />} title="Assistance" href="/fr/support">
-    Où obtenir de l’aide pour un produit Nortif.
+    Dépannage et où obtenir de l’aide.
   </Card>
 </Cards>
+
+## Comment ça marche
+
+<Figure name="system" alt="Votre station avec le Nortif Sense sur le mât, le rotor et le Nortif Drive, reliés par votre routeur Wi-Fi à Nortif Control, que vous utilisez depuis un navigateur, un téléphone ou votre propre logiciel" />
+
+<Legend>
+1. **Votre station** : tout cela reste chez vous.
+2. **Nortif Sense** sur le mât : mesure où pointe l’antenne et envoie le cap au Drive par son câble M8 (RS-485, Modbus RTU), qui l’alimente aussi.
+3. **Le rotor** : le Drive actionne son moteur, libère son frein et lit son potentiomètre s’il en a un.
+4. **Un ordinateur à votre station** : utilise Nortif Control dans le navigateur comme tout autre appareil.
+5. **Votre routeur Wi-Fi** : par lui, le Drive se connecte à Nortif Control avec une connexion chiffrée (MQTT sur TLS). C’est le Drive qui ouvre la connexion ; rien d’internet ne se connecte à lui.
+6. **Un téléphone ou un ordinateur n’importe où** : ouvrez control.nortif.com pour voir et tourner vos antennes.
+7. **Votre propre logiciel** : les logiciels de carnet de trafic et de poursuite utilisent l’API REST de Nortif Control, ou un pont rotctld pour les programmes Hamlib.
+</Legend>
+
+- **Nortif Drive** est dans la station. Il pilote jusqu’à deux rotors (ou une paire azimut et élévation), les arrête à leurs limites et continue de fonctionner seul, avec son écran et son bouton, sans connexion internet.
+- **Nortif Sense** est monté avec l’antenne. Son cap ne dépend ni des engrenages ni du potentiomètre du rotor, et il peut aussi vous avertir quand l’antenne bouge au repos.
+- **Nortif Control** est la plateforme en ligne sur control.nortif.com : stations partagées avec d’autres personnes, cartes et cibles, poursuite de satellites, préréglages, statistiques, notifications et l’API REST.
+
+## Ce qui se passe quand vous tournez une antenne
+
+<Figure name="move-flow" alt="Une commande va de Nortif Control au Nortif Drive, qui tourne le rotor ; le Nortif Sense renvoie le cap au Drive, qui le transmet à Nortif Control" />
+
+<Legend>
+1. **Nortif Control** vérifie votre rôle et les limites du rotor, puis envoie la commande au Drive.
+2. **Nortif Drive** l’accepte, sauf si quelqu’un utilise les commandes du Drive lui-même : la personne au Drive passe toujours en premier.
+3. **Le rotor** tourne. Le Drive démarre et ralentit le moteur en douceur, et l’arrête aux limites ou en cas de défaut.
+4. **Nortif Sense** (ou le potentiomètre) mesure le cap pendant que l’antenne tourne.
+5. Le cap revient au Drive par le câble RS-485 tant que le Drive est allumé.
+6. Le Drive transmet la position, l’avancement et la fin du mouvement à Nortif Control, qui les affiche en direct sur chaque page ouverte.
+</Legend>
+
+## Langues
 
 La documentation est disponible en anglais, espagnol, allemand et français. Changez de langue avec le menu des langues.

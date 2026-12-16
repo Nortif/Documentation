@@ -14,7 +14,13 @@ const docs = join(root, 'content', 'docs');
 const out = join(root, 'out');
 
 /** Moved pages, as [from, to] in Cloudflare syntax (`:lang` placeholder): applied before the section rules. */
-const moved = [];
+const moved = [
+  // The Architecture section became part of the Overview.
+  ['/:lang/architecture', '/:lang'],
+  ['/:lang/architecture/*', '/:lang'],
+  ['/architecture', '/en'],
+  ['/architecture/*', '/en'],
+];
 
 const sections = new Set();
 for (const entry of readdirSync(docs, { withFileTypes: true })) {

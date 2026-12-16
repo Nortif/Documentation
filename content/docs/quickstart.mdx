@@ -1,0 +1,80 @@
+---
+title: "Quickstart"
+description: "From the box to your first remote move in six steps."
+---
+
+This page takes you from the box to turning your antenna from Nortif Control. Each step links to the full guide.
+
+## What you need
+
+- A **Nortif Drive** and a power supply of **12–24 V DC** with a 5.5 × 2.5 mm plug, rated for your rotator's current.
+- Your **rotator**: a DC motor, optionally with a brake and a position potentiometer.
+- Optionally a **Nortif Sense** with its M8 cable, if you want the heading measured at the antenna.
+- A **2.4 GHz Wi-Fi** network and a computer or phone with a browser.
+
+## 1. Mount the Nortif Sense
+
+Skip this step if you use only the rotator's potentiometer.
+
+<Figure name="sense-mount" alt="Nortif Sense fixed to a mast with two brackets and two belts" />
+
+<Legend>
+1. **Nortif Sense**: keep its cover facing up, so the Sense stays level.
+2. **Belts**: pass them through the brackets and tighten them around the mast.
+3. **Pole brackets**: one at each end of the Sense, resting on the mast.
+4. **Mast**: the part of the antenna that turns with the rotator.
+</Legend>
+
+Keep the Sense away from motors, magnets and steel parts, and run its M8 cable down to the Drive.
+
+## 2. Wire the Drive
+
+Switch the Drive off before you connect anything. The rear panel shows every connector and its pins.
+
+<Figure name="wiring" alt="Rear panel of the Nortif Drive with the power supply, a potentiometer, rotator 1 and the Nortif Sense connected" />
+
+<Legend>
+1. **12–24 V ⎓**: the power supply.
+2. **POT 1**: the rotator's potentiometer, if it has one: `+` excitation 3.3 V, `W` wiper, `−` ground; 10 kΩ at most.
+3. **ROTOR 1**: the motor on `A` `B` (clockwise when `A` is positive) and the brake on `+` `−`, 12–24 V.
+4. **SENSE**: the Nortif Sense, M8 4-pin, RS-485.
+</Legend>
+
+A second rotator goes to **POT 2** and **ROTOR 2**. Screw the Wi-Fi antenna onto the gold connector. [All connectors](/en/drive/connections).
+
+## 3. Switch on and set up the rotator
+
+Switch the Drive on. On its screen, open **Menu** and set, for each rotator you wired:
+
+- its **limits**, from your rotator's manual;
+- its **position feedback**: the potentiometer or the Nortif Sense;
+- the **calibration** of the potentiometer, or of the Sense on the rotor.
+
+<Figure name="drive-front" alt="Front of the Nortif Drive: touch screen, knob and CW/CCW switch" />
+
+<Legend>
+1. **Touch screen**: every row and button can be touched.
+2. **Knob**: turn to choose or to set the target ±1°, press for **Go**, hold to open the presets.
+3. **CW/CCW switch**: hold it to one side to turn the selected rotator; press it to stop every rotator.
+</Legend>
+
+## 4. Connect the Drive to Wi-Fi
+
+Open **Menu › Network** and enter your Wi-Fi on the screen, or from your phone through the Drive's hotspot. [How](/en/control/wifi).
+
+## 5. Create your account and your station
+
+Open [control.nortif.com](https://control.nortif.com), create an account and set your station's location. [How](/en/control/getting-started).
+
+## 6. Add the Drive and make your first move
+
+1. In Nortif Control, choose **Add a Drive**. On the Drive, open **Menu › Nortif Control › Add to my account** and type the 4-character code it shows. [How](/en/control/add-drive).
+2. Press **Link** on the Drive.
+3. Open your station, type a direction in the antenna card's target field and choose **Go**. The Drive turns the rotator and shows the move on its screen. [More](/en/control/stations-and-antennas).
+
+The Drive keeps working with its own screen and knob when the internet is down, and the controls on the Drive always take priority over remote commands.
+
+## Next
+
+- [Nortif Control](/en/control): every screen of the web app.
+- [Support](/en/support) if something does not work.

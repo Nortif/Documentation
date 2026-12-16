@@ -1,13 +1,16 @@
 ---
 title: "Overview"
-description: "The Nortif products and where to find their documentation."
+description: "The Nortif products, how they work together and where to find their documentation."
 ---
 
-import { Gauge, Compass, MonitorSmartphone, Network, Plug, LifeBuoy } from 'lucide-react';
+import { Gauge, Compass, MonitorSmartphone, Rocket, Plug, LifeBuoy } from 'lucide-react';
 
-Nortif makes antenna rotator control for radio amateurs. The product line has three parts that work together:
+Nortif makes antenna rotator control for radio amateurs: point your antennas from the shack, from a browser or from your own software, and know where they really point.
 
 <Cards>
+  <Card icon={<Rocket />} title="Quickstart" href="/en/quickstart">
+    From the box to your first remote move in six steps.
+  </Card>
   <Card icon={<Gauge />} title="Nortif Drive" href="/en/drive">
     The rotator controller. It drives up to two rotators, shows the heading on its screen and connects to Nortif Control over Wi-Fi.
   </Card>
@@ -17,15 +20,45 @@ Nortif makes antenna rotator control for radio amateurs. The product line has th
   <Card icon={<MonitorSmartphone />} title="Nortif Control" href="/en/control">
     The web app and API. See and turn your rotators from any browser, share a station and connect your own software.
   </Card>
-  <Card icon={<Network />} title="Architecture" href="/en/architecture">
-    How the Drive, the Sense and Nortif Control connect.
-  </Card>
   <Card icon={<Plug />} title="Interfaces" href="/en/interfaces">
-    Specifications for integrators: the Sense Modbus RTU interface and the Nortif Control REST API.
+    Specifications for integrators: the Nortif Sense Modbus RTU interface and the Nortif Control REST API.
   </Card>
   <Card icon={<LifeBuoy />} title="Support" href="/en/support">
-    Where to get help with a Nortif product.
+    Troubleshooting and where to get help.
   </Card>
 </Cards>
+
+## How it works
+
+<Figure name="system" alt="Your station with the Nortif Sense on the mast, the rotator and the Nortif Drive, connected through your Wi-Fi router to Nortif Control, which you use from a browser, a phone or your own software" />
+
+<Legend>
+1. **Your station**: everything here stays at your place.
+2. **Nortif Sense** on the mast: measures where the antenna points and sends the heading to the Drive over its M8 cable (RS-485, Modbus RTU), which also powers it.
+3. **The rotator**: the Drive turns its motor, releases its brake and reads its potentiometer if it has one.
+4. **A computer at your station**: uses Nortif Control in the browser like any other device.
+5. **Your Wi-Fi router**: the Drive connects through it to Nortif Control with an encrypted connection (MQTT over TLS). The Drive opens the connection; nothing from the internet connects to it.
+6. **A phone or a computer anywhere**: open control.nortif.com to see and turn your antennas.
+7. **Your own software**: logging and tracking programs use the Nortif Control REST API, or a rotctld bridge for Hamlib programs.
+</Legend>
+
+- **Nortif Drive** is in the shack. It drives up to two rotators (or one azimuth and elevation pair), stops them at their limits and keeps working on its own, with its screen and knob, when there is no internet connection.
+- **Nortif Sense** is mounted with the antenna. Its heading is independent of the rotator's gears and potentiometer, and it can also warn you when the antenna moves at rest.
+- **Nortif Control** is the online platform at control.nortif.com: stations shared with other people, maps and targets, satellite tracking, presets, statistics, notifications and the REST API.
+
+## What happens when you turn an antenna
+
+<Figure name="move-flow" alt="A command goes from Nortif Control to the Nortif Drive, which turns the rotator; the Nortif Sense reports the heading back to the Drive, which reports it to Nortif Control" />
+
+<Legend>
+1. **Nortif Control** checks your role and the rotator's limits, then sends the command to the Drive.
+2. **Nortif Drive** accepts it unless someone is using the Drive's own controls: the person at the Drive always comes first.
+3. **The rotator** turns. The Drive ramps the motor up and down, and stops it at the limits or on a fault.
+4. **Nortif Sense** (or the potentiometer) measures the heading while the antenna turns.
+5. The heading goes back to the Drive over the RS-485 cable all the time the Drive is on.
+6. The Drive reports the position, the progress and the end of the move to Nortif Control, which shows them live on every open page.
+</Legend>
+
+## Languages
 
 The documentation is available in English, Spanish, German and French. Use the language menu to switch.

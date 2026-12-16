@@ -1,0 +1,80 @@
+---
+title: "Démarrage rapide"
+description: "Du carton à votre premier mouvement à distance en six étapes."
+---
+
+Cette page vous mène du carton jusqu’à tourner votre antenne depuis Nortif Control. Chaque étape renvoie au guide complet.
+
+## Ce qu’il vous faut
+
+- Un **Nortif Drive** et une alimentation de **12–24 V CC** avec fiche 5,5 × 2,5 mm, dimensionnée pour le courant de votre rotor.
+- Votre **rotor** : un moteur à courant continu, avec en option un frein et un potentiomètre de position.
+- En option un **Nortif Sense** avec son câble M8, si vous voulez mesurer le cap au niveau de l’antenne.
+- Un réseau **Wi-Fi 2,4 GHz** et un ordinateur ou un téléphone avec navigateur.
+
+## 1. Montez le Nortif Sense
+
+Passez cette étape si vous n’utilisez que le potentiomètre du rotor.
+
+<Figure name="sense-mount" alt="Nortif Sense fixé à un mât avec deux supports et deux colliers" />
+
+<Legend>
+1. **Nortif Sense** : couvercle vers le haut, pour que le Sense reste à plat.
+2. **Colliers** : passez-les dans les supports et serrez-les autour du mât.
+3. **Supports de mât** : un à chaque extrémité du Sense, posés sur le mât.
+4. **Mât** : la partie de l’antenne qui tourne avec le rotor.
+</Legend>
+
+Éloignez le Sense des moteurs, des aimants et des pièces en acier, et descendez son câble M8 jusqu’au Drive.
+
+## 2. Câblez le Drive
+
+Éteignez le Drive avant de brancher quoi que ce soit. Le panneau arrière indique chaque connecteur et ses broches.
+
+<Figure name="wiring" alt="Panneau arrière du Nortif Drive avec l’alimentation, un potentiomètre, le rotor 1 et le Nortif Sense branchés" />
+
+<Legend>
+1. **12–24 V ⎓** : l’alimentation.
+2. **POT 1** : le potentiomètre du rotor, s’il en a un : `+` excitation 3,3 V, `W` curseur, `−` masse ; 10 kΩ au plus.
+3. **ROTOR 1** : le moteur sur `A` `B` (sens horaire quand `A` est positif) et le frein sur `+` `−`, 12–24 V.
+4. **SENSE** : le Nortif Sense, M8 4 broches, RS-485.
+</Legend>
+
+Un second rotor se branche sur **POT 2** et **ROTOR 2**. Vissez l’antenne Wi-Fi sur le connecteur doré. [Tous les connecteurs](/fr/drive/connections).
+
+## 3. Allumez et réglez le rotor
+
+Allumez le Drive. Sur son écran, ouvrez **Menu** et réglez, pour chaque rotor branché :
+
+- ses **limites**, selon le manuel de votre rotor ;
+- son **retour de position** : le potentiomètre ou le Nortif Sense ;
+- l’**étalonnage** du potentiomètre, ou du Sense sur le rotor.
+
+<Figure name="drive-front" alt="Face avant du Nortif Drive : écran tactile, bouton et commutateur CW/CCW" />
+
+<Legend>
+1. **Écran tactile** : chaque ligne et chaque bouton se touche.
+2. **Bouton** : tournez pour choisir ou pour régler la cible à ±1°, appuyez pour **Aller**, maintenez pour ouvrir les presets.
+3. **Commutateur CW/CCW** : maintenez-le d’un côté pour tourner le rotor choisi ; appuyez pour arrêter tous les rotors.
+</Legend>
+
+## 4. Connectez le Drive au Wi-Fi
+
+Ouvrez **Menu › Réseau** et saisissez votre Wi-Fi sur l’écran, ou depuis votre téléphone via le point d’accès du Drive. [Comment](/fr/control/wifi).
+
+## 5. Créez votre compte et votre station
+
+Ouvrez [control.nortif.com](https://control.nortif.com), créez un compte et indiquez l’emplacement de votre station. [Comment](/fr/control/getting-started).
+
+## 6. Ajoutez le Drive et faites votre premier mouvement
+
+1. Dans Nortif Control, choisissez **Ajouter un Drive**. Sur le Drive, ouvrez **Menu › Nortif Control › Ajouter à mon compte** et saisissez le code de 4 caractères qu’il affiche. [Comment](/fr/control/add-drive).
+2. Appuyez sur **Lier** sur le Drive.
+3. Ouvrez votre station, saisissez une direction dans le champ cible de la carte de l’antenne et choisissez **Aller**. Le Drive tourne le rotor et affiche le mouvement sur son écran. [Plus](/fr/control/stations-and-antennas).
+
+Le Drive continue de fonctionner avec son écran et son bouton quand internet est coupé, et les commandes du Drive ont toujours la priorité sur les commandes à distance.
+
+## Ensuite
+
+- [Nortif Control](/fr/control) : tous les écrans de l’application web.
+- [Assistance](/fr/support) si quelque chose ne fonctionne pas.

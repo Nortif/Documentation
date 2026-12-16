@@ -4,7 +4,7 @@ User documentation for the Nortif products: **Nortif Drive**, **Nortif Sense** a
 
 It covers:
 - user manuals and installation guides,
-- the system architecture overview,
+- a quickstart and the system overview,
 - interface specifications (Nortif Sense Modbus RTU, Nortif Control REST API).
 
 Available in English, Spanish, German and French. Built with [Fumadocs](https://fumadocs.dev) on Next.js as a static site.
@@ -15,14 +15,16 @@ Products and support: [nortif.com](https://nortif.com).
 
 ```
 content/docs/          pages (MDX) and folder metadata, one file per language
-  index.mdx            start page (product overview)
-  drive/ sense/ control/ architecture/ interfaces/ support/
+  index.mdx            Overview: the products and how they work together (system diagram)
+  quickstart.mdx       from the box to the first remote move
+  drive/ sense/ control/ interfaces/ support/
 messages/<lang>.json   interface strings: `site` (our texts) and `ui` (Fumadocs interface)
 app/[lang]/            documentation pages under /en, /es, /de, /fr
 app/(root)/            the bare / : picks a language and redirects
 app/global-not-found.tsx   404 page in all four languages
 lib/                   i18n setup, content source, navigation, fonts
 public/brand/          logos from the Nortif brand style guide
+public/images/docs/    diagrams and illustrations, <name>.light.webp and <name>.dark.webp
 scripts/check-i18n.mjs translation check, run before every build
 scripts/redirects.mjs  out/_redirects: addresses without a language → English, run after every build
 ```
@@ -41,6 +43,21 @@ Each page exists in four files: `name.mdx` (English) and `name.es.mdx`, `name.de
 2. Add the Spanish, German and French files next to it.
 3. Add `<name>` to `pages` in the folder's `meta.json` and in its three translations.
 4. `npm run build` (or `npm run check:i18n` for the translation check alone).
+
+## Diagrams and illustrations
+
+The images in `public/images/docs` come from the Documentation design file of the Nortif team and are exported in a light and a dark version. They carry no text but product and protocol names and the markings printed on the hardware; numbered markers are explained on the page, in its language:
+
+```mdx
+<Figure name="drive-front" alt="Front of the Nortif Drive" />
+
+<Legend>
+1. **Touch screen**: ...
+2. **Knob**: ...
+</Legend>
+```
+
+`<Figure>` shows the image of the current theme; `<Legend>` numbers its list like the markers.
 
 ## Nortif Control API reference
 

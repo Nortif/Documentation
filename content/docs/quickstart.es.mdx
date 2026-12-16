@@ -1,0 +1,80 @@
+---
+title: "Inicio rápido"
+description: "De la caja a tu primer movimiento a distancia en seis pasos."
+---
+
+Esta página te lleva de la caja a girar tu antena desde Nortif Control. Cada paso enlaza con la guía completa.
+
+## Qué necesitas
+
+- Un **Nortif Drive** y una fuente de alimentación de **12–24 V CC** con clavija de 5,5 × 2,5 mm, dimensionada para la corriente de tu rotor.
+- Tu **rotor**: un motor de CC, opcionalmente con freno y potenciómetro de posición.
+- Opcionalmente un **Nortif Sense** con su cable M8, si quieres medir el rumbo en la antena.
+- Una red **Wi-Fi de 2,4 GHz** y un ordenador o un móvil con navegador.
+
+## 1. Monta el Nortif Sense
+
+Sáltate este paso si usas solo el potenciómetro del rotor.
+
+<Figure name="sense-mount" alt="Nortif Sense fijado a un mástil con dos soportes y dos cinchas" />
+
+<Legend>
+1. **Nortif Sense**: con la tapa hacia arriba, para que el Sense quede nivelado.
+2. **Cinchas**: pásalas por los soportes y apriétalas alrededor del mástil.
+3. **Soportes de mástil**: uno en cada extremo del Sense, apoyados en el mástil.
+4. **Mástil**: la parte de la antena que gira con el rotor.
+</Legend>
+
+Mantén el Sense lejos de motores, imanes y piezas de acero, y baja su cable M8 hasta el Drive.
+
+## 2. Conecta el Drive
+
+Apaga el Drive antes de conectar nada. El panel trasero indica cada conector y sus pines.
+
+<Figure name="wiring" alt="Panel trasero del Nortif Drive con la fuente de alimentación, un potenciómetro, el rotor 1 y el Nortif Sense conectados" />
+
+<Legend>
+1. **12–24 V ⎓**: la fuente de alimentación.
+2. **POT 1**: el potenciómetro del rotor, si lo tiene: `+` excitación 3,3 V, `W` cursor, `−` masa; 10 kΩ como máximo.
+3. **ROTOR 1**: el motor en `A` `B` (sentido horario cuando `A` es positivo) y el freno en `+` `−`, 12–24 V.
+4. **SENSE**: el Nortif Sense, M8 de 4 pines, RS-485.
+</Legend>
+
+Un segundo rotor va a **POT 2** y **ROTOR 2**. Enrosca la antena Wi-Fi en el conector dorado. [Todos los conectores](/es/drive/connections).
+
+## 3. Enciende y configura el rotor
+
+Enciende el Drive. En su pantalla, abre **Menú** y ajusta, para cada rotor que hayas conectado:
+
+- sus **límites**, según el manual de tu rotor;
+- su **realimentación de posición**: el potenciómetro o el Nortif Sense;
+- la **calibración** del potenciómetro, o del Sense en el rotor.
+
+<Figure name="drive-front" alt="Frontal del Nortif Drive: pantalla táctil, mando y conmutador CW/CCW" />
+
+<Legend>
+1. **Pantalla táctil**: todas las filas y botones se pueden tocar.
+2. **Mando**: gíralo para elegir o para ajustar el objetivo ±1°, púlsalo para **Ir**, mantenlo pulsado para abrir los presets.
+3. **Conmutador CW/CCW**: mantenlo hacia un lado para girar el rotor elegido; púlsalo para parar todos los rotores.
+</Legend>
+
+## 4. Conecta el Drive a la Wi-Fi
+
+Abre **Menú › Red** e introduce tu Wi-Fi en la pantalla, o desde tu móvil a través del punto de acceso del Drive. [Cómo](/es/control/wifi).
+
+## 5. Crea tu cuenta y tu estación
+
+Abre [control.nortif.com](https://control.nortif.com), crea una cuenta y fija la ubicación de tu estación. [Cómo](/es/control/getting-started).
+
+## 6. Añade el Drive y haz tu primer movimiento
+
+1. En Nortif Control, elige **Añadir un Drive**. En el Drive, abre **Menú › Nortif Control › Añadir a mi cuenta** e introduce el código de 4 caracteres que muestra. [Cómo](/es/control/add-drive).
+2. Pulsa **Vincular** en el Drive.
+3. Abre tu estación, escribe una dirección en el campo de objetivo de la tarjeta de la antena y elige **Ir**. El Drive gira el rotor y muestra el movimiento en su pantalla. [Más](/es/control/stations-and-antennas).
+
+El Drive sigue funcionando con su propia pantalla y su mando cuando no hay internet, y los controles del Drive siempre tienen prioridad sobre los comandos a distancia.
+
+## Siguiente
+
+- [Nortif Control](/es/control): todas las pantallas de la aplicación web.
+- [Soporte](/es/support) si algo no funciona.

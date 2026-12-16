@@ -1,0 +1,80 @@
+---
+title: "Schnellstart"
+description: "Vom Karton bis zur ersten Fernbewegung in sechs Schritten."
+---
+
+Diese Seite führt Sie vom Karton bis zum Drehen Ihrer Antenne aus Nortif Control. Jeder Schritt verweist auf die ausführliche Anleitung.
+
+## Was Sie brauchen
+
+- Einen **Nortif Drive** und ein Netzteil mit **12–24 V DC** und 5,5 × 2,5-mm-Stecker, ausgelegt für den Strom Ihres Rotors.
+- Ihren **Rotor**: einen Gleichstrommotor, optional mit Bremse und Positionspotentiometer.
+- Optional einen **Nortif Sense** mit seinem M8-Kabel, wenn der Kurs an der Antenne gemessen werden soll.
+- Ein **2,4-GHz-WLAN** und einen Computer oder ein Smartphone mit Browser.
+
+## 1. Nortif Sense montieren
+
+Überspringen Sie diesen Schritt, wenn Sie nur das Potentiometer des Rotors verwenden.
+
+<Figure name="sense-mount" alt="Nortif Sense mit zwei Halterungen und zwei Bändern an einem Mast befestigt" />
+
+<Legend>
+1. **Nortif Sense**: mit dem Deckel nach oben, damit der Sense waagerecht bleibt.
+2. **Bänder**: durch die Halterungen führen und um den Mast festziehen.
+3. **Masthalterungen**: je eine an jedem Ende des Sense, auf dem Mast aufliegend.
+4. **Mast**: der Teil der Antenne, der sich mit dem Rotor dreht.
+</Legend>
+
+Halten Sie den Sense von Motoren, Magneten und Stahlteilen fern und führen Sie sein M8-Kabel zum Drive.
+
+## 2. Drive anschließen
+
+Schalten Sie den Drive aus, bevor Sie etwas anschließen. Die Rückseite zeigt jeden Anschluss und seine Pins.
+
+<Figure name="wiring" alt="Rückseite des Nortif Drive mit angeschlossenem Netzteil, Potentiometer, Rotor 1 und Nortif Sense" />
+
+<Legend>
+1. **12–24 V ⎓**: das Netzteil.
+2. **POT 1**: das Potentiometer des Rotors, falls vorhanden: `+` Speisung 3,3 V, `W` Schleifer, `−` Masse; höchstens 10 kΩ.
+3. **ROTOR 1**: der Motor an `A` `B` (im Uhrzeigersinn, wenn `A` positiv ist) und die Bremse an `+` `−`, 12–24 V.
+4. **SENSE**: der Nortif Sense, M8 4-polig, RS-485.
+</Legend>
+
+Ein zweiter Rotor kommt an **POT 2** und **ROTOR 2**. Schrauben Sie die WLAN-Antenne auf den goldenen Anschluss. [Alle Anschlüsse](/de/drive/connections).
+
+## 3. Einschalten und Rotor einrichten
+
+Schalten Sie den Drive ein. Öffnen Sie auf seinem Bildschirm **Menü** und stellen Sie für jeden angeschlossenen Rotor ein:
+
+- seine **Grenzen**, laut Handbuch Ihres Rotors;
+- seine **Positionsrückmeldung**: das Potentiometer oder den Nortif Sense;
+- die **Kalibrierung** des Potentiometers oder des Sense am Rotor.
+
+<Figure name="drive-front" alt="Vorderseite des Nortif Drive: Touchscreen, Drehknopf und CW/CCW-Schalter" />
+
+<Legend>
+1. **Touchscreen**: jede Zeile und jede Schaltfläche lässt sich antippen.
+2. **Drehknopf**: drehen zum Auswählen oder um das Ziel um ±1° zu ändern, drücken für **Los**, halten öffnet die Presets.
+3. **CW/CCW-Schalter**: zu einer Seite halten dreht den gewählten Rotor; drücken stoppt alle Rotoren.
+</Legend>
+
+## 4. Drive mit dem WLAN verbinden
+
+Öffnen Sie **Menü › Netzwerk** und geben Sie Ihr WLAN am Bildschirm ein, oder per Smartphone über den Hotspot des Drive. [Anleitung](/de/control/wifi).
+
+## 5. Konto und Station anlegen
+
+Öffnen Sie [control.nortif.com](https://control.nortif.com), legen Sie ein Konto an und setzen Sie den Standort Ihrer Station. [Anleitung](/de/control/getting-started).
+
+## 6. Drive hinzufügen und erste Bewegung
+
+1. Wählen Sie in Nortif Control **Einen Drive hinzufügen**. Öffnen Sie am Drive **Menü › Nortif Control › Zu meinem Konto hinzufügen** und geben Sie den angezeigten 4-stelligen Code ein. [Anleitung](/de/control/add-drive).
+2. Drücken Sie **Verbinden** am Drive.
+3. Öffnen Sie Ihre Station, geben Sie eine Richtung in das Zielfeld der Antennenkarte ein und wählen Sie **Los**. Der Drive dreht den Rotor und zeigt die Bewegung auf seinem Bildschirm. [Mehr](/de/control/stations-and-antennas).
+
+Der Drive arbeitet mit eigenem Bildschirm und Drehknopf weiter, wenn das Internet ausfällt, und die Bedienung am Drive hat immer Vorrang vor Fernbefehlen.
+
+## Weiter
+
+- [Nortif Control](/de/control): alle Bildschirme der Web-App.
+- [Support](/de/support), wenn etwas nicht funktioniert.

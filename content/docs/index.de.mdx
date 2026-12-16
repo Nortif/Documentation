@@ -1,13 +1,16 @@
 ---
 title: "Überblick"
-description: "Die Nortif-Produkte und wo ihre Dokumentation zu finden ist."
+description: "Die Nortif-Produkte, wie sie zusammenarbeiten und wo ihre Dokumentation zu finden ist."
 ---
 
-import { Gauge, Compass, MonitorSmartphone, Network, Plug, LifeBuoy } from 'lucide-react';
+import { Gauge, Compass, MonitorSmartphone, Rocket, Plug, LifeBuoy } from 'lucide-react';
 
-Nortif entwickelt Rotorsteuerungen für Funkamateure. Die Produktlinie besteht aus drei Teilen, die zusammenarbeiten:
+Nortif entwickelt Rotorsteuerungen für Funkamateure: Richten Sie Ihre Antennen aus dem Shack, im Browser oder aus Ihrer eigenen Software aus, und wissen Sie, wohin sie wirklich zeigen.
 
 <Cards>
+  <Card icon={<Rocket />} title="Schnellstart" href="/de/quickstart">
+    Vom Karton bis zur ersten Fernbewegung in sechs Schritten.
+  </Card>
   <Card icon={<Gauge />} title="Nortif Drive" href="/de/drive">
     Die Rotorsteuerung. Sie bewegt bis zu zwei Rotoren, zeigt die Richtung auf ihrem Bildschirm und verbindet sich per WLAN mit Nortif Control.
   </Card>
@@ -15,17 +18,47 @@ Nortif entwickelt Rotorsteuerungen für Funkamateure. Die Produktlinie besteht a
     Der Richtungssensor. Er sitzt an der Antenne und meldet, wohin sie zeigt, damit die Richtung nicht nur vom Rotor abhängt.
   </Card>
   <Card icon={<MonitorSmartphone />} title="Nortif Control" href="/de/control">
-    Die Web-App und die API. Sieh und drehe deine Rotoren in jedem Browser, teile eine Station und verbinde deine eigene Software.
-  </Card>
-  <Card icon={<Network />} title="Architektur" href="/de/architecture">
-    Wie Drive, Sense und Nortif Control zusammenhängen.
+    Die Web-App und die API. Sehen und drehen Sie Ihre Rotoren in jedem Browser, teilen Sie eine Station und verbinden Sie Ihre eigene Software.
   </Card>
   <Card icon={<Plug />} title="Schnittstellen" href="/de/interfaces">
-    Spezifikationen für Integratoren: die Modbus-RTU-Schnittstelle des Sense und die REST-API von Nortif Control.
+    Spezifikationen für Integratoren: die Modbus-RTU-Schnittstelle des Nortif Sense und die REST-API von Nortif Control.
   </Card>
   <Card icon={<LifeBuoy />} title="Support" href="/de/support">
-    Wo du Hilfe zu einem Nortif-Produkt bekommst.
+    Fehlerbehebung und wo Sie Hilfe bekommen.
   </Card>
 </Cards>
 
-Die Dokumentation gibt es auf Englisch, Spanisch, Deutsch und Französisch. Wechsle die Sprache im Sprachmenü.
+## So funktioniert es
+
+<Figure name="system" alt="Ihre Station mit dem Nortif Sense am Mast, dem Rotor und dem Nortif Drive, über Ihren WLAN-Router mit Nortif Control verbunden, das Sie im Browser, auf dem Smartphone oder aus Ihrer eigenen Software nutzen" />
+
+<Legend>
+1. **Ihre Station**: alles hier bleibt bei Ihnen.
+2. **Nortif Sense** am Mast: misst, wohin die Antenne zeigt, und sendet den Kurs über sein M8-Kabel (RS-485, Modbus RTU) an den Drive, der ihn darüber auch versorgt.
+3. **Der Rotor**: der Drive dreht seinen Motor, löst seine Bremse und liest sein Potentiometer, falls vorhanden.
+4. **Ein Computer in Ihrer Station**: nutzt Nortif Control im Browser wie jedes andere Gerät.
+5. **Ihr WLAN-Router**: darüber verbindet sich der Drive verschlüsselt mit Nortif Control (MQTT über TLS). Der Drive baut die Verbindung auf; aus dem Internet verbindet sich nichts mit ihm.
+6. **Ein Smartphone oder Computer irgendwo**: öffnen Sie control.nortif.com, um Ihre Antennen zu sehen und zu drehen.
+7. **Ihre eigene Software**: Logbuch- und Tracking-Programme nutzen die REST-API von Nortif Control oder eine rotctld-Brücke für Hamlib-Programme.
+</Legend>
+
+- **Nortif Drive** steht im Shack. Er bewegt bis zu zwei Rotoren (oder ein Azimut-Elevations-Paar), stoppt sie an ihren Grenzen und arbeitet ohne Internetverbindung mit Bildschirm und Drehknopf allein weiter.
+- **Nortif Sense** ist an der Antenne montiert. Sein Kurs hängt nicht von Getriebe und Potentiometer des Rotors ab, und er kann Sie warnen, wenn sich die Antenne in Ruhe bewegt.
+- **Nortif Control** ist die Online-Plattform unter control.nortif.com: mit anderen geteilte Stationen, Karten und Ziele, Satellitenverfolgung, Presets, Statistiken, Benachrichtigungen und die REST-API.
+
+## Was beim Drehen einer Antenne passiert
+
+<Figure name="move-flow" alt="Ein Befehl geht von Nortif Control an den Nortif Drive, der den Rotor dreht; der Nortif Sense meldet den Kurs an den Drive zurück, der ihn an Nortif Control meldet" />
+
+<Legend>
+1. **Nortif Control** prüft Ihre Rolle und die Grenzen des Rotors und sendet dann den Befehl an den Drive.
+2. **Nortif Drive** nimmt ihn an, außer jemand bedient gerade den Drive selbst: die Person am Drive hat immer Vorrang.
+3. **Der Rotor** dreht sich. Der Drive fährt den Motor sanft hoch und herunter und stoppt ihn an den Grenzen oder bei einem Fehler.
+4. **Nortif Sense** (oder das Potentiometer) misst den Kurs, während sich die Antenne dreht.
+5. Der Kurs geht über das RS-485-Kabel an den Drive zurück, solange der Drive eingeschaltet ist.
+6. Der Drive meldet Position, Fortschritt und Ende der Bewegung an Nortif Control, das sie live auf jeder offenen Seite zeigt.
+</Legend>
+
+## Sprachen
+
+Die Dokumentation gibt es auf Englisch, Spanisch, Deutsch und Französisch. Wechseln Sie die Sprache im Sprachmenü.

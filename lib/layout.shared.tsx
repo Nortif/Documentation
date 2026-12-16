@@ -2,7 +2,7 @@ import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import type { Lang } from './i18n';
 import { messages } from './messages';
 
-/** Navigation shared by every page: the horizontal logo per theme, links to nortif.com and support; no repository links. */
+/** Navigation shared by every page: the horizontal logo per theme and a link to nortif.com; Support is in the sidebar; no repository links. */
 export function baseOptions(lang: Lang): BaseLayoutProps {
   const site = messages[lang].site;
   return {
@@ -21,7 +21,6 @@ export function baseOptions(lang: Lang): BaseLayoutProps {
     },
     links: [
       { text: site.shop, url: 'https://nortif.com', external: true },
-      { text: site.support, url: `/${lang}/support` },
     ],
   };
 }
