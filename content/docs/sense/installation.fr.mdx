@@ -1,0 +1,54 @@
+---
+title: "Installation"
+description: "Monter le Nortif Sense, le brancher au Drive et vérifier qu’il fonctionne."
+---
+
+## Où le monter
+
+Fixez le Sense sur une partie qui tourne avec l’antenne : le mât au-dessus du rotor, ou le boom de l’antenne.
+
+- Gardez le **couvercle vers le haut** : l’antenne satellite est sous le couvercle, et le Sense doit rester presque à niveau (à ±45° près).
+- Éloignez-le **du fer et du magnétisme** : le rotor, les moteurs, les colliers en acier, les câbles à fort courant. Quelques dizaines de centimètres font une grande différence.
+- N’importe quelle direction autour du mât convient : vous alignez le Sense sur l’antenne lors du [réglage](/fr/sense/setup).
+
+## Le monter
+
+<Figure name="sense-mount" alt="Nortif Sense fixé à un mât avec deux supports et deux sangles" />
+
+<Legend>
+1. **Nortif Sense** : couvercle vers le haut.
+2. **Sangles** : passez-les dans les supports et serrez-les autour du mât.
+3. **Supports de mât** : un à chaque extrémité du Sense, posés sur le mât.
+4. **Mât** : la partie de l’antenne qui tourne avec le rotor.
+</Legend>
+
+Serrez les sangles pour que le Sense ne puisse pas glisser : s’il tourne sur le mât, le cap tourne avec lui. L’[alarme de mouvement](/fr/sense/movement-alarm) vous avertit si cela arrive.
+
+## Le brancher
+
+Amenez le câble M8 du Sense au connecteur **SENSE** du Drive. Fixez le câble au mât en laissant du mou au niveau du rotor, pour qu’il suive les rotations sans tirer.
+
+| Broche M8 | Signal |
+|---|---|
+| 1 | Alimentation +, 12–24 V |
+| 2 | RS-485 A |
+| 3 | Masse |
+| 4 | RS-485 B |
+
+Le Drive alimente le Sense par ce câble. Pour brancher le Sense sur un autre équipement, voir l’[interface Modbus RTU](/fr/interfaces/sense-modbus).
+
+### Terminaison du bus
+
+Le bus RS-485 a besoin d’une terminaison de 120 Ω à chaque extrémité. Le Drive termine sa propre extrémité. Le Sense a un interrupteur de terminaison (**SW1**) sur sa carte :
+
+- **Un seul Sense** sur le câble : SW1 sur **ON**.
+- **Plusieurs appareils** sur le même bus : ON uniquement sur l’appareil à l’autre bout du câble, OFF sur les autres.
+
+## Vérifier qu’il fonctionne
+
+1. Allumez le Drive. La LED du Sense s’allume en vert, puis la LED rouge commence à clignoter.
+2. Sur le Drive, ouvrez **Menu › Nortif Sense** et vérifiez que **Activé** est allumé. L’état affiche **Trouvé sur RS-485 · adresse Modbus 1**.
+3. Ouvrez **État** : le cap, le tangage et le roulis changent quand vous bougez l’antenne. Dès que le Sense voit assez de satellites, la position GNSS apparaît.
+4. Continuez avec le [réglage et l’étalonnage](/fr/sense/setup).
+
+Si le Drive affiche **Nortif Sense ne répond pas**, vérifiez le câble M8 et son connecteur, puis consultez [Assistance](/fr/support).

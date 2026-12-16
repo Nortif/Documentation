@@ -1,12 +1,46 @@
 ---
 title: "Nortif Sense"
-description: "El sensor de rumbo: montaje, conexión y calibración."
+description: "El sensor de rumbo: qué mide, su LED y sus especificaciones."
 ---
 
-Nortif Sense mide hacia dónde apunta la antena y envía el rumbo al Nortif Drive por un cable RS-485.
+Nortif Sense es un pequeño sensor que fijas a la parte de la antena que gira. Mide hacia dónde apunta la antena y lo envía al Nortif Drive por un cable RS-485, de modo que el Drive conoce la dirección real de la antena, no solo la posición del rotor.
 
-<Callout>Las guías de este producto se están redactando y se publicarán aquí.</Callout>
+## Qué mide
 
-Para saber qué mide, incluida su posición, consulta [Conexiones y tus datos](/es/drive/connections).
+- **Rumbo**: la dirección a la que apunta la antena, de 0° a 360°, corregida por inclinación hasta ±45°.
+- **Cabeceo y alabeo**: cuánto se inclina el Sense hacia delante y hacia el lado. En un brazo de elevación puede medir el ángulo de **elevación**.
+- **Campo magnético y temperatura**, para detectar perturbaciones.
+- **Posición y hora por satélite (GNSS)**: el Drive las usa para poner en hora su reloj y su zona horaria y para corregir la declinación magnética. La posición no se envía a Nortif Control.
 
-Para recibir un aviso cuando la antena se mueve en reposo, consulta [Alarma de movimiento](/es/sense/movement-alarm).
+El Drive puede usar el Sense como **realimentación de posición** de un rotor, en lugar del potenciómetro del rotor o junto con él.
+
+## Las guías
+
+- [Instalación](/es/sense/installation): móntalo, conéctalo y comprueba que funciona.
+- [Ajuste y calibración](/es/sense/setup): montaje, calibración y opciones, desde el Drive.
+- [Alarma de movimiento](/es/sense/movement-alarm): recibe un aviso cuando la antena se mueve en reposo.
+- [Interfaz Modbus RTU](/es/interfaces/sense-modbus): lee el Sense desde tu propio equipo.
+
+## El LED
+
+Un LED de dos colores en la placa muestra el estado del Sense:
+
+| LED | Significado |
+|---|---|
+| Verde, fijo | El Sense tiene alimentación. |
+| Rojo, un destello corto cada segundo | El rumbo es válido. |
+| Rojo, parpadeo lento (1 por segundo, medio encendido) | Aún no hay rumbo válido: espera o revisa el montaje. |
+| Rojo, 2 parpadeos por segundo | Hay una calibración en curso. |
+| Rojo, 5 parpadeos por segundo | El chip de la brújula no responde: reinicia el Sense. |
+
+## Especificaciones
+
+| | |
+|---|---|
+| Alimentación | 12–24 V CC, por el cable M8 |
+| Interfaz | RS-485, Modbus RTU; 9600 baudios 8N1 y dirección 1 por defecto |
+| Conector | M8, 4 pines |
+| Rumbo | resolución 0,01°, actualizado 20 veces por segundo |
+| Compensación de inclinación | hasta ±45° |
+| GNSS | posición y hora UTC, actualizadas una vez por segundo |
+| Caja | caja de plástico estanca, de unos 52 × 65 mm, con dos soportes para mástil |

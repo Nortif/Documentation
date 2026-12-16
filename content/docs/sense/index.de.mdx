@@ -1,12 +1,46 @@
 ---
 title: "Nortif Sense"
-description: "Der Richtungssensor: Montage, Anschluss und Kalibrierung."
+description: "Der Richtungssensor: was er misst, seine LED und seine technischen Daten."
 ---
 
-Nortif Sense misst, wohin die Antenne zeigt, und sendet die Richtung über ein RS-485-Kabel an das Nortif Drive.
+Nortif Sense ist ein kleiner Sensor, den Sie an dem Teil der Antenne befestigen, der sich dreht. Er misst, wohin die Antenne zeigt, und sendet dies über ein RS-485-Kabel an den Nortif Drive. So kennt der Drive die tatsächliche Richtung der Antenne, nicht nur die Stellung des Rotors.
 
-<Callout>Die Anleitungen für dieses Produkt entstehen gerade und werden hier veröffentlicht.</Callout>
+## Was er misst
 
-Was er misst, auch seine Position, steht unter [Verbindungen und deine Daten](/de/drive/connections).
+- **Kurs**: die Richtung, in die die Antenne zeigt, 0° bis 360°, neigungskompensiert bis ±45°.
+- **Nicken und Rollen**: wie weit sich der Sense nach vorne und zur Seite neigt. Auf einem Elevationsausleger kann er stattdessen den **Elevationswinkel** messen.
+- **Magnetfeld und Temperatur**, um Störungen zu erkennen.
+- **Position und Uhrzeit per Satellit (GNSS)**: Der Drive stellt damit seine Uhr und Zeitzone und korrigiert die Missweisung. Die Position wird nicht an Nortif Control gesendet.
 
-Wie du gewarnt wirst, wenn sich die Antenne in Ruhe bewegt, steht unter [Bewegungsalarm](/de/sense/movement-alarm).
+Der Drive kann den Sense als **Positionsrückmeldung** eines Rotors verwenden, anstelle des Rotor-Potentiometers oder zusammen mit ihm.
+
+## Die Anleitungen
+
+- [Installation](/de/sense/installation): montieren, anschließen und die Funktion prüfen.
+- [Einrichtung und Kalibrierung](/de/sense/setup): Einbaulage, Kalibrierung und Optionen am Drive.
+- [Bewegungsalarm](/de/sense/movement-alarm): eine Warnung, wenn sich die Antenne in Ruhe bewegt.
+- [Modbus-RTU-Schnittstelle](/de/interfaces/sense-modbus): den Sense mit eigenen Geräten auslesen.
+
+## Die LED
+
+Eine zweifarbige LED auf der Platine zeigt den Zustand des Sense:
+
+| LED | Bedeutung |
+|---|---|
+| Grün, dauernd | Der Sense hat Spannung. |
+| Rot, ein kurzer Blitz pro Sekunde | Der Kurs ist gültig. |
+| Rot, langsames Blinken (1 pro Sekunde, halb an) | Noch kein gültiger Kurs: warten oder die Einbaulage prüfen. |
+| Rot, 2 Blinker pro Sekunde | Eine Kalibrierung läuft. |
+| Rot, 5 Blinker pro Sekunde | Der Kompass-Chip antwortet nicht: den Sense neu starten. |
+
+## Technische Daten
+
+| | |
+|---|---|
+| Versorgung | 12–24 V DC, über das M8-Kabel |
+| Schnittstelle | RS-485, Modbus RTU; ab Werk 9600 Baud 8N1 und Adresse 1 |
+| Stecker | M8, 4-polig |
+| Kurs | Auflösung 0,01°, 20-mal pro Sekunde aktualisiert |
+| Neigungskompensation | bis ±45° |
+| GNSS | Position und UTC-Zeit, einmal pro Sekunde aktualisiert |
+| Gehäuse | wasserdichtes Kunststoffgehäuse, etwa 52 × 65 mm, mit zwei Masthaltern |

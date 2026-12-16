@@ -2,6 +2,7 @@
   "title": "Schnittstellen",
   "pages": [
     "index",
-    "control-api"
+    "control-api",
+    "sense-modbus"
   ]
 }

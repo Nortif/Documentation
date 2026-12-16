@@ -1,0 +1,68 @@
+---
+title: "Setup and calibration"
+description: "Set up the mounting, calibrate the compass and choose the options, from the Nortif Drive."
+---
+
+You set up the Sense from the Drive's screen, in **Menu › Nortif Sense**. Do the steps in this order after you install the Sense, and again after you move it.
+
+| Page | What it does |
+|---|---|
+| **Enabled** | Turns the use of the Sense on or off. |
+| **Status** | Shows the heading, pitch, roll, temperature, declination and GNSS position. |
+| **Calibration** | Calibrates the compass, by hand or on the rotor. |
+| **Mounting setup** | Tells the Sense how it is mounted on the antenna. |
+| **Options** | Magnetic declination and cold-start protection. |
+| **Protocol & Firmware** | Shows the firmware of the Sense and updates it. |
+
+## 1. Mounting setup
+
+The Sense must know which of its axes points along the antenna. Open **Mounting setup**:
+
+- **Azimuth** tab: under **The antenna points along:**, choose the axis of the Sense that points the same way as the antenna, then press **Set mounting**. Keep the antenna still while it saves. The Drive shows which axis is vertical now: never choose that one.
+- **Elevation** tab, only when the Sense is on an elevation boom: choose the Sense axis along the elevation axle. The Sense then measures the elevation angle. **Off (pitch)** keeps the plain pitch.
+
+The Sense refuses an axis that is close to vertical: a heading along a vertical axis has no meaning. If the Drive shows **Nortif Sense heading undefined**, the mounting is not set yet.
+
+## 2. Calibrate the compass
+
+Steel and magnetic parts near the Sense bend the magnetic field. The calibration measures this and corrects it. Open **Calibration**; it shows the date and method of the last calibration.
+
+### Calibrate on the rotor
+
+Use this with the Sense installed on the antenna. It needs an azimuth rotator with the Nortif Sense as its feedback (**Rotators › Feedback**).
+
+1. Open **Calibrate on the rotor**.
+2. Turn the antenna a full turn in steps. Stop after each step: the Drive takes a reading when the antenna is still.
+3. The Drive shows the remaining error before and after the correction. Save it to the Sense.
+
+If the readings do not form a circle, there is metal close to the Sense or the antenna moved while reading: try again.
+
+### Calibrate the Nortif Sense in 3D
+
+Use this before you install the Sense, or after a factory reset. Take the Sense in your hand, away from iron, magnets and the mast. It takes about two minutes:
+
+1. **Six sides**: rest the Sense still on each of its six sides for 2 s. Each side turns green when done.
+2. **Turn about the vertical**: hold it level and turn it slowly a full turn, like a compass.
+3. **Turn end over end**: turn it slowly a full turn about a horizontal axis.
+
+Once the Sense is on the antenna, calibrate it on the rotor as well.
+
+### Reset to defaults
+
+**Reset to defaults** makes the Sense forget its calibration, mounting and elevation axis, and return to its factory values. Hold the knob 3 s to confirm. Its address and serial settings are kept.
+
+## 3. Check the potentiometer against the Sense
+
+If the rotator has a potentiometer as well, open **Calibration › Verify the potentiometer** and jog to several positions:
+
+- A **constant difference** between the potentiometer and the Sense is an offset: **Apply offset from Sense** corrects it.
+- A difference that **grows with the angle** means the range is wrong: calibrate the potentiometer again.
+
+## Options
+
+- **Correct the magnetic declination**: on, the heading refers to true (geographic) north, with the declination from the World Magnetic Model at the Sense's GNSS position. Off, it refers to magnetic north. On is the usual choice.
+- **Cold-start protection**: uses the Sense temperature to start a frozen rotator gently.
+
+## Firmware updates
+
+When the Drive carries a newer firmware for the Sense, **Protocol & Firmware** offers **Update the Sense firmware**. The Drive installs it over the RS-485 cable in about 40 s. Keep the Drive powered and the cable connected; moves are refused until it ends. Calibration and settings are kept.

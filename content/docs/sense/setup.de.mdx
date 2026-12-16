@@ -1,0 +1,68 @@
+---
+title: "Einrichtung und Kalibrierung"
+description: "Einbaulage setzen, den Kompass kalibrieren und die Optionen wählen, am Nortif Drive."
+---
+
+Sie richten den Sense am Bildschirm des Drive ein, unter **Menü › Nortif Sense**. Gehen Sie nach der Installation des Sense in dieser Reihenfolge vor, und erneut, wenn Sie ihn versetzen.
+
+| Seite | Funktion |
+|---|---|
+| **Aktiviert** | Schaltet die Nutzung des Sense ein oder aus. |
+| **Status** | Zeigt Kurs, Nicken, Rollen, Temperatur, Missweisung und GNSS-Position. |
+| **Kalibrierung** | Kalibriert den Kompass, von Hand oder am Rotor. |
+| **Einbaulage** | Teilt dem Sense mit, wie er an der Antenne montiert ist. |
+| **Optionen** | Missweisung und Kaltstartschutz. |
+| **Protokoll & Firmware** | Zeigt die Firmware des Sense und aktualisiert sie. |
+
+## 1. Einbaulage
+
+Der Sense muss wissen, welche seiner Achsen in Richtung der Antenne zeigt. Öffnen Sie **Einbaulage**:
+
+- Reiter **Azimut**: Wählen Sie unter **Die Antenne zeigt entlang:** die Achse des Sense, die in dieselbe Richtung zeigt wie die Antenne, und drücken Sie **Einbaulage setzen**. Halten Sie die Antenne still, während gespeichert wird. Der Drive zeigt, welche Achse gerade senkrecht steht: diese nie wählen.
+- Reiter **Elevation**, nur wenn der Sense auf einem Elevationsausleger sitzt: Wählen Sie die Sense-Achse entlang der Elevationsachse. Der Sense misst dann den Elevationswinkel. **Aus (Nicken)** behält das normale Nicken.
+
+Der Sense lehnt eine fast senkrechte Achse ab: Ein Kurs entlang einer senkrechten Achse hat keine Bedeutung. Zeigt der Drive **Kurs des Nortif Sense unbestimmt**, ist die Einbaulage noch nicht gesetzt.
+
+## 2. Den Kompass kalibrieren
+
+Stahl und magnetische Teile in der Nähe des Sense verzerren das Magnetfeld. Die Kalibrierung misst dies und korrigiert es. Öffnen Sie **Kalibrierung**; dort stehen Datum und Methode der letzten Kalibrierung.
+
+### Am Rotor kalibrieren
+
+Verwenden Sie dies, wenn der Sense an der Antenne montiert ist. Es braucht einen Azimutrotor mit dem Nortif Sense als Rückmeldung (**Rotoren › Rückmeldung**).
+
+1. Öffnen Sie **Am Rotor kalibrieren**.
+2. Drehen Sie die Antenne schrittweise eine volle Umdrehung. Halten Sie nach jedem Schritt an: Der Drive misst bei ruhender Antenne.
+3. Der Drive zeigt den Restfehler vor und nach der Korrektur. Speichern Sie ihn im Sense.
+
+Bilden die Messwerte keinen Kreis, ist Metall in der Nähe des Sense, oder die Antenne hat sich während der Messung bewegt: erneut versuchen.
+
+### Nortif Sense in 3D kalibrieren
+
+Verwenden Sie dies vor der Installation des Sense oder nach dem Zurücksetzen. Nehmen Sie den Sense in die Hand, fern von Eisen, Magneten und dem Mast. Es dauert etwa zwei Minuten:
+
+1. **Sechs Seiten**: Legen Sie den Sense auf jede seiner sechs Seiten 2 s lang still auf. Jede Seite wird grün, wenn sie erledigt ist.
+2. **Drehung um die Senkrechte**: Halten Sie ihn waagerecht und drehen Sie ihn langsam eine volle Umdrehung, wie einen Kompass.
+3. **Überschlag**: Drehen Sie ihn langsam eine volle Umdrehung um eine waagerechte Achse.
+
+Sobald der Sense an der Antenne sitzt, kalibrieren Sie ihn zusätzlich am Rotor.
+
+### Auf Werkseinstellungen
+
+**Auf Werkseinstellungen** lässt den Sense seine Kalibrierung, Einbaulage und Elevationsachse vergessen und auf die Werkswerte zurückkehren. Halten Sie zur Bestätigung den Knopf 3 s. Adresse und serielle Einstellungen bleiben erhalten.
+
+## 3. Potentiometer mit dem Sense vergleichen
+
+Hat der Rotor zusätzlich ein Potentiometer, öffnen Sie **Kalibrierung › Potentiometer prüfen** und fahren Sie mehrere Positionen an:
+
+- Eine **konstante Differenz** zwischen Potentiometer und Sense ist ein Versatz: **Versatz vom Sense übernehmen** korrigiert ihn.
+- Eine Differenz, die **mit dem Winkel wächst**, bedeutet einen falschen Bereich: Kalibrieren Sie das Potentiometer neu.
+
+## Optionen
+
+- **Missweisung korrigieren**: Ein bezieht sich der Kurs auf geografisch Nord, mit der Missweisung aus dem World Magnetic Model an der GNSS-Position des Sense. Aus bezieht er sich auf magnetisch Nord. Üblich ist Ein.
+- **Kaltstartschutz**: nutzt die Temperatur des Sense, um einen eingefrorenen Rotor sanft anzufahren.
+
+## Firmware-Updates
+
+Hat der Drive eine neuere Firmware für den Sense dabei, bietet **Protokoll & Firmware** die Funktion **Sense-Firmware aktualisieren**. Der Drive installiert sie in etwa 40 s über das RS-485-Kabel. Lassen Sie den Drive eingeschaltet und das Kabel angeschlossen; Bewegungen werden bis zum Ende abgelehnt. Kalibrierung und Einstellungen bleiben erhalten.

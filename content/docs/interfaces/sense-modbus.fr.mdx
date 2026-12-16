@@ -1,0 +1,287 @@
+---
+title: "Nortif Sense Modbus RTU"
+description: "Lire le cap, l’inclinaison et les données GNSS d’un Nortif Sense depuis votre propre équipement, et le configurer."
+---
+
+Le Nortif Sense est un **esclave Modbus RTU** sur un bus RS-485. Le Nortif Drive le lit ainsi, et un automate, un ordinateur avec un adaptateur USB–RS-485 ou votre propre contrôleur peuvent le faire aussi. Cette page décrit tout ce qu’il faut pour lire ses mesures et modifier ses réglages.
+
+## Connexion
+
+| | |
+|---|---|
+| Couche physique | RS-485, 2 fils (A, B) et masse, connecteur M8 4 broches |
+| Brochage | 1 alimentation + (12–24 V CC), 2 A, 3 masse, 4 B |
+| Réglages par défaut | adresse **1**, **9600** bauds, **8N1** |
+| Terminaison | interrupteur 120 Ω **SW1** sur la carte : ON uniquement si le Sense est en bout de bus |
+| Polarisation | absente du Sense : c’est le maître qui la fournit |
+
+Le Sense répond en moins de 10 ms. Laissez entre les trames au moins le silence Modbus standard (3,5 caractères).
+
+## Conventions
+
+- Les **adresses** sont les adresses de protocole, à partir de 0, présentes dans les trames. En notation Modicon, le registre d’entrée 1 est le 30002 et le registre de maintien 4 est le 40005.
+- **Valeurs 16 bits** : non signées ou signées (complément à deux) selon le tableau ; les valeurs mises à l’échelle sont des entiers, par exemple un cap de 12345 signifie 123,45°.
+- Les **valeurs 32 bits** occupent deux registres, **mot de poids fort en premier**.
+- **Indisponible** se lit `0x8000` (signé), `0xFFFF` (non signé) ou `0x80000000` (32 bits), par exemple la position avant le premier fix GNSS.
+- **CRC** : CRC-16 Modbus standard (polynôme 0xA001, valeur initiale 0xFFFF), octet de poids faible en premier.
+- Toutes les séquences d’octets de cette page sont des trames complètes avec leur CRC, en hexadécimal.
+
+## Codes de fonction
+
+| Code | Fonction | Usage |
+|---|---|---|
+| `0x04` | Read Input Registers | mesures (lecture seule) |
+| `0x03` | Read Holding Registers | réglages et état des commandes |
+| `0x06` | Write Single Register | un réglage ou une commande |
+| `0x10` | Write Multiple Registers | plusieurs réglages à la fois |
+| `0x08` / `0x0000` | Diagnostics: return query data | test de liaison (écho) |
+| `0x2B` / `0x0E` | Read Device Identification, basique | fabricant `Nortif`, produit `Nortif Sense`, version du firmware `majeure.mineure.correctif` |
+
+- Une lecture renvoie au plus **64** registres ; une écriture multiple en accepte au plus **32**.
+- Une lecture ne doit couvrir **que des registres existants** : une plage contenant une adresse sans registre renvoie l’exception 02.
+- Une écriture multiple est vérifiée en entier avant tout enregistrement : si une valeur est refusée, **rien** ne change.
+- L’adresse **0** est une diffusion : le Sense exécute les écritures qui lui sont envoyées et ne répond pas.
+
+### Exceptions
+
+| Code | Signification |
+|---|---|
+| 01 | Code de fonction non pris en charge |
+| 02 | Adresse de registre inexistante, ou en lecture seule |
+| 03 | Valeur hors plage, ou nombre de registres incorrect |
+| 04 | Appareil occupé : une commande est encore en cours, ou le Sense ne peut pas l’exécuter maintenant |
+
+## Registres d’entrée (mesures)
+
+Lecture avec la fonction `0x04`. Ils sont rafraîchis en continu : la boussole **20 fois par seconde**, les données GNSS **une fois par seconde**.
+
+| Adresse | Nom | Type | Unité | Remarques |
+|---|---|---|---|---|
+| 0 | État | bits | — | voir [Bits d’état](#bits-détat) |
+| 1 | Cap | uint16 | 0,01° | 0–35999 ; compensé en inclinaison, déclinaison et décalage appliqués |
+| 2 | Tangage | int16 | 0,01° | dans le repère de montage |
+| 3 | Roulis | int16 | 0,01° | dans le repère de montage |
+| 4 | Cap magnétique | uint16 | 0,01° | sans déclinaison ni décalage |
+| 5 | Intensité du champ | uint16 | 0,1 µT | |
+| 6 | Inclinaison du champ | int16 | 0,1° | angle d’inclinaison magnétique |
+| 7 | Température | int16 | 0,1 °C | puce de la boussole, plus chaude dans le boîtier |
+| 8 | Âge de la mesure | uint16 | ms | temps depuis la dernière mise à jour du cap |
+| 9 | Compteur de mises à jour | uint16 | — | augmente à chaque nouveau cap ; reboucle |
+| 10 | Qualité du fix GNSS | uint16 | — | 0 aucun, 1 GNSS, 2 DGNSS |
+| 11 | Type de fix GNSS | uint16 | — | 1 aucun, 2 2D, 3 3D |
+| 12 | Satellites utilisés | uint16 | — | |
+| 13 | HDOP | uint16 | 0,01 | |
+| 14–15 | Latitude | int32 | 1e-7° | positive au nord |
+| 16–17 | Longitude | int32 | 1e-7° | positive à l’est |
+| 18–19 | Altitude | int32 | cm | au-dessus du niveau moyen de la mer |
+| 20 | Vitesse sur le sol | uint16 | cm/s | |
+| 21 | Route sur le sol | uint16 | 0,01° | valide en mouvement |
+| 22–27 | UTC année, mois, jour, heure, minute, seconde | uint16 | seconde en 0,01 s | par exemple 2026, 12, 16, 9, 30, 1520 |
+| 28–29 | Heure UTC | uint32 | s | temps Unix, secondes depuis le 1970-01-01 |
+| 30 | Âge du fix | uint16 | s | `0xFFFF` : jamais eu de fix |
+| 31 | Compteur PPS | uint16 | — | impulsions de temps GNSS depuis la mise sous tension ; reboucle |
+| 39 | Axe de l’antenne | uint16 | — | du montage : 0 non réglé (+X utilisé), 1–6 = +X, −X, +Y, −Y, +Z, −Z |
+| 40 | Élévation | int16 | 0,01° | −180…180 autour de l’axe d’élévation ; `0x8000` si l’axe est désactivé |
+| 41 | Température du processeur | int16 | 0,1 °C | |
+| 100 | Version du firmware | uint16 | — | majeure × 256 + mineure |
+| 101 | Version du matériel | uint16 | — | majeure × 256 + mineure |
+| 102–103 | Numéro de série | uint32 | — | |
+| 104 | Version de la carte des registres | uint16 | — | 8 pour la carte de cette page |
+
+Les registres 32–38 et 105–107 sont réservés aux outils de service.
+
+### Bits d’état
+
+| Bit | Signification quand il vaut 1 |
+|---|---|
+| 0 | Données de boussole valides : cap, tangage et roulis utilisables |
+| 1 | Boussole étalonnée |
+| 2 | Étalonnage en cours |
+| 3 | Inclinaison hors plage (plus de ±45°) : cap non valide |
+| 4 | Perturbation magnétique : le champ diffère du champ étalonné |
+| 5 | Fix GNSS valide |
+| 6 | Heure GNSS valide |
+| 7 | Zéro relatif actif |
+| 8 | Erreur capteur : la puce de la boussole ne répond pas |
+| 15 | Réglages modifiés depuis la mise sous tension |
+
+N’utilisez le cap que tant que le **bit 0** vaut 1. Le bit 4 indique que le cap peut être faux à cause d’acier ou d’un aimant proche du Sense.
+
+## Registres de maintien (réglages)
+
+Lecture avec `0x03`, écriture avec `0x06` ou `0x10`. Les réglages sont enregistrés dans le Sense et conservés hors tension.
+
+| Adresse | Nom | Plage | Défaut | Remarques |
+|---|---|---|---|---|
+| 0 | Adresse esclave | 1–247 | 1 | appliquée après la réponse |
+| 1 | Débit | 0 = 2400, 1 = 4800, 2 = 9600, 3 = 19200, 4 = 38400, 5 = 57600, 6 = 115200 | 2 | appliqué après la réponse |
+| 2 | Format | 0 = 8N1, 1 = 8E1, 2 = 8O1, 3 = 8N2 | 0 | appliqué après la réponse |
+| 3 | Protocole | 0 = Modbus RTU | 0 | les autres valeurs sont refusées |
+| 4 | Déclinaison magnétique | −1800…1800 | 0 | 0,1°, ajoutée au cap |
+| 5 | Décalage du cap | −18000…18000 | 0 | 0,01°, ajouté au cap ; réglé par le zéro relatif |
+| 6 | Filtre de sortie | 0 aucun, 1 adaptatif, 2 moyen (1 s), 3 fort (4 s) | 1 | adaptatif : rapide pendant que l’antenne tourne, lissé à l’arrêt |
+| 7 | Réservé | — | 0 | laisser à 0 |
+| 8 | GNSS actif | 0–1 | 1 | 0 éteint le récepteur GNSS (bits d’état 5 et 6 à 0) |
+| 9–13 | Courbe de déviation A, B, C, D, E | −18000…18000 | 0 | 0,01° ; correction = A + B·sin h + C·cos h + D·sin 2h + E·cos 2h ; écrite par l’étalonnage sur le rotor |
+| 20 | Commande | voir [Commandes](#commandes) | — | écriture seule ; se lit 0 |
+| 21 | État de la commande | — | — | 0 libre, 1 occupée, 2 terminée, 3 échouée ; lecture seule |
+| 45 | Axe d’élévation | 0 désactivé, 1–6 = +X, −X, +Y, −Y, +Z, −Z | 0 | refusé si l’axe est à moins de 60° de la verticale |
+
+## Commandes
+
+Écrivez le code de la commande dans le registre de maintien **20** avec `0x06`, puis lisez le registre **21** jusqu’à ce qu’il vaille 2 (terminée) ou 3 (échouée). Une nouvelle commande pendant qu’une autre est en cours renvoie l’exception 04.
+
+| Code | Commande |
+|---|---|
+| `0xA501` | Lancer l’étalonnage de la boussole : faites faire un tour complet au Sense, et inclinez-le si possible |
+| `0xA502` | Arrêter et enregistrer l’étalonnage (état 3 si le résultat est refusé) |
+| `0xA503` | Annuler l’étalonnage |
+| `0xA504` | Montage automatique : gardez le Sense immobile tel qu’installé ; le premier de +X, +Y, +Z qui est horizontal devient l’axe de l’antenne |
+| `0xA505` | Régler le zéro relatif : le cap actuel devient 0° |
+| `0xA506` | Effacer le zéro relatif |
+| `0xA507` | Démarrage à froid du GNSS |
+| `0xA508` | Redémarrer le Sense |
+| `0xA509` | Réglages d’usine : adresse 1, 9600 8N1, déclinaison 0, décalage 0 |
+| `0xA50A`–`0xA50F` | Montage avec l’axe de l’antenne +X, −X, +Y, −Y, +Z, −Z (état 3 si cet axe est à moins de 60° de la verticale) |
+| `0xA510` | Ramener l’étalonnage, la courbe de déviation, le montage et l’axe d’élévation aux valeurs d’usine ; l’adresse, les réglages série, la déclinaison et le décalage sont conservés |
+
+Les axes sont ceux de la carte du Sense. Si vous ne savez pas quel axe pointe le long de votre antenne, utilisez le montage automatique `0xA504`, puis réglez le zéro relatif `0xA505` avec l’antenne pointée dans une direction connue.
+
+## Mise en service
+
+### Plusieurs Sense sur un bus
+
+Tous les Sense sortent d’usine avec l’adresse 1. Branchez-les un par un et donnez à chacun sa propre adresse (exemple ci-dessous) avant de brancher le suivant.
+
+### Adresse de secours
+
+Si vous ne connaissez pas l’adresse ou les réglages série d’un Sense, mettez-le sous tension et, **dans les 5 s**, envoyez votre requête à l’adresse **248** en **9600 8N1**. Le Sense y répond quels que soient ses propres réglages, et garde la fenêtre ouverte tant que vous l’utilisez. À utiliser avec un seul Sense sur le bus.
+
+Lire l’adresse, le débit et le format par l’adresse de secours :
+
+```text
+Requête   F8 03 00 00 00 03 11 A2
+Réponse   F8 03 06 00 07 00 02 00 00 5B 21
+```
+
+Le Sense a l’adresse 7, 9600 bauds (code 2), 8N1 (code 0).
+
+## Exemples
+
+Tous les exemples utilisent l’adresse 1, sauf ceux qui la changent.
+
+### Interroger le cap
+
+Lire l’état et le cap (registres d’entrée 0–1) :
+
+```text
+Requête   01 04 00 00 00 02 71 CB
+Réponse   01 04 04 00 03 30 39 DF 96
+```
+
+État `0x0003` : boussole valide et étalonnée. Cap `0x3039` = 12345 → **123,45°**.
+
+### Lire le bloc complet de la boussole
+
+Registres d’entrée 0–8 en une seule requête :
+
+```text
+Requête   01 04 00 00 00 09 30 0C
+Réponse   01 04 12 00 23 6A 50 FF 38 00 64 69 E2 01 E3 02 94 00 D2 00 10 9B 37
+```
+
+| Registre | Brut | Valeur |
+|---|---|---|
+| 0 État | `0x0023` | boussole valide, étalonnée, fix GNSS |
+| 1 Cap | `0x6A50` | 272,16° |
+| 2 Tangage | `0xFF38` | −2,00° |
+| 3 Roulis | `0x0064` | 1,00° |
+| 4 Cap magnétique | `0x69E2` | 271,06° |
+| 5 Intensité du champ | `0x01E3` | 48,3 µT |
+| 6 Inclinaison | `0x0294` | 66,0° |
+| 7 Température | `0x00D2` | 21,0 °C |
+| 8 Âge de la mesure | `0x0010` | 16 ms |
+
+### Lire la position GNSS
+
+Latitude et longitude (registres d’entrée 14–17, deux valeurs 32 bits) :
+
+```text
+Requête   01 04 00 0E 00 04 90 0A
+Réponse   01 04 08 1E AE E3 90 FF FF C5 68 6F 93
+```
+
+Latitude `0x1EAEE390` = 514778000 → **51,4778000° N**. Longitude `0xFFFFC568` = −15000 → **0,0015000° O**. Avant le premier fix, les deux valent `0x80000000`.
+
+### Donner une nouvelle adresse à un Sense
+
+Régler l’adresse sur 5 (registre de maintien 0). La réponse vient encore de l’ancienne adresse ; la nouvelle s’applique juste après :
+
+```text
+Requête   01 06 00 00 00 05 49 C9
+Réponse   01 06 00 00 00 05 49 C9
+```
+
+Puis le passer à 19200 bauds (registre de maintien 1, code 3), désormais à l’adresse 5. Passez votre maître à 19200 après la réponse :
+
+```text
+Requête   05 06 00 01 00 03 99 8F
+Réponse   05 06 00 01 00 03 99 8F
+```
+
+### Régler la déclinaison magnétique
+
+Déclinaison +2,5° (registre de maintien 4, valeur 25) :
+
+```text
+Requête   01 06 00 04 00 19 09 C1
+Réponse   01 06 00 04 00 19 09 C1
+```
+
+Pour −1,2°, écrivez −12 (`0xFFF4`) :
+
+```text
+Requête   01 06 00 04 FF F4 88 7C
+```
+
+### Régler le zéro relatif
+
+Pointez l’antenne vers la direction qui doit indiquer 0°, écrivez la commande `0xA505` et vérifiez son état :
+
+```text
+Requête   01 06 00 14 A5 05 72 9D
+Réponse   01 06 00 14 A5 05 72 9D
+Requête   01 03 00 15 00 01 95 CE
+Réponse   01 03 02 00 02 39 85
+```
+
+État 2 : terminée. Le bit d’état 7 vaut maintenant 1, et le registre de maintien 5 contient le décalage.
+
+### Modifier plusieurs réglages à la fois
+
+Filtre de sortie adaptatif, registre 7 à 0 et GNSS actif (registres de maintien 6–8) :
+
+```text
+Requête   01 10 00 06 00 03 06 00 01 00 00 00 01 FA 9F
+Réponse   01 10 00 06 00 03 60 09
+```
+
+### Tester la liaison
+
+Le Sense renvoie en écho la sous-fonction de diagnostic 0 :
+
+```text
+Requête   01 08 00 00 12 34 ED 7C
+Réponse   01 08 00 00 12 34 ED 7C
+```
+
+### Une exception
+
+Le registre d’entrée 42 n’existe pas :
+
+```text
+Requête   01 04 00 2A 00 01 10 02
+Réponse   01 84 02 C2 C1
+```
+
+Fonction `0x84` = `0x04` + `0x80`, exception 02.

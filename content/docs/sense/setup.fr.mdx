@@ -1,0 +1,68 @@
+---
+title: "Réglage et étalonnage"
+description: "Régler le montage, étalonner la boussole et choisir les options, depuis le Nortif Drive."
+---
+
+Le Sense se règle depuis l’écran du Drive, dans **Menu › Nortif Sense**. Suivez les étapes dans cet ordre après l’installation du Sense, et à nouveau si vous le déplacez.
+
+| Page | Rôle |
+|---|---|
+| **Activé** | Active ou désactive l’utilisation du Sense. |
+| **État** | Affiche le cap, le tangage, le roulis, la température, la déclinaison et la position GNSS. |
+| **Étalonnage** | Étalonne la boussole, à la main ou sur le rotor. |
+| **Montage** | Indique au Sense comment il est monté sur l’antenne. |
+| **Options** | Déclinaison magnétique et protection au démarrage à froid. |
+| **Protocole et firmware** | Affiche le firmware du Sense et le met à jour. |
+
+## 1. Montage
+
+Le Sense doit savoir lequel de ses axes pointe dans la direction de l’antenne. Ouvrez **Montage** :
+
+- Onglet **Azimut** : sous **L'antenne pointe le long de :**, choisissez l’axe du Sense qui pointe comme l’antenne, puis appuyez sur **Régler le montage**. Gardez l’antenne immobile pendant l’enregistrement. Le Drive indique quel axe est vertical en ce moment : ne choisissez jamais celui-là.
+- Onglet **Élévation**, seulement si le Sense est sur un bras d’élévation : choisissez l’axe du Sense le long de l’axe d’élévation. Le Sense mesure alors l’angle d’élévation. **Non (tangage)** garde le tangage normal.
+
+Le Sense refuse un axe presque vertical : un cap le long d’un axe vertical n’a pas de sens. Si le Drive affiche **Cap du Nortif Sense indéfini**, le montage n’est pas encore réglé.
+
+## 2. Étalonner la boussole
+
+L’acier et les pièces magnétiques proches du Sense déforment le champ magnétique. L’étalonnage le mesure et le corrige. Ouvrez **Étalonnage** ; il affiche la date et la méthode du dernier étalonnage.
+
+### Étalonner sur le rotor
+
+À utiliser avec le Sense installé sur l’antenne. Il faut un rotor d’azimut avec le Nortif Sense comme retour de position (**Rotors › Retour de position**).
+
+1. Ouvrez **Étalonner sur le rotor**.
+2. Tournez l’antenne d’un tour complet par pas. Arrêtez après chaque pas : le Drive mesure quand l’antenne est immobile.
+3. Le Drive affiche l’erreur restante avant et après la correction. Enregistrez-la dans le Sense.
+
+Si les mesures ne forment pas un cercle, il y a du métal près du Sense ou l’antenne a bougé pendant la mesure : réessayez.
+
+### Étalonner le Nortif Sense en 3D
+
+À utiliser avant d’installer le Sense, ou après une réinitialisation. Prenez le Sense en main, loin du fer, des aimants et du mât. Cela prend environ deux minutes :
+
+1. **Six faces** : posez le Sense immobile sur chacune de ses six faces pendant 2 s. Chaque face devient verte une fois faite.
+2. **Tour autour de la verticale** : tenez-le à niveau et faites-lui lentement un tour complet, comme une boussole.
+3. **Tour bout à bout** : faites-lui lentement un tour complet autour d’un axe horizontal.
+
+Une fois le Sense sur l’antenne, étalonnez-le aussi sur le rotor.
+
+### Rétablir les valeurs d’usine
+
+**Rétablir les valeurs d’usine** fait oublier au Sense son étalonnage, son montage et son axe d’élévation, et le ramène aux valeurs d’usine. Maintenez le bouton 3 s pour confirmer. Son adresse et ses réglages série sont conservés.
+
+## 3. Comparer le potentiomètre au Sense
+
+Si le rotor a aussi un potentiomètre, ouvrez **Étalonnage › Vérifier le potentiomètre** et allez à plusieurs positions :
+
+- Une **différence constante** entre le potentiomètre et le Sense est un décalage : **Appliquer le décalage du Sense** le corrige.
+- Une différence qui **croît avec l’angle** signifie que la plage est fausse : étalonnez à nouveau le potentiomètre.
+
+## Options
+
+- **Corriger la déclinaison magnétique** : activé, le cap se rapporte au nord vrai (géographique), avec la déclinaison du World Magnetic Model à la position GNSS du Sense. Désactivé, il se rapporte au nord magnétique. Activé est le choix habituel.
+- **Protection au démarrage à froid** : utilise la température du Sense pour démarrer en douceur un rotor gelé.
+
+## Mises à jour du firmware
+
+Quand le Drive embarque un firmware plus récent pour le Sense, **Protocole et firmware** propose **Mettre à jour le firmware du Sense**. Le Drive l’installe par le câble RS-485 en 40 s environ. Gardez le Drive alimenté et le câble branché ; les mouvements sont refusés jusqu’à la fin. L’étalonnage et les réglages sont conservés.

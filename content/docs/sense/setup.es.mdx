@@ -1,0 +1,68 @@
+---
+title: "Ajuste y calibración"
+description: "Ajusta el montaje, calibra la brújula y elige las opciones desde el Nortif Drive."
+---
+
+El Sense se ajusta desde la pantalla del Drive, en **Menú › Nortif Sense**. Sigue los pasos en este orden después de instalar el Sense, y de nuevo si lo cambias de sitio.
+
+| Página | Qué hace |
+|---|---|
+| **Activado** | Activa o desactiva el uso del Sense. |
+| **Estado** | Muestra el rumbo, el cabeceo, el alabeo, la temperatura, la declinación y la posición GNSS. |
+| **Calibración** | Calibra la brújula, a mano o en el rotor. |
+| **Montaje** | Indica al Sense cómo está montado en la antena. |
+| **Opciones** | Declinación magnética y protección de arranque en frío. |
+| **Protocolo y firmware** | Muestra el firmware del Sense y lo actualiza. |
+
+## 1. Montaje
+
+El Sense debe saber cuál de sus ejes apunta en la dirección de la antena. Abre **Montaje**:
+
+- Pestaña **Acimut**: en **La antena apunta a lo largo de:**, elige el eje del Sense que apunta como la antena y pulsa **Ajustar montaje**. Mantén la antena quieta mientras se guarda. El Drive indica qué eje está vertical ahora: nunca elijas ese.
+- Pestaña **Elevación**, solo si el Sense está en un brazo de elevación: elige el eje del Sense paralelo al eje de elevación. El Sense mide entonces el ángulo de elevación. **No (cabeceo)** mantiene el cabeceo normal.
+
+El Sense rechaza un eje casi vertical: un rumbo a lo largo de un eje vertical no tiene sentido. Si el Drive muestra **Rumbo del Nortif Sense indefinido**, el montaje aún no está ajustado.
+
+## 2. Calibrar la brújula
+
+El acero y las piezas magnéticas cerca del Sense deforman el campo magnético. La calibración lo mide y lo corrige. Abre **Calibración**; muestra la fecha y el método de la última calibración.
+
+### Calibrar en el rotor
+
+Úsalo con el Sense instalado en la antena. Necesita un rotor de acimut con el Nortif Sense como realimentación (**Rotores › Realimentación**).
+
+1. Abre **Calibrar en el rotor**.
+2. Gira la antena una vuelta completa por pasos. Para tras cada paso: el Drive toma una lectura con la antena quieta.
+3. El Drive muestra el error restante antes y después de la corrección. Guárdalo en el Sense.
+
+Si las lecturas no forman un círculo, hay metal cerca del Sense o la antena se movió durante la lectura: vuelve a intentarlo.
+
+### Calibrar el Nortif Sense en 3D
+
+Úsalo antes de instalar el Sense o tras restablecerlo. Coge el Sense en la mano, lejos de hierro, imanes y el mástil. Tarda unos dos minutos:
+
+1. **Seis caras**: apoya el Sense quieto sobre cada una de sus seis caras durante 2 s. Cada cara se pone verde cuando está hecha.
+2. **Giro sobre la vertical**: sujétalo nivelado y dale una vuelta completa despacio, como a una brújula.
+3. **Giro de punta a punta**: dale despacio una vuelta completa sobre un eje horizontal.
+
+Cuando el Sense esté en la antena, calíbralo también en el rotor.
+
+### Restablecer valores de fábrica
+
+**Restablecer valores de fábrica** hace que el Sense olvide su calibración, su montaje y su eje de elevación y vuelva a los valores de fábrica. Mantén el mando 3 s para confirmar. Su dirección y su configuración serie se conservan.
+
+## 3. Comparar el potenciómetro con el Sense
+
+Si el rotor también tiene potenciómetro, abre **Calibración › Verificar el potenciómetro** y mueve a varias posiciones:
+
+- Una **diferencia constante** entre el potenciómetro y el Sense es un desfase: **Aplicar desfase del Sense** lo corrige.
+- Una diferencia que **crece con el ángulo** indica que el rango es erróneo: vuelve a calibrar el potenciómetro.
+
+## Opciones
+
+- **Corregir la declinación magnética**: activado, el rumbo se refiere al norte verdadero (geográfico), con la declinación del World Magnetic Model en la posición GNSS del Sense. Desactivado, se refiere al norte magnético. Lo habitual es activarlo.
+- **Protección de arranque en frío**: usa la temperatura del Sense para arrancar con suavidad un rotor helado.
+
+## Actualizaciones de firmware
+
+Cuando el Drive lleva un firmware más reciente para el Sense, **Protocolo y firmware** ofrece **Actualizar el firmware del Sense**. El Drive lo instala por el cable RS-485 en unos 40 s. Mantén el Drive alimentado y el cable conectado; los movimientos se rechazan hasta que termine. La calibración y los ajustes se conservan.

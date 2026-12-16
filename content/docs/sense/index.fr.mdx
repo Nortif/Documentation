@@ -1,12 +1,46 @@
 ---
 title: "Nortif Sense"
-description: "Le capteur d’azimut : montage, raccordement et étalonnage."
+description: "Le capteur de cap : ce qu’il mesure, sa LED et ses caractéristiques."
 ---
 
-Nortif Sense mesure où pointe l’antenne et transmet l’azimut au Nortif Drive par un câble RS-485.
+Nortif Sense est un petit capteur que vous fixez sur la partie de l’antenne qui tourne. Il mesure la direction de l’antenne et l’envoie au Nortif Drive par un câble RS-485 : le Drive connaît ainsi la direction réelle de l’antenne, pas seulement la position du rotor.
 
-<Callout>Les guides de ce produit sont en cours de rédaction et seront publiés ici.</Callout>
+## Ce qu’il mesure
 
-Pour savoir ce qu'il mesure, y compris sa position, consultez [Connexions et vos données](/fr/drive/connections).
+- **Cap** : la direction de l’antenne, de 0° à 360°, compensée en inclinaison jusqu’à ±45°.
+- **Tangage et roulis** : l’inclinaison du Sense vers l’avant et sur le côté. Sur un bras d’élévation, il peut mesurer l’angle d’**élévation** à la place.
+- **Champ magnétique et température**, pour détecter les perturbations.
+- **Position et heure par satellite (GNSS)** : le Drive les utilise pour régler son horloge et son fuseau horaire et pour corriger la déclinaison magnétique. La position n’est pas envoyée à Nortif Control.
 
-Pour être averti quand l’antenne bouge au repos, consultez [Alarme de mouvement](/fr/sense/movement-alarm).
+Le Drive peut utiliser le Sense comme **retour de position** d’un rotor, à la place du potentiomètre du rotor ou avec lui.
+
+## Les guides
+
+- [Installation](/fr/sense/installation) : le monter, le brancher et vérifier qu’il fonctionne.
+- [Réglage et étalonnage](/fr/sense/setup) : montage, étalonnage et options, depuis le Drive.
+- [Alarme de mouvement](/fr/sense/movement-alarm) : être averti quand l’antenne bouge au repos.
+- [Interface Modbus RTU](/fr/interfaces/sense-modbus) : lire le Sense depuis votre propre équipement.
+
+## La LED
+
+Une LED bicolore sur la carte indique l’état du Sense :
+
+| LED | Signification |
+|---|---|
+| Verte, fixe | Le Sense est alimenté. |
+| Rouge, un éclair bref chaque seconde | Le cap est valide. |
+| Rouge, clignotement lent (1 par seconde, moitié allumée) | Pas encore de cap valide : patientez ou vérifiez le montage. |
+| Rouge, 2 clignotements par seconde | Un étalonnage est en cours. |
+| Rouge, 5 clignotements par seconde | La puce de la boussole ne répond pas : redémarrez le Sense. |
+
+## Caractéristiques
+
+| | |
+|---|---|
+| Alimentation | 12–24 V CC, par le câble M8 |
+| Interface | RS-485, Modbus RTU ; 9600 bauds 8N1 et adresse 1 par défaut |
+| Connecteur | M8, 4 broches |
+| Cap | résolution 0,01°, mis à jour 20 fois par seconde |
+| Compensation d’inclinaison | jusqu’à ±45° |
+| GNSS | position et heure UTC, mises à jour une fois par seconde |
+| Boîtier | boîtier plastique étanche d’environ 52 × 65 mm, avec deux supports de mât |

@@ -1,0 +1,287 @@
+---
+title: "Nortif Sense Modbus RTU"
+description: "Kurs, Neigung und GNSS-Daten eines Nortif Sense mit eigenen Geräten lesen und ihn konfigurieren."
+---
+
+Der Nortif Sense ist ein **Modbus-RTU-Slave** an einem RS-485-Bus. Der Nortif Drive liest ihn auf diese Weise, und ebenso kann es eine SPS, ein Computer mit USB–RS-485-Adapter oder Ihre eigene Steuerung. Diese Seite beschreibt alles, was Sie brauchen, um seine Messwerte zu lesen und seine Einstellungen zu ändern.
+
+## Anschluss
+
+| | |
+|---|---|
+| Physikalische Schicht | RS-485, 2 Adern (A, B) und Masse, M8-Stecker 4-polig |
+| Belegung | 1 Versorgung + (12–24 V DC), 2 A, 3 Masse, 4 B |
+| Werkseinstellung | Adresse **1**, **9600** Baud, **8N1** |
+| Abschluss | 120-Ω-Schalter **SW1** auf der Platine: ON nur, wenn der Sense am Ende des Busses sitzt |
+| Ruhepegel (Bias) | nicht im Sense: stellt der Master bereit |
+
+Der Sense antwortet innerhalb von 10 ms. Lassen Sie zwischen den Telegrammen mindestens die übliche Modbus-Pause (3,5 Zeichen).
+
+## Konventionen
+
+- **Adressen** sind die 0-basierten Protokolladressen in den Telegrammen. In Modicon-Schreibweise ist Eingangsregister 1 die 30002 und Halteregister 4 die 40005.
+- **16-Bit-Werte**: vorzeichenlos oder vorzeichenbehaftet (Zweierkomplement) wie angegeben; skalierte Werte sind Ganzzahlen, ein Kurs von 12345 bedeutet zum Beispiel 123,45°.
+- **32-Bit-Werte** belegen zwei Register, **höherwertiges Wort zuerst**.
+- **Nicht verfügbar** wird als `0x8000` (vorzeichenbehaftet), `0xFFFF` (vorzeichenlos) oder `0x80000000` (32 Bit) gelesen, zum Beispiel die Position vor dem ersten GNSS-Fix.
+- **CRC**: Standard-Modbus-CRC-16 (Polynom 0xA001, Startwert 0xFFFF), niederwertiges Byte zuerst.
+- Alle Bytefolgen auf dieser Seite sind vollständige Telegramme mit CRC, hexadezimal.
+
+## Funktionscodes
+
+| Code | Funktion | Verwendung |
+|---|---|---|
+| `0x04` | Read Input Registers | Messwerte (nur lesen) |
+| `0x03` | Read Holding Registers | Einstellungen und Befehlsstatus |
+| `0x06` | Write Single Register | eine Einstellung oder ein Befehl |
+| `0x10` | Write Multiple Registers | mehrere Einstellungen auf einmal |
+| `0x08` / `0x0000` | Diagnostics: return query data | Verbindungstest (Echo) |
+| `0x2B` / `0x0E` | Read Device Identification, basic | Hersteller `Nortif`, Produkt `Nortif Sense`, Firmware-Version `major.minor.patch` |
+
+- Ein Lesezugriff liefert höchstens **64** Register; ein Mehrfach-Schreibzugriff nimmt höchstens **32**.
+- Ein Lesezugriff darf **nur belegte Register** umfassen: Ein Bereich mit einer unbelegten Adresse liefert Exception 02.
+- Ein Mehrfach-Schreibzugriff wird vollständig geprüft, bevor etwas gespeichert wird: Wird ein Wert abgelehnt, ändert sich **nichts**.
+- Adresse **0** ist Broadcast: Der Sense führt Schreibzugriffe darauf aus und antwortet nicht.
+
+### Exceptions
+
+| Code | Bedeutung |
+|---|---|
+| 01 | Funktionscode nicht unterstützt |
+| 02 | Registeradresse nicht belegt oder nur lesbar |
+| 03 | Wert außerhalb des Bereichs oder falsche Registeranzahl |
+| 04 | Gerät beschäftigt: Ein Befehl läuft noch, oder der Sense kann ihn jetzt nicht ausführen |
+
+## Eingangsregister (Messwerte)
+
+Lesen mit Funktion `0x04`. Sie werden laufend aktualisiert: der Kompass **20-mal pro Sekunde**, die GNSS-Daten **einmal pro Sekunde**.
+
+| Adresse | Name | Typ | Einheit | Hinweise |
+|---|---|---|---|---|
+| 0 | Status | Bits | — | siehe [Statusbits](#statusbits) |
+| 1 | Kurs | uint16 | 0,01° | 0–35999; neigungskompensiert, mit Missweisung und Versatz |
+| 2 | Nicken | int16 | 0,01° | im Einbau-Koordinatensystem |
+| 3 | Rollen | int16 | 0,01° | im Einbau-Koordinatensystem |
+| 4 | Magnetischer Kurs | uint16 | 0,01° | ohne Missweisung und Versatz |
+| 5 | Feldstärke | uint16 | 0,1 µT | |
+| 6 | Inklination | int16 | 0,1° | Neigungswinkel des Feldes |
+| 7 | Temperatur | int16 | 0,1 °C | Kompass-Chip, im Gehäuse wärmer |
+| 8 | Alter des Messwerts | uint16 | ms | Zeit seit der letzten Kursaktualisierung |
+| 9 | Aktualisierungszähler | uint16 | — | steigt mit jedem neuen Kurs; läuft über |
+| 10 | GNSS-Fix-Qualität | uint16 | — | 0 keiner, 1 GNSS, 2 DGNSS |
+| 11 | GNSS-Fix-Art | uint16 | — | 1 keiner, 2 2D, 3 3D |
+| 12 | Genutzte Satelliten | uint16 | — | |
+| 13 | HDOP | uint16 | 0,01 | |
+| 14–15 | Breite | int32 | 1e-7° | positiv nach Norden |
+| 16–17 | Länge | int32 | 1e-7° | positiv nach Osten |
+| 18–19 | Höhe | int32 | cm | über dem mittleren Meeresspiegel |
+| 20 | Geschwindigkeit über Grund | uint16 | cm/s | |
+| 21 | Kurs über Grund | uint16 | 0,01° | gültig in Bewegung |
+| 22–27 | UTC Jahr, Monat, Tag, Stunde, Minute, Sekunde | uint16 | Sekunde in 0,01 s | zum Beispiel 2026, 12, 16, 9, 30, 1520 |
+| 28–29 | UTC-Zeit | uint32 | s | Unix-Zeit, Sekunden seit 1970-01-01 |
+| 30 | Alter des Fix | uint16 | s | `0xFFFF`: noch nie ein Fix |
+| 31 | PPS-Zähler | uint16 | — | GNSS-Zeitimpulse seit dem Einschalten; läuft über |
+| 39 | Antennenachse | uint16 | — | aus der Einbaulage: 0 nicht gesetzt (+X verwendet), 1–6 = +X, −X, +Y, −Y, +Z, −Z |
+| 40 | Elevation | int16 | 0,01° | −180…180 um die Elevationsachse; `0x8000`, wenn die Achse aus ist |
+| 41 | Prozessortemperatur | int16 | 0,1 °C | |
+| 100 | Firmware-Version | uint16 | — | Major × 256 + Minor |
+| 101 | Hardware-Version | uint16 | — | Major × 256 + Minor |
+| 102–103 | Seriennummer | uint32 | — | |
+| 104 | Version der Registerbelegung | uint16 | — | 8 für die Belegung auf dieser Seite |
+
+Die Register 32–38 und 105–107 sind für Servicewerkzeuge reserviert.
+
+### Statusbits
+
+| Bit | Bedeutung, wenn gesetzt |
+|---|---|
+| 0 | Kompassdaten gültig: Kurs, Nicken und Rollen verwendbar |
+| 1 | Kompass kalibriert |
+| 2 | Kalibrierung läuft |
+| 3 | Neigung außerhalb des Bereichs (mehr als ±45°): Kurs ungültig |
+| 4 | Magnetische Störung: Das Feld weicht vom kalibrierten ab |
+| 5 | GNSS-Fix gültig |
+| 6 | GNSS-Zeit gültig |
+| 7 | Relativer Nullpunkt aktiv |
+| 8 | Sensorfehler: Der Kompass-Chip antwortet nicht |
+| 15 | Einstellungen seit dem Einschalten geändert |
+
+Verwenden Sie den Kurs nur, solange **Bit 0** gesetzt ist. Bit 4 zeigt, dass der Kurs wegen Stahl oder eines Magneten in der Nähe des Sense falsch sein kann.
+
+## Halteregister (Einstellungen)
+
+Lesen mit `0x03`, schreiben mit `0x06` oder `0x10`. Die Einstellungen werden im Sense gespeichert und bleiben ohne Spannung erhalten.
+
+| Adresse | Name | Bereich | Werkseinst. | Hinweise |
+|---|---|---|---|---|
+| 0 | Slave-Adresse | 1–247 | 1 | gilt nach der Antwort |
+| 1 | Baudrate | 0 = 2400, 1 = 4800, 2 = 9600, 3 = 19200, 4 = 38400, 5 = 57600, 6 = 115200 | 2 | gilt nach der Antwort |
+| 2 | Rahmenformat | 0 = 8N1, 1 = 8E1, 2 = 8O1, 3 = 8N2 | 0 | gilt nach der Antwort |
+| 3 | Protokoll | 0 = Modbus RTU | 0 | andere Werte werden abgelehnt |
+| 4 | Missweisung | −1800…1800 | 0 | 0,1°, wird zum Kurs addiert |
+| 5 | Kursversatz | −18000…18000 | 0 | 0,01°, wird zum Kurs addiert; vom relativen Nullpunkt gesetzt |
+| 6 | Ausgangsfilter | 0 aus, 1 adaptiv, 2 mittel (1 s), 3 stark (4 s) | 1 | adaptiv: schnell, während die Antenne dreht, ruhig im Stillstand |
+| 7 | Reserviert | — | 0 | auf 0 lassen |
+| 8 | GNSS ein | 0–1 | 1 | 0 schaltet den GNSS-Empfänger aus (Statusbits 5 und 6 gelöscht) |
+| 9–13 | Deviationskurve A, B, C, D, E | −18000…18000 | 0 | 0,01°; Korrektur = A + B·sin h + C·cos h + D·sin 2h + E·cos 2h; von der Kalibrierung am Rotor geschrieben |
+| 20 | Befehl | siehe [Befehle](#befehle) | — | nur schreiben; liest 0 |
+| 21 | Befehlsstatus | — | — | 0 frei, 1 beschäftigt, 2 fertig, 3 fehlgeschlagen; nur lesen |
+| 45 | Elevationsachse | 0 aus, 1–6 = +X, −X, +Y, −Y, +Z, −Z | 0 | abgelehnt, wenn die Achse weniger als 60° von der Senkrechten abweicht |
+
+## Befehle
+
+Schreiben Sie den Befehlscode mit `0x06` in Halteregister **20** und lesen Sie Register **21**, bis es 2 (fertig) oder 3 (fehlgeschlagen) ist. Ein neuer Befehl, während einer läuft, liefert Exception 04.
+
+| Code | Befehl |
+|---|---|
+| `0xA501` | Kompasskalibrierung starten: den Sense eine volle Umdrehung drehen und, wenn möglich, neigen |
+| `0xA502` | Kalibrierung beenden und speichern (Status 3, wenn das Ergebnis abgelehnt wird) |
+| `0xA503` | Kalibrierung abbrechen |
+| `0xA504` | Einbaulage automatisch: den Sense eingebaut still halten; die erste waagerechte der Achsen +X, +Y, +Z wird zur Antennenachse |
+| `0xA505` | Relativen Nullpunkt setzen: Der aktuelle Kurs wird 0° |
+| `0xA506` | Relativen Nullpunkt löschen |
+| `0xA507` | GNSS-Kaltstart |
+| `0xA508` | Sense neu starten |
+| `0xA509` | Einstellungen auf Werkswerte: Adresse 1, 9600 8N1, Missweisung 0, Versatz 0 |
+| `0xA50A`–`0xA50F` | Einbaulage mit der Antennenachse +X, −X, +Y, −Y, +Z, −Z (Status 3, wenn diese Achse weniger als 60° von der Senkrechten abweicht) |
+| `0xA510` | Kalibrierung, Deviationskurve, Einbaulage und Elevationsachse auf Werkswerte; Adresse, serielle Einstellungen, Missweisung und Versatz bleiben |
+
+Die Achsen sind die der Sense-Platine. Wenn Sie nicht wissen, welche Achse entlang Ihrer Antenne zeigt, verwenden Sie die automatische Einbaulage `0xA504` und setzen Sie dann den relativen Nullpunkt `0xA505`, während die Antenne in eine bekannte Richtung zeigt.
+
+## Inbetriebnahme
+
+### Mehrere Sense an einem Bus
+
+Jeder Sense hat ab Werk die Adresse 1. Schließen Sie sie einzeln an und geben Sie jedem eine eigene Adresse (Beispiel unten), bevor Sie den nächsten anschließen.
+
+### Notfalladresse
+
+Kennen Sie Adresse oder serielle Einstellungen eines Sense nicht, schalten Sie ihn ein und senden Sie **innerhalb von 5 s** Ihre Anfrage an Adresse **248** mit **9600 8N1**. Der Sense antwortet dort unabhängig von seinen eigenen Einstellungen und hält das Fenster offen, solange Sie es nutzen. Nur mit einem einzigen Sense am Bus verwenden.
+
+Adresse, Baudrate und Rahmenformat über die Notfalladresse lesen:
+
+```text
+Anfrage   F8 03 00 00 00 03 11 A2
+Antwort   F8 03 06 00 07 00 02 00 00 5B 21
+```
+
+Der Sense hat Adresse 7, 9600 Baud (Code 2), 8N1 (Code 0).
+
+## Beispiele
+
+Alle Beispiele verwenden Adresse 1, außer denen, die sie ändern.
+
+### Kurs abfragen
+
+Status und Kurs lesen (Eingangsregister 0–1):
+
+```text
+Anfrage   01 04 00 00 00 02 71 CB
+Antwort   01 04 04 00 03 30 39 DF 96
+```
+
+Status `0x0003`: Kompass gültig und kalibriert. Kurs `0x3039` = 12345 → **123,45°**.
+
+### Den ganzen Kompassblock lesen
+
+Eingangsregister 0–8 in einer Anfrage:
+
+```text
+Anfrage   01 04 00 00 00 09 30 0C
+Antwort   01 04 12 00 23 6A 50 FF 38 00 64 69 E2 01 E3 02 94 00 D2 00 10 9B 37
+```
+
+| Register | Rohwert | Wert |
+|---|---|---|
+| 0 Status | `0x0023` | Kompass gültig, kalibriert, GNSS-Fix |
+| 1 Kurs | `0x6A50` | 272,16° |
+| 2 Nicken | `0xFF38` | −2,00° |
+| 3 Rollen | `0x0064` | 1,00° |
+| 4 Magnetischer Kurs | `0x69E2` | 271,06° |
+| 5 Feldstärke | `0x01E3` | 48,3 µT |
+| 6 Inklination | `0x0294` | 66,0° |
+| 7 Temperatur | `0x00D2` | 21,0 °C |
+| 8 Alter des Messwerts | `0x0010` | 16 ms |
+
+### GNSS-Position lesen
+
+Breite und Länge (Eingangsregister 14–17, zwei 32-Bit-Werte):
+
+```text
+Anfrage   01 04 00 0E 00 04 90 0A
+Antwort   01 04 08 1E AE E3 90 FF FF C5 68 6F 93
+```
+
+Breite `0x1EAEE390` = 514778000 → **51,4778000° N**. Länge `0xFFFFC568` = −15000 → **0,0015000° W**. Vor dem ersten Fix lesen beide `0x80000000`.
+
+### Einem Sense eine neue Adresse geben
+
+Adresse auf 5 setzen (Halteregister 0). Die Antwort kommt noch von der alten Adresse; die neue gilt direkt danach:
+
+```text
+Anfrage   01 06 00 00 00 05 49 C9
+Antwort   01 06 00 00 00 05 49 C9
+```
+
+Dann auf 19200 Baud umstellen (Halteregister 1, Code 3), jetzt unter Adresse 5. Stellen Sie Ihren Master nach der Antwort auf 19200 um:
+
+```text
+Anfrage   05 06 00 01 00 03 99 8F
+Antwort   05 06 00 01 00 03 99 8F
+```
+
+### Missweisung einstellen
+
+Missweisung +2,5° (Halteregister 4, Wert 25):
+
+```text
+Anfrage   01 06 00 04 00 19 09 C1
+Antwort   01 06 00 04 00 19 09 C1
+```
+
+Für −1,2° schreiben Sie −12 (`0xFFF4`):
+
+```text
+Anfrage   01 06 00 04 FF F4 88 7C
+```
+
+### Relativen Nullpunkt setzen
+
+Richten Sie die Antenne auf die Richtung aus, die 0° anzeigen soll, schreiben Sie Befehl `0xA505` und prüfen Sie seinen Status:
+
+```text
+Anfrage   01 06 00 14 A5 05 72 9D
+Antwort   01 06 00 14 A5 05 72 9D
+Anfrage   01 03 00 15 00 01 95 CE
+Antwort   01 03 02 00 02 39 85
+```
+
+Status 2: fertig. Statusbit 7 ist jetzt gesetzt, und Halteregister 5 enthält den Versatz.
+
+### Mehrere Einstellungen auf einmal ändern
+
+Ausgangsfilter adaptiv, Register 7 auf 0 und GNSS ein (Halteregister 6–8):
+
+```text
+Anfrage   01 10 00 06 00 03 06 00 01 00 00 00 01 FA 9F
+Antwort   01 10 00 06 00 03 60 09
+```
+
+### Verbindung testen
+
+Der Sense gibt die Diagnose-Unterfunktion 0 als Echo zurück:
+
+```text
+Anfrage   01 08 00 00 12 34 ED 7C
+Antwort   01 08 00 00 12 34 ED 7C
+```
+
+### Eine Exception
+
+Eingangsregister 42 ist nicht belegt:
+
+```text
+Anfrage   01 04 00 2A 00 01 10 02
+Antwort   01 84 02 C2 C1
+```
+
+Funktion `0x84` = `0x04` + `0x80`, Exception 02.

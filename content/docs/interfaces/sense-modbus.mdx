@@ -1,0 +1,287 @@
+---
+title: "Nortif Sense Modbus RTU"
+description: "Read the heading, tilt and GNSS data of a Nortif Sense from your own equipment, and configure it."
+---
+
+The Nortif Sense is a **Modbus RTU slave** on an RS-485 bus. The Nortif Drive reads it this way, and so can a PLC, a computer with a USB–RS-485 adapter or your own controller. This page describes everything you need to read its measurements and change its settings.
+
+## Connection
+
+| | |
+|---|---|
+| Physical layer | RS-485, 2 wires (A, B) and ground, M8 4-pin connector |
+| Pinout | 1 supply + (12–24 V DC), 2 A, 3 ground, 4 B |
+| Default settings | address **1**, **9600** baud, **8N1** |
+| Termination | 120 Ω switch **SW1** on the board: ON only when the Sense is at the end of the bus |
+| Bias | not on the Sense: the master provides it |
+
+The Sense answers within 10 ms. Leave at least the standard Modbus silent interval (3.5 characters) between frames.
+
+## Conventions
+
+- **Addresses** are the 0-based protocol addresses in the frames. In the Modicon notation, input register 1 is 30002 and holding register 4 is 40005.
+- **16-bit values**: unsigned or signed (two's complement) as listed; scaled values are integers, for example a heading of 12345 means 123.45°.
+- **32-bit values** take two registers, **high word first**.
+- **Unavailable** values read `0x8000` (signed), `0xFFFF` (unsigned) or `0x80000000` (32-bit), for example the position before the first GNSS fix.
+- **CRC**: standard Modbus CRC-16 (polynomial 0xA001, initial 0xFFFF), low byte first.
+- All byte sequences on this page are complete frames with their CRC, in hexadecimal.
+
+## Function codes
+
+| Code | Function | Use |
+|---|---|---|
+| `0x04` | Read Input Registers | measurements (read only) |
+| `0x03` | Read Holding Registers | settings and command status |
+| `0x06` | Write Single Register | one setting, or a command |
+| `0x10` | Write Multiple Registers | several settings at once |
+| `0x08` / `0x0000` | Diagnostics: return query data | link test (echo) |
+| `0x2B` / `0x0E` | Read Device Identification, basic | vendor `Nortif`, product `Nortif Sense`, firmware version `major.minor.patch` |
+
+- A read returns at most **64** registers; a multiple write takes at most **32**.
+- A read must cover **mapped registers only**: a range that includes an unmapped address returns exception 02.
+- A multiple write is checked as a whole before anything is stored: if one value is refused, **nothing** changes.
+- Address **0** is a broadcast: the Sense executes writes sent to it and does not answer.
+
+### Exceptions
+
+| Code | Meaning |
+|---|---|
+| 01 | Function code not supported |
+| 02 | Register address not mapped, or read-only |
+| 03 | Value out of range, or a wrong register count |
+| 04 | Device busy: a command is still running, or the Sense cannot execute it now |
+
+## Input registers (measurements)
+
+Read with function `0x04`. They are refreshed continuously: the compass **20 times a second**, the GNSS data **once a second**.
+
+| Address | Name | Type | Unit | Notes |
+|---|---|---|---|---|
+| 0 | Status | bits | — | see [Status bits](#status-bits) |
+| 1 | Heading | uint16 | 0.01° | 0–35999; tilt-compensated, with declination and offset applied |
+| 2 | Pitch | int16 | 0.01° | in the mounting frame |
+| 3 | Roll | int16 | 0.01° | in the mounting frame |
+| 4 | Magnetic heading | uint16 | 0.01° | without declination or offset |
+| 5 | Field strength | uint16 | 0.1 µT | |
+| 6 | Field inclination | int16 | 0.1° | dip angle |
+| 7 | Temperature | int16 | 0.1 °C | compass chip, warm inside the case |
+| 8 | Sample age | uint16 | ms | time since the last heading update |
+| 9 | Update counter | uint16 | — | increases on every new heading; wraps |
+| 10 | GNSS fix quality | uint16 | — | 0 none, 1 GNSS, 2 DGNSS |
+| 11 | GNSS fix type | uint16 | — | 1 none, 2 2D, 3 3D |
+| 12 | Satellites used | uint16 | — | |
+| 13 | HDOP | uint16 | 0.01 | |
+| 14–15 | Latitude | int32 | 1e-7° | positive north |
+| 16–17 | Longitude | int32 | 1e-7° | positive east |
+| 18–19 | Altitude | int32 | cm | above mean sea level |
+| 20 | Speed over ground | uint16 | cm/s | |
+| 21 | Course over ground | uint16 | 0.01° | valid when moving |
+| 22–27 | UTC year, month, day, hour, minute, second | uint16 | second in 0.01 s | for example 2026, 12, 16, 9, 30, 1520 |
+| 28–29 | UTC time | uint32 | s | Unix time, seconds since 1970-01-01 |
+| 30 | Fix age | uint16 | s | `0xFFFF`: never had a fix |
+| 31 | PPS counter | uint16 | — | GNSS time pulses since power-up; wraps |
+| 39 | Antenna axis | uint16 | — | from the mounting setup: 0 not set (+X used), 1–6 = +X, −X, +Y, −Y, +Z, −Z |
+| 40 | Elevation | int16 | 0.01° | −180…180 about the elevation axle; `0x8000` when the axle is off |
+| 41 | Processor temperature | int16 | 0.1 °C | |
+| 100 | Firmware version | uint16 | — | major × 256 + minor |
+| 101 | Hardware version | uint16 | — | major × 256 + minor |
+| 102–103 | Serial number | uint32 | — | |
+| 104 | Register map version | uint16 | — | 8 for the map on this page |
+
+Registers 32–38 and 105–107 are reserved for service tools.
+
+### Status bits
+
+| Bit | Meaning when set |
+|---|---|
+| 0 | Compass data valid: heading, pitch and roll can be used |
+| 1 | Compass calibrated |
+| 2 | Calibration running |
+| 3 | Tilt out of range (more than ±45°): heading not valid |
+| 4 | Magnetic disturbance: the field differs from the calibrated one |
+| 5 | GNSS fix valid |
+| 6 | GNSS time valid |
+| 7 | Relative zero active |
+| 8 | Sensor error: the compass chip does not answer |
+| 15 | Settings changed since power-up |
+
+Use the heading only while **bit 0** is set. Bit 4 tells you the heading may be wrong because of steel or a magnet close to the Sense.
+
+## Holding registers (settings)
+
+Read with `0x03`, write with `0x06` or `0x10`. Settings are stored in the Sense and kept without power.
+
+| Address | Name | Range | Default | Notes |
+|---|---|---|---|---|
+| 0 | Slave address | 1–247 | 1 | applied after the reply |
+| 1 | Baud rate | 0 = 2400, 1 = 4800, 2 = 9600, 3 = 19200, 4 = 38400, 5 = 57600, 6 = 115200 | 2 | applied after the reply |
+| 2 | Framing | 0 = 8N1, 1 = 8E1, 2 = 8O1, 3 = 8N2 | 0 | applied after the reply |
+| 3 | Protocol | 0 = Modbus RTU | 0 | other values are refused |
+| 4 | Magnetic declination | −1800…1800 | 0 | 0.1°, added to the heading |
+| 5 | Heading offset | −18000…18000 | 0 | 0.01°, added to the heading; set by the relative zero |
+| 6 | Output filter | 0 off, 1 adaptive, 2 medium (1 s), 3 heavy (4 s) | 1 | adaptive: fast while the antenna turns, smooth when it stands still |
+| 7 | Reserved | — | 0 | keep 0 |
+| 8 | GNSS on | 0–1 | 1 | 0 switches the GNSS receiver off (status bits 5 and 6 clear) |
+| 9–13 | Deviation curve A, B, C, D, E | −18000…18000 | 0 | 0.01°; correction = A + B·sin h + C·cos h + D·sin 2h + E·cos 2h; written by the calibration on the rotor |
+| 20 | Command | see [Commands](#commands) | — | write only; reads 0 |
+| 21 | Command status | — | — | 0 idle, 1 busy, 2 done, 3 failed; read only |
+| 45 | Elevation axle | 0 off, 1–6 = +X, −X, +Y, −Y, +Z, −Z | 0 | refused when the axis is within 60° of vertical |
+
+## Commands
+
+Write the command code to holding register **20** with `0x06`, then read register **21** until it is 2 (done) or 3 (failed). A new command while one is busy returns exception 04.
+
+| Code | Command |
+|---|---|
+| `0xA501` | Start the compass calibration: turn the Sense a full turn, and tilt it if you can |
+| `0xA502` | Stop and save the calibration (status 3 if the result is rejected) |
+| `0xA503` | Abort the calibration |
+| `0xA504` | Mounting setup, automatic: keep the Sense still as installed; the first of +X, +Y, +Z that is horizontal becomes the antenna axis |
+| `0xA505` | Set relative zero: the current heading becomes 0° |
+| `0xA506` | Clear relative zero |
+| `0xA507` | GNSS cold restart |
+| `0xA508` | Restart the Sense |
+| `0xA509` | Factory reset of the settings: address 1, 9600 8N1, declination 0, offset 0 |
+| `0xA50A`–`0xA50F` | Mounting setup with the antenna axis +X, −X, +Y, −Y, +Z, −Z (status 3 if that axis is within 60° of vertical) |
+| `0xA510` | Reset the calibration, deviation curve, mounting and elevation axle to the factory values; address, serial settings, declination and offset are kept |
+
+The axes are those of the Sense board. If you don't know which axis points along your antenna, use the automatic mounting setup `0xA504`, then set the relative zero `0xA505` with the antenna pointing at a known direction.
+
+## Commissioning
+
+### Several Sense on one bus
+
+Every Sense leaves the factory with address 1. Connect them one at a time and give each its own address (example below) before you connect the next.
+
+### Recovery address
+
+If you don't know the address or the serial settings of a Sense, switch it on and, **within 5 s**, send your request to address **248** at **9600 8N1**. The Sense answers there, whatever its own settings, and keeps the window open while you use it. Use it with only one Sense on the bus.
+
+Read address, baud and framing through the recovery address:
+
+```text
+Request   F8 03 00 00 00 03 11 A2
+Response  F8 03 06 00 07 00 02 00 00 5B 21
+```
+
+The Sense has address 7, 9600 baud (code 2), 8N1 (code 0).
+
+## Examples
+
+All examples use address 1 unless they change it.
+
+### Poll the heading
+
+Read status and heading (input registers 0–1):
+
+```text
+Request   01 04 00 00 00 02 71 CB
+Response  01 04 04 00 03 30 39 DF 96
+```
+
+Status `0x0003`: compass valid and calibrated. Heading `0x3039` = 12345 → **123.45°**.
+
+### Read the full compass block
+
+Input registers 0–8 in one request:
+
+```text
+Request   01 04 00 00 00 09 30 0C
+Response  01 04 12 00 23 6A 50 FF 38 00 64 69 E2 01 E3 02 94 00 D2 00 10 9B 37
+```
+
+| Register | Raw | Value |
+|---|---|---|
+| 0 Status | `0x0023` | compass valid, calibrated, GNSS fix |
+| 1 Heading | `0x6A50` | 272.16° |
+| 2 Pitch | `0xFF38` | −2.00° |
+| 3 Roll | `0x0064` | 1.00° |
+| 4 Magnetic heading | `0x69E2` | 271.06° |
+| 5 Field strength | `0x01E3` | 48.3 µT |
+| 6 Inclination | `0x0294` | 66.0° |
+| 7 Temperature | `0x00D2` | 21.0 °C |
+| 8 Sample age | `0x0010` | 16 ms |
+
+### Read the GNSS position
+
+Latitude and longitude (input registers 14–17, two 32-bit values):
+
+```text
+Request   01 04 00 0E 00 04 90 0A
+Response  01 04 08 1E AE E3 90 FF FF C5 68 6F 93
+```
+
+Latitude `0x1EAEE390` = 514778000 → **51.4778000° N**. Longitude `0xFFFFC568` = −15000 → **0.0015000° W**. Before the first fix both read `0x80000000`.
+
+### Give a Sense a new address
+
+Set the address to 5 (holding register 0). The reply comes from the old address; the new one applies right after it:
+
+```text
+Request   01 06 00 00 00 05 49 C9
+Response  01 06 00 00 00 05 49 C9
+```
+
+Then switch it to 19200 baud (holding register 1, code 3), now at address 5. Change your master to 19200 after the reply:
+
+```text
+Request   05 06 00 01 00 03 99 8F
+Response  05 06 00 01 00 03 99 8F
+```
+
+### Set the magnetic declination
+
+Declination +2.5° (holding register 4, value 25):
+
+```text
+Request   01 06 00 04 00 19 09 C1
+Response  01 06 00 04 00 19 09 C1
+```
+
+For −1.2°, write −12 (`0xFFF4`):
+
+```text
+Request   01 06 00 04 FF F4 88 7C
+```
+
+### Set the relative zero
+
+Point the antenna at the direction that should read 0°, then write command `0xA505` and check its status:
+
+```text
+Request   01 06 00 14 A5 05 72 9D
+Response  01 06 00 14 A5 05 72 9D
+Request   01 03 00 15 00 01 95 CE
+Response  01 03 02 00 02 39 85
+```
+
+Status 2: done. Status bit 7 is now set, and holding register 5 holds the offset.
+
+### Change several settings at once
+
+Output filter adaptive, register 7 at 0 and GNSS on (holding registers 6–8):
+
+```text
+Request   01 10 00 06 00 03 06 00 01 00 00 00 01 FA 9F
+Response  01 10 00 06 00 03 60 09
+```
+
+### Test the link
+
+The Sense echoes diagnostics sub-function 0:
+
+```text
+Request   01 08 00 00 12 34 ED 7C
+Response  01 08 00 00 12 34 ED 7C
+```
+
+### An exception
+
+Input register 42 is not mapped:
+
+```text
+Request   01 04 00 2A 00 01 10 02
+Response  01 84 02 C2 C1
+```
+
+Function `0x84` = `0x04` + `0x80`, exception 02.

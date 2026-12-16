@@ -1,12 +1,46 @@
 ---
 title: "Nortif Sense"
-description: "The heading sensor: mounting, connection and calibration."
+description: "The heading sensor: what it measures, its LED and its specifications."
 ---
 
-Nortif Sense measures where the antenna points and sends the heading to the Nortif Drive over an RS-485 cable.
+Nortif Sense is a small sensor you fix to the part of the antenna that turns. It measures where the antenna points and sends it to the Nortif Drive over an RS-485 cable, so the Drive knows the real direction of the antenna, not only the position of the rotator.
 
-<Callout>The guides for this product are being written and will be published here.</Callout>
+## What it measures
 
-To see what it senses, including its position, read [Connections and your data](/en/drive/connections).
+- **Heading**: the direction the antenna points, 0° to 360°, corrected for tilt up to ±45°.
+- **Pitch and roll**: how much the Sense leans forwards and to the side. On an elevation boom it can measure the **elevation** angle instead.
+- **Magnetic field and temperature**, used to detect disturbances.
+- **Position and time by satellite (GNSS)**: the Drive uses them to set its clock and time zone and to correct the magnetic declination. The position is not sent to Nortif Control.
 
-To be warned when the antenna moves at rest, read [Movement alarm](/en/sense/movement-alarm).
+The Drive can use the Sense as the **position feedback** of a rotator, instead of the rotator's potentiometer or together with it.
+
+## The guides
+
+- [Installation](/en/sense/installation): mount it, connect it and check it works.
+- [Setup and calibration](/en/sense/setup): mounting setup, calibration and options, from the Drive.
+- [Movement alarm](/en/sense/movement-alarm): get warned when the antenna moves at rest.
+- [Modbus RTU interface](/en/interfaces/sense-modbus): read the Sense from your own equipment.
+
+## The LED
+
+A two-colour LED on the board shows the state of the Sense:
+
+| LED | Meaning |
+|---|---|
+| Green, steady | The Sense is powered. |
+| Red, short flash every second | The heading is valid. |
+| Red, slow blink (1 per second, half on) | No valid heading yet: wait, or check the mounting setup. |
+| Red, 2 blinks per second | A calibration is running. |
+| Red, 5 blinks per second | The compass chip does not answer: restart the Sense. |
+
+## Specifications
+
+| | |
+|---|---|
+| Supply | 12–24 V DC, through the M8 cable |
+| Interface | RS-485, Modbus RTU; 9600 baud 8N1 and address 1 by default |
+| Connector | M8, 4 pins |
+| Heading | 0.01° resolution, updated 20 times a second |
+| Tilt compensation | up to ±45° |
+| GNSS | position and UTC time, updated once a second |
+| Case | waterproof plastic case, about 52 × 65 mm, with two pole brackets |
