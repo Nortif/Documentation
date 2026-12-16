@@ -37,6 +37,23 @@ description: "Connect the power, the rotators and the Nortif Sense to the Nortif
 
 If the rotator turns the wrong way when you jog it, swap the two motor wires.
 
+### The potentiometer
+
+The rotator's potentiometer is a resistor with a sliding contact, the wiper. Its two ends match the rotator's two end-stops; the wiper moves between them as the rotator turns, and the Drive reads the position from the voltage on it.
+
+<Figure name="pot-wiring" alt="Schematic of a rotator potentiometer wired to POT 1: one end to +, the wiper to W, the other end to −" />
+
+<Legend>
+1. **The potentiometer in the rotator**: one end at the CCW end-stop, the other at the CW end-stop; 10 kΩ at most.
+2. **`+`**: one end of the potentiometer. The Drive feeds it 3.3 V.
+3. **`W`**: the wiper.
+4. **`−`**: the other end, to ground.
+</Legend>
+
+- Either end can go to `+`: the [calibration](/en/drive/rotators#calibrate-the-potentiometer) learns which way the voltage changes.
+- Use three separate wires to the Drive. A rotator that shares one wire between the motor and the potentiometer is not compatible.
+- If the position jumps or stays fixed while the rotator turns, check the wiper wire `W` first.
+
 ## Connect the Nortif Sense
 
 Plug the M8 cable of the Sense into **SENSE**. The Drive powers the Sense and terminates the bus. See [Nortif Sense installation](/en/sense/installation).

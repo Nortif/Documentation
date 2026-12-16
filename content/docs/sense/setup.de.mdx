@@ -61,7 +61,15 @@ Hat der Rotor zusätzlich ein Potentiometer, öffnen Sie **Kalibrierung › Pote
 ## Optionen
 
 - **Missweisung korrigieren**: Ein bezieht sich der Kurs auf geografisch Nord, mit der Missweisung aus dem World Magnetic Model an der GNSS-Position des Sense. Aus bezieht er sich auf magnetisch Nord. Üblich ist Ein. Die verwendete Missweisung steht unter dem Schalter; sie kann nicht von Hand eingegeben werden.
-- **Kaltstartschutz**: nutzt die Temperatur des Sense, um einen eingefrorenen Rotor sanft anzufahren.
+- **Kaltstartschutz**: schützt einen eingefrorenen Rotor. Der Drive schätzt die Außentemperatur aus dem Sense (sein Chip ist im Gehäuse wärmer). Unterhalb der Schwelle startet jede Bewegung mit verringerter Leistung und langsamen Rampen, und ein Rotor, der sich nicht innerhalb von 3 s dreht, wird gestoppt (**Rotor eventuell eingefroren**), statt ihn zu zwingen.
+
+| Zeile | Bereich | Standard |
+|---|---|---|
+| **Eingefrorenen Rotor schützen** | ein oder aus | ein |
+| **Unter** | −20 °C bis 10 °C | 2 °C |
+| **Leistung bei Kälte** | 20 % bis 100 % | 50 % |
+| **Anlauframpe bei Kälte** / **Bremsrampe bei Kälte** | 2,0 s bis 20,0 s | 2,0 s |
+| **Schätzung korrigieren** | die Temperatur eines Außenthermometers | — |
 
 ## Firmware-Updates
 

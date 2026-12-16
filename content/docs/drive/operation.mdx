@@ -14,7 +14,7 @@ The **Menu** button opens the [settings](/en/drive/settings).
 
 ## Turn the antenna
 
-1. **Set the target**: turn the knob, 1° per click. Turn it while you hold it pressed for 10° per click. Or touch the target to type it on the keypad.
+1. **Set the target**: turn the knob, 1° per click. Turn it while you hold it pressed for 10° per click. Or touch the target to type it on the keypad: type the value, or turn the knob for ±1°; **Save** accepts it, holding the knob cancels.
 2. **Go**: press the knob, or touch **Go**. The rotator starts gently, slows down before the target and stops there.
 3. **Stop**: press the knob or touch **Stop** at any time.
 
@@ -32,7 +32,31 @@ A preset stores a direction, for one rotator or both. The Drive has five places.
 - On an **empty** place, press to save the current position there.
 - To edit presets, choose the **star** at the end of the bar: the **Presets** list opens. Press a preset to change its name, its target, its place in the list or its category, or to delete it. Hold the knob to go back and save.
 
-Presets are shared with Nortif Control: a change on one side appears on the other. Nortif Control can also add **moving** presets that follow a satellite; picking one on the Drive asks Nortif Control to track it, so it needs the internet.
+### Edit a preset
+
+| Row | What it sets |
+|---|---|
+| **Name** | Up to 16 characters. |
+| **Moves** | **Rotor 1**, **Rotor 2** or **both**. With both, the preset has a target for each rotor. |
+| **Rotor 1 target** / **Rotor 2 target** | The direction. **Use the current position** takes where the rotator is now. |
+| **Place in the list** | Its place in the bar, 1 to 5. |
+| **Category** | **None**, or **Parking** for [auto park](#auto-park). A category set in Nortif Control is kept and shown by its icon. |
+| **Delete** | Removes the preset from the Drive and from Nortif Control. |
+
+Presets are shared with Nortif Control: a change on one side appears on the other.
+
+### Moving presets
+
+Nortif Control can add **moving** presets that follow a satellite or a celestial body. On the Drive, such a preset shows **Track now**: it asks Nortif Control to follow it, so it needs the Drive to be online (**Needs Nortif Control** otherwise). The Drive shows **Waiting for …** until the pass begins, then **Tracking …**. On the Drive you can only change its place or delete it.
+
+## Auto park
+
+Auto park sends the antenna to the preset with the category **Parking** after a time without any move. There is one Parking preset per Drive.
+
+- Turn it on and choose the time, 5 to 720 minutes (30 by default), in Nortif Control. It then works on the Drive, also without a network.
+- When it starts, the Drive shows **Auto park: going to Parking**. **Stop**, the knob or a touch cancels it.
+- Every command, knob turn, button or touch, and every settings change, starts the time again.
+- It never starts while tracking a satellite, while a rotator moves or is in fault, without a position, during a calibration or during an update.
 
 ## Local and remote control
 

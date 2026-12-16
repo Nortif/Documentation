@@ -61,7 +61,15 @@ Si le rotor a aussi un potentiomètre, ouvrez **Étalonnage › Vérifier le pot
 ## Options
 
 - **Corriger la déclinaison magnétique** : activé, le cap se rapporte au nord vrai (géographique), avec la déclinaison du World Magnetic Model à la position GNSS du Sense. Désactivé, il se rapporte au nord magnétique. Activé est le choix habituel. La déclinaison utilisée s'affiche sous l'interrupteur ; elle ne se saisit pas à la main.
-- **Protection au démarrage à froid** : utilise la température du Sense pour démarrer en douceur un rotor gelé.
+- **Protection au démarrage à froid** : protège un rotor gelé. Le Drive estime la température extérieure à partir du Sense (sa puce est plus chaude dans le boîtier). Sous le seuil, chaque mouvement démarre à puissance réduite avec des rampes lentes, et un rotor qui ne tourne pas en 3 s est arrêté (**Rotor peut-être gelé**) au lieu d’être forcé.
+
+| Ligne | Plage | Défaut |
+|---|---|---|
+| **Protéger un rotor gelé** | activé ou désactivé | activé |
+| **En dessous de** | de −20 °C à 10 °C | 2 °C |
+| **Puissance à froid** | de 20 % à 100 % | 50 % |
+| **Rampe d'accélération à froid** / **Rampe de décélération à froid** | de 2,0 s à 20,0 s | 2,0 s |
+| **Corriger l'estimation** | la température d’un thermomètre extérieur | — |
 
 ## Mises à jour du firmware
 

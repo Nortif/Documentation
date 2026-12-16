@@ -37,6 +37,23 @@ description: "Brancher l’alimentation, les rotors et le Nortif Sense au Nortif
 
 Si le rotor tourne à l’envers quand vous le déplacez à la main, inversez les deux fils du moteur.
 
+### Le potentiomètre
+
+Le potentiomètre du rotor est une résistance avec un contact mobile, le curseur. Ses deux extrémités correspondent aux deux butées du rotor ; le curseur se déplace entre elles quand le rotor tourne, et le Drive lit la position d’après sa tension.
+
+<Figure name="pot-wiring" alt="Schéma du potentiomètre d’un rotor branché sur POT 1 : une extrémité sur +, le curseur sur W, l’autre extrémité sur −" />
+
+<Legend>
+1. **Le potentiomètre dans le rotor** : une extrémité à la butée antihoraire, l’autre à la butée horaire ; 10 kΩ au maximum.
+2. **`+`** : une extrémité du potentiomètre. Le Drive l’alimente en 3,3 V.
+3. **`W`** : le curseur.
+4. **`−`** : l’autre extrémité, à la masse.
+</Legend>
+
+- L’une ou l’autre extrémité peut aller sur `+` : l’[étalonnage](/fr/drive/rotators#étalonner-le-potentiomètre) apprend dans quel sens la tension varie.
+- Utilisez trois fils séparés jusqu’au Drive. Un rotor qui partage un fil entre le moteur et le potentiomètre n’est pas compatible.
+- Si la position saute ou reste figée pendant que le rotor tourne, vérifiez d’abord le fil du curseur `W`.
+
 ## Brancher le Nortif Sense
 
 Branchez le câble M8 du Sense sur **SENSE**. Le Drive alimente le Sense et termine le bus. Voir l’[installation du Nortif Sense](/fr/sense/installation).

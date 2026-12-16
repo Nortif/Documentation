@@ -37,6 +37,23 @@ description: "Conecta la alimentación, los rotores y el Nortif Sense al Nortif 
 
 Si el rotor gira al revés al moverlo a mano, intercambia los dos hilos del motor.
 
+### El potenciómetro
+
+El potenciómetro del rotor es una resistencia con un contacto deslizante, el cursor. Sus dos extremos corresponden a los dos topes del rotor; el cursor se desplaza entre ellos al girar el rotor, y el Drive lee la posición a partir de su tensión.
+
+<Figure name="pot-wiring" alt="Esquema del potenciómetro de un rotor conectado a POT 1: un extremo a +, el cursor a W y el otro extremo a −" />
+
+<Legend>
+1. **El potenciómetro en el rotor**: un extremo en el tope antihorario y el otro en el tope horario; 10 kΩ como máximo.
+2. **`+`**: un extremo del potenciómetro. El Drive le da 3,3 V.
+3. **`W`**: el cursor.
+4. **`−`**: el otro extremo, a masa.
+</Legend>
+
+- Cualquiera de los dos extremos puede ir a `+`: la [calibración](/es/drive/rotators#calibrar-el-potenciómetro) aprende en qué sentido cambia la tensión.
+- Usa tres hilos independientes hasta el Drive. Un rotor que comparte un hilo entre el motor y el potenciómetro no es compatible.
+- Si la posición salta o no cambia mientras el rotor gira, revisa primero el hilo del cursor `W`.
+
 ## Conectar el Nortif Sense
 
 Enchufa el cable M8 del Sense en **SENSE**. El Drive alimenta el Sense y termina el bus. Consulta la [instalación del Nortif Sense](/es/sense/installation).

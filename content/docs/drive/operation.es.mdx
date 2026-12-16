@@ -14,7 +14,7 @@ El botón **Menú** abre los [ajustes](/es/drive/settings).
 
 ## Girar la antena
 
-1. **Fija el objetivo**: gira el mando, 1° por paso. Gíralo mientras lo mantienes pulsado para avanzar 10° por paso. O toca el objetivo para escribirlo en el teclado numérico.
+1. **Fija el objetivo**: gira el mando, 1° por paso. Gíralo mientras lo mantienes pulsado para avanzar 10° por paso. O toca el objetivo para escribirlo en el teclado numérico: escribe el valor o gira el mando para ±1°; **Guardar** lo acepta, mantener pulsado el mando cancela.
 2. **Ir**: pulsa el mando o toca **Ir**. El rotor arranca con suavidad, frena antes del objetivo y se detiene en él.
 3. **Parar**: pulsa el mando o toca **Parar** en cualquier momento.
 
@@ -32,7 +32,31 @@ Un preset guarda una dirección, para un rotor o para los dos. El Drive tiene ci
 - En una posición **vacía**, pulsa para guardar ahí la posición actual.
 - Para editar los presets, elige la **estrella** al final de la barra: se abre la lista **Presets**. Pulsa un preset para cambiar su nombre, su objetivo, su lugar en la lista o su categoría, o para borrarlo. Mantén pulsado el mando para volver y guardar.
 
-Los presets se comparten con Nortif Control: un cambio en un lado aparece en el otro. Nortif Control también puede añadir presets **móviles** que siguen un satélite; al elegir uno en el Drive, este pide a Nortif Control que lo siga, por lo que necesita internet.
+### Editar un preset
+
+| Fila | Qué ajusta |
+|---|---|
+| **Nombre** | Hasta 16 caracteres. |
+| **Mueve** | **Rotor 1**, **Rotor 2** o **ambos**. Con ambos, el preset tiene un objetivo para cada rotor. |
+| **Objetivo del rotor 1** / **Objetivo del rotor 2** | La dirección. **Usar la posición actual** toma la posición del rotor en ese momento. |
+| **Lugar en la lista** | Su lugar en la barra, de 1 a 5. |
+| **Categoría** | **Ninguna**, o **Parking** para el [aparcado automático](#aparcado-automático). Una categoría fijada en Nortif Control se mantiene y se muestra con su icono. |
+| **Borrar** | Elimina el preset del Drive y de Nortif Control. |
+
+Los presets se comparten con Nortif Control: un cambio en un lado aparece en el otro.
+
+### Presets móviles
+
+Nortif Control puede añadir presets **móviles** que siguen un satélite o un cuerpo celeste. En el Drive, un preset así muestra **Seguir ahora**: pide a Nortif Control que lo siga, por lo que el Drive debe estar conectado (si no, **Necesita Nortif Control**). El Drive muestra **Esperando a …** hasta que empieza el pase y luego **Siguiendo …**. En el Drive solo puedes cambiar su lugar o borrarlo.
+
+## Aparcado automático
+
+El aparcado automático lleva la antena al preset con la categoría **Parking** tras un tiempo sin movimientos. Hay un preset Parking por Drive.
+
+- Actívalo y elige el tiempo, de 5 a 720 minutos (30 por defecto), en Nortif Control. Después funciona en el Drive, también sin red.
+- Al empezar, el Drive muestra **Aparcado automático: hacia Parking**. **Parar**, el mando o un toque lo cancelan.
+- Cada comando, giro del mando, botón o toque, y cada cambio de ajustes, reinicia el tiempo.
+- Nunca empieza mientras sigue un satélite, mientras un rotor se mueve o tiene un fallo, sin posición, durante una calibración o durante una actualización.
 
 ## Control local y remoto
 

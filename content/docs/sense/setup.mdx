@@ -61,7 +61,15 @@ If the rotator has a potentiometer as well, open **Calibration › Verify the po
 ## Options
 
 - **Correct the magnetic declination**: on, the heading refers to true (geographic) north, with the declination from the World Magnetic Model at the Sense's GNSS position. Off, it refers to magnetic north. On is the usual choice. The declination in use is shown under the switch; it cannot be typed in.
-- **Cold-start protection**: uses the Sense temperature to start a frozen rotator gently.
+- **Cold-start protection**: protects a frozen rotator. The Drive estimates the outside temperature from the Sense (its chip is warm inside its box). Below the threshold, every move starts at reduced power with slow ramps, and a rotator that does not turn within 3 s is stopped (**Rotator may be frozen**) instead of being forced.
+
+| Row | Range | Default |
+|---|---|---|
+| **Protect a frozen rotator** | on or off | on |
+| **Below** | −20 °C to 10 °C | 2 °C |
+| **Power when cold** | 20 % to 100 % | 50 % |
+| **Ramp up when cold** / **Ramp down when cold** | 2.0 s to 20.0 s | 2.0 s |
+| **Correct the estimate** | the temperature from a thermometer outside | — |
 
 ## Firmware updates
 

@@ -61,7 +61,15 @@ Si el rotor también tiene potenciómetro, abre **Calibración › Verificar el 
 ## Opciones
 
 - **Corregir la declinación magnética**: activado, el rumbo se refiere al norte verdadero (geográfico), con la declinación del World Magnetic Model en la posición GNSS del Sense. Desactivado, se refiere al norte magnético. Lo habitual es activarlo. La declinación en uso se muestra bajo el interruptor; no se puede introducir a mano.
-- **Protección de arranque en frío**: usa la temperatura del Sense para arrancar con suavidad un rotor helado.
+- **Protección de arranque en frío**: protege un rotor helado. El Drive estima la temperatura exterior a partir del Sense (su chip está más caliente dentro de la caja). Por debajo del umbral, cada movimiento arranca con potencia reducida y rampas lentas, y un rotor que no gira en 3 s se para (**El rotor puede estar helado**) en lugar de forzarlo.
+
+| Fila | Rango | Por defecto |
+|---|---|---|
+| **Proteger un rotor helado** | activado o desactivado | activado |
+| **Por debajo de** | de −20 °C a 10 °C | 2 °C |
+| **Potencia en frío** | del 20 % al 100 % | 50 % |
+| **Rampa de subida en frío** / **Rampa de bajada en frío** | de 2,0 s a 20,0 s | 2,0 s |
+| **Corregir la estimación** | la temperatura de un termómetro exterior | — |
 
 ## Actualizaciones de firmware
 

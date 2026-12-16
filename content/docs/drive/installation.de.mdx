@@ -37,6 +37,23 @@ description: "Versorgung, Rotoren und Nortif Sense an den Nortif Drive anschlie�
 
 Dreht der Rotor beim Tippbetrieb falsch herum, vertauschen Sie die beiden Motorleitungen.
 
+### Das Potentiometer
+
+Das Potentiometer des Rotors ist ein Widerstand mit einem Schleifkontakt, dem Schleifer. Seine beiden Enden entsprechen den beiden Anschlägen des Rotors; der Schleifer wandert zwischen ihnen, während der Rotor dreht, und der Drive liest die Position aus seiner Spannung.
+
+<Figure name="pot-wiring" alt="Schaltbild des Potentiometers eines Rotors an POT 1: ein Ende an +, der Schleifer an W, das andere Ende an −" />
+
+<Legend>
+1. **Das Potentiometer im Rotor**: ein Ende am linken Anschlag, das andere am rechten Anschlag; höchstens 10 kΩ.
+2. **`+`**: ein Ende des Potentiometers. Der Drive speist es mit 3,3 V.
+3. **`W`**: der Schleifer.
+4. **`−`**: das andere Ende, an Masse.
+</Legend>
+
+- Jedes der beiden Enden kann an `+`: Die [Kalibrierung](/de/drive/rotators#das-potentiometer-kalibrieren) lernt, in welche Richtung sich die Spannung ändert.
+- Verwenden Sie drei getrennte Leitungen zum Drive. Ein Rotor, bei dem sich Motor und Potentiometer eine Leitung teilen, ist nicht kompatibel.
+- Springt die Position oder bleibt sie stehen, während der Rotor dreht, prüfen Sie zuerst die Schleiferleitung `W`.
+
 ## Den Nortif Sense anschließen
 
 Stecken Sie das M8-Kabel des Sense in **SENSE**. Der Drive versorgt den Sense und schließt den Bus ab. Siehe [Installation des Nortif Sense](/de/sense/installation).
