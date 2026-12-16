@@ -67,6 +67,7 @@ The pages under `interfaces/control-api` (Stations, Drives, Errors, the rotctld 
 - `api/errors.json`: the error codes with their titles in the four languages;
 - `api/text/<lang>.json`: `labels` (page texts) and, for Spanish, German and French, `openapi`: the translation of every OpenAPI summary and description together with the English `source` it was made from;
 - `public/examples/nortif_rotctld.py`: the rotctld bridge, shown on the example page and downloadable.
+- `public/examples/api/*.py`: the scenarios of the API guides and their helper `nortif_api.py`, downloadable. `scenarios*.mdx` show them with `<include>`, so a script changes in one place for every language; run it against an API with a connected Drive after changing it.
 
 After an API change:
 
