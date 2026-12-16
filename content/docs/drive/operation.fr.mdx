@@ -12,6 +12,12 @@ Le Drive démarre sur **Commande**. Il affiche chaque rotor avec son nom, sa sou
 
 Le bouton **Menu** ouvre les [réglages](/fr/drive/settings).
 
+*Les écrans sont montrés en anglais ; le Drive utilise la langue que vous choisissez.*
+
+<Screens>
+  <Screen name="screen-o1" caption="Commande : cap, cible, Aller et la barre des presets" />
+</Screens>
+
 ## Tourner l’antenne
 
 1. **Réglez la cible** : tournez le bouton, 1° par cran. Tournez-le en le maintenant enfoncé pour 10° par cran. Ou touchez la cible pour la saisir sur le pavé numérique : tapez la valeur ou tournez le bouton pour ±1° ; **Enregistrer** la valide, maintenir le bouton annule.
@@ -20,9 +26,20 @@ Le bouton **Menu** ouvre les [réglages](/fr/drive/settings).
 
 Le Drive refuse une cible hors des limites du rotor (**Cette cible est hors des limites du rotor**).
 
+<Screens>
+  <Screen name="screen-o2" caption="Tourner le bouton règle une nouvelle cible" />
+  <Screen name="screen-k1" caption="Saisir la cible sur le pavé numérique" />
+  <Screen name="screen-o4" caption="En mouvement : Stop, vitesse, courant et temps restant" />
+  <Screen name="screen-o5" caption="Arrivé à la cible" />
+</Screens>
+
 ### Déplacer avec le commutateur CW/CCW
 
 Maintenez le commutateur sur **CW** ou **CCW** pour tourner le rotor sélectionné tant que vous le tenez. **Appuyez** sur le commutateur pour arrêter tous les rotors, sur n’importe quel écran.
+
+<Screens>
+  <Screen name="screen-o7" caption="Déplacement avec le commutateur CW/CCW" />
+</Screens>
 
 ## Presets
 
@@ -31,6 +48,11 @@ Un preset enregistre une direction, pour un rotor ou les deux. Le Drive a cinq e
 - **Maintenez le bouton** sur Commande pour ouvrir la barre des presets. Tournez pour choisir un preset, appuyez pour y aller.
 - Sur un emplacement **vide**, appuyez pour y enregistrer la position actuelle.
 - Pour modifier les presets, choisissez l’**étoile** au bout de la barre : la liste **Presets** s’ouvre. Appuyez sur un preset pour changer son nom, sa cible, sa place dans la liste ou sa catégorie, ou pour le supprimer. Maintenez le bouton pour revenir et enregistrer.
+
+<Screens>
+  <Screen name="screen-o1b" caption="Barre des presets : tourner pour choisir, appuyer pour y aller" />
+  <Screen name="screen-p1" caption="La liste Presets, ouverte depuis l’étoile" />
+</Screens>
 
 ### Modifier un preset
 
@@ -45,9 +67,17 @@ Un preset enregistre une direction, pour un rotor ou les deux. Le Drive a cinq e
 
 Les presets sont partagés avec Nortif Control : un changement d’un côté apparaît de l’autre.
 
+<Screens>
+  <Screen name="screen-p2" caption="Modifier un preset" />
+</Screens>
+
 ### Presets mobiles
 
 Nortif Control peut ajouter des presets **mobiles** qui suivent un satellite ou un corps céleste. Sur le Drive, un tel preset affiche **Suivre maintenant** : il demande à Nortif Control de le suivre, le Drive doit donc être en ligne (sinon **Nécessite Nortif Control**). Le Drive affiche **En attente de …** jusqu’au début du passage, puis **Suivi de …**. Sur le Drive, vous pouvez seulement changer sa place ou le supprimer.
+
+<Screens>
+  <Screen name="screen-p9" caption="Un preset mobile : Suivre maintenant" />
+</Screens>
 
 ## Parcage automatique
 
@@ -57,6 +87,10 @@ Le parcage automatique envoie l’antenne vers le preset de catégorie **Parking
 - Au départ, le Drive affiche **Parcage automatique : vers Parking**. **Stop**, le bouton ou un toucher l’annule.
 - Chaque commande, rotation du bouton, appui ou toucher, et chaque changement de réglage relance le délai.
 - Il ne démarre jamais pendant le suivi d’un satellite, quand un rotor tourne ou est en défaut, sans position, pendant un étalonnage ou une mise à jour.
+
+<Screens>
+  <Screen name="screen-o8" caption="Parcage automatique vers le preset Parking" />
+</Screens>
 
 ## Commande locale et à distance
 
@@ -79,3 +113,8 @@ Les notes et avertissements se ferment seuls après quelques secondes. Les défa
 | ***Rotor* : rotation inhabituelle** | Le rotor a tourné plus lentement, ou consommé plus de courant, que d’habitude. | Vérifiez l’usure, le givre ou un blocage. Voir [Statistiques](/fr/drive/statistics). |
 
 Pour en savoir plus, voir [Assistance](/fr/support).
+
+<Screens>
+  <Screen name="screen-b2" caption="Un avertissement : Butée atteinte" />
+  <Screen name="screen-x1" caption="Un défaut : Rotor bloqué, fermé avec OK" />
+</Screens>

@@ -12,6 +12,12 @@ Der Drive startet in **Bedienung**. Er zeigt jeden Rotor mit Name, Positionsquel
 
 Die Schaltfläche **Menü** öffnet die [Einstellungen](/de/drive/settings).
 
+*Die Bildschirme sind auf Englisch abgebildet; der Drive zeigt die Sprache, die Sie wählen.*
+
+<Screens>
+  <Screen name="screen-o1" caption="Bedienung: Richtung, Ziel, Los und die Preset-Leiste" />
+</Screens>
+
 ## Die Antenne drehen
 
 1. **Ziel einstellen**: den Knopf drehen, 1° pro Raste. Gedrückt drehen für 10° pro Raste. Oder das Ziel antippen und auf dem Ziffernfeld eingeben: den Wert tippen oder den Knopf für ±1° drehen; **Speichern** übernimmt ihn, Halten des Knopfs bricht ab.
@@ -20,9 +26,20 @@ Die Schaltfläche **Menü** öffnet die [Einstellungen](/de/drive/settings).
 
 Der Drive lehnt ein Ziel außerhalb der Rotorgrenzen ab (**Dieses Ziel liegt außerhalb der Rotorgrenzen**).
 
+<Screens>
+  <Screen name="screen-o2" caption="Eine Knopfdrehung stellt ein neues Ziel ein" />
+  <Screen name="screen-k1" caption="Das Ziel auf dem Ziffernfeld eingeben" />
+  <Screen name="screen-o4" caption="Fahrt: Stopp, Geschwindigkeit, Strom und Restzeit" />
+  <Screen name="screen-o5" caption="Am Ziel angekommen" />
+</Screens>
+
 ### Tippbetrieb mit dem CW/CCW-Schalter
 
 Halten Sie den Schalter auf **CW** oder **CCW**, um den gewählten Rotor zu drehen, solange Sie ihn halten. **Drücken** Sie den Schalter, um alle Rotoren anzuhalten, auf jedem Bildschirm.
+
+<Screens>
+  <Screen name="screen-o7" caption="Tippbetrieb mit dem CW/CCW-Schalter" />
+</Screens>
 
 ## Presets
 
@@ -31,6 +48,11 @@ Ein Preset speichert eine Richtung, für einen Rotor oder beide. Der Drive hat f
 - **Halten Sie den Knopf** in der Bedienung gedrückt, um die Preset-Leiste zu öffnen. Drehen Sie, um ein Preset zu wählen, und drücken Sie, um dorthin zu fahren.
 - Auf einem **leeren** Platz speichert ein Druck die aktuelle Position dort.
 - Zum Bearbeiten wählen Sie den **Stern** am Ende der Leiste: Die Liste **Presets** öffnet sich. Drücken Sie ein Preset, um Name, Ziel, Platz in der Liste oder Kategorie zu ändern oder es zu löschen. Halten Sie den Knopf, um zurückzugehen und zu speichern.
+
+<Screens>
+  <Screen name="screen-o1b" caption="Preset-Leiste: drehen zum Wählen, drücken zum Fahren" />
+  <Screen name="screen-p1" caption="Die Liste Presets, über den Stern geöffnet" />
+</Screens>
 
 ### Ein Preset bearbeiten
 
@@ -45,9 +67,17 @@ Ein Preset speichert eine Richtung, für einen Rotor oder beide. Der Drive hat f
 
 Presets werden mit Nortif Control geteilt: Eine Änderung auf einer Seite erscheint auf der anderen.
 
+<Screens>
+  <Screen name="screen-p2" caption="Ein Preset bearbeiten" />
+</Screens>
+
 ### Bewegte Presets
 
 Nortif Control kann **bewegte** Presets anlegen, die einem Satelliten oder Himmelskörper folgen. Am Drive zeigt ein solches Preset **Jetzt verfolgen**: Es bittet Nortif Control, ihm zu folgen; dafür muss der Drive online sein (sonst **Braucht Nortif Control**). Der Drive zeigt **Warten auf …**, bis der Überflug beginnt, dann **Verfolgt …**. Am Drive können Sie nur seinen Platz ändern oder es löschen.
+
+<Screens>
+  <Screen name="screen-p9" caption="Ein bewegtes Preset: Jetzt verfolgen" />
+</Screens>
 
 ## Automatisches Parken
 
@@ -57,6 +87,10 @@ Das automatische Parken fährt die Antenne nach einer Zeit ohne Bewegung zum Pre
 - Beim Start zeigt der Drive **Automatisches Parken: fährt zu Parken**. **Stopp**, der Knopf oder eine Berührung bricht es ab.
 - Jeder Befehl, jede Knopfdrehung, Taste oder Berührung und jede Änderung der Einstellungen startet die Zeit neu.
 - Es startet nie, während ein Satellit verfolgt wird, ein Rotor fährt oder einen Fehler hat, ohne Position, während einer Kalibrierung oder eines Updates.
+
+<Screens>
+  <Screen name="screen-o8" caption="Automatisches Parken auf dem Weg zum Park-Preset" />
+</Screens>
 
 ## Lokale und Fernsteuerung
 
@@ -79,3 +113,8 @@ Hinweise und Warnungen schließen sich nach einigen Sekunden selbst. Fehler halt
 | ***Rotor*: ungewöhnliche Drehung** | Der Rotor drehte langsamer oder zog mehr Strom als üblich. | Rotor auf Verschleiß, Eis oder Klemmen prüfen. Siehe [Statistik](/de/drive/statistics). |
 
 Mehr unter [Support](/de/support).
+
+<Screens>
+  <Screen name="screen-b2" caption="Eine Warnung: Endlage erreicht" />
+  <Screen name="screen-x1" caption="Ein Fehler: Rotor blockiert, mit OK schließen" />
+</Screens>
