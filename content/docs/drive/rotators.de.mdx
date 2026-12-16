@@ -1,0 +1,51 @@
+---
+title: "Rotoren"
+description: "Jeden Rotor am Nortif Drive einrichten: Achse, Positionsrückmeldung, Grenzen, Bewegung und Kalibrierung des Potentiometers."
+---
+
+Öffnen Sie **Menü › Rotoren** und wählen Sie einen Rotor. Änderungen werden im Drive gespeichert und mit Nortif Control synchronisiert.
+
+| Zeile | Was sie einstellt |
+|---|---|
+| **Aktiviert** | Schaltet den Rotor ein oder aus. Ein ausgeschalteter Rotor verlässt die Presets. |
+| **Name** | Der Name auf den Bildschirmen und in Nortif Control. |
+| **Achse** | **Azimut** (dreht sich rundum) oder **Elevation** (neigt sich auf und ab). |
+| **Rückmeldung** | Woher die Position kommt: vom **Potentiometer** oder vom **Nortif Sense**. |
+| **Grenze links** / **Grenze rechts** | Die Enden, die der Rotor nie überschreiten darf. Bei Elevation: **Untere Grenze** / **Obere Grenze**. |
+| **Beschleunigungsrampe** / **Bremsrampe** | Vom Stillstand auf volle Leistung und zurück, 0,1 s bis 5,0 s. |
+| **Maximale Leistung** | Obergrenze der Motorleistung, 20 % bis 100 %; die Geschwindigkeit folgt. |
+| **Totzone** | So nah am Ziel hält der Rotor an. |
+| **Potentiometer kalibrieren** | Bringt dem Drive das Potentiometer des Rotors bei, in 4 Schritten. |
+
+## In dieser Reihenfolge einrichten
+
+1. **Achse** und **Rückmeldung**.
+2. **Potentiometer kalibrieren**, wenn der Rotor eines hat.
+3. **Grenzen**, laut Anleitung Ihres Rotors.
+4. Mit einem Nortif Sense dessen [Einrichtung und Kalibrierung](/de/sense/setup).
+
+## Positionsrückmeldung
+
+Jeder Rotor nutzt eine Positionsquelle:
+
+- **Potentiometer**: das Potentiometer im Rotor, an **POT 1** oder **POT 2** angeschlossen. Einmal kalibrieren.
+- **Nortif Sense**: die an der Antenne gemessene Richtung (Azimut) oder der Elevationswinkel auf einem Elevationsausleger. Der Sense muss zuerst [eingerichtet](/de/sense/setup) sein.
+
+Antwortet der Sense nicht mehr, hat ein Rotor, der ihn nutzt, keine Position und fährt nicht. Schalten Sie den Sense aus, wechseln seine Rotoren zum Potentiometer; wenn Sie den Sense wieder einschalten, wechseln sie nicht zurück.
+
+## Das Potentiometer kalibrieren
+
+Öffnen Sie **Potentiometer kalibrieren**. Die vier Schritte füllen einen Entwurf; gespeichert wird erst, wenn Sie am Ende **Speichern** drücken. **Abbrechen** verlässt ohne Änderungen.
+
+1. **Linker Anschlag**: **Rotor zum linken Anschlag drehen.** Halten Sie **< links** auf dem Bildschirm oder den CW/CCW-Schalter. Weiterdrehen, bis er von selbst anhält: Der Motor stoppt nach 2 s ohne Bewegung. Drücken Sie **Weiter**, um dieses Ende zu speichern.
+2. **Rechter Anschlag**: Drehen Sie ihn nun ebenso zum rechten Anschlag und drücken Sie **Weiter**.
+3. **Drehbereich**: wie weit der Rotor von Ende zu Ende dreht: 360° oder 450° bei Azimut, 90° oder 180° bei Elevation. Die Anleitung Ihres Rotors nennt ihn.
+4. **Richtung am linken Anschlag**: wohin die Antenne am linken Anschlag zeigt: 180° bei Rotoren, die im Süden anschlagen, 0° bei Norden.
+
+Prüfen Sie die Werte und drücken Sie **Speichern**. Meldet der Drive, dass **die Anschläge zu nah beieinander liegen**, hat der Rotor seine Anschläge nicht erreicht: Wiederholen Sie die Schritte.
+
+Mit einem Nortif Sense an derselben Antenne vergleicht **Menü › Nortif Sense › Kalibrierung › Potentiometer prüfen** beide Positionen und korrigiert einen konstanten Versatz. Siehe [Sense-Einrichtung](/de/sense/setup#3-potentiometer-mit-dem-sense-vergleichen).
+
+## Grenzen
+
+Die Grenzen halten den Rotor von seinen mechanischen Anschlägen fern. Stellen Sie sie laut Anleitung Ihres Rotors ein: 0,0° bis 360,0°. Der Drive hält an einer Grenze an (**Endlage erreicht**) und lehnt ein Ziel dahinter ab.

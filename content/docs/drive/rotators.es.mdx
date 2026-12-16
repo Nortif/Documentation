@@ -1,0 +1,51 @@
+---
+title: "Rotores"
+description: "Configura cada rotor en el Nortif Drive: función, realimentación de posición, límites, movimiento y calibración del potenciómetro."
+---
+
+Abre **Menú › Rotores** y elige un rotor. Los cambios se guardan en el Drive y se sincronizan con Nortif Control.
+
+| Fila | Qué ajusta |
+|---|---|
+| **Activado** | Activa o desactiva el rotor. Un rotor desactivado sale de los presets. |
+| **Nombre** | El nombre que aparece en las pantallas y en Nortif Control. |
+| **Función** | **Acimut** (gira alrededor) o **Elevación** (se inclina arriba y abajo). |
+| **Realimentación** | De dónde viene la posición: el **Potenciómetro** o el **Nortif Sense**. |
+| **Límite antihorario** / **Límite horario** | Los extremos que el rotor nunca debe pasar. En elevación: **Límite inferior** / **Límite superior**. |
+| **Rampa de aceleración** / **Rampa de deceleración** | De parado a plena potencia y al revés, de 0,1 s a 5,0 s. |
+| **Potencia máxima** | Límite de potencia del motor, del 20 % al 100 %; la velocidad la sigue. |
+| **Banda muerta** | El rotor se para a esta distancia del objetivo. |
+| **Calibrar el potenciómetro** | Enseña al Drive el potenciómetro del rotor, en 4 pasos. |
+
+## Configúralo en este orden
+
+1. **Función** y **Realimentación**.
+2. **Calibrar el potenciómetro**, si el rotor tiene uno.
+3. **Límites**, según el manual de tu rotor.
+4. Con un Nortif Sense, su [ajuste y calibración](/es/sense/setup).
+
+## Realimentación de posición
+
+Cada rotor usa una fuente de posición:
+
+- **Potenciómetro**: el potenciómetro dentro del rotor, cableado a **POT 1** o **POT 2**. Calíbralo una vez.
+- **Nortif Sense**: el rumbo medido en la antena (acimut), o el ángulo de elevación en un brazo de elevación. Antes hay que [ajustar](/es/sense/setup) el Sense.
+
+Si el Sense deja de responder, un rotor que lo usa no tiene posición y no se mueve. Si desactivas el Sense, sus rotores pasan al potenciómetro; volver a activar el Sense no los devuelve.
+
+## Calibrar el potenciómetro
+
+Abre **Calibrar el potenciómetro**. Los cuatro pasos rellenan un borrador; no se guarda nada hasta que pulsas **Guardar** al final. **Cancelar** sale sin cambios.
+
+1. **Tope antihorario**: **Lleva el rotor a su tope antihorario.** Mantén **< antihorario** en la pantalla o el conmutador CW/CCW. Sigue hasta que se pare solo: el motor se para tras 2 s sin movimiento. Pulsa **Siguiente** para guardar este extremo.
+2. **Tope horario**: llévalo ahora al tope horario de la misma forma y pulsa **Siguiente**.
+3. **Recorrido**: cuánto gira el rotor de extremo a extremo: 360° o 450° en acimut, 90° o 180° en elevación. Lo indica el manual de tu rotor.
+4. **Rumbo en el tope antihorario**: hacia dónde apunta la antena en el tope antihorario: 180° en rotores que paran al sur, 0° al norte.
+
+Comprueba los valores y pulsa **Guardar**. Si el Drive indica que **los dos topes están demasiado cerca**, el rotor no llegó a sus topes: repite los pasos.
+
+Con un Nortif Sense en la misma antena, **Menú › Nortif Sense › Calibración › Verificar el potenciómetro** compara ambas posiciones y corrige un desfase constante. Consulta el [ajuste del Sense](/es/sense/setup#3-comparar-el-potenciómetro-con-el-sense).
+
+## Límites
+
+Los límites mantienen el rotor alejado de sus topes mecánicos. Fíjalos según el manual de tu rotor: de 0,0° a 360,0°. El Drive se para en un límite (**Fin de recorrido**) y rechaza un objetivo más allá.

@@ -1,0 +1,57 @@
+---
+title: "Operation"
+description: "Turn the antenna from the Nortif Drive: target, Go and Stop, presets, and what the messages mean."
+---
+
+## The Operate screen
+
+The Drive starts on **Operate**. It shows each rotator with its name, its position source, the heading, the target and its state. The bottom line of the screen always says what the knob does on the current screen.
+
+- **One rotator**: the screen shows that rotator.
+- **Two rotators**: the **Overview** shows both. Turn the knob to choose a rotator, press to open it.
+
+The **Menu** button opens the [settings](/en/drive/settings).
+
+## Turn the antenna
+
+1. **Set the target**: turn the knob, 1° per click. Turn it while you hold it pressed for 10° per click. Or touch the target to type it on the keypad.
+2. **Go**: press the knob, or touch **Go**. The rotator starts gently, slows down before the target and stops there.
+3. **Stop**: press the knob or touch **Stop** at any time.
+
+The Drive refuses a target outside the rotator's limits (**That target is outside the rotator limits**).
+
+### Jog with the CW/CCW switch
+
+Hold the switch to **CW** or **CCW** to turn the selected rotator as long as you hold it. **Press** the switch to stop every rotator, on any screen.
+
+## Presets
+
+A preset stores a direction, for one rotator or both. The Drive has five places.
+
+- **Hold the knob** on Operate to open the presets bar. Turn to choose a preset, press to go there.
+- On an **empty** place, press to save the current position there.
+- To edit presets, choose the **star** at the end of the bar: the **Presets** list opens. Press a preset to change its name, its target, its place in the list or its category, or to delete it. Hold the knob to go back and save.
+
+Presets are shared with Nortif Control: a change on one side appears on the other. Nortif Control can also add **moving** presets that follow a satellite; picking one on the Drive asks Nortif Control to track it, so it needs the internet.
+
+## Local and remote control
+
+- When Nortif Control moves a rotator, the Drive shows **Moving to … from Nortif Control**. Press the knob or **Stop** to take over.
+- Whenever you use the knob, the switch or the screen, the Drive has priority: commands from Nortif Control wait **30 s** (**You took over**).
+
+## Messages
+
+Notes and warnings close by themselves after a few seconds. Faults stop the rotator and wait until you press **OK**; OK clears the faults of every rotator.
+
+| Message | What happened | What to do |
+|---|---|---|
+| **End-stop reached** | The rotator stopped at its limit. | Turn back to continue. |
+| **Rotator stalled** | The rotator did not move while driven, and the Drive stopped it. | Check the rotator, its cable and the brake wiring. |
+| **Over-current** | The motor drew too much current. | Check the rotator and its cable for a short or a jam. |
+| **Position lost** | No reading from the potentiometer or the Nortif Sense. | Check the rotator cable, or the M8 cable of the Sense. |
+| **Rotator may be frozen** | In the cold, the rotator did not turn within 3 s at low power and was stopped. | Wait for a thaw, then try again. See cold-start protection in the [Sense setup](/en/sense/setup#options). |
+| **Restarted after a fault** | The position reading stopped and the Drive restarted to stay safe. | Nothing moved after the restart: check the position and move again. |
+| **Nortif Sense not answering** | The Sense does not answer on the M8 cable. | Rotators that use it as feedback do not move: check the cable and its connector. |
+| ***Rotator*: unusual move** | The rotator moved slower, or drew more current, than it usually does. | Check the rotator for wear, ice or a jam. See [Statistics](/en/drive/statistics). |
+
+For more, see [Support](/en/support).

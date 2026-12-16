@@ -1,0 +1,68 @@
+---
+title: "Einstellungen"
+description: "Die Einstellungen des Nortif Drive: Netzwerk, Nortif Control, Anzeige, Sprache, Datum und Uhrzeit, Info und Werkseinstellungen."
+---
+
+Drücken Sie in der Bedienung **Menü**, um die **Einstellungen** zu öffnen. Drehen Sie den Knopf zum Wählen, drücken Sie zum Öffnen, halten Sie ihn zum Zurückgehen; alle Zeilen lassen sich auch antippen.
+
+| Kachel | Funktion |
+|---|---|
+| **Rotoren** | Achse, Rückmeldung, Grenzen und Kalibrierung jedes Rotors. Siehe [Rotoren](/de/drive/rotators). |
+| **Nortif Sense** | Einrichtung und Kalibrierung des Sense. Siehe [Sense-Einrichtung](/de/sense/setup). |
+| **Netzwerk** | Die WLAN-Verbindung. |
+| **Nortif Control** | Fügt den Drive Ihrem Konto hinzu oder trennt ihn. |
+| **Anzeige** | Helligkeit, Abdunkeln und Design. |
+| **Sprache** | English, Español, Deutsch oder Français. |
+| **Datum und Uhrzeit** | Woher die Uhrzeit kommt, und die Zeitzone. |
+| **Info und Update** | Firmware-, Hardware- und Netzwerkdaten und der Link zur Dokumentation. |
+| **Werkseinstellungen** | Löscht die Einstellungen des Drive. |
+
+## Netzwerk
+
+Der Drive verbindet sich mit einem **2,4-GHz**-WLAN. Er arbeitet auch ohne, mit Knopf und Bildschirm; für Nortif Control und Updates brauchen Sie das Netzwerk.
+
+- **An diesem Bildschirm einrichten**: Wählen Sie Ihr Netz aus der Liste und geben Sie das Passwort auf der Bildschirmtastatur ein. **Anderes Netz…** nimmt ein verborgenes Netz über seinen Namen.
+- **Per Smartphone einrichten (Hotspot)**: Der Drive öffnet 10 Minuten lang ein eigenes WLAN. Scannen Sie den Code auf dem Bildschirm oder verbinden Sie sich mit dem angezeigten Netz und Passwort; auf dem Smartphone öffnet sich eine Einrichtungsseite (falls nicht, rufen Sie `192.168.4.1` auf). Wählen Sie dort Ihr Netz.
+- **Dieses Netz vergessen**: Knopf 3 s halten. Der Drive trennt die Verbindung und arbeitet lokal, bis Sie wieder ein Netz einrichten.
+
+Beim Verbinden zeigt der Drive seine Schritte: dem Netz beitreten, die Uhrzeit holen, mit Nortif Control verbinden. Ist das Internet nicht erreichbar, arbeitet er lokal weiter und versucht es weiter. Mehr unter [Verbindungen und Ihre Daten](/de/drive/connections) und [WLAN verbinden](/de/control/wifi).
+
+## Nortif Control
+
+- **Zu meinem Konto hinzufügen**: Der Drive zeigt einen Code; geben Sie ihn in Nortif Control ein. Siehe [Einen Drive hinzufügen](/de/control/add-drive).
+- **Von Nortif Control trennen**: Nortif Control verliert den Zugriff auf diesen Drive. Die lokalen Einstellungen bleiben. Mit einem neuen Code wieder hinzufügen.
+
+Änderungen an den Bildschirmen des Drive werden mit Nortif Control synchronisiert, und Änderungen in Nortif Control erscheinen am Drive.
+
+## Anzeige
+
+| Zeile | Optionen |
+|---|---|
+| **Helligkeit** | Die Helligkeit des Bildschirms. |
+| **Abdunkeln nach** | Nie, 30 s, 1 min, 2 min oder 5 min ohne Benutzung. |
+| **Bildschirm aus nach** | Nie, 5 min, 15 min oder 30 min ohne Benutzung. |
+| **Design** | **Dunkel** oder **Hell**. |
+
+## Datum und Uhrzeit
+
+Die Uhr erscheint in der oberen Leiste, sobald die Uhrzeit bekannt ist.
+
+- **Zeit von**: **Nortif-Sense-GNSS**, wenn ein Sense Satelliten sieht, sonst **Internet**.
+- **Zeitzone**: **Automatisch (GNSS-Position)** aus der Position des Sense oder aus der Liste gewählt.
+- **Sommerzeit**: folgt den Regeln der Zeitzone; ausschalten, um das ganze Jahr Normalzeit zu behalten.
+
+## Info und Update
+
+Zeigt die Versionen von **Firmware** und **Hardware**, die **Geräte-ID**, die **IP-Adresse** und die **Laufzeit**. **Dokumentation** zeigt einen Code, der diese Seite öffnet. **Zeitzonen** zeigt die Lizenz der Zeitzonendaten.
+
+Firmware-Updates kommen von Nortif Control: Es meldet, wenn eine neue Version verfügbar ist, und der Drive lädt und installiert sie über das Internet, nur während alle Rotoren ruhen. Erreicht die neue Version nach dem Neustart Nortif Control nicht, kehrt der Drive selbst zur vorherigen zurück.
+
+## Werkseinstellungen
+
+**Alle Einstellungen löschen?** Halten Sie den Knopf 3 s zur Bestätigung. Gelöscht werden:
+
+- die WLAN-Netze und Passwörter;
+- Rotorgrenzen, Kalibrierung und Presets;
+- die Protokolle auf diesem Drive.
+
+Die Geräteidentität bleibt erhalten, damit der Drive wieder einem Konto hinzugefügt werden kann. Trennen Sie ihn vorher in Nortif Control, wenn Sie ihn weitergeben. Ein Nortif Sense behält seine eigene Kalibrierung.

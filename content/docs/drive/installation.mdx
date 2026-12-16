@@ -1,0 +1,49 @@
+---
+title: "Installation"
+description: "Connect the power, the rotators and the Nortif Sense to the Nortif Drive."
+---
+
+**Switch the Drive off before you connect anything.** Use a power supply and cables rated for your rotator's motor current.
+
+## The rear panel
+
+<Figure name="drive-rear" alt="Rear panel of the Nortif Drive with its connectors" />
+
+<Legend>
+1. **12–24 V ⎓**: the power supply, 5.5 × 2.5 mm plug, centre positive.
+2. **POWER**: switches the Drive on and off.
+3. **USB**: service only (firmware and diagnostics).
+4. **WI-FI**: screw the Wi-Fi antenna onto the gold connector.
+5. **POT 1 / POT 2**: the potentiometer of each rotator.
+6. **ROTOR 1 / 2 · MOTOR**: the motor of each rotator.
+7. **ROTOR 1 / 2 · BRAKE**: the brake of each rotator.
+8. **QR code**: opens this documentation.
+9. **SENSE**: the Nortif Sense, M8 4-pin, RS-485.
+</Legend>
+
+## Wire a rotator
+
+| Terminal | Pin | Connect |
+|---|---|---|
+| **MOTOR** | `A`, `B` | The two motor wires. The rotator turns clockwise when `A` is positive. |
+| **BRAKE** | `+`, `−` | The brake, if the rotator has one. The Drive powers it with the supply voltage, 12–24 V, to release it while the motor turns. |
+| **POT** | `+` | One end of the potentiometer: the Drive feeds it 3.3 V. |
+| | `W` | The wiper (the middle contact). |
+| | `−` | The other end of the potentiometer (ground). |
+
+- The potentiometer can be up to 10 kΩ. Its two ends are interchangeable: the [calibration](/en/drive/rotators#calibrate-the-potentiometer) learns which end is which.
+- Your rotator's manual gives the wire colours or the pins of its cable.
+- Wire the first rotator to **POT 1** and **ROTOR 1**, a second one to **POT 2** and **ROTOR 2**.
+
+If the rotator turns the wrong way when you jog it, swap the two motor wires.
+
+## Connect the Nortif Sense
+
+Plug the M8 cable of the Sense into **SENSE**. The Drive powers the Sense and terminates the bus. See [Nortif Sense installation](/en/sense/installation).
+
+## First start
+
+1. Switch the Drive on with **POWER**.
+2. **Welcome**: choose your language.
+3. **Connect to your Wi-Fi?**: connect now, or choose **Later**. The Drive works without a network; you need one for Nortif Control and updates.
+4. Set up each rotator in **Menu › Rotators**: see [Rotators](/en/drive/rotators).

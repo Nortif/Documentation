@@ -1,0 +1,51 @@
+---
+title: "Rotors"
+description: "Régler chaque rotor sur le Nortif Drive : axe, retour de position, limites, mouvement et étalonnage du potentiomètre."
+---
+
+Ouvrez **Menu › Rotors** et choisissez un rotor. Les modifications sont enregistrées dans le Drive et synchronisées avec Nortif Control.
+
+| Ligne | Ce qu’elle règle |
+|---|---|
+| **Activé** | Active ou désactive le rotor. Un rotor désactivé quitte les presets. |
+| **Nom** | Le nom affiché sur les écrans et dans Nortif Control. |
+| **Axe** | **Azimut** (tourne sur lui-même) ou **Élévation** (s’incline vers le haut et le bas). |
+| **Retour de position** | D’où vient la position : le **Potentiomètre** ou le **Nortif Sense**. |
+| **Limite antihoraire** / **Limite horaire** | Les extrémités que le rotor ne doit jamais dépasser. En élévation : **Limite basse** / **Limite haute**. |
+| **Rampe d’accélération** / **Rampe de décélération** | De l’arrêt à pleine puissance et inversement, de 0,1 s à 5,0 s. |
+| **Puissance maximale** | Plafond de puissance du moteur, de 20 % à 100 % ; la vitesse suit. |
+| **Zone morte** | Le rotor s’arrête à cette distance de la cible. |
+| **Étalonner le potentiomètre** | Apprend au Drive le potentiomètre du rotor, en 4 étapes. |
+
+## Réglez-le dans cet ordre
+
+1. **Axe** et **Retour de position**.
+2. **Étalonner le potentiomètre**, si le rotor en a un.
+3. **Limites**, d’après le manuel de votre rotor.
+4. Avec un Nortif Sense, son [réglage et son étalonnage](/fr/sense/setup).
+
+## Retour de position
+
+Chaque rotor utilise une seule source de position :
+
+- **Potentiomètre** : le potentiomètre à l’intérieur du rotor, branché sur **POT 1** ou **POT 2**. Étalonnez-le une fois.
+- **Nortif Sense** : le cap mesuré à l’antenne (azimut), ou l’angle d’élévation sur un bras d’élévation. Le Sense doit d’abord être [réglé](/fr/sense/setup).
+
+Si le Sense ne répond plus, un rotor qui l’utilise n’a plus de position et ne bouge pas. Si vous désactivez le Sense, ses rotors passent au potentiomètre ; réactiver le Sense ne les fait pas revenir.
+
+## Étalonner le potentiomètre
+
+Ouvrez **Étalonner le potentiomètre**. Les quatre étapes remplissent un brouillon ; rien n’est enregistré avant d’appuyer sur **Enregistrer** à la fin. **Annuler** quitte sans modification.
+
+1. **Butée antihoraire** : **Amenez le rotor en butée antihoraire.** Maintenez **< antihoraire** à l’écran ou le commutateur CW/CCW. Continuez jusqu’à ce qu’il s’arrête de lui-même : le moteur s’arrête après 2 s sans mouvement. Appuyez sur **Suivant** pour enregistrer cette extrémité.
+2. **Butée horaire** : amenez-le maintenant en butée horaire de la même façon, puis appuyez sur **Suivant**.
+3. **Plage de rotation** : de combien le rotor tourne d’une butée à l’autre : 360° ou 450° en azimut, 90° ou 180° en élévation. Le manuel de votre rotor l’indique.
+4. **Cap en butée antihoraire** : où pointe l’antenne en butée antihoraire : 180° pour les rotors qui s’arrêtent au sud, 0° au nord.
+
+Vérifiez les valeurs et appuyez sur **Enregistrer**. Si le Drive indique que **les deux butées sont trop proches**, le rotor n’a pas atteint ses butées : recommencez les étapes.
+
+Avec un Nortif Sense sur la même antenne, **Menu › Nortif Sense › Étalonnage › Vérifier le potentiomètre** compare les deux positions et corrige un décalage constant. Voir le [réglage du Sense](/fr/sense/setup#3-comparer-le-potentiomètre-au-sense).
+
+## Limites
+
+Les limites tiennent le rotor à l’écart de ses butées mécaniques. Réglez-les d’après le manuel de votre rotor : de 0,0° à 360,0°. Le Drive s’arrête à une limite (**Butée atteinte**) et refuse une cible au-delà.

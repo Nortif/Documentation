@@ -1,0 +1,57 @@
+---
+title: "Commande"
+description: "Tourner l’antenne depuis le Nortif Drive : cible, Aller et Stop, presets, et ce que signifient les messages."
+---
+
+## L’écran de commande
+
+Le Drive démarre sur **Commande**. Il affiche chaque rotor avec son nom, sa source de position, le cap, la cible et son état. La ligne du bas de l’écran indique toujours ce que fait le bouton sur l’écran actuel.
+
+- **Un rotor** : l’écran affiche ce rotor.
+- **Deux rotors** : la **Vue d’ensemble** affiche les deux. Tournez le bouton pour choisir un rotor, appuyez pour l’ouvrir.
+
+Le bouton **Menu** ouvre les [réglages](/fr/drive/settings).
+
+## Tourner l’antenne
+
+1. **Réglez la cible** : tournez le bouton, 1° par cran. Tournez-le en le maintenant enfoncé pour 10° par cran. Ou touchez la cible pour la saisir sur le pavé numérique.
+2. **Aller** : appuyez sur le bouton ou touchez **Aller**. Le rotor démarre en douceur, ralentit avant la cible et s’y arrête.
+3. **Stop** : appuyez sur le bouton ou touchez **Stop** à tout moment.
+
+Le Drive refuse une cible hors des limites du rotor (**Cette cible est hors des limites du rotor**).
+
+### Déplacer avec le commutateur CW/CCW
+
+Maintenez le commutateur sur **CW** ou **CCW** pour tourner le rotor sélectionné tant que vous le tenez. **Appuyez** sur le commutateur pour arrêter tous les rotors, sur n’importe quel écran.
+
+## Presets
+
+Un preset enregistre une direction, pour un rotor ou les deux. Le Drive a cinq emplacements.
+
+- **Maintenez le bouton** sur Commande pour ouvrir la barre des presets. Tournez pour choisir un preset, appuyez pour y aller.
+- Sur un emplacement **vide**, appuyez pour y enregistrer la position actuelle.
+- Pour modifier les presets, choisissez l’**étoile** au bout de la barre : la liste **Presets** s’ouvre. Appuyez sur un preset pour changer son nom, sa cible, sa place dans la liste ou sa catégorie, ou pour le supprimer. Maintenez le bouton pour revenir et enregistrer.
+
+Les presets sont partagés avec Nortif Control : un changement d’un côté apparaît de l’autre. Nortif Control peut aussi ajouter des presets **mobiles** qui suivent un satellite ; en choisir un sur le Drive demande à Nortif Control de le suivre, ce qui nécessite Internet.
+
+## Commande locale et à distance
+
+- Quand Nortif Control déplace un rotor, le Drive affiche **Rotation vers … depuis Nortif Control**. Appuyez sur le bouton ou sur **Stop** pour reprendre la main.
+- Dès que vous utilisez le bouton, le commutateur ou l’écran, le Drive a la priorité : les commandes de Nortif Control attendent **30 s** (**Vous avez repris la main**).
+
+## Messages
+
+Les notes et avertissements se ferment seuls après quelques secondes. Les défauts arrêtent le rotor et attendent que vous appuyiez sur **OK** ; OK efface les défauts de tous les rotors.
+
+| Message | Ce qui s’est passé | Que faire |
+|---|---|---|
+| **Butée atteinte** | Le rotor s’est arrêté à sa limite. | Repartez dans l’autre sens pour continuer. |
+| **Rotor bloqué** | Le rotor n’a pas bougé alors qu’il était commandé, et le Drive l’a arrêté. | Vérifiez le rotor, son câble et le câblage du frein. |
+| **Surintensité** | Le moteur a consommé trop de courant. | Vérifiez le rotor et son câble (court-circuit ou blocage). |
+| **Position perdue** | Aucune mesure du potentiomètre ou du Nortif Sense. | Vérifiez le câble du rotor, ou le câble M8 du Sense. |
+| **Rotor peut-être gelé** | Par grand froid, le rotor n’a pas tourné en 3 s à faible puissance et a été arrêté. | Attendez le dégel, puis réessayez. Voir la protection au démarrage à froid dans le [réglage du Sense](/fr/sense/setup#options). |
+| **Redémarré après un défaut** | La lecture de position s’est arrêtée et le Drive a redémarré par sécurité. | Rien n’a bougé après le redémarrage : vérifiez la position et relancez. |
+| **Nortif Sense ne répond pas** | Le Sense ne répond pas sur le câble M8. | Les rotors qui l’utilisent comme retour ne bougent pas : vérifiez le câble et son connecteur. |
+| ***Rotor* : rotation inhabituelle** | Le rotor a tourné plus lentement, ou consommé plus de courant, que d’habitude. | Vérifiez l’usure, le givre ou un blocage. Voir [Statistiques](/fr/drive/statistics). |
+
+Pour en savoir plus, voir [Assistance](/fr/support).

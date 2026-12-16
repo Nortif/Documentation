@@ -1,0 +1,49 @@
+---
+title: "Installation"
+description: "Brancher l’alimentation, les rotors et le Nortif Sense au Nortif Drive."
+---
+
+**Éteignez le Drive avant de brancher quoi que ce soit.** Utilisez une alimentation et des câbles adaptés au courant du moteur de votre rotor.
+
+## Le panneau arrière
+
+<Figure name="drive-rear" alt="Panneau arrière du Nortif Drive avec ses connecteurs" />
+
+<Legend>
+1. **12–24 V ⎓** : l’alimentation, fiche 5,5 × 2,5 mm, centre positif.
+2. **POWER** : allume et éteint le Drive.
+3. **USB** : maintenance uniquement (firmware et diagnostic).
+4. **WI-FI** : vissez l’antenne Wi-Fi sur le connecteur doré.
+5. **POT 1 / POT 2** : le potentiomètre de chaque rotor.
+6. **ROTOR 1 / 2 · MOTOR** : le moteur de chaque rotor.
+7. **ROTOR 1 / 2 · BRAKE** : le frein de chaque rotor.
+8. **QR code** : ouvre cette documentation.
+9. **SENSE** : le Nortif Sense, M8 4 broches, RS-485.
+</Legend>
+
+## Câbler un rotor
+
+| Bornier | Broche | À brancher |
+|---|---|---|
+| **MOTOR** | `A`, `B` | Les deux fils du moteur. Le rotor tourne dans le sens horaire quand `A` est positif. |
+| **BRAKE** | `+`, `−` | Le frein, si le rotor en a un. Le Drive l’alimente avec la tension d’alimentation, 12–24 V, pour le libérer pendant que le moteur tourne. |
+| **POT** | `+` | Une extrémité du potentiomètre : le Drive l’alimente en 3,3 V. |
+| | `W` | Le curseur (le contact central). |
+| | `−` | L’autre extrémité du potentiomètre (masse). |
+
+- Le potentiomètre peut aller jusqu’à 10 kΩ. Ses deux extrémités sont interchangeables : l’[étalonnage](/fr/drive/rotators#étalonner-le-potentiomètre) apprend laquelle est laquelle.
+- Le manuel de votre rotor donne les couleurs des fils ou les broches de son câble.
+- Branchez le premier rotor sur **POT 1** et **ROTOR 1**, un second sur **POT 2** et **ROTOR 2**.
+
+Si le rotor tourne à l’envers quand vous le déplacez à la main, inversez les deux fils du moteur.
+
+## Brancher le Nortif Sense
+
+Branchez le câble M8 du Sense sur **SENSE**. Le Drive alimente le Sense et termine le bus. Voir l’[installation du Nortif Sense](/fr/sense/installation).
+
+## Premier démarrage
+
+1. Allumez le Drive avec **POWER**.
+2. **Bienvenue** : choisissez votre langue.
+3. **Se connecter à votre Wi-Fi ?** : connectez-vous maintenant ou choisissez **Plus tard**. Le Drive fonctionne sans réseau ; il en faut un pour Nortif Control et les mises à jour.
+4. Réglez chaque rotor dans **Menu › Rotors** : voir [Rotors](/fr/drive/rotators).

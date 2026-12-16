@@ -1,0 +1,68 @@
+---
+title: "Réglages"
+description: "Les réglages du Nortif Drive : réseau, Nortif Control, écran, langue, date et heure, à propos et réinitialisation."
+---
+
+Appuyez sur **Menu** sur l’écran de commande pour ouvrir les **Réglages**. Tournez le bouton pour choisir, appuyez pour ouvrir, maintenez-le pour revenir ; chaque ligne se touche aussi.
+
+| Tuile | Rôle |
+|---|---|
+| **Rotors** | Axe, retour de position, limites et étalonnage de chaque rotor. Voir [Rotors](/fr/drive/rotators). |
+| **Nortif Sense** | Réglage et étalonnage du Sense. Voir le [réglage du Sense](/fr/sense/setup). |
+| **Réseau** | La connexion Wi-Fi. |
+| **Nortif Control** | Ajoute le Drive à votre compte, ou le délie. |
+| **Écran** | Luminosité, atténuation et thème. |
+| **Langue** | English, Español, Deutsch ou Français. |
+| **Date et heure** | D’où vient l’heure, et le fuseau horaire. |
+| **À propos et mise à jour** | Informations sur le firmware, le matériel et le réseau, et le lien vers la documentation. |
+| **Réinitialisation** | Efface les réglages du Drive. |
+
+## Réseau
+
+Le Drive se connecte à un réseau Wi-Fi **2,4 GHz**. Il fonctionne sans, avec son bouton et son écran ; le réseau est nécessaire pour Nortif Control et les mises à jour.
+
+- **Configurer sur cet écran** : choisissez votre réseau dans la liste et saisissez le mot de passe sur le clavier de l’écran. **Autre réseau…** accepte un réseau masqué par son nom.
+- **Configurer depuis mon téléphone (point d'accès)** : le Drive ouvre son propre réseau Wi-Fi pendant 10 minutes. Scannez le code à l’écran ou rejoignez le réseau affiché, avec le mot de passe affiché ; une page de configuration s’ouvre sur le téléphone (sinon, ouvrez `192.168.4.1`). Choisissez-y votre réseau.
+- **Oublier ce réseau** : maintenez le bouton 3 s. Le Drive se déconnecte et fonctionne en local jusqu’à ce que vous configuriez un réseau.
+
+Pendant la connexion, le Drive affiche ses étapes : rejoindre le réseau, obtenir l’heure, se connecter à Nortif Control. Si Internet n’est pas joignable, il continue de fonctionner en local et réessaie. Plus d’informations dans [Connexions et vos données](/fr/drive/connections) et [Connecter au Wi-Fi](/fr/control/wifi).
+
+## Nortif Control
+
+- **Ajouter à mon compte** : le Drive affiche un code ; saisissez-le dans Nortif Control. Voir [Ajouter un Drive](/fr/control/add-drive).
+- **Délier de Nortif Control** : Nortif Control perd l’accès à ce Drive. Les réglages locaux restent. Ajoutez-le de nouveau avec un nouveau code.
+
+Les modifications faites sur les écrans du Drive se synchronisent avec Nortif Control, et celles faites dans Nortif Control apparaissent sur le Drive.
+
+## Écran
+
+| Ligne | Options |
+|---|---|
+| **Luminosité** | La luminosité de l’écran. |
+| **Atténuer après** | Jamais, 30 s, 1 min, 2 min ou 5 min sans utilisation. |
+| **Éteindre l'écran après** | Jamais, 5 min, 15 min ou 30 min sans utilisation. |
+| **Thème** | **Sombre** ou **Clair**. |
+
+## Date et heure
+
+L’horloge apparaît dans la barre du haut dès que l’heure est connue.
+
+- **Heure depuis** : le **GNSS du Nortif Sense** si un Sense voit des satellites, sinon **Internet**.
+- **Fuseau horaire** : **Automatique (position GNSS)** d’après la position du Sense, ou choisi dans la liste.
+- **Heure d'été** : suit les règles du fuseau horaire ; désactivez-la pour garder l’heure normale toute l’année.
+
+## À propos et mise à jour
+
+Affiche les versions du **Firmware** et du **Matériel**, l’**ID de l'appareil**, l’**Adresse IP** et la **Durée de fonctionnement**. **Documentation** affiche un code qui ouvre ce site. **Fuseaux horaires** affiche la licence des données de fuseaux horaires.
+
+Les mises à jour du firmware viennent de Nortif Control : il vous signale une nouvelle version, et le Drive la télécharge et l’installe par Internet, uniquement quand tous les rotors sont au repos. Si la nouvelle version ne parvient pas à joindre Nortif Control après le redémarrage, le Drive revient de lui-même à la précédente.
+
+## Réinitialisation
+
+**Effacer tous les réglages ?** Maintenez le bouton 3 s pour confirmer. Cela efface :
+
+- les réseaux Wi-Fi et mots de passe ;
+- les limites, l’étalonnage et les presets des rotors ;
+- les journaux de ce Drive.
+
+L’identité de l’appareil est conservée, pour que le Drive puisse être ajouté de nouveau à un compte. Déliez-le d’abord dans Nortif Control si vous le cédez. Un Nortif Sense garde son propre étalonnage.

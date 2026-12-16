@@ -1,10 +1,41 @@
 ---
 title: "Nortif Drive"
-description: "Die Rotorsteuerung: Installation, Bedienung und Einstellungen."
+description: "Die Rotorsteuerung: was sie kann, die Anleitungen und die technischen Daten."
 ---
 
-Nortif Drive steuert bis zu zwei Antennenrotoren. Es zeigt die Richtung auf seinem Touchscreen, dreht mit dem Drehknopf oder aus Nortif Control und stoppt an den eingestellten Grenzen.
+Nortif Drive steuert bis zu zwei Gleichstrom-Antennenrotoren. Er ersetzt das Steuergerät der Rotoren: Er schaltet Motor und Bremse jedes Rotors, liest seine Position und hält an den Grenzen, die Sie festlegen. Sie bedienen ihn mit Touchscreen, Drehknopf und CW/CCW-Schalter oder von überall mit Nortif Control.
 
-<Callout>Die Anleitungen für dieses Produkt entstehen gerade und werden hier veröffentlicht.</Callout>
+<Figure name="drive-front" alt="Vorderseite des Nortif Drive: Touchscreen, Drehknopf und CW/CCW-Schalter" />
 
-In Nortif Control: [Statistik](/de/drive/statistics), wie viel deine Rotoren arbeiten, und die Warnung bei einer ungewöhnlichen Bewegung.
+<Legend>
+1. **Touchscreen**: zeigt Richtung und Ziel jedes Rotors; alle Zeilen und Schaltflächen lassen sich antippen.
+2. **Drehknopf**: drehen, um zu wählen oder das Ziel einzustellen, drücken für **Los**, gedrückt halten für die Presets.
+3. **CW/CCW-Schalter**: zu einer Seite halten, um den gewählten Rotor zu drehen; drücken, um alle Rotoren anzuhalten.
+</Legend>
+
+## Die Anleitungen
+
+- [Installation](/de/drive/installation): Versorgung, Verkabelung der Rotoren und der Nortif Sense.
+- [Bedienung](/de/drive/operation): die Antenne drehen, Presets, Meldungen.
+- [Rotoren](/de/drive/rotators): Grenzen, Positionsrückmeldung und Kalibrierung jedes Rotors.
+- [Einstellungen](/de/drive/settings): Netzwerk, Nortif Control, Anzeige, Sprache, Uhrzeit, Werkseinstellungen.
+- [Verbindungen und Ihre Daten](/de/drive/connections): womit sich der Drive verbindet und wie Sie Ihre Daten löschen.
+- [Statistik](/de/drive/statistics): wie viel Ihre Rotoren arbeiten, in Nortif Control.
+
+## Kompatibilität
+
+Der Drive arbeitet mit **Gleichstromrotoren**: Der Motor dreht je nach Polarität seiner Versorgung in die eine oder andere Richtung. Bremse und Positionspotentiometer sind optional. Rotoren, bei denen sich Motor und Potentiometer eine Leitung teilen, sind nicht kompatibel. Ohne Potentiometer liefert ein [Nortif Sense](/de/sense) die Position.
+
+## Technische Daten
+
+| | |
+|---|---|
+| Versorgung | 12–24 V DC, Stecker 5,5 × 2,5 mm, Mitte positiv |
+| Motorstrom | 5 A dauernd, 8 A Spitze; der Drive stoppt einen Motor, der zu viel Strom zieht |
+| Rotoren | 2, jeweils mit Ausgängen für Motor (CW/CCW), Bremse und Potentiometer; Sanftanlauf und sanftes Anhalten |
+| Potentiometer | bis 10 kΩ, 3,3 V Speisung |
+| Nortif Sense | 1, am M8-RS-485-Anschluss, vom Drive versorgt |
+| Anzeige | 3,5"-Farb-Touchscreen, dunkles und helles Design |
+| Bedienelemente | Drehknopf mit Taste, CW/CCW-Schalter mit Taste, Netzschalter |
+| Netzwerk | WLAN 2,4 GHz mit externer Antenne; USB-C für den Service |
+| Sprachen | Englisch, Spanisch, Deutsch, Französisch |

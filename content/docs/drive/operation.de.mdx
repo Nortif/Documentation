@@ -1,0 +1,57 @@
+---
+title: "Bedienung"
+description: "Die Antenne am Nortif Drive drehen: Ziel, Los und Stopp, Presets und was die Meldungen bedeuten."
+---
+
+## Der Bedienbildschirm
+
+Der Drive startet in **Bedienung**. Er zeigt jeden Rotor mit Name, Positionsquelle, Richtung, Ziel und Zustand. Die untere Zeile des Bildschirms sagt immer, was der Drehknopf auf dem aktuellen Bildschirm tut.
+
+- **Ein Rotor**: Der Bildschirm zeigt diesen Rotor.
+- **Zwei Rotoren**: Die **Übersicht** zeigt beide. Drehen Sie den Knopf, um einen Rotor zu wählen, und drücken Sie, um ihn zu öffnen.
+
+Die Schaltfläche **Menü** öffnet die [Einstellungen](/de/drive/settings).
+
+## Die Antenne drehen
+
+1. **Ziel einstellen**: den Knopf drehen, 1° pro Raste. Gedrückt drehen für 10° pro Raste. Oder das Ziel antippen und auf dem Ziffernfeld eingeben.
+2. **Los**: den Knopf drücken oder **Los** antippen. Der Rotor läuft sanft an, bremst vor dem Ziel und hält dort.
+3. **Stopp**: jederzeit den Knopf drücken oder **Stopp** antippen.
+
+Der Drive lehnt ein Ziel außerhalb der Rotorgrenzen ab (**Dieses Ziel liegt außerhalb der Rotorgrenzen**).
+
+### Tippbetrieb mit dem CW/CCW-Schalter
+
+Halten Sie den Schalter auf **CW** oder **CCW**, um den gewählten Rotor zu drehen, solange Sie ihn halten. **Drücken** Sie den Schalter, um alle Rotoren anzuhalten, auf jedem Bildschirm.
+
+## Presets
+
+Ein Preset speichert eine Richtung, für einen Rotor oder beide. Der Drive hat fünf Plätze.
+
+- **Halten Sie den Knopf** in der Bedienung gedrückt, um die Preset-Leiste zu öffnen. Drehen Sie, um ein Preset zu wählen, und drücken Sie, um dorthin zu fahren.
+- Auf einem **leeren** Platz speichert ein Druck die aktuelle Position dort.
+- Zum Bearbeiten wählen Sie den **Stern** am Ende der Leiste: Die Liste **Presets** öffnet sich. Drücken Sie ein Preset, um Name, Ziel, Platz in der Liste oder Kategorie zu ändern oder es zu löschen. Halten Sie den Knopf, um zurückzugehen und zu speichern.
+
+Presets werden mit Nortif Control geteilt: Eine Änderung auf einer Seite erscheint auf der anderen. Nortif Control kann auch **bewegte** Presets anlegen, die einem Satelliten folgen; wenn Sie eines am Drive wählen, bittet er Nortif Control, ihm zu folgen. Dafür ist Internet nötig.
+
+## Lokale und Fernsteuerung
+
+- Wenn Nortif Control einen Rotor bewegt, zeigt der Drive **Dreht auf … über Nortif Control**. Drücken Sie den Knopf oder **Stopp**, um zu übernehmen.
+- Sobald Sie Knopf, Schalter oder Bildschirm benutzen, hat der Drive Vorrang: Befehle aus Nortif Control warten **30 s** (**Sie haben übernommen**).
+
+## Meldungen
+
+Hinweise und Warnungen schließen sich nach einigen Sekunden selbst. Fehler halten den Rotor an und warten, bis Sie **OK** drücken; OK löscht die Fehler aller Rotoren.
+
+| Meldung | Was passiert ist | Was zu tun ist |
+|---|---|---|
+| **Endlage erreicht** | Der Rotor hat an seiner Grenze angehalten. | In die andere Richtung drehen, um weiterzumachen. |
+| **Rotor blockiert** | Der Rotor hat sich trotz Ansteuerung nicht bewegt, und der Drive hat ihn gestoppt. | Rotor, Kabel und Bremsverdrahtung prüfen. |
+| **Überstrom** | Der Motor hat zu viel Strom gezogen. | Rotor und Kabel auf Kurzschluss oder Klemmen prüfen. |
+| **Position verloren** | Kein Messwert vom Potentiometer oder vom Nortif Sense. | Rotorkabel oder M8-Kabel des Sense prüfen. |
+| **Rotor eventuell eingefroren** | Bei Kälte hat sich der Rotor bei geringer Leistung nicht innerhalb von 3 s gedreht und wurde gestoppt. | Tauwetter abwarten, dann erneut versuchen. Siehe Kaltstartschutz in der [Sense-Einrichtung](/de/sense/setup#optionen). |
+| **Neustart nach einem Fehler** | Die Positionsmessung ist ausgefallen, und der Drive hat zur Sicherheit neu gestartet. | Nach dem Neustart hat sich nichts bewegt: Position prüfen und erneut fahren. |
+| **Nortif Sense antwortet nicht** | Der Sense antwortet nicht über das M8-Kabel. | Rotoren, die ihn als Rückmeldung nutzen, fahren nicht: Kabel und Stecker prüfen. |
+| ***Rotor*: ungewöhnliche Drehung** | Der Rotor drehte langsamer oder zog mehr Strom als üblich. | Rotor auf Verschleiß, Eis oder Klemmen prüfen. Siehe [Statistik](/de/drive/statistics). |
+
+Mehr unter [Support](/de/support).

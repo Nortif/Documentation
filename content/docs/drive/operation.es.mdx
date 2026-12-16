@@ -1,0 +1,57 @@
+---
+title: "Manejo"
+description: "Gira la antena desde el Nortif Drive: objetivo, Ir y Parar, presets, y qué significan los mensajes."
+---
+
+## La pantalla de manejo
+
+El Drive arranca en **Manejo**. Muestra cada rotor con su nombre, su fuente de posición, el rumbo, el objetivo y su estado. La línea inferior de la pantalla indica siempre qué hace el mando en la pantalla actual.
+
+- **Un rotor**: la pantalla muestra ese rotor.
+- **Dos rotores**: el **Resumen** muestra los dos. Gira el mando para elegir un rotor y púlsalo para abrirlo.
+
+El botón **Menú** abre los [ajustes](/es/drive/settings).
+
+## Girar la antena
+
+1. **Fija el objetivo**: gira el mando, 1° por paso. Gíralo mientras lo mantienes pulsado para avanzar 10° por paso. O toca el objetivo para escribirlo en el teclado numérico.
+2. **Ir**: pulsa el mando o toca **Ir**. El rotor arranca con suavidad, frena antes del objetivo y se detiene en él.
+3. **Parar**: pulsa el mando o toca **Parar** en cualquier momento.
+
+El Drive rechaza un objetivo fuera de los límites del rotor (**Ese objetivo está fuera de los límites del rotor**).
+
+### Mover con el conmutador CW/CCW
+
+Mantén el conmutador hacia **CW** o **CCW** para girar el rotor seleccionado mientras lo sujetes. **Púlsalo** para parar todos los rotores, en cualquier pantalla.
+
+## Presets
+
+Un preset guarda una dirección, para un rotor o para los dos. El Drive tiene cinco posiciones.
+
+- **Mantén pulsado el mando** en Manejo para abrir la barra de presets. Gira para elegir un preset y pulsa para ir a él.
+- En una posición **vacía**, pulsa para guardar ahí la posición actual.
+- Para editar los presets, elige la **estrella** al final de la barra: se abre la lista **Presets**. Pulsa un preset para cambiar su nombre, su objetivo, su lugar en la lista o su categoría, o para borrarlo. Mantén pulsado el mando para volver y guardar.
+
+Los presets se comparten con Nortif Control: un cambio en un lado aparece en el otro. Nortif Control también puede añadir presets **móviles** que siguen un satélite; al elegir uno en el Drive, este pide a Nortif Control que lo siga, por lo que necesita internet.
+
+## Control local y remoto
+
+- Cuando Nortif Control mueve un rotor, el Drive muestra **Moviendo a … desde Nortif Control**. Pulsa el mando o **Parar** para tomar el control.
+- Siempre que usas el mando, el conmutador o la pantalla, el Drive tiene prioridad: los comandos de Nortif Control esperan **30 s** (**Has tomado el control**).
+
+## Mensajes
+
+Los avisos se cierran solos tras unos segundos. Los fallos paran el rotor y esperan a que pulses **OK**; OK borra los fallos de todos los rotores.
+
+| Mensaje | Qué ha pasado | Qué hacer |
+|---|---|---|
+| **Fin de recorrido** | El rotor se ha parado en su límite. | Gira en sentido contrario para seguir. |
+| **Rotor bloqueado** | El rotor no se movió con el motor alimentado, y el Drive lo paró. | Revisa el rotor, su cable y el cableado del freno. |
+| **Sobrecorriente** | El motor consumió demasiada corriente. | Revisa el rotor y su cable por si hay un cortocircuito o un atasco. |
+| **Posición perdida** | No hay lectura del potenciómetro o del Nortif Sense. | Revisa el cable del rotor o el cable M8 del Sense. |
+| **El rotor puede estar helado** | Con frío, el rotor no giró en 3 s a baja potencia y se paró. | Espera al deshielo y vuelve a intentarlo. Consulta la protección de arranque en frío en el [ajuste del Sense](/es/sense/setup#opciones). |
+| **Reiniciado tras un fallo** | La lectura de posición se detuvo y el Drive se reinició por seguridad. | Nada se movió tras el reinicio: comprueba la posición y vuelve a mover. |
+| **Nortif Sense no responde** | El Sense no responde por el cable M8. | Los rotores que lo usan como realimentación no se mueven: revisa el cable y su conector. |
+| ***Rotor*: giro inusual** | El rotor giró más despacio, o consumió más corriente, de lo habitual. | Revisa el rotor por desgaste, hielo o un atasco. Consulta [Estadísticas](/es/drive/statistics). |
+
+Para más, consulta [Soporte](/es/support).

@@ -1,0 +1,51 @@
+---
+title: "Rotators"
+description: "Set up each rotator on the Nortif Drive: role, position feedback, limits, movement and the potentiometer calibration."
+---
+
+Open **Menu › Rotators** and choose a rotator. Changes are stored on the Drive and synced with Nortif Control.
+
+| Row | What it sets |
+|---|---|
+| **Enabled** | Turns the rotator on or off. A rotator that is off leaves the presets. |
+| **Name** | The name shown on the screens and in Nortif Control. |
+| **Role** | **Azimuth** (turns around) or **Elevation** (tilts up and down). |
+| **Feedback** | Where the position comes from: the **Potentiometer** or the **Nortif Sense**. |
+| **CCW limit** / **CW limit** | The ends the rotator must never pass. For elevation: **Lower limit** / **Upper limit**. |
+| **Acceleration ramp** / **Deceleration ramp** | From stop to full power and back, 0.1 s to 5.0 s. |
+| **Maximum power** | Motor power cap, 20 % to 100 %; the speed follows. |
+| **Dead band** | The rotator stops this close to the target. |
+| **Calibrate the potentiometer** | Teaches the Drive the potentiometer of the rotator, in 4 steps. |
+
+## Set it up in this order
+
+1. **Role** and **Feedback**.
+2. **Calibrate the potentiometer**, if the rotator has one.
+3. **Limits**, from your rotator's manual.
+4. With a Nortif Sense, its [setup and calibration](/en/sense/setup).
+
+## Position feedback
+
+Each rotator uses one position source:
+
+- **Potentiometer**: the potentiometer inside the rotator, wired to **POT 1** or **POT 2**. Calibrate it once.
+- **Nortif Sense**: the heading measured at the antenna (azimuth), or the elevation angle on an elevation boom. The Sense must be [set up](/en/sense/setup) first.
+
+If the Sense stops answering, a rotator that uses it has no position and does not move. If you turn the Sense off, its rotators switch to the potentiometer; turning the Sense on again does not switch them back.
+
+## Calibrate the potentiometer
+
+Open **Calibrate the potentiometer**. The four steps fill a draft; nothing is stored until you press **Save** at the end. **Cancel** leaves without changes.
+
+1. **CCW end**: **Move the rotator to its CCW end-stop.** Hold **< CCW** on the screen or the CW/CCW switch. Keep moving until it stops by itself: the motor stops after 2 s without movement. Press **Next** to store this end.
+2. **CW end**: now move it to the CW end-stop the same way, and press **Next**.
+3. **Rotation range**: how far the rotator turns from end to end: 360° or 450° for azimuth, 90° or 180° for elevation. Your rotator's manual gives it.
+4. **Heading at the CCW end**: where the antenna points at the CCW end-stop: 180° for rotators that stop at south, 0° for north.
+
+Check the values and press **Save**. If the Drive says **the two ends are too close**, the rotator did not reach its end-stops: repeat the steps.
+
+With a Nortif Sense on the same antenna, **Menu › Nortif Sense › Calibration › Verify the potentiometer** compares both positions and corrects a constant offset. See [Sense setup](/en/sense/setup#3-check-the-potentiometer-against-the-sense).
+
+## Limits
+
+The limits keep the rotator away from its mechanical end-stops. Set them from your rotator's manual: 0.0° to 360.0°. The Drive stops at a limit (**End-stop reached**) and refuses a target beyond it.
