@@ -1,5 +1,6 @@
 import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
 import type { ReactNode } from 'react';
+import shots from '@/public/images/control/sizes.json';
 import sizes from '@/public/images/docs/sizes.json';
 
 /**
@@ -46,6 +47,24 @@ export function Screen({ name, caption }: { name: keyof typeof sizes; caption: s
         </span>
       ))}
       <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+/**
+ * A screenshot of Nortif Control (public/images/control/<name>.light.webp and .dark.webp, 1.5x), where the name ends in
+ * the page's language: "antenna.es". Numbered markers on it are explained by a <Legend>. A click shows it full size.
+ */
+export function Shot({ name, alt, children }: { name: keyof typeof shots; alt: string; children?: ReactNode }) {
+  const [width, height] = shots[name];
+  return (
+    <figure className="nt-figure nt-shot" style={{ maxWidth: width }}>
+      {(['light', 'dark'] as const).map((theme) => (
+        <span key={theme} className={theme === 'light' ? 'nt-light-only' : 'nt-dark-only'}>
+          <ImageZoom src={`/images/control/${name}.${theme}.webp`} alt={alt} width={width} height={height} />
+        </span>
+      ))}
+      {children ? <figcaption>{children}</figcaption> : null}
     </figure>
   );
 }

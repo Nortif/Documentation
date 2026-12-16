@@ -1,0 +1,54 @@
+---
+title: "Stationseinstellungen"
+description: "Name, Ort und Bild einer Station, ihre Drives, das Wetter und die Windwarnung."
+---
+
+Öffnen Sie eine Station und wählen Sie oben rechts **Stationseinstellungen**. Eigentümer und Administratoren können sie ändern.
+
+## Ihre Stationen
+
+<Shot name="stations.de" alt="Die Seite Stationen: die Karte und die Liste der Stationen" />
+
+Das Menü neben **Stationen** in der Seitenleiste öffnet die Liste aller Ihrer Stationen auf einer Karte. **Hinzufügen** legt eine Station an. Ziehen Sie die Stationen, um ihre Reihenfolge in der Seitenleiste zu ändern; diese Reihenfolge sehen nur Sie. Der Stift öffnet die Einstellungen einer Station.
+
+## Station
+
+<Shot name="station-settings.de" alt="Der Reiter Station einer Clubstation" />
+
+**Bearbeiten** ändert den Namen, den Standort, das **Rufzeichen der Station**, die **Website** und die **Beschreibung**. Richtungen, Entfernungen, Satellitenüberflüge und das Wetter werden vom Standort aus berechnet. **Foto hochladen** ersetzt die kleine Karte, die für die Station steht.
+
+## Mitglieder
+
+Siehe [Eine Station teilen](/de/control/sharing).
+
+## Drives
+
+Die Drives der Station, jeweils mit einem Link zu ihren Einstellungen, und **Drive hinzufügen**. Ein Drive, der zu Ihrem Konto, aber zu keiner Station gehört, steht unter **Nicht zugeordnete Drives Ihres Kontos**: **Dieser Station zuordnen** holt ihn hierher.
+
+## Wetter
+
+<Shot name="weather.de" alt="Der Reiter Wetter mit eingeschalteter Windwarnung" />
+
+- **Auf der Stationsseite zeigen**: Alle Mitglieder sehen das Wetter und die Sonnenaktivität über den Antennen.
+- **Wetter von**: MET Norway braucht keinen Schlüssel. OpenWeather wird alle 10 Minuten aktualisiert und braucht Ihren eigenen Schlüssel, gespeichert unter **Einstellungen › API**.
+
+Der Wetterdienst erhält die Position der Station auf etwa 1 km gerundet.
+
+Der Pfeil auf der Wetterkarte der Station zeigt die Einzelheiten: den solaren Flux, den K-Index, die Röntgenstrahlung, die Sonnenfleckenzahl und die Bänder. Der Zustand der Bänder ergibt sich aus der geschätzten MUF an der Station oder aus den Meldungen der letzten 30 Minuten, wenn unter **Einstellungen › API** eine Anmeldung bei WSPRnet gespeichert ist.
+
+## Windwarnung
+
+**Mitglieder warnen** zeigt einen Hinweis auf der Seite der Station, wenn der Wind oder die Böen die gesetzten Grenzen erreichen, und sendet eine Benachrichtigung. Die Warnung endet, wenn beide 30 Minuten lang unter ihren Grenzen geblieben sind.
+
+**Antennen selbst parken** geht einen Schritt weiter: Wenn die Warnung beginnt, endet die Satellitenverfolgung, und jeder Drive, der online ist, fährt zu seinem **Parken**-Preset. Die Liste darunter zeigt, welche Drives eines haben. Ohne diese Option können die Mitglieder im Hinweis **Antennen parken** wählen.
+
+<Callout type="warn">
+Die Werte stammen von einem Wetterdienst für die Gegend, nicht von einem Sensor an Ihrem Mast. Örtliche Böen können stärker sein. Verlassen Sie sich zum Schutz Ihrer Antennen nicht allein auf die Warnung.
+</Callout>
+
+### Beispiel: die Antennen eines Clubs bei Sturm parken
+
+1. Geben Sie jedem Drive ein [Parken-Preset](/de/control/drive-settings#parking), zum Beispiel 180° mit der Elevation bei 0°.
+2. Schalten Sie unter **Stationseinstellungen › Wetter** **Mitglieder warnen** ein und geben Sie `45` bei **Wind über** und `60` bei **Böen über** ein.
+3. Schalten Sie **Antennen selbst parken** ein und prüfen Sie, dass jeder Drive in der Liste sein Parken-Preset zeigt.
+4. Wählen Sie **Änderungen speichern**.

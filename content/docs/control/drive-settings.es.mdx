@@ -1,0 +1,106 @@
+---
+title: "Ajustes del Drive"
+description: "Todas las pestañas de los ajustes de un Drive en Nortif Control: rotores, presets y aparcado automático, Nortif Sense, pantalla, hora, estadísticas y actualizaciones."
+---
+
+Abre la página de la antena y elige **Ajustes**, o abre un Drive desde los ajustes **Drives** de la estación. Los ven el propietario y los administradores de la estación, y también quien añadió el Drive.
+
+Los cambios se guardan al salir de una pestaña o de la página; **Guardar** los guarda al momento. El Drive los aplica enseguida, o cuando vuelve a estar en línea. Los cambios hechos en la pantalla del propio Drive también aparecen aquí.
+
+## Todos tus Drives
+
+<Shot name="drives.es" alt="La lista de Drives y Senses" />
+
+**Todos los Drives**, al final de los ajustes de un Drive, muestra todos los Drives y Nortif Sense de tus estaciones con su estación, su firmware y si están en línea.
+
+## General
+
+<Shot name="ds-general.es" alt="La pestaña General" />
+
+- **Nombre**: se muestra en Nortif Control y en la pantalla del Drive. El **Indicativo** y la **Descripción** se quedan en Nortif Control.
+- **Posición en vivo durante el giro**: cada cuánto informa el Drive mientras gira una antena. **Normal** son dos veces por segundo, **Rápida** cinco.
+- **Restablecer los ajustes de fábrica**: borra los ajustes y la Wi-Fi del Drive. Alguien junto al Drive tiene que mantener pulsado su mando 3 s para confirmarlo.
+- **Eliminar y desvincular**: quita el Drive de tu cuenta y de su estación. Sigue funcionando por su cuenta.
+
+## Rotores
+
+<Shot name="ds-rotators.es" alt="La pestaña Rotores con los límites y el perfil de velocidad" />
+
+Una página por cada una de las dos salidas. Activa **Activado** en las que tengas cableadas.
+
+| Ajuste | Qué hace |
+|---|---|
+| **Modelo de rotor** | Rellena los límites con el manual de tu rotor. Compruébalos con tu instalación. |
+| **Función** | Acimut o elevación. |
+| **Realimentación** | De dónde sale la posición: del **Potenciómetro** del rotor o del **Nortif Sense**. |
+| **Límite CCW**, **Límite CW** | El Drive nunca los pasa, envíe quien envíe la orden. Los rotores de elevación tienen **Límite ABAJO** y **Límite ARRIBA**. |
+| **Banda muerta** | A qué distancia del objetivo se da por bueno. Un movimiento más corto no empieza. |
+| **Potencia máxima** | La potencia máxima del motor, del 20 al 100 %. La velocidad depende de ella. |
+| **Rampa de subida**, **Rampa de bajada** | Cuánto tarda el rotor en alcanzar toda la velocidad y en frenar, de 0,1 a 5 s. |
+
+**Calibrar…** enseña al Drive los dos topes del potenciómetro. Los pasos son los mismos que en el Drive: consulta [Rotores](/es/drive/rotators).
+
+## Presets
+
+<Shot name="ds-presets.es" alt="La pestaña Presets con dos presets y el aparcado automático" />
+
+Los presets guardados en el Drive: hasta cinco, compartidos por sus dos rotores. Elige uno para cambiarlo, o un hueco libre para añadir otro. Arrástralos para cambiar su orden.
+
+### Ejemplo: crear un preset de aparcado [#parking]
+
+<Shot name="preset.es" alt="Un preset con Parking activado" />
+
+1. En la pestaña **Presets**, elige un hueco libre.
+2. Escribe un **Nombre**, por ejemplo `Parking`, y la dirección en la que el viento carga menos tu antena.
+3. Con una antena de acimut y elevación, activa **Fijar también la elevación** y escribe la elevación.
+4. Activa **Parking** y guarda el preset.
+5. Para que el Drive aparque por sí solo, activa **Volver al Parking por sí solo** en **Aparcado automático**, elige el tiempo en **Aparcar tras** y elige **Guardar aparcado automático**.
+
+El Drive va entonces a este preset cuando sus rotores llevan ese tiempo sin moverse y no se está siguiendo nada.
+
+<Callout type="warn">
+Con el aparcado automático activado, la antena se mueve sin que nadie se lo pida. Asegúrate de que no pueda golpear nada ni a nadie.
+</Callout>
+
+## Nortif Sense
+
+<Shot name="ds-sense.es" alt="La pestaña Nortif Sense con la vista en directo" />
+
+**General** muestra el Sense girando en directo con su antena, sus lecturas y la posición por satélite. Las demás páginas:
+
+- **Calibración**: **Calibrar en el rotor**, **Calibrar el Nortif Sense en 3D** y **Calibración de temperatura**.
+- **Montaje**: cómo está montado el Sense.
+- **Opciones**: la declinación, la **Protección de arranque en frío** y la **Alarma de movimiento**.
+- **Información y actualizaciones**: la versión del Sense y sus actualizaciones.
+
+Cada paso se explica en [Configurar el Sense](/es/sense/setup) y [Alarma de movimiento](/es/sense/movement-alarm).
+
+## Pantalla
+
+<Shot name="ds-display.es" alt="La pestaña Pantalla" />
+
+El **Brillo** de la pantalla del Drive, cuándo se atenúa y se apaga, y su **Tema**, **Oscuro** o **Claro**.
+
+## Idioma
+
+El idioma de las pantallas del Drive: English, Español, Deutsch o Français. Si falta el tuyo, **Solicitar un idioma** nos envía un mensaje.
+
+## Fecha y hora
+
+<Shot name="ds-time.es" alt="La pestaña Fecha y hora" />
+
+De dónde toma la hora el Drive, la **Zona horaria** y el **Horario de verano**. La zona horaria automática necesita un Nortif Sense que vea satélites.
+
+## Información y estadísticas
+
+<Shot name="ds-stats.es" alt="La pestaña Información y estadísticas con los contadores y las gráficas" />
+
+Las versiones y el estado del Drive, cuánto ha trabajado cada rotor, y su velocidad y la corriente del motor a lo largo del tiempo. Consulta [Estadísticas](/es/drive/statistics).
+
+La etiqueta de arriba muestra si el Drive tiene tus últimos ajustes: **Ajustes aplicados**, **Esperando al Drive** o **Rechazado por el Drive**.
+
+## Actualizaciones
+
+<Shot name="ds-updates.es" alt="La pestaña Actualizaciones" />
+
+La **Versión instalada** y la más nueva, si la hay, con **Instalar actualización**. Con **Actualizaciones automáticas**, cada firmware nuevo se instala solo cuando los rotores están en reposo; **Instalar automáticamente las actualizaciones de seguridad** lo hace solo con las correcciones de seguridad. La antena no se mueve durante una actualización.

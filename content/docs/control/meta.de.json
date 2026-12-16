@@ -6,6 +6,9 @@
     "wifi",
     "add-drive",
     "stations-and-antennas",
+    "targets",
+    "station-settings",
+    "drive-settings",
     "sharing",
     "account"
   ]

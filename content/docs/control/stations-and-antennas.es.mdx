@@ -1,11 +1,9 @@
 ---
 title: "Estaciones y antenas"
-description: "Mira hacia dónde apuntan tus antenas, gíralas, usa objetivos y presets, y sigue satélites."
+description: "Mira hacia dónde apuntan tus antenas, gíralas y consulta su registro y sus avisos."
 ---
 
 ## La página de la estación
-
-![Una página de estación con tres antenas](/images/control/station.es.webp)
 
 La barra lateral muestra tus estaciones con tu rol en cada una. Elige una para abrir su página. La flecha junto a una estación muestra sus antenas: elige una para abrir sus detalles.
 
@@ -15,7 +13,17 @@ La página de la estación tiene:
 - el tiempo y la actividad solar, si la estación los muestra;
 - una tarjeta por antena. Un Drive que gira una antena en acimut y elevación da una tarjeta; un Drive que gira dos antenas da dos. Abajo de cada tarjeta están los presets de la antena: un toque la envía allí al momento.
 
-Cada tarjeta muestra hacia dónde apunta la antena ahora, en azul, y su estado: **En reposo**, **En movimiento**, **Siguiendo** un satélite, un fallo, o **Sin conexión** con el tiempo desde que se vio el Drive por última vez. Una tarjeta sin conexión aparece en gris: sus valores no son en directo.
+<Shot name="card.es" alt="La tarjeta de una antena en la página de la estación" />
+
+<Legend>
+1. El estado: **En reposo**, **En movimiento**, **Siguiendo** un satélite, un fallo, o **Sin conexión** con el tiempo desde que se vio el Drive por última vez. Una tarjeta sin conexión aparece en gris: sus valores no son en directo.
+2. La rosa de los vientos: hacia dónde apunta la antena ahora, en azul. Toca o arrastra en ella para fijar un objetivo.
+3. La dirección actual, en números.
+4. El campo de objetivo: escribe aquí una dirección.
+5. **Ir** envía la antena al objetivo. Mientras se mueve, el botón es **Parar**.
+6. **Detalles** abre la página de la antena.
+7. Los presets de la antena: un toque la envía allí al momento.
+</Legend>
 
 ## Girar una antena
 
@@ -29,45 +37,40 @@ En el móvil, un botón **Parar** queda fijo abajo y para todas las antenas de l
 
 Cuando alguien usa el mando o los botones del propio Drive, el Drive vuelve a aceptar órdenes de Nortif Control 30 segundos después: la persona que está en el Drive siempre tiene prioridad.
 
+### Ejemplo: girar hacia Japón en un concurso
+
+1. En la tarjeta de tu antena de HF, escribe `30` en el campo de objetivo. Desde Madrid, Japón está a unos 30°.
+2. Elige **Ir**. El estado pasa a **En movimiento** y la línea azul sigue a la antena.
+3. Para volver a esta dirección con un toque, abre **Detalles** y elige **+** en **Presets**: el preset nuevo empieza donde apunta ahora la antena.
+
+Para apuntar a lugares, satélites y cuerpos celestes en vez de a grados, consulta [Objetivos, presets y satélites](/es/control/targets).
+
 ## Detalles de la antena
 
-![Los detalles de una antena de acimut y elevación](/images/control/antenna.es.webp)
+<Shot name="antenna.es" alt="La página de una antena de acimut y elevación" />
 
 **Detalles** en una tarjeta abre la página de la antena:
 
-- La **vista**: una rosa de los vientos con tus estaciones y objetivos, un globo polar o un **Mapa** que llena la tarjeta; el interruptor **Globo** convierte el mapa en un globo 3D. Haz clic o arrastra sobre ella para fijar el objetivo. El botón del embudo filtra lo que se muestra.
-- **Búsqueda** sobre la vista: escribe un lugar, un indicativo, un locator, un satélite o un cuerpo celeste y elige un resultado para verlo en la vista con su rumbo. Si el resultado aún no es uno de tus objetivos, **Añadir a mis objetivos**, bajo **Enviar al Drive**, abre la ventana **Añadir objetivo** ya rellena.
-- **Estado**: hacia dónde apunta la antena ahora. Durante un movimiento: el objetivo, el progreso, el sentido, la velocidad, la corriente del motor y el tiempo restante.
-- **Controles**: los campos de objetivo, flechas que los cambian con el paso que elijas (de 1° a 30°) e **Ir** / **Parar**.
-- **Presets**: los presets de esta antena. Un toque envía la antena allí al momento. Si puedes cambiar los ajustes del Drive, **+** guarda uno nuevo que empieza donde apunta ahora la antena. Los editas todos en **Ajustes**, pestaña **Presets**.
-- **Registro**: cada orden, movimiento y evento del Drive desde que está en tu cuenta. Puedes descargarlo como archivo CSV.
-- **Ajustes**: los ajustes del Drive, para el propietario y los administradores de su estación y para quien lo añadió. Tus cambios se guardan al salir de una pestaña o de la página; **Guardar** los guarda al momento. Si un valor no es válido, te quedas en la pestaña para corregirlo.
+<Legend>
+1. La **vista**: una rosa de los vientos con tus estaciones y objetivos, un globo polar o un **Mapa** que llena la tarjeta; el interruptor **Globo** convierte el mapa en un globo 3D. Haz clic o arrastra sobre ella para fijar el objetivo. El botón del embudo filtra lo que se muestra.
+2. **Buscar** sobre la vista: escribe un lugar, un indicativo, un locator, un satélite o un cuerpo celeste y elige un resultado para verlo en la vista con su rumbo. Si el resultado aún no es uno de tus objetivos, **Añadir a mis objetivos**, bajo **Enviar al Drive**, abre la ventana **Añadir objetivo** ya rellena.
+3. **Estado**: hacia dónde apunta la antena ahora. Durante un movimiento: el objetivo, el progreso, el sentido, la velocidad, la corriente del motor y el tiempo restante.
+4. **Controles**: los campos de objetivo, flechas que los cambian con el paso que elijas (de 1° a 30°) e **Ir** / **Parar**.
+5. **Presets**: los presets de esta antena. Un toque envía la antena allí al momento. Si puedes cambiar los ajustes del Drive, **+** guarda uno nuevo que empieza donde apunta ahora la antena. Los editas todos en **Ajustes**, pestaña **Presets**.
+6. **Registro**: cada orden, movimiento y evento del Drive desde que está en tu cuenta. Puedes descargarlo como archivo CSV.
+7. **Ajustes**: los ajustes del Drive, para el propietario y los administradores de su estación y para quien lo añadió. Tus cambios se guardan al salir de una pestaña o de la página; **Guardar** los guarda al momento. Si un valor no es válido, te quedas en la pestaña para corregirlo.
+</Legend>
 
-## Objetivos y presets
+## Registro
 
-Los **objetivos** son tus propios lugares a los que apuntar: una ubicación, un locator, un indicativo, otra estación, un satélite o un cuerpo celeste como la Luna. Añádelos con el menú junto a **Objetivos** en la barra lateral. Son tuyos: los demás miembros no los ven. Los lugares y los satélites se encuentran mientras escribes; **Visto desde** elige la estación desde la que se calcula la vista previa. Al añadir un objetivo, activa **También un preset** para guardarlo además en un Drive de esa estación: elige la antena, luego un hueco libre o un preset que sustituir, y el nombre que mostrará el Drive.
+**Registro**, en la página de la antena, muestra lo que ha pasado, lo más reciente primero: quién envió cada orden, cómo terminó, y los eventos del Drive, como quedarse sin conexión o un movimiento del Nortif Sense. Elige arriba la **Antena**, el **Tipo** y el **Periodo**. **Exportar CSV** descarga la lista.
 
-Los **presets** se guardan en el propio Drive, así que también funcionan en su pantalla sin red. Un Drive guarda hasta cinco, para sus dos rotores juntos. Un preset tiene un nombre de hasta 16 caracteres y apunta a una dirección o a uno de tus objetivos. Un satélite o un cuerpo celeste crea un preset móvil, que el Drive sigue solo mientras está conectado a Nortif Control. Crea y cambia los presets en los ajustes del Drive, pestaña **Presets**, o con **+** en la página de la antena (o crea uno a partir de un objetivo nuevo, ver arriba); toca uno en la página de la antena para ir allí.
-
-Un preset del Drive puede ser su preset de **Parking**. Con el **Aparcado automático** activado, el Drive va allí solo tras el tiempo que elijas (de 30 minutos a 12 horas) sin movimiento. La alerta de viento de la estación también puede aparcar las antenas allí.
-
-Para enviar una antena a un objetivo:
-
-- en una estación con varias antenas, selecciona sus tarjetas con la casilla y toca el objetivo en la barra lateral;
-- en una estación con una sola antena, o en la página de una antena, basta con tocar el objetivo.
-
-Nortif Control calcula el rumbo desde la estación. Un objetivo fuera de los límites del rotor no se envía.
-
-## Seguir un satélite o un cuerpo celeste
-
-Toca un satélite o un cuerpo celeste como objetivo. Nortif Control lo sigue desde el servidor: antes de que aparezca, la antena espera en el acimut por donde saldrá; durante el paso gira con él, también con el navegador cerrado. La tarjeta muestra **Siguiendo** y su nombre.
-
-**Dejar de seguir** lo termina. También lo terminan una orden de otra persona a la misma antena, un fallo o el final del paso. En la página de la antena, **Seguir** lo empieza para el satélite elegido.
-
-Seguir necesita el Drive en línea. Un preset móvil elegido en la pantalla del propio Drive pide a Nortif Control que lo siga de la misma manera.
+<Shot name="log.es" alt="El registro de un Drive con tres eventos" />
 
 ## Avisos
 
 Un fallo (por ejemplo un rotor bloqueado), un giro inusual o un movimiento del Nortif Sense solo aparecen en una ventana cuando ocurren mientras estás en la página. Si no, se muestran como un aviso bajo el nombre de la estación. La **x** oculta ese aviso en este navegador hasta que llegue uno nuevo. En un fallo de una orden enviada desde Nortif Control, la **x** de un operador borra el fallo, como el OK del Drive. Un fallo de un movimiento iniciado en el Drive se borra en el Drive.
 
 La campana de arriba muestra las notificaciones de tus estaciones durante 90 días. Consulta [Estadísticas](/es/drive/statistics) y [Alarma de movimiento](/es/sense/movement-alarm).
+
+<Shot name="bell.es" alt="La lista de notificaciones bajo la campana" />

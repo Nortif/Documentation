@@ -1,0 +1,54 @@
+---
+title: "Ajustes de la estación"
+description: "El nombre, el lugar y la imagen de una estación, sus Drives, el tiempo y la alerta de viento."
+---
+
+Abre una estación y elige **Ajustes de la estación** arriba a la derecha. Los cambian el propietario y los administradores.
+
+## Tus estaciones
+
+<Shot name="stations.es" alt="La página Estaciones: el mapa y la lista de estaciones" />
+
+El menú junto a **Estaciones** en la barra lateral abre la lista de todas tus estaciones en un mapa. **Añadir** crea una estación. Arrastra las estaciones para cambiar su orden en la barra lateral; ese orden solo lo ves tú. El lápiz abre los ajustes de una estación.
+
+## Estación
+
+<Shot name="station-settings.es" alt="La pestaña Estación de la estación de un club" />
+
+**Editar** cambia el nombre, la ubicación, el **Indicativo de la estación**, el **Sitio web** y la **Descripción**. Los rumbos, las distancias, los pasos de satélites y el tiempo se calculan desde la ubicación. **Subir foto** sustituye el pequeño mapa que representa a la estación.
+
+## Miembros
+
+Consulta [Compartir una estación](/es/control/sharing).
+
+## Drives
+
+Los Drives de la estación, con un enlace a los ajustes de cada uno, y **Añadir un Drive**. Un Drive que está en tu cuenta pero en ninguna estación aparece en **Drives sin asignar de tu cuenta**: **Asignar a esta estación** lo trae aquí.
+
+## Tiempo
+
+<Shot name="weather.es" alt="La pestaña Tiempo con la alerta de viento activada" />
+
+- **Mostrar en la página de la estación**: todos los miembros ven el tiempo y la actividad solar encima de las antenas.
+- **Tiempo de**: MET Norway no necesita clave. OpenWeather se actualiza cada 10 minutos y necesita tu propia clave, guardada en **Ajustes › API**.
+
+El servicio meteorológico recibe la posición de la estación redondeada a 1 km aproximadamente.
+
+La flecha de la tarjeta del tiempo de la estación muestra los detalles: el flujo solar, el índice K, los rayos X, el número de manchas solares y las bandas. El estado de las bandas sale de la MUF estimada en la estación, o de los informes de los últimos 30 minutos cuando hay un acceso de WSPRnet guardado en **Ajustes › API**.
+
+## Alerta de viento
+
+**Avisar a los miembros** muestra un aviso en la página de la estación cuando el viento o las rachas llegan a los límites que fijas, y envía una notificación. La alerta termina cuando ambos llevan 30 minutos por debajo de sus límites.
+
+**Aparcar las antenas automáticamente** va un paso más allá: cuando empieza la alerta, se detiene el seguimiento de satélites y cada Drive en línea va a su preset de **Parking**. La lista de abajo muestra qué Drives tienen uno. Sin esta opción, los miembros pueden elegir **Aparcar las antenas** en el aviso.
+
+<Callout type="warn">
+Los valores vienen de un servicio meteorológico para la zona, no de un sensor en tu mástil. Las rachas locales pueden ser más fuertes. No confíes solo en la alerta para proteger tus antenas.
+</Callout>
+
+### Ejemplo: aparcar las antenas de un club en un temporal
+
+1. Da a cada Drive un [preset de Parking](/es/control/drive-settings#parking), por ejemplo 180° con la elevación a 0°.
+2. En **Ajustes de la estación › Tiempo**, activa **Avisar a los miembros** y escribe `45` en **Viento por encima de** y `60` en **Rachas por encima de**.
+3. Activa **Aparcar las antenas automáticamente** y comprueba que cada Drive de la lista muestra su preset de Parking.
+4. Elige **Guardar cambios**.

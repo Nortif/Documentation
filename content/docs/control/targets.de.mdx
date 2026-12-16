@@ -1,0 +1,52 @@
+---
+title: "Ziele, Presets und Satelliten"
+description: "Ihre Ziele aufbewahren, Presets im Drive speichern, Satelliten verfolgen und Richtungen auf der Karte ablesen."
+---
+
+## Ziele und Presets
+
+Ein **Ziel** ist ein Ort, ein Satellit oder ein Himmelskörper, auf den Sie zielen; es gehört Ihnen, und Nortif Control berechnet seine Richtung von jeder Station aus. Ein **Preset** ist eine im Drive gespeicherte Richtung; alle, die den Drive benutzen, haben es.
+
+Öffnen Sie diese Seite mit dem Menü neben **Ziele** in der Seitenleiste. Sie zeigt Ihre Ziele auf einer Karte oder mit **Globus** auf einem 3D-Globus. Suchen Sie sie oder filtern Sie nach Kategorie, ziehen Sie sie, um ihre Reihenfolge in der Seitenleiste zu ändern, und bearbeiten Sie eines mit dem Stift. **Hinzufügen** legt ein neues an; ein Klick auf eine leere Stelle der Karte ebenfalls.
+
+<Shot name="targets.de" alt="Die Seite Ziele: die Karte und die Liste der Ziele" />
+
+**Ziele** sind Ihre eigenen Richtungen: ein Ort, ein Locator, ein Rufzeichen, eine andere Station, ein Satellit oder ein Himmelskörper wie der Mond. Fügen Sie sie mit dem Menü neben **Ziele** in der Seitenleiste hinzu. Sie gehören Ihnen: Andere Mitglieder sehen sie nicht. Orte und Satelliten werden schon beim Tippen gefunden; **Gesehen von** wählt die Station, von der aus die Vorschau berechnet wird. Wenn Sie ein Ziel hinzufügen, schalten Sie **Auch ein Preset** ein, um es zusätzlich in einem Drive dieser Station zu speichern: Wählen Sie die Antenne, dann einen freien Platz oder ein Preset, das ersetzt wird, und den Namen, den der Drive zeigt.
+
+<Shot name="add-target.de" alt="Das Fenster Ziel hinzufügen mit eingeschaltetem Auch ein Preset" />
+
+**Presets** sind im Drive selbst gespeichert und funktionieren daher auch an seinem Bildschirm ohne Netz. Ein Drive speichert bis zu fünf, für seine beiden Rotoren zusammen. Ein Preset hat einen Namen mit bis zu 16 Zeichen und zeigt in eine Richtung oder auf eines Ihrer Ziele. Ein Satellit oder ein Himmelskörper ergibt ein bewegtes Preset, dem der Drive nur folgt, solange er mit Nortif Control verbunden ist. Presets legen Sie in den Einstellungen des Drive an und ändern sie dort, Reiter **Presets**, oder mit **+** auf der Seite der Antenne (oder aus einem neuen Ziel, siehe oben); tippen Sie auf der Seite der Antenne auf eines, um dorthin zu fahren.
+
+Ein Preset des Drive kann sein **Parken**-Preset sein. Mit **Automatisch parken** fährt der Drive nach der gewählten Zeit ohne Bewegung (30 Minuten bis 12 Stunden) von selbst dorthin. Auch der Windalarm der Station kann die Antennen dort parken.
+
+So schicken Sie eine Antenne zu einem Ziel:
+
+- in einer Station mit mehreren Antennen deren Karten mit dem Kästchen auswählen und dann in der Seitenleiste auf das Ziel tippen;
+- in einer Station mit einer Antenne einfach auf das Ziel tippen;
+- auf der Seite einer Antenne auf das Ziel tippen, um es mit seiner Richtung zu sehen, und dann **Los** wählen.
+
+Nortif Control berechnet die Richtung von der Station aus. Ein Ziel außerhalb der Grenzen des Rotors wird nicht gesendet.
+
+## Einen Satelliten oder Himmelskörper verfolgen
+
+Tippen Sie auf einen Satelliten oder Himmelskörper als Ziel. Nortif Control verfolgt ihn vom Server aus: Vor dem Aufgang wartet die Antenne beim Azimut, an dem er aufgeht; während des Überflugs dreht sie mit, auch bei geschlossenem Browser. Die Karte zeigt **Verfolgt** und seinen Namen.
+
+**Verfolgung beenden** beendet sie. Auch ein Befehl einer anderen Person an dieselbe Antenne, ein Fehler oder das Ende des Überflugs beenden sie. Auf der Seite der Antenne startet **Verfolgen** sie für den gewählten Satelliten.
+
+Die Verfolgung braucht den Drive online. Ein bewegliches Preset, das am Bildschirm des Drive gewählt wird, lässt Nortif Control es auf dieselbe Weise verfolgen.
+
+### Beispiel: den nächsten Überflug der ISS verfolgen
+
+1. Wählen Sie im Menü neben **Ziele** **Ziel hinzufügen** und dann **Satellit**. Geben Sie `ISS` ein, wählen Sie sie aus und wählen Sie **Ziel speichern**.
+2. Öffnen Sie die Seite Ihrer Azimut-Elevations-Antenne und tippen Sie in der Seitenleiste auf die ISS. Das Fenster zeigt, wo sie jetzt ist, und ihren **Nächster Überflug**: wann sie aufgeht und wie hoch sie steigt.
+3. Wählen Sie **Verfolgen**. Bis die ISS aufgeht, wartet die Antenne dort, wo sie erscheinen wird.
+4. Während des Überflugs folgt ihr die Antenne. Den Browser können Sie schließen.
+5. Um vorher aufzuhören, wählen Sie **Verfolgung beenden**.
+
+<Shot name="track.de" alt="Der nächste Überflug der ISS auf der Seite einer Antenne" />
+
+## Richtungskarte
+
+[control.nortif.com/map](https://control.nortif.com/map) zeigt die Welt mit Ihrer Station in der Mitte. Auf der Karte **Azimutal** ist eine gerade Linie von der Mitte aus der kürzeste Weg, und ihr Winkel ist die Richtung; **Straßenkarte** zeichnet dieselben Wege als Kurven. Klicken Sie auf einen Punkt, oder geben Sie einen Locator ein und wählen Sie **Anzeigen**, um Richtung, Entfernung und **Langer Weg** abzulesen. **Drehen** dreht die Antenne dorthin; **Stopp** hält sie an.
+
+<Shot name="map.de" alt="Die azimutale Karte mit der Station in der Mitte" />

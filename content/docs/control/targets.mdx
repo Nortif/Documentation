@@ -1,0 +1,52 @@
+---
+title: "Targets, presets and satellites"
+description: "Keep the places you aim at, store presets on the Drive, follow satellites, and read bearings on the map."
+---
+
+## Targets and presets
+
+A **target** is a place, a satellite or a celestial body you aim at; it is yours and Nortif Control works out its bearing from each station. A **preset** is a direction stored on a Drive; everyone who uses the Drive has it.
+
+Open this page with the menu next to **Targets** in the sidebar. It shows your targets on a map or, with **Globe**, on a 3D globe. Search and filter them by category, drag them to change their order in the sidebar, and use the pencil to edit one. **Add** makes a new one; a click on an empty place of the map does it too.
+
+<Shot name="targets.en" alt="The Targets page: the map and the list of targets" />
+
+**Targets** are your own places to aim at: a location, a locator, a callsign, another station, a satellite or a celestial body such as the Moon. Add them with the menu next to **Targets** in the sidebar. They are yours: other members do not see them. Places and satellites are found as you type; **Seen from** chooses the station the preview is calculated from. When you add a target, switch on **Also a preset** to store it on a Drive at that station as well: choose the antenna, then an empty place or a preset to replace, and the name shown on the Drive.
+
+<Shot name="add-target.en" alt="The Add target window with Also a preset switched on" />
+
+**Presets** are stored on the Drive itself, so they also work on its screen without a network. A Drive keeps up to five, for its two rotators together. A preset has a name of up to 16 characters, and points to a direction or one of your targets. A satellite or a celestial body makes a moving preset, which the Drive follows only while it is connected to Nortif Control. Make and change presets in the Drive's settings, tab **Presets**, or with **+** on the antenna's page (or make one from a new target, see above); tap one on the antenna's page to go there.
+
+One preset of the Drive can be its **Parking** preset. With **Auto park** on, the Drive goes there by itself after the time you choose (30 minutes to 12 hours) without a move. The station's wind alert can park the antennas there too.
+
+To send an antenna to a target:
+
+- on a station with several antennas, select their cards with the checkbox, then tap the target in the sidebar;
+- on a station with one antenna, just tap the target;
+- on an antenna's page, tap the target to see it with its bearing, then choose **Go**.
+
+Nortif Control works out the bearing from the station. A target outside the rotator's limits is not sent.
+
+## Follow a satellite or a celestial body
+
+Tap a satellite or a celestial body as a target. Nortif Control follows it from the server: before it rises, the antenna waits at the azimuth where it will rise; during the pass it turns with it, also when your browser is closed. The card shows **Tracking** with its name.
+
+**Stop tracking** ends it. A command to the same antenna from someone else, a fault or the end of the pass end it too. On the antenna page, **Track** starts it for the chosen satellite.
+
+Following needs the Drive online. A moving preset chosen on the Drive's own screen asks Nortif Control to follow it in the same way.
+
+### Example: follow the next pass of the ISS
+
+1. In the menu next to **Targets**, choose **Add target**, then **Satellite**. Type `ISS`, choose it and choose **Save target**.
+2. Open the page of your azimuth and elevation antenna and tap the ISS in the sidebar. The window shows where it is now and its **Next pass**: when it rises and how high it gets.
+3. Choose **Track**. Until the ISS rises, the antenna waits where it will appear.
+4. During the pass the antenna follows it. You can close the browser.
+5. To end early, choose **Stop tracking**.
+
+<Shot name="track.en" alt="The next pass of the ISS on an antenna's page" />
+
+## Bearing map
+
+[control.nortif.com/map](https://control.nortif.com/map) shows the world centred on your station. On the **Azimuthal** map, a straight line from the centre is the shortest path and its angle is the bearing; **Street map** draws the same paths as curved lines. Click a point, or type a locator and choose **Show**, to read its bearing, its distance and the **Long path**. **Move** turns the antenna there; **Stop** stops it.
+
+<Shot name="map.en" alt="The azimuthal map centred on the station" />

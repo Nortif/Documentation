@@ -1,0 +1,54 @@
+---
+title: "Paramètres de la station"
+description: "Le nom, le lieu et l’image d’une station, ses Drives, la météo et l’alerte de vent."
+---
+
+Ouvrez une station et choisissez **Paramètres de la station** en haut à droite. Le propriétaire et les administrateurs peuvent les modifier.
+
+## Vos stations
+
+<Shot name="stations.fr" alt="La page Stations : la carte et la liste des stations" />
+
+Le menu à côté de **Stations** dans la barre latérale ouvre la liste de toutes vos stations sur une carte. **Ajouter** crée une station. Faites glisser les stations pour changer leur ordre dans la barre latérale ; vous seul voyez cet ordre. Le crayon ouvre les paramètres d’une station.
+
+## Station
+
+<Shot name="station-settings.fr" alt="L’onglet Station de la station d’un club" />
+
+**Modifier** change le nom, l’emplacement, l’**Indicatif de la station**, le **Site web** et la **Description**. Les azimuts, les distances, les passages de satellites et la météo sont calculés depuis l’emplacement. **Envoyer une photo** remplace la petite carte qui représente la station.
+
+## Membres
+
+Voir [Partager une station](/fr/control/sharing).
+
+## Drives
+
+Les Drives de la station, avec un lien vers les paramètres de chacun, et **Ajouter un Drive**. Un Drive qui est sur votre compte mais sur aucune station figure sous **Drives non attribués de votre compte** : **Attribuer à cette station** l’amène ici.
+
+## Météo
+
+<Shot name="weather.fr" alt="L’onglet Météo avec l’alerte de vent activée" />
+
+- **Afficher sur la page de la station** : tous les membres voient la météo et l’activité solaire au-dessus des antennes.
+- **Météo de** : MET Norway ne demande pas de clé. OpenWeather est actualisé toutes les 10 minutes et demande votre propre clé, enregistrée dans **Paramètres › API**.
+
+Le service météo reçoit la position de la station arrondie à environ 1 km.
+
+La flèche de la carte météo de la station affiche les détails : le flux solaire, l’indice K, les rayons X, le nombre de taches solaires et les bandes. L’état des bandes vient de la MUF estimée à la station, ou des rapports des 30 dernières minutes quand un accès WSPRnet est enregistré dans **Paramètres › API**.
+
+## Alerte de vent
+
+**Prévenir les membres** affiche un bandeau sur la page de la station quand le vent ou les rafales atteignent les limites que vous fixez, et envoie une notification. L’alerte se termine quand les deux sont restés 30 minutes sous leurs limites.
+
+**Garer les antennes automatiquement** va plus loin : quand l’alerte commence, le suivi de satellite s’arrête et chaque Drive en ligne va à son préréglage de **Parking**. La liste en dessous montre quels Drives en ont un. Sans cette option, les membres peuvent choisir **Garer les antennes** dans le bandeau.
+
+<Callout type="warn">
+Les valeurs viennent d’un service météo pour la région, pas d’un capteur sur votre mât. Les rafales locales peuvent être plus fortes. Ne comptez pas sur la seule alerte pour protéger vos antennes.
+</Callout>
+
+### Exemple : garer les antennes d’un club pendant une tempête
+
+1. Donnez à chaque Drive un [préréglage de Parking](/fr/control/drive-settings#parking), par exemple 180° avec l’élévation à 0°.
+2. Dans **Paramètres de la station › Météo**, activez **Prévenir les membres** et saisissez `45` dans **Vent au-dessus de** et `60` dans **Rafales au-dessus de**.
+3. Activez **Garer les antennes automatiquement** et vérifiez que chaque Drive de la liste affiche son préréglage de Parking.
+4. Choisissez **Enregistrer**.

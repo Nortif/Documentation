@@ -25,6 +25,7 @@ app/global-not-found.tsx   404 page in all four languages
 lib/                   i18n setup, content source, navigation, fonts
 public/brand/          logos from the Nortif brand style guide
 public/images/docs/    diagrams and illustrations, <name>.light.webp and <name>.dark.webp
+public/images/control/ screenshots of Nortif Control, <name>.<lang>.light.webp and .dark.webp, sizes in sizes.json
 scripts/check-i18n.mjs translation check, run before every build
 scripts/redirects.mjs  out/_redirects: addresses without a language → English, run after every build
 ```

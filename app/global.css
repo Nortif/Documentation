@@ -136,6 +136,9 @@ body {
   font-size: 0.875rem;
   color: var(--color-fd-muted-foreground);
 }
+.nt-shot {
+  margin-inline: auto;
+}
 .nt-screens {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));

@@ -1,0 +1,482 @@
+{
+  "account-api.de": [
+    952,
+    323
+  ],
+  "account-api.en": [
+    952,
+    323
+  ],
+  "account-api.es": [
+    952,
+    323
+  ],
+  "account-api.fr": [
+    952,
+    323
+  ],
+  "account-notifications.de": [
+    952,
+    463
+  ],
+  "account-notifications.en": [
+    952,
+    463
+  ],
+  "account-notifications.es": [
+    952,
+    463
+  ],
+  "account-notifications.fr": [
+    952,
+    463
+  ],
+  "account-security.de": [
+    952,
+    935
+  ],
+  "account-security.en": [
+    952,
+    935
+  ],
+  "account-security.es": [
+    952,
+    935
+  ],
+  "account-security.fr": [
+    952,
+    935
+  ],
+  "add-target.de": [
+    960,
+    893
+  ],
+  "add-target.en": [
+    960,
+    875
+  ],
+  "add-target.es": [
+    960,
+    893
+  ],
+  "add-target.fr": [
+    960,
+    909
+  ],
+  "antenna.de": [
+    952,
+    888
+  ],
+  "antenna.en": [
+    952,
+    888
+  ],
+  "antenna.es": [
+    952,
+    888
+  ],
+  "antenna.fr": [
+    952,
+    888
+  ],
+  "bell.de": [
+    430,
+    564
+  ],
+  "bell.en": [
+    430,
+    546
+  ],
+  "bell.es": [
+    430,
+    564
+  ],
+  "bell.fr": [
+    430,
+    564
+  ],
+  "card.de": [
+    484,
+    429
+  ],
+  "card.en": [
+    484,
+    429
+  ],
+  "card.es": [
+    484,
+    429
+  ],
+  "card.fr": [
+    484,
+    429
+  ],
+  "drive-code.de": [
+    952,
+    595
+  ],
+  "drive-code.en": [
+    952,
+    595
+  ],
+  "drive-code.es": [
+    952,
+    595
+  ],
+  "drive-code.fr": [
+    952,
+    595
+  ],
+  "drives.de": [
+    952,
+    576
+  ],
+  "drives.en": [
+    952,
+    576
+  ],
+  "drives.es": [
+    952,
+    576
+  ],
+  "drives.fr": [
+    952,
+    576
+  ],
+  "ds-display.de": [
+    952,
+    580
+  ],
+  "ds-display.en": [
+    952,
+    580
+  ],
+  "ds-display.es": [
+    952,
+    580
+  ],
+  "ds-display.fr": [
+    952,
+    580
+  ],
+  "ds-general.de": [
+    952,
+    1176
+  ],
+  "ds-general.en": [
+    952,
+    1156
+  ],
+  "ds-general.es": [
+    952,
+    1176
+  ],
+  "ds-general.fr": [
+    952,
+    1156
+  ],
+  "ds-presets.de": [
+    952,
+    790
+  ],
+  "ds-presets.en": [
+    952,
+    790
+  ],
+  "ds-presets.es": [
+    952,
+    790
+  ],
+  "ds-presets.fr": [
+    952,
+    790
+  ],
+  "ds-rotators.de": [
+    952,
+    1090
+  ],
+  "ds-rotators.en": [
+    952,
+    1070
+  ],
+  "ds-rotators.es": [
+    952,
+    1090
+  ],
+  "ds-rotators.fr": [
+    952,
+    1090
+  ],
+  "ds-sense.de": [
+    952,
+    865
+  ],
+  "ds-sense.en": [
+    952,
+    865
+  ],
+  "ds-sense.es": [
+    952,
+    865
+  ],
+  "ds-sense.fr": [
+    952,
+    865
+  ],
+  "ds-stats.de": [
+    952,
+    1502
+  ],
+  "ds-stats.en": [
+    952,
+    1464
+  ],
+  "ds-stats.es": [
+    952,
+    1484
+  ],
+  "ds-stats.fr": [
+    952,
+    1502
+  ],
+  "ds-time.de": [
+    952,
+    549
+  ],
+  "ds-time.en": [
+    952,
+    549
+  ],
+  "ds-time.es": [
+    952,
+    549
+  ],
+  "ds-time.fr": [
+    952,
+    549
+  ],
+  "ds-updates.de": [
+    952,
+    575
+  ],
+  "ds-updates.en": [
+    952,
+    575
+  ],
+  "ds-updates.es": [
+    952,
+    575
+  ],
+  "ds-updates.fr": [
+    952,
+    575
+  ],
+  "log.de": [
+    952,
+    380
+  ],
+  "log.en": [
+    952,
+    380
+  ],
+  "log.es": [
+    952,
+    380
+  ],
+  "log.fr": [
+    952,
+    390
+  ],
+  "map.de": [
+    952,
+    804
+  ],
+  "map.en": [
+    952,
+    804
+  ],
+  "map.es": [
+    952,
+    804
+  ],
+  "map.fr": [
+    952,
+    804
+  ],
+  "members.de": [
+    952,
+    859
+  ],
+  "members.en": [
+    952,
+    859
+  ],
+  "members.es": [
+    952,
+    859
+  ],
+  "members.fr": [
+    952,
+    859
+  ],
+  "overview.de": [
+    1240,
+    900
+  ],
+  "overview.en": [
+    1240,
+    900
+  ],
+  "overview.es": [
+    1240,
+    900
+  ],
+  "overview.fr": [
+    1240,
+    900
+  ],
+  "phone.de": [
+    390,
+    780
+  ],
+  "phone.en": [
+    390,
+    780
+  ],
+  "phone.es": [
+    390,
+    780
+  ],
+  "phone.fr": [
+    390,
+    780
+  ],
+  "preset.de": [
+    480,
+    614
+  ],
+  "preset.en": [
+    480,
+    614
+  ],
+  "preset.es": [
+    480,
+    614
+  ],
+  "preset.fr": [
+    480,
+    614
+  ],
+  "protect.de": [
+    760,
+    620
+  ],
+  "protect.en": [
+    760,
+    620
+  ],
+  "protect.es": [
+    760,
+    620
+  ],
+  "protect.fr": [
+    760,
+    620
+  ],
+  "sign-in.de": [
+    760,
+    700
+  ],
+  "sign-in.en": [
+    760,
+    700
+  ],
+  "sign-in.es": [
+    760,
+    700
+  ],
+  "sign-in.fr": [
+    760,
+    700
+  ],
+  "station-settings.de": [
+    952,
+    740
+  ],
+  "station-settings.en": [
+    952,
+    740
+  ],
+  "station-settings.es": [
+    952,
+    740
+  ],
+  "station-settings.fr": [
+    952,
+    740
+  ],
+  "stations.de": [
+    952,
+    762
+  ],
+  "stations.en": [
+    952,
+    762
+  ],
+  "stations.es": [
+    952,
+    762
+  ],
+  "stations.fr": [
+    952,
+    762
+  ],
+  "targets.de": [
+    952,
+    936
+  ],
+  "targets.en": [
+    952,
+    936
+  ],
+  "targets.es": [
+    952,
+    936
+  ],
+  "targets.fr": [
+    952,
+    936
+  ],
+  "track.de": [
+    952,
+    888
+  ],
+  "track.en": [
+    952,
+    888
+  ],
+  "track.es": [
+    952,
+    888
+  ],
+  "track.fr": [
+    952,
+    888
+  ],
+  "weather.de": [
+    952,
+    1028
+  ],
+  "weather.en": [
+    952,
+    1028
+  ],
+  "weather.es": [
+    952,
+    1028
+  ],
+  "weather.fr": [
+    952,
+    1028
+  ]
+}

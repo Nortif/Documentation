@@ -1,11 +1,9 @@
 ---
 title: "Stationen und Antennen"
-description: "Sehen, wohin Ihre Antennen zeigen, sie drehen, Ziele und Presets nutzen und Satelliten verfolgen."
+description: "Sehen, wohin Ihre Antennen zeigen, sie drehen und ihr Protokoll und ihre Meldungen lesen."
 ---
 
 ## Die Stationsseite
-
-![Eine Stationsseite mit drei Antennen](/images/control/station.de.webp)
 
 Die Seitenleiste zeigt Ihre Stationen mit Ihrer Rolle in jeder. Wählen Sie eine, um ihre Seite zu öffnen. Der Pfeil neben einer Station zeigt ihre Antennen: Wählen Sie eine, um ihre Details zu öffnen.
 
@@ -15,7 +13,17 @@ Die Stationsseite zeigt:
 - das Wetter und die Sonnenaktivität, wenn die Station sie anzeigt;
 - eine Karte pro Antenne. Ein Drive, der eine Antenne in Azimut und Elevation dreht, ergibt eine Karte; ein Drive, der zwei Antennen dreht, ergibt zwei. Unten auf jeder Karte stehen die Presets der Antenne: Ein Tippen schickt sie sofort dorthin.
 
-Jede Karte zeigt in Blau, wohin die Antenne gerade zeigt, und ihren Zustand: **Bereit**, **In Bewegung**, **Verfolgt** einen Satelliten, einen Fehler, oder **Offline** mit der Zeit seit dem letzten Kontakt zum Drive. Eine Karte offline ist grau: Ihre Werte sind nicht live.
+<Shot name="card.de" alt="Die Karte einer Antenne auf der Stationsseite" />
+
+<Legend>
+1. Der Zustand: **Bereit**, **In Bewegung**, **Verfolgt** einen Satelliten, einen Fehler, oder **Offline** mit der Zeit seit dem letzten Kontakt zum Drive. Eine Karte offline ist grau: Ihre Werte sind nicht live.
+2. Die Kompassrose: wohin die Antenne jetzt zeigt, in Blau. Tippen oder ziehen Sie darauf, um ein Ziel zu setzen.
+3. Die jetzige Richtung in Zahlen.
+4. Das Zielfeld: Geben Sie hier eine Richtung ein.
+5. **Los** schickt die Antenne zum Ziel. Während sie sich bewegt, heißt die Schaltfläche **Stopp**.
+6. **Details** öffnet die Seite der Antenne.
+7. Die Presets der Antenne: Ein Tippen schickt sie sofort dorthin.
+</Legend>
 
 ## Eine Antenne drehen
 
@@ -29,45 +37,40 @@ Am Smartphone bleibt unten eine Schaltfläche **Stopp**; sie stoppt alle Antenne
 
 Wenn jemand den Drehknopf oder die Tasten am Drive selbst benutzt, nimmt der Drive erst 30 Sekunden später wieder Befehle von Nortif Control an: Wer am Drive steht, hat immer Vorrang.
 
+### Beispiel: im Contest nach Japan drehen
+
+1. Geben Sie auf der Karte Ihrer KW-Antenne `30` in das Zielfeld ein. Von Madrid aus liegt Japan bei etwa 30°.
+2. Wählen Sie **Los**. Der Zustand wechselt zu **In Bewegung**, und die blaue Linie folgt der Antenne.
+3. Um mit einem Tippen in diese Richtung zurückzukehren, öffnen Sie **Details** und wählen Sie **+** unter **Presets**: Das neue Preset beginnt bei der jetzigen Richtung der Antenne.
+
+Wie Sie statt auf Gradzahlen auf Orte, Satelliten und Himmelskörper zielen, steht unter [Ziele, Presets und Satelliten](/de/control/targets).
+
 ## Antennendetails
 
-![Die Details einer Azimut-Elevations-Antenne](/images/control/antenna.de.webp)
+<Shot name="antenna.de" alt="Die Seite einer Azimut-Elevations-Antenne" />
 
 **Details** auf einer Karte öffnet die Seite der Antenne:
 
-- Die **Ansicht**: eine Kompassrose mit Ihren Stationen und Zielen, ein Polarglobus oder eine **Karte**, die den ganzen Bereich ausfüllt; der Schalter **Globus** macht aus der Karte einen 3D-Globus. Klicken oder ziehen Sie darauf, um das Ziel zu setzen. Die Trichter-Schaltfläche filtert, was angezeigt wird.
-- **Suche** über der Ansicht: Geben Sie einen Ort, ein Rufzeichen, einen Locator, einen Satelliten oder einen Himmelskörper ein und wählen Sie ein Ergebnis, um es mit seiner Richtung in der Ansicht zu sehen. Ist das Ergebnis noch keines Ihrer Ziele, öffnet **Zu meinen Zielen hinzufügen** unter **An den Drive senden** das Fenster **Ziel hinzufügen** bereits ausgefüllt.
-- **Status**: wohin die Antenne jetzt zeigt. Während einer Bewegung: das Ziel, der Fortschritt, die Richtung, die Geschwindigkeit, der Motorstrom und die Restzeit.
-- **Steuerung**: die Zielfelder, Pfeile, die sie um die gewählte Schrittweite ändern (1° bis 30°), und **Los** / **Stopp**.
-- **Presets**: die Presets dieser Antenne. Ein Tippen schickt die Antenne sofort dorthin. Wenn Sie die Einstellungen des Drive ändern dürfen, speichert **+** ein neues, das bei der jetzigen Richtung der Antenne beginnt. Alle bearbeiten Sie unter **Einstellungen**, Reiter **Presets**.
-- **Protokoll**: jeder Befehl, jede Bewegung und jedes Ereignis des Drive, seit er zu Ihrem Konto gehört. Sie können es als CSV-Datei herunterladen.
-- **Einstellungen**: die Einstellungen des Drive, für Eigentümer und Administratoren seiner Station und für die Person, die ihn hinzugefügt hat. Ihre Änderungen werden gespeichert, wenn Sie einen Reiter oder die Seite verlassen; **Speichern** speichert sie sofort. Ist ein Wert ungültig, bleiben Sie auf dem Reiter, um ihn zu korrigieren.
+<Legend>
+1. Die **Ansicht**: eine Kompassrose mit Ihren Stationen und Zielen, ein Polarglobus oder eine **Karte**, die den ganzen Bereich ausfüllt; der Schalter **Globus** macht aus der Karte einen 3D-Globus. Klicken oder ziehen Sie darauf, um das Ziel zu setzen. Die Trichter-Schaltfläche filtert, was angezeigt wird.
+2. **Suchen** über der Ansicht: Geben Sie einen Ort, ein Rufzeichen, einen Locator, einen Satelliten oder einen Himmelskörper ein und wählen Sie ein Ergebnis, um es mit seiner Richtung in der Ansicht zu sehen. Ist das Ergebnis noch keines Ihrer Ziele, öffnet **Zu meinen Zielen hinzufügen** unter **An den Drive senden** das Fenster **Ziel hinzufügen** bereits ausgefüllt.
+3. **Status**: wohin die Antenne jetzt zeigt. Während einer Bewegung: das Ziel, der Fortschritt, die Richtung, die Geschwindigkeit, der Motorstrom und die Restzeit.
+4. **Steuerung**: die Zielfelder, Pfeile, die sie um die gewählte Schrittweite ändern (1° bis 30°), und **Los** / **Stopp**.
+5. **Presets**: die Presets dieser Antenne. Ein Tippen schickt die Antenne sofort dorthin. Wenn Sie die Einstellungen des Drive ändern dürfen, speichert **+** ein neues, das bei der jetzigen Richtung der Antenne beginnt. Alle bearbeiten Sie unter **Einstellungen**, Reiter **Presets**.
+6. **Protokoll**: jeder Befehl, jede Bewegung und jedes Ereignis des Drive, seit er zu Ihrem Konto gehört. Sie können es als CSV-Datei herunterladen.
+7. **Einstellungen**: die Einstellungen des Drive, für Eigentümer und Administratoren seiner Station und für die Person, die ihn hinzugefügt hat. Ihre Änderungen werden gespeichert, wenn Sie einen Reiter oder die Seite verlassen; **Speichern** speichert sie sofort. Ist ein Wert ungültig, bleiben Sie auf dem Reiter, um ihn zu korrigieren.
+</Legend>
 
-## Ziele und Presets
+## Protokoll
 
-**Ziele** sind Ihre eigenen Richtungen: ein Ort, ein Locator, ein Rufzeichen, eine andere Station, ein Satellit oder ein Himmelskörper wie der Mond. Fügen Sie sie mit dem Menü neben **Ziele** in der Seitenleiste hinzu. Sie gehören Ihnen: Andere Mitglieder sehen sie nicht. Orte und Satelliten werden schon beim Tippen gefunden; **Gesehen von** wählt die Station, von der aus die Vorschau berechnet wird. Wenn Sie ein Ziel hinzufügen, schalten Sie **Auch ein Preset** ein, um es zusätzlich in einem Drive dieser Station zu speichern: Wählen Sie die Antenne, dann einen freien Platz oder ein Preset, das ersetzt wird, und den Namen, den der Drive zeigt.
+**Protokoll** auf der Seite der Antenne zeigt, was geschehen ist, das Neueste zuerst: wer welchen Befehl gesendet hat, wie er ausging, und die Ereignisse des Drive, etwa wenn er offline geht oder sich der Nortif Sense bewegt. Wählen Sie oben **Antenne**, **Art** und **Zeitraum**. **CSV exportieren** lädt die Liste herunter.
 
-**Presets** sind im Drive selbst gespeichert und funktionieren daher auch an seinem Bildschirm ohne Netz. Ein Drive speichert bis zu fünf, für seine beiden Rotoren zusammen. Ein Preset hat einen Namen mit bis zu 16 Zeichen und zeigt in eine Richtung oder auf eines Ihrer Ziele. Ein Satellit oder ein Himmelskörper ergibt ein bewegtes Preset, dem der Drive nur folgt, solange er mit Nortif Control verbunden ist. Presets legen Sie in den Einstellungen des Drive an und ändern sie dort, Reiter **Presets**, oder mit **+** auf der Seite der Antenne (oder aus einem neuen Ziel, siehe oben); tippen Sie auf der Seite der Antenne auf eines, um dorthin zu fahren.
-
-Ein Preset des Drive kann sein **Parken**-Preset sein. Mit **Automatisch parken** fährt der Drive nach der gewählten Zeit ohne Bewegung (30 Minuten bis 12 Stunden) von selbst dorthin. Auch der Windalarm der Station kann die Antennen dort parken.
-
-So schicken Sie eine Antenne zu einem Ziel:
-
-- in einer Station mit mehreren Antennen deren Karten mit dem Kästchen auswählen und dann in der Seitenleiste auf das Ziel tippen;
-- in einer Station mit einer Antenne oder auf der Seite einer Antenne einfach auf das Ziel tippen.
-
-Nortif Control berechnet die Richtung von der Station aus. Ein Ziel außerhalb der Grenzen des Rotors wird nicht gesendet.
-
-## Einen Satelliten oder Himmelskörper verfolgen
-
-Tippen Sie auf einen Satelliten oder Himmelskörper als Ziel. Nortif Control verfolgt ihn vom Server aus: Vor dem Aufgang wartet die Antenne beim Azimut, an dem er aufgeht; während des Überflugs dreht sie mit, auch bei geschlossenem Browser. Die Karte zeigt **Verfolgt** und seinen Namen.
-
-**Verfolgung beenden** beendet sie. Auch ein Befehl einer anderen Person an dieselbe Antenne, ein Fehler oder das Ende des Überflugs beenden sie. Auf der Seite der Antenne startet **Verfolgen** sie für den gewählten Satelliten.
-
-Die Verfolgung braucht den Drive online. Ein bewegliches Preset, das am Bildschirm des Drive gewählt wird, lässt Nortif Control es auf dieselbe Weise verfolgen.
+<Shot name="log.de" alt="Das Protokoll eines Drive mit drei Ereignissen" />
 
 ## Meldungen
 
 Ein Fehler (zum Beispiel ein blockierter Rotor), eine ungewöhnliche Drehung oder eine Bewegung des Nortif Sense erscheinen nur dann als Fenster, wenn sie passieren, während Sie auf der Seite sind. Sonst erscheinen sie als Hinweis unter dem Namen der Station. Das **x** blendet diesen Hinweis in diesem Browser aus, bis ein neuer kommt. Bei einem Fehler aus einem Befehl von Nortif Control quittiert das **x** eines Operators den Fehler, wie OK am Drive. Ein Fehler aus einer am Drive gestarteten Bewegung wird am Drive quittiert.
 
 Die Glocke oben zeigt 90 Tage lang Benachrichtigungen zu Ihren Stationen. Siehe [Statistik](/de/drive/statistics) und [Bewegungsalarm](/de/sense/movement-alarm).
+
+<Shot name="bell.de" alt="Die Liste der Benachrichtigungen unter der Glocke" />

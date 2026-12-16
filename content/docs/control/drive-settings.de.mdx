@@ -1,0 +1,106 @@
+---
+title: "Einstellungen des Drive"
+description: "Alle Reiter der Einstellungen eines Drive in Nortif Control: Rotoren, Presets und automatisches Parken, Nortif Sense, Anzeige, Uhrzeit, Statistik und Updates."
+---
+
+Öffnen Sie die Seite der Antenne und wählen Sie **Einstellungen**, oder öffnen Sie einen Drive in den Einstellungen **Drives** der Station. Eigentümer und Administratoren der Station sehen sie, ebenso die Person, die den Drive hinzugefügt hat.
+
+Änderungen werden gespeichert, wenn Sie einen Reiter oder die Seite verlassen; **Speichern** speichert sie sofort. Der Drive übernimmt sie gleich oder sobald er wieder online ist. Änderungen am Bildschirm des Drive erscheinen auch hier.
+
+## Alle Ihre Drives
+
+<Shot name="drives.de" alt="Die Liste der Drives und Senses" />
+
+**Alle Drives** am Ende der Einstellungen eines Drive zeigt jeden Drive und Nortif Sense Ihrer Stationen mit Station, Firmware und der Angabe, ob er online ist.
+
+## Allgemein
+
+<Shot name="ds-general.de" alt="Der Reiter Allgemein" />
+
+- **Name**: erscheint in Nortif Control und am Bildschirm des Drive. **Rufzeichen** und **Beschreibung** bleiben in Nortif Control.
+- **Live-Position während der Drehung**: wie oft der Drive meldet, während sich eine Antenne dreht. **Normal** ist zweimal pro Sekunde, **Schnell** fünfmal.
+- **Auf Werkseinstellungen zurücksetzen**: löscht die Einstellungen und das WLAN des Drive. Jemand am Drive muss zur Bestätigung den Drehknopf 3 s gedrückt halten.
+- **Löschen und trennen**: entfernt den Drive aus Ihrem Konto und seiner Station. Er arbeitet eigenständig weiter.
+
+## Rotoren
+
+<Shot name="ds-rotators.de" alt="Der Reiter Rotoren mit den Grenzen und dem Geschwindigkeitsprofil" />
+
+Eine Seite für jeden der beiden Ausgänge. Schalten Sie **Aktiv** bei denen ein, die Sie verdrahtet haben.
+
+| Einstellung | Was sie bewirkt |
+|---|---|
+| **Rotormodell** | Füllt die Grenzen aus dem Handbuch Ihres Rotors aus. Prüfen Sie sie an Ihrer Anlage. |
+| **Funktion** | Azimut oder Elevation. |
+| **Rückmeldung** | Woher die Position kommt: vom **Potentiometer** des Rotors oder vom **Nortif Sense**. |
+| **CCW-Grenze**, **CW-Grenze** | Der Drive dreht nie darüber hinaus, egal wer den Befehl sendet. Elevationsrotoren haben **UNTEN-Grenze** und **OBEN-Grenze**. |
+| **Totzone** | Wie nah am Ziel nah genug ist. Eine kürzere Bewegung beginnt nicht. |
+| **Maximale Leistung** | Die höchste Motorleistung, 20 bis 100 %. Die Geschwindigkeit folgt ihr. |
+| **Anlauframpe**, **Bremsrampe** | Wie lange der Rotor bis zur vollen Geschwindigkeit und zum Abbremsen braucht, 0,1 bis 5 s. |
+
+**Kalibrieren…** lehrt den Drive die beiden Anschläge des Potentiometers. Die Schritte sind dieselben wie am Drive: siehe [Rotoren](/de/drive/rotators).
+
+## Presets
+
+<Shot name="ds-presets.de" alt="Der Reiter Presets mit zwei Presets und dem automatischen Parken" />
+
+Die im Drive gespeicherten Presets: bis zu fünf, gemeinsam für seine beiden Rotoren. Wählen Sie eines, um es zu ändern, oder einen freien Platz, um eines hinzuzufügen. Ziehen Sie sie, um ihre Reihenfolge zu ändern.
+
+### Beispiel: ein Parken-Preset anlegen [#parking]
+
+<Shot name="preset.de" alt="Ein Preset mit eingeschaltetem Parken" />
+
+1. Wählen Sie auf dem Reiter **Presets** einen freien Platz.
+2. Geben Sie unter **Name** einen Namen ein, zum Beispiel `Parken`, und die Richtung, in der der Wind Ihre Antenne am wenigsten belastet.
+3. Bei einer Azimut-Elevations-Antenne schalten Sie **Auch die Elevation setzen** ein und geben die Elevation ein.
+4. Schalten Sie **Parken** ein und speichern Sie das Preset.
+5. Damit der Drive von selbst parkt, schalten Sie unter **Automatisch parken** **Von selbst zur Parkposition** ein, wählen die Zeit bei **Parken nach** und wählen **Automatisches Parken speichern**.
+
+Der Drive fährt dann zu diesem Preset, wenn sich seine Rotoren so lange nicht bewegt haben und nichts verfolgt wird.
+
+<Callout type="warn">
+Mit automatischem Parken bewegt sich die Antenne, ohne dass jemand es verlangt. Stellen Sie sicher, dass sie nichts und niemanden treffen kann.
+</Callout>
+
+## Nortif Sense
+
+<Shot name="ds-sense.de" alt="Der Reiter Nortif Sense mit der Live-Ansicht" />
+
+**Allgemein** zeigt, wie sich der Sense live mit seiner Antenne dreht, dazu seine Messwerte und den Satellitenempfang. Die anderen Seiten:
+
+- **Kalibrierung**: **Am Rotor kalibrieren**, **Nortif Sense in 3D kalibrieren** und **Temperaturkalibrierung**.
+- **Montage**: wie der Sense montiert ist.
+- **Optionen**: die Missweisung, der **Kaltstartschutz** und der **Bewegungsalarm**.
+- **Info und Updates**: die Version des Sense und seine Updates.
+
+Jeder Schritt ist unter [Sense einrichten](/de/sense/setup) und [Bewegungsalarm](/de/sense/movement-alarm) erklärt.
+
+## Anzeige
+
+<Shot name="ds-display.de" alt="Der Reiter Anzeige" />
+
+Die **Helligkeit** des Drive-Bildschirms, wann er abdunkelt und ausgeht, und sein **Design**, **Dunkel** oder **Hell**.
+
+## Sprache
+
+Die Sprache der Drive-Anzeige: English, Español, Deutsch oder Français. Fehlt Ihre, sendet uns **Sprache anfragen** eine Nachricht.
+
+## Datum und Uhrzeit
+
+<Shot name="ds-time.de" alt="Der Reiter Datum und Uhrzeit" />
+
+Woher der Drive die Uhrzeit nimmt, die **Zeitzone** und die **Sommerzeit**. Die automatische Zeitzone braucht einen Nortif Sense, der Satelliten sieht.
+
+## Info und Statistik
+
+<Shot name="ds-stats.de" alt="Der Reiter Info und Statistik mit den Zählern und Diagrammen" />
+
+Die Versionen und der Zustand des Drive, wie viel jeder Rotor gearbeitet hat, und seine Geschwindigkeit und der Motorstrom im Lauf der Zeit. Siehe [Statistik](/de/drive/statistics).
+
+Das Schild oben zeigt, ob der Drive Ihre neuesten Einstellungen hat: **Einstellungen übernommen**, **Warten auf den Drive** oder **Vom Drive abgelehnt**.
+
+## Updates
+
+<Shot name="ds-updates.de" alt="Der Reiter Updates" />
+
+**Installierte Version** zeigt die jetzige Firmware; eine neuere installieren Sie mit **Update installieren**. Mit **Automatische Updates** installiert sich jede neue Firmware von selbst, sobald die Rotoren stillstehen; **Sicherheitsupdates automatisch installieren** tut das nur bei Sicherheitskorrekturen. Die Antenne bewegt sich während eines Updates nicht.

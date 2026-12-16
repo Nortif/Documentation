@@ -1,0 +1,106 @@
+---
+title: "Paramètres du Drive"
+description: "Tous les onglets des paramètres d’un Drive dans Nortif Control : rotors, préréglages et parcage automatique, Nortif Sense, écran, heure, statistiques et mises à jour."
+---
+
+Ouvrez la page de l’antenne et choisissez **Paramètres**, ou ouvrez un Drive depuis les paramètres **Drives** de la station. Le propriétaire et les administrateurs de la station les voient, ainsi que la personne qui a ajouté le Drive.
+
+Les modifications sont enregistrées quand vous quittez un onglet ou la page ; **Enregistrer** les enregistre aussitôt. Le Drive les applique immédiatement, ou dès qu’il est de nouveau en ligne. Les modifications faites sur l’écran du Drive apparaissent aussi ici.
+
+## Tous vos Drives
+
+<Shot name="drives.fr" alt="La liste des Drives et des Senses" />
+
+**Tous les Drives**, en bas des paramètres d’un Drive, liste chaque Drive et Nortif Sense de vos stations avec sa station, son firmware et son état en ligne ou non.
+
+## Général
+
+<Shot name="ds-general.fr" alt="L’onglet Général" />
+
+- **Nom** : affiché dans Nortif Control et sur l’écran du Drive. L’**Indicatif** et la **Description** restent dans Nortif Control.
+- **Position en direct pendant la rotation** : la fréquence à laquelle le Drive envoie sa position quand une antenne tourne. **Normale** correspond à deux fois par seconde, **Rapide** à cinq.
+- **Rétablir les réglages d’usine** : efface les réglages et le Wi-Fi du Drive. Une personne devant le Drive doit maintenir son bouton 3 s pour confirmer.
+- **Supprimer et dissocier** : retire le Drive de votre compte et de sa station. Il continue de fonctionner seul.
+
+## Rotors
+
+<Shot name="ds-rotators.fr" alt="L’onglet Rotors avec les limites et le profil de vitesse" />
+
+Une page pour chacune des deux sorties. Activez **Activé** pour celles que vous avez câblées.
+
+| Réglage | Ce qu’il fait |
+|---|---|
+| **Modèle de rotor** | Remplit les limites d’après le manuel de votre rotor. Vérifiez-les sur votre installation. |
+| **Fonction** | Azimut ou élévation. |
+| **Retour de position** | D’où vient la position : du **Potentiomètre** du rotor ou du **Nortif Sense**. |
+| **Limite CCW**, **Limite CW** | Le Drive ne les dépasse jamais, quelle que soit l’origine de la commande. Les rotors d’élévation ont **Limite BAS** et **Limite HAUT**. |
+| **Bande morte** | L’écart avec la cible jugé suffisant. Un mouvement plus court ne démarre pas. |
+| **Puissance maximale** | La puissance maximale du moteur, de 20 à 100 %. La vitesse en dépend. |
+| **Rampe d’accélération**, **Rampe de décélération** | Le temps que met le rotor pour atteindre sa pleine vitesse et pour ralentir, de 0,1 à 5 s. |
+
+**Calibrer…** apprend au Drive les deux butées du potentiomètre. Les étapes sont les mêmes que sur le Drive : voir [Rotors](/fr/drive/rotators).
+
+## Préréglages
+
+<Shot name="ds-presets.fr" alt="L’onglet Préréglages avec deux préréglages et le parcage automatique" />
+
+Les préréglages enregistrés dans le Drive : cinq au plus, partagés par ses deux rotors. Choisissez-en un pour le modifier, ou un emplacement libre pour en ajouter un. Faites-les glisser pour changer leur ordre.
+
+### Exemple : créer un préréglage de parking [#parking]
+
+<Shot name="preset.fr" alt="Un préréglage avec Parking activé" />
+
+1. Dans l’onglet **Préréglages**, choisissez un emplacement libre.
+2. Saisissez un **Nom**, par exemple `Parking`, et la direction dans laquelle le vent charge le moins votre antenne.
+3. Avec une antenne azimut-élévation, activez **Fixer aussi l’élévation** et saisissez l’élévation.
+4. Activez **Parking** et enregistrez le préréglage.
+5. Pour que le Drive se gare de lui-même, activez **Revenir seul au Parking** sous **Parcage automatique**, choisissez la durée dans **Garer après**, puis **Enregistrer le parcage automatique**.
+
+Le Drive va alors à ce préréglage quand ses rotors n’ont pas bougé pendant cette durée et que rien n’est suivi.
+
+<Callout type="warn">
+Avec le parcage automatique, l’antenne bouge sans que personne ne le demande. Assurez-vous qu’elle ne peut heurter rien ni personne.
+</Callout>
+
+## Nortif Sense
+
+<Shot name="ds-sense.fr" alt="L’onglet Nortif Sense avec la vue en direct" />
+
+**Général** montre le Sense qui tourne en direct avec son antenne, ses mesures et la réception des satellites. Les autres pages :
+
+- **Calibrage** : **Calibrer sur le rotor**, **Calibrer le Nortif Sense en 3D** et **Calibrage de la température**.
+- **Montage** : la façon dont le Sense est monté.
+- **Options** : la déclinaison, la **Protection au démarrage à froid** et l’**Alarme de mouvement**.
+- **Informations et mises à jour** : la version du Sense et ses mises à jour.
+
+Chaque étape est expliquée dans [Configurer le Sense](/fr/sense/setup) et [Alarme de mouvement](/fr/sense/movement-alarm).
+
+## Écran
+
+<Shot name="ds-display.fr" alt="L’onglet Écran" />
+
+La **Luminosité** de l’écran du Drive, quand il s’atténue et s’éteint, et son **Thème**, **Sombre** ou **Clair**.
+
+## Langue
+
+La langue des écrans du Drive : English, Español, Deutsch ou Français. Si la vôtre manque, **Demander une langue** nous envoie un message.
+
+## Date et heure
+
+<Shot name="ds-time.fr" alt="L’onglet Date et heure" />
+
+La source de l’heure du Drive, le **Fuseau horaire** et l’**Heure d’été**. Le fuseau horaire automatique demande un Nortif Sense qui voit des satellites.
+
+## Infos et statistiques
+
+<Shot name="ds-stats.fr" alt="L’onglet Infos et statistiques avec les compteurs et les graphiques" />
+
+Les versions et l’état du Drive, le travail de chaque rotor, et sa vitesse et le courant du moteur au fil du temps. Voir [Statistiques](/fr/drive/statistics).
+
+L’étiquette en haut indique si le Drive a vos derniers réglages : **Réglages appliqués**, **En attente du Drive** ou **Refusé par le Drive**.
+
+## Mises à jour
+
+<Shot name="ds-updates.fr" alt="L’onglet Mises à jour" />
+
+La **Version installée** et la plus récente, s’il y en a une, avec **Installer la mise à jour**. Avec **Mises à jour automatiques**, chaque nouveau firmware s’installe de lui-même une fois les rotors au repos ; **Installer automatiquement les mises à jour de sécurité** le fait seulement pour les correctifs de sécurité. L’antenne ne bouge pas pendant une mise à jour.

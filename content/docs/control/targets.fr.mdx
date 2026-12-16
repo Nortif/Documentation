@@ -1,0 +1,52 @@
+---
+title: "Cibles, préréglages et satellites"
+description: "Garder les lieux que vous visez, enregistrer des préréglages dans le Drive, suivre des satellites et lire des azimuts sur la carte."
+---
+
+## Cibles et préréglages
+
+Une **cible** est un lieu, un satellite ou un corps céleste que vous visez ; elle est à vous, et Nortif Control calcule son azimut depuis chaque station. Un **préréglage** est une direction enregistrée dans un Drive ; toutes les personnes qui utilisent ce Drive en disposent.
+
+Ouvrez cette page avec le menu à côté de **Cibles** dans la barre latérale. Elle affiche vos cibles sur une carte ou, avec **Globe**, sur un globe 3D. Recherchez-les ou filtrez-les par catégorie, faites-les glisser pour changer leur ordre dans la barre latérale, et utilisez le crayon pour en modifier une. **Ajouter** en crée une nouvelle ; un clic sur un endroit vide de la carte aussi.
+
+<Shot name="targets.fr" alt="La page Cibles : la carte et la liste des cibles" />
+
+Les **cibles** sont vos propres directions : un lieu, un locator, un indicatif, une autre station, un satellite ou un corps céleste comme la Lune. Ajoutez-les avec le menu à côté de **Cibles** dans la barre latérale. Elles sont à vous : les autres membres ne les voient pas. Les lieux et les satellites sont trouvés pendant la saisie ; **Vu depuis** choisit la station depuis laquelle l’aperçu est calculé. Quand vous ajoutez une cible, activez **Aussi un préréglage** pour l’enregistrer aussi dans un Drive de cette station : choisissez l’antenne, puis un emplacement libre ou un préréglage à remplacer, et le nom affiché par le Drive.
+
+<Shot name="add-target.fr" alt="La fenêtre Ajouter une cible avec Aussi un préréglage activé" />
+
+Les **préréglages** sont enregistrés dans le Drive lui-même et fonctionnent donc aussi sur son écran sans réseau. Un Drive en garde cinq au plus, pour ses deux rotors ensemble. Un préréglage a un nom de 16 caractères au plus et vise une direction ou une de vos cibles. Un satellite ou un corps céleste donne un préréglage mobile, que le Drive suit seulement tant qu’il est connecté à Nortif Control. Créez et modifiez les préréglages dans les réglages du Drive, onglet **Préréglages**, ou avec **+** sur la page de l’antenne (ou à partir d’une nouvelle cible, voir plus haut) ; touchez-en un sur la page de l’antenne pour y aller.
+
+Un préréglage du Drive peut être son préréglage de **Parking**. Avec le **Parcage automatique** activé, le Drive y va de lui-même après la durée choisie sans mouvement (30 minutes à 12 heures). L’alerte de vent de la station peut aussi y garer les antennes.
+
+Pour envoyer une antenne vers une cible :
+
+- dans une station à plusieurs antennes, sélectionnez leurs cartes avec la case à cocher, puis touchez la cible dans la barre latérale ;
+- dans une station à une seule antenne, touchez simplement la cible ;
+- sur la page d’une antenne, touchez la cible pour la voir avec son azimut, puis choisissez **Aller**.
+
+Nortif Control calcule l’azimut depuis la station. Une cible hors des limites du rotor n’est pas envoyée.
+
+## Suivre un satellite ou un corps céleste
+
+Touchez un satellite ou un corps céleste comme cible. Nortif Control le suit depuis le serveur : avant son lever, l’antenne attend à l’azimut où il apparaîtra ; pendant le passage, elle tourne avec lui, même navigateur fermé. La carte affiche **Suit** et son nom.
+
+**Arrêter le suivi** y met fin. Une commande d’une autre personne vers la même antenne, un défaut ou la fin du passage y mettent fin aussi. Sur la page de l’antenne, **Suivre** le lance pour le satellite choisi.
+
+Le suivi demande que le Drive soit en ligne. Un préréglage mobile choisi sur l’écran du Drive demande à Nortif Control de le suivre de la même façon.
+
+### Exemple : suivre le prochain passage de l’ISS
+
+1. Dans le menu à côté de **Cibles**, choisissez **Ajouter une cible**, puis **Satellite**. Saisissez `ISS`, choisissez-la, puis **Enregistrer la cible**.
+2. Ouvrez la page de votre antenne azimut-élévation et touchez l’ISS dans la barre latérale. La fenêtre indique où elle se trouve et son **Prochain passage** : quand elle se lève et à quelle hauteur elle monte.
+3. Choisissez **Suivre**. Jusqu’au lever de l’ISS, l’antenne attend là où elle apparaîtra.
+4. Pendant le passage, l’antenne la suit. Vous pouvez fermer le navigateur.
+5. Pour terminer plus tôt, choisissez **Arrêter le suivi**.
+
+<Shot name="track.fr" alt="Le prochain passage de l’ISS sur la page d’une antenne" />
+
+## Carte des azimuts
+
+[control.nortif.com/map](https://control.nortif.com/map) affiche le monde centré sur votre station. Sur la carte **Azimutale**, une ligne droite depuis le centre est le chemin le plus court et son angle est l’azimut ; **Plan** trace les mêmes chemins sous forme de courbes. Cliquez sur un point, ou saisissez un locator et choisissez **Afficher**, pour lire son azimut, sa distance et le **Chemin long**. **Orienter** tourne l’antenne vers ce point ; **Arrêt** l’arrête.
+
+<Shot name="map.fr" alt="La carte azimutale centrée sur la station" />

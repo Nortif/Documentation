@@ -1,11 +1,9 @@
 ---
 title: "Stations et antennes"
-description: "Voir où pointent vos antennes, les tourner, utiliser cibles et préréglages, et suivre des satellites."
+description: "Voir où pointent vos antennes, les tourner, et lire leur journal et leurs alertes."
 ---
 
 ## La page de la station
-
-![Une page de station avec trois antennes](/images/control/station.fr.webp)
 
 La barre latérale liste vos stations avec votre rôle dans chacune. Choisissez-en une pour ouvrir sa page. La flèche à côté d’une station affiche ses antennes : choisissez-en une pour ouvrir ses détails.
 
@@ -15,7 +13,17 @@ La page de la station contient :
 - la météo et l’activité solaire, si la station les affiche ;
 - une carte par antenne. Un Drive qui tourne une antenne en azimut et en élévation donne une carte ; un Drive qui tourne deux antennes en donne deux. En bas de chaque carte se trouvent les préréglages de l’antenne : un appui l’y envoie aussitôt.
 
-Chaque carte affiche en bleu la direction actuelle de l’antenne et son état : **Au repos**, **En mouvement**, **Suit** un satellite, un défaut, ou **Hors ligne** avec le temps écoulé depuis le dernier contact avec le Drive. Une carte hors ligne est grisée : ses valeurs ne sont pas en direct.
+<Shot name="card.fr" alt="La carte d’une antenne sur la page de la station" />
+
+<Legend>
+1. L’état : **À l’arrêt**, **En mouvement**, **Suit** un satellite, un défaut, ou **Hors ligne** avec le temps écoulé depuis le dernier contact avec le Drive. Une carte hors ligne est grisée : ses valeurs ne sont pas en direct.
+2. La rose des vents : où pointe l’antenne maintenant, en bleu. Touchez-la ou faites glisser dessus pour fixer une cible.
+3. La direction actuelle, en chiffres.
+4. Le champ de cible : saisissez une direction ici.
+5. **Aller** envoie l’antenne vers la cible. Pendant le mouvement, le bouton devient **Arrêt**.
+6. **Détails** ouvre la page de l’antenne.
+7. Les préréglages de l’antenne : un appui l’y envoie aussitôt.
+</Legend>
 
 ## Tourner une antenne
 
@@ -29,45 +37,40 @@ Sur téléphone, un bouton **Arrêt** reste en bas de l’écran et arrête tout
 
 Quand quelqu’un utilise le bouton ou les touches du Drive lui-même, le Drive n’accepte de nouveau les commandes de Nortif Control que 30 secondes plus tard : la personne devant le Drive a toujours la priorité.
 
+### Exemple : tourner vers le Japon pendant un concours
+
+1. Sur la carte de votre antenne HF, saisissez `30` dans le champ de cible. Depuis Madrid, le Japon est à environ 30°.
+2. Choisissez **Aller**. L’état passe à **En mouvement** et la ligne bleue suit l’antenne.
+3. Pour revenir à cette direction d’un seul appui, ouvrez **Détails** et choisissez **+** sous **Préréglages** : le nouveau préréglage part de l’orientation actuelle de l’antenne.
+
+Pour viser des lieux, des satellites et des corps célestes plutôt que des degrés, voir [Cibles, préréglages et satellites](/fr/control/targets).
+
 ## Détails de l’antenne
 
-![Les détails d’une antenne azimut-élévation](/images/control/antenna.fr.webp)
+<Shot name="antenna.fr" alt="La page d’une antenne azimut-élévation" />
 
 **Détails** sur une carte ouvre la page de l’antenne :
 
-- La **vue** : une rose des vents avec vos stations et vos cibles, un globe polaire ou une **Carte** qui remplit tout le cadre ; l'interrupteur **Globe** transforme la carte en globe 3D. Cliquez ou faites glisser dessus pour fixer la cible. Le bouton entonnoir filtre ce qui est affiché.
-- **Recherche** sur la vue : saisissez un lieu, un indicatif, un locator, un satellite ou un corps céleste, puis choisissez un résultat pour le voir sur la vue avec son azimut. Si le résultat n'est pas encore l'une de vos cibles, **Ajouter à mes cibles**, sous **Envoyer au Drive**, ouvre la fenêtre **Ajouter une cible** déjà remplie.
-- **État** : où pointe l’antenne maintenant. Pendant un mouvement : la cible, la progression, le sens, la vitesse, le courant moteur et le temps restant.
-- **Commandes** : les champs de cible, des flèches qui les modifient du pas choisi (1° à 30°), et **Aller** / **Arrêt**.
-- **Préréglages** : les préréglages de cette antenne. Un appui envoie l’antenne là-bas aussitôt. Si vous pouvez modifier les réglages du Drive, **+** en enregistre un nouveau qui part de l’orientation actuelle de l’antenne. Vous les modifiez tous dans **Paramètres**, onglet **Préréglages**.
-- **Journal** : chaque commande, mouvement et événement du Drive depuis qu’il est sur votre compte. Vous pouvez le télécharger au format CSV.
-- **Paramètres** : les paramètres du Drive, pour le propriétaire et les administrateurs de sa station et pour la personne qui l’a ajouté. Vos modifications sont enregistrées quand vous quittez un onglet ou la page ; **Enregistrer** les enregistre aussitôt. Si une valeur n’est pas valide, vous restez sur l’onglet pour la corriger.
+<Legend>
+1. La **vue** : une rose des vents avec vos stations et vos cibles, un globe polaire ou une **Carte** qui remplit tout le cadre ; l'interrupteur **Globe** transforme la carte en globe 3D. Cliquez ou faites glisser dessus pour fixer la cible. Le bouton entonnoir filtre ce qui est affiché.
+2. **Recherche** sur la vue : saisissez un lieu, un indicatif, un locator, un satellite ou un corps céleste, puis choisissez un résultat pour le voir sur la vue avec son azimut. Si le résultat n'est pas encore l'une de vos cibles, **Ajouter à mes cibles**, sous **Envoyer au Drive**, ouvre la fenêtre **Ajouter une cible** déjà remplie.
+3. **État** : où pointe l’antenne maintenant. Pendant un mouvement : la cible, la progression, le sens, la vitesse, le courant moteur et le temps restant.
+4. **Commandes** : les champs de cible, des flèches qui les modifient du pas choisi (1° à 30°), et **Aller** / **Arrêt**.
+5. **Préréglages** : les préréglages de cette antenne. Un appui envoie l’antenne là-bas aussitôt. Si vous pouvez modifier les réglages du Drive, **+** en enregistre un nouveau qui part de l’orientation actuelle de l’antenne. Vous les modifiez tous dans **Paramètres**, onglet **Préréglages**.
+6. **Journal** : chaque commande, mouvement et événement du Drive depuis qu’il est sur votre compte. Vous pouvez le télécharger au format CSV.
+7. **Paramètres** : les paramètres du Drive, pour le propriétaire et les administrateurs de sa station et pour la personne qui l’a ajouté. Vos modifications sont enregistrées quand vous quittez un onglet ou la page ; **Enregistrer** les enregistre aussitôt. Si une valeur n’est pas valide, vous restez sur l’onglet pour la corriger.
+</Legend>
 
-## Cibles et préréglages
+## Journal
 
-Les **cibles** sont vos propres directions : un lieu, un locator, un indicatif, une autre station, un satellite ou un corps céleste comme la Lune. Ajoutez-les avec le menu à côté de **Cibles** dans la barre latérale. Elles sont à vous : les autres membres ne les voient pas. Les lieux et les satellites sont trouvés pendant la saisie ; **Vu depuis** choisit la station depuis laquelle l’aperçu est calculé. Quand vous ajoutez une cible, activez **Aussi un préréglage** pour l’enregistrer aussi dans un Drive de cette station : choisissez l’antenne, puis un emplacement libre ou un préréglage à remplacer, et le nom affiché par le Drive.
+**Journal**, sur la page de l’antenne, liste ce qui s’est passé, du plus récent au plus ancien : qui a envoyé chaque commande, comment elle s’est terminée, et les événements du Drive, comme une perte de connexion ou un déplacement du Nortif Sense. Choisissez en haut l’**Antenne**, le **Type** et la **Période**. **Exporter en CSV** télécharge la liste.
 
-Les **préréglages** sont enregistrés dans le Drive lui-même et fonctionnent donc aussi sur son écran sans réseau. Un Drive en garde cinq au plus, pour ses deux rotors ensemble. Un préréglage a un nom de 16 caractères au plus et vise une direction ou une de vos cibles. Un satellite ou un corps céleste donne un préréglage mobile, que le Drive suit seulement tant qu’il est connecté à Nortif Control. Créez et modifiez les préréglages dans les réglages du Drive, onglet **Préréglages**, ou avec **+** sur la page de l’antenne (ou à partir d’une nouvelle cible, voir plus haut) ; touchez-en un sur la page de l’antenne pour y aller.
-
-Un préréglage du Drive peut être son préréglage de **Parking**. Avec le **Parcage automatique** activé, le Drive y va de lui-même après la durée choisie sans mouvement (30 minutes à 12 heures). L’alerte de vent de la station peut aussi y garer les antennes.
-
-Pour envoyer une antenne vers une cible :
-
-- dans une station à plusieurs antennes, sélectionnez leurs cartes avec la case à cocher, puis touchez la cible dans la barre latérale ;
-- dans une station à une seule antenne, ou sur la page d’une antenne, touchez simplement la cible.
-
-Nortif Control calcule l’azimut depuis la station. Une cible hors des limites du rotor n’est pas envoyée.
-
-## Suivre un satellite ou un corps céleste
-
-Touchez un satellite ou un corps céleste comme cible. Nortif Control le suit depuis le serveur : avant son lever, l’antenne attend à l’azimut où il apparaîtra ; pendant le passage, elle tourne avec lui, même navigateur fermé. La carte affiche **Suit** et son nom.
-
-**Arrêter le suivi** y met fin. Une commande d’une autre personne vers la même antenne, un défaut ou la fin du passage y mettent fin aussi. Sur la page de l’antenne, **Suivre** le lance pour le satellite choisi.
-
-Le suivi demande que le Drive soit en ligne. Un préréglage mobile choisi sur l’écran du Drive demande à Nortif Control de le suivre de la même façon.
+<Shot name="log.fr" alt="Le journal d’un Drive avec trois événements" />
 
 ## Alertes
 
 Un défaut (par exemple un rotor bloqué), une rotation inhabituelle ou un déplacement du Nortif Sense ne s’ouvrent en fenêtre que s’ils surviennent pendant que vous êtes sur la page. Sinon, ils apparaissent en bandeau sous le nom de la station. Le **x** masque cette alerte dans ce navigateur jusqu’à la suivante. Sur un défaut causé par une commande de Nortif Control, le **x** d’un opérateur efface le défaut, comme OK sur le Drive. Un défaut causé par un mouvement lancé sur le Drive s’efface sur le Drive.
 
 La cloche en haut affiche les notifications de vos stations pendant 90 jours. Voir [Statistiques](/fr/drive/statistics) et [Alarme de mouvement](/fr/sense/movement-alarm).
+
+<Shot name="bell.fr" alt="La liste des notifications sous la cloche" />

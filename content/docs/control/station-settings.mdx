@@ -1,0 +1,54 @@
+---
+title: "Station settings"
+description: "The name, place and picture of a station, its Drives, the weather and the wind alert."
+---
+
+Open a station and choose **Station settings** at the top right. Owners and admins change them.
+
+## Your stations
+
+<Shot name="stations.en" alt="The Stations page: the map and the list of stations" />
+
+The menu next to **Stations** in the sidebar opens the list of all your stations on a map. **Add** creates a station. Drag the stations to change their order in the sidebar; only you see that order. The pencil opens a station's settings.
+
+## Station
+
+<Shot name="station-settings.en" alt="The Station tab of a club station" />
+
+**Edit** changes the name, the location, the **Station callsign**, the **Website** and the **Description**. Bearings, distances, satellite passes and the weather are calculated from the location. **Upload photo** replaces the small map that stands for the station.
+
+## Members
+
+See [Sharing a station](/en/control/sharing).
+
+## Drives
+
+The Drives of the station, with a link to the settings of each one, and **Add a Drive**. A Drive that is on your account but on no station is listed under **Unassigned Drives of your account**: **Assign to this station** brings it here.
+
+## Weather
+
+<Shot name="weather.en" alt="The Weather tab with the wind alert switched on" />
+
+- **Show on the station page**: every member sees the weather and the solar activity above the antennas.
+- **Weather from**: MET Norway needs no key. OpenWeather is updated every 10 minutes and needs your own key, saved in **Settings › API**.
+
+The weather service receives the position of the station rounded to about 1 km.
+
+The arrow on the station's weather card shows the details: the solar flux, the K index, the X-rays, the sunspot number and the bands. The band states come from the estimated MUF at the station, or from the reports of the last 30 minutes when a WSPRnet login is saved in **Settings › API**.
+
+## Wind alert
+
+**Warn the members** shows a banner on the station's page when the wind or the gusts reach the limits you set, and sends a notification. The alert ends when both have stayed below their limits for 30 minutes.
+
+**Park the antennas by themselves** goes one step further: when the alert starts, satellite tracking stops and each online Drive goes to its **Parking** preset. The list below shows which Drives have one. Without it, members can choose **Park the antennas** in the banner.
+
+<Callout type="warn">
+The values come from a weather service for the area, not from a sensor at your mast. Local gusts can be stronger. Do not rely on the alert alone to protect your antennas.
+</Callout>
+
+### Example: park a club's antennas in a storm
+
+1. Give each Drive a [Parking preset](/en/control/drive-settings#parking), for example 180° with the elevation at 0°.
+2. In **Station settings › Weather**, switch on **Warn the members** and enter `45` in **Wind above** and `60` in **Gusts above**.
+3. Switch on **Park the antennas by themselves** and check that every Drive in the list shows its Parking preset.
+4. Choose **Save changes**.

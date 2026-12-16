@@ -1,11 +1,9 @@
 ---
 title: "Stations and antennas"
-description: "See where your antennas point, turn them, use targets and presets, and follow satellites."
+description: "See where your antennas point, turn them, and read their log and alerts."
 ---
 
 ## The station page
-
-![A station page with three antennas](/images/control/station.en.webp)
 
 The sidebar lists your stations with your role in each. Choose one to open its page. The chevron next to a station shows its antennas: choose one to open its details.
 
@@ -15,7 +13,17 @@ The station page has:
 - the weather and the solar activity, when the station shows them;
 - one card per antenna. A Drive that turns one antenna in azimuth and elevation gives one card; a Drive that turns two antennas gives two. At the bottom of each card are the antenna's presets: a tap sends it there at once.
 
-Each card shows where the antenna points now, in blue, and its state: **Idle**, **Moving**, **Tracking** a satellite, a fault, or **Offline** with the time since the Drive was last seen. An offline card is greyed: its values are not live.
+<Shot name="card.en" alt="An antenna card on the station page" />
+
+<Legend>
+1. The state: **Idle**, **Moving**, **Tracking** a satellite, a fault, or **Offline** with the time since the Drive was last seen. An offline card is greyed: its values are not live.
+2. The compass rose: where the antenna points now, in blue. Tap or drag on it to set a target.
+3. The direction now, in numbers.
+4. The target field: type a direction here.
+5. **Go** sends the antenna to the target. While it moves, the button is **Stop**.
+6. **Details** opens the antenna's page.
+7. The antenna's presets: a tap sends it there at once.
+</Legend>
 
 ## Turn an antenna
 
@@ -29,45 +37,40 @@ On a phone, a **Stop** button stays at the bottom of the screen and stops every 
 
 When someone uses the Drive's own knob or buttons, the Drive takes commands from Nortif Control again 30 seconds later: the person at the Drive always comes first.
 
+### Example: turn to Japan for a contest
+
+1. On the card of your HF antenna, type `30` in the target field. From Madrid, Japan is at about 30°.
+2. Choose **Go**. The state changes to **Moving** and the blue line follows the antenna.
+3. To come back to this direction with one tap, open **Details** and choose **+** under **Presets**: the new preset starts where the antenna points now.
+
+To aim at places, satellites and celestial bodies instead of degrees, see [Targets, presets and satellites](/en/control/targets).
+
 ## Antenna details
 
-![The details of an azimuth and elevation antenna](/images/control/antenna.en.webp)
+<Shot name="antenna.en" alt="The page of an azimuth and elevation antenna" />
 
 **Details** on a card opens the antenna's page:
 
-- The **view**: a compass rose with your stations and targets, a polar globe or a **Map** that fills the card; the **Globe** switch turns the map into a 3D globe. Click or drag on it to set the target. The funnel button filters what is shown.
-- **Search** over the view: type a place, a callsign, a locator, a satellite or a celestial body, then pick a result to see it on the view with its bearing. If the result is not one of your targets yet, **Add to my targets** under **Send to Drive** opens the **Add target** window already filled in.
-- **Status**: where the antenna points now. During a move: the target, the progress, the direction, the speed, the motor current and the time left.
-- **Controls**: the target fields and arrows that change them by the step you choose (1° to 30°), and **Go** / **Stop**.
-- **Presets**: the presets of this antenna. A tap sends the antenna there at once. If you may change the Drive's settings, **+** saves a new one starting where the antenna points now. You edit them all in **Settings**, tab **Presets**.
-- **Log**: every command, move and event of the Drive since it is on your account. You can download it as a CSV file.
-- **Settings**: the Drive's settings, for its station's owner and admins and for the person who added it. Your changes are saved when you leave a tab or the page; **Save** saves them at once. If a value is not valid, you stay on the tab to correct it.
+<Legend>
+1. The **view**: a compass rose with your stations and targets, a polar globe or a **Map** that fills the card; the **Globe** switch turns the map into a 3D globe. Click or drag on it to set the target. The funnel button filters what is shown.
+2. **Search** over the view: type a place, a callsign, a locator, a satellite or a celestial body, then pick a result to see it on the view with its bearing. If the result is not one of your targets yet, **Add to my targets** under **Send to Drive** opens the **Add target** window already filled in.
+3. **Status**: where the antenna points now. During a move: the target, the progress, the direction, the speed, the motor current and the time left.
+4. **Controls**: the target fields and arrows that change them by the step you choose (1° to 30°), and **Go** / **Stop**.
+5. **Presets**: the presets of this antenna. A tap sends the antenna there at once. If you may change the Drive's settings, **+** saves a new one starting where the antenna points now. You edit them all in **Settings**, tab **Presets**.
+6. **Log**: every command, move and event of the Drive since it is on your account. You can download it as a CSV file.
+7. **Settings**: the Drive's settings, for its station's owner and admins and for the person who added it. Your changes are saved when you leave a tab or the page; **Save** saves them at once. If a value is not valid, you stay on the tab to correct it.
+</Legend>
 
-## Targets and presets
+## Log
 
-**Targets** are your own places to aim at: a location, a locator, a callsign, another station, a satellite or a celestial body such as the Moon. Add them with the menu next to **Targets** in the sidebar. They are yours: other members do not see them. Places and satellites are found as you type; **Seen from** chooses the station the preview is calculated from. When you add a target, switch on **Also a preset** to store it on a Drive at that station as well: choose the antenna, then an empty place or a preset to replace, and the name shown on the Drive.
+**Log** on the antenna's page lists what happened, newest first: who sent each command, how it ended, and the Drive's events, such as going offline or a movement of the Nortif Sense. Choose the **Antenna**, the **Kind** and the **Period** at the top. **Export CSV** downloads the list.
 
-**Presets** are stored on the Drive itself, so they also work on its screen without a network. A Drive keeps up to five, for its two rotators together. A preset has a name of up to 16 characters, and points to a direction or one of your targets. A satellite or a celestial body makes a moving preset, which the Drive follows only while it is connected to Nortif Control. Make and change presets in the Drive's settings, tab **Presets**, or with **+** on the antenna's page (or make one from a new target, see above); tap one on the antenna's page to go there.
-
-One preset of the Drive can be its **Parking** preset. With **Auto park** on, the Drive goes there by itself after the time you choose (30 minutes to 12 hours) without a move. The station's wind alert can park the antennas there too.
-
-To send an antenna to a target:
-
-- on a station with several antennas, select their cards with the checkbox, then tap the target in the sidebar;
-- on a station with one antenna, or on an antenna's page, just tap the target.
-
-Nortif Control works out the bearing from the station. A target outside the rotator's limits is not sent.
-
-## Follow a satellite or a celestial body
-
-Tap a satellite or a celestial body as a target. Nortif Control follows it from the server: before it rises, the antenna waits at the azimuth where it will rise; during the pass it turns with it, also when your browser is closed. The card shows **Tracking** with its name.
-
-**Stop tracking** ends it. A command to the same antenna from someone else, a fault or the end of the pass end it too. On the antenna page, **Track** starts it for the chosen satellite.
-
-Following needs the Drive online. A moving preset chosen on the Drive's own screen asks Nortif Control to follow it in the same way.
+<Shot name="log.en" alt="The log of a Drive with three events" />
 
 ## Alerts
 
 A fault (for example a stalled rotator), an unusual move or a movement of the Nortif Sense pops up only when it happens while you are on the page. Otherwise it shows as a banner under the station's name. The **x** hides that alert in this browser until a new one comes. On a fault from a command sent by Nortif Control, an operator's **x** clears the fault, as OK on the Drive does. A fault from a move started on the Drive is cleared on the Drive.
 
 The bell at the top shows notifications about your stations for 90 days. See [Statistics](/en/drive/statistics) and [Movement alarm](/en/sense/movement-alarm).
+
+<Shot name="bell.en" alt="The list of notifications under the bell" />
