@@ -38,7 +38,7 @@
     "rotctldDescription": "Mueve un rotor Nortif desde software de registro y de concursos compatible con Hamlib rotctld.",
     "rotctldIntro": "Muchos programas de registro y de concursos controlan los rotores mediante Hamlib rotctld. Este script de Python hace de servidor rotctld en tu ordenador y pasa las órdenes a Nortif Control: el programa lee el rumbo y mueve el rotor como con cualquier otro rotor de Hamlib.",
     "rotctldSetup": "Configuración",
-    "rotctldStep1": "En Nortif Control, crea un token de API con acceso de lectura y control para la estación (Cuenta → Tokens de API).",
+    "rotctldStep1": "En Nortif Control, crea un token de API con acceso de lectura y control para la estación (menú del avatar › Ajustes › API).",
     "rotctldStep2": "Copia el ID del Drive: es el ID que aparece en la dirección de la página del Drive, o el `id` de `GET /v1/stations/{id}/devices`.",
     "rotctldStep3": "Inicia el script con Python 3.9 o posterior (no necesita otros paquetes):",
     "rotctldStep4": "En tu software de registro o de concursos, elige el rotor de Hamlib «NET rotctl» (modelo 2) en `localhost:4533`.",

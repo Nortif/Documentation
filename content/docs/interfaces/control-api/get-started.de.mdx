@@ -1,0 +1,199 @@
+---
+title: "Erste Schritte"
+description: "Einen API-Token erstellen, Stationen, Drives und Richtungen lesen und den ersten Befehl senden."
+---
+
+Diese Anleitung führt Sie mit `curl` von einem neuen Token bis zu einem Rotor, der sich dreht. Die [Szenarien](/de/interfaces/control-api/scenarios) zeigen danach vollständige Programme in Python.
+
+## 1. Einen Token erstellen
+
+Öffnen Sie in Nortif Control Ihr Avatar-Menü › **Einstellungen** › **API** und wählen Sie **Token erstellen**:
+
+- **Name**: damit Sie ihn später erkennen, zum Beispiel das Programm, für das er ist.
+- **Zugriff**: **Nur lesen** (Stationen, Drives, Richtungen und der Live-Stream) oder **Lesen und steuern** (bewegt auch die Rotoren: drehen, stoppen und Presets anfahren).
+- **Stationen**: **Alle meine Stationen** oder **Nur ausgewählte Stationen**.
+- **Läuft ab nach**: höchstens ein Jahr.
+
+Kopieren Sie den Token jetzt: Er wird nur einmal angezeigt. Bewahren Sie ihn wie ein Passwort auf; **Widerrufen** auf derselben Seite sperrt ihn sofort.
+
+```sh
+export NORTIF_TOKEN=nt_...
+```
+
+## 2. Ihre Stationen
+
+```sh
+curl https://api.nortif.com/v1/stations \
+  -H "Authorization: Bearer $NORTIF_TOKEN"
+```
+
+```json
+[
+  {
+    "id": "019a8b00-0000-7000-8000-000000000001",
+    "name": "Home station",
+    "latitude": 40.416775,
+    "longitude": -3.70379,
+    "locator": "IN80dk50na",
+    "role": "operator",
+    "member_count": 2,
+    "callsign": null,
+    …
+  }
+]
+```
+
+`role` sagt, was der Token in dieser Station darf: `viewer` mit Lesezugriff, `operator` mit Lese- und Steuerzugriff. Ein Token darf nie mehr, als Ihre eigene Rolle erlaubt.
+
+## 3. Die Drives einer Station
+
+```sh
+curl https://api.nortif.com/v1/stations/$STATION_ID/devices \
+  -H "Authorization: Bearer $NORTIF_TOKEN"
+```
+
+```json
+[
+  {
+    "id": "019a8b00-0000-7000-8000-0000000000d1",
+    "uid": "drv-020000000001",
+    "type": "drive",
+    "hw_rev": "0.1",
+    "online": true,
+    "fw_version": "1.0.0",
+    …
+  }
+]
+```
+
+Die `id` eines Eintrags mit `"type": "drive"` ist die Drive-ID, die unten verwendet wird. `GET /v1/devices/{id}` liefert seine Details, darunter die Namen der Rotoren (`config.rotators[].name`) und die Presets (`config.presets[]`).
+
+## 4. Die Richtung jedes Rotors
+
+```sh
+curl https://api.nortif.com/v1/devices/$DRIVE_ID/state \
+  -H "Authorization: Bearer $NORTIF_TOKEN"
+```
+
+```json
+{
+  "device_id": "019a8b00-0000-7000-8000-0000000000d1",
+  "online": true,
+  "fw_version": "1.0.0",
+  "telemetry": {
+    "ts": "2026-12-16T13:45:10.760Z",
+    "rotators": [
+      { "ch": 1, "state": "moving_ccw", "position_deg": 185.66, "target_deg": 30, "current_a": 2.3 },
+      { "ch": 2, "state": "idle", "position_deg": 0, "target_deg": null, "current_a": 0 }
+    ],
+    "sense": { "ok": true, "heading_deg": 186.26, "pitch_deg": 1.2, "roll_deg": -0.4 },
+    …
+  },
+  …
+}
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `online` | Der Drive ist mit Nortif Control verbunden. |
+| `telemetry.rotators[].ch` | Der Rotor: `1` oder `2`. |
+| `telemetry.rotators[].state` | `idle`, `moving_cw`, `moving_ccw`, `stopping` oder `fault`. |
+| `telemetry.rotators[].position_deg` | Die Richtung in Grad (die Elevation bei einem Elevationsrotor); `null`, wenn der Rotor keine Position hat. |
+| `telemetry.rotators[].target_deg` | Das Ziel, solange er sich bewegt, sonst `null`. |
+| `telemetry.sense` | Der Nortif Sense, falls vorhanden: Richtung, Nick- und Rollwinkel. |
+
+Ein Drive meldet sich mehrmals pro Sekunde, solange sich ein Rotor bewegt, und seltener in Ruhe. Um ihm zu folgen, ohne immer wieder zu fragen, nutzen Sie den [Live-Stream](/de/interfaces/control-api/scenarios#live-updates).
+
+## 5. Einen Rotor drehen
+
+Befehle brauchen einen Token mit Zugriff **Lesen und steuern** und einen Header `Idempotency-Key`: einen neuen Zufallswert, etwa eine UUID, für jeden Befehl.
+
+```sh
+curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
+  -H "Authorization: Bearer $NORTIF_TOKEN" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"rotate","args":{"ch":1,"deg":45}}'
+```
+
+Die API antwortet mit `202`, sobald der Befehl unterwegs ist:
+
+```json
+{
+  "id": "01a27f17-e2e1-73a9-99fd-f660747e1ec9",
+  "name": "rotate",
+  "args": { "ch": 1, "deg": 45 },
+  "status": "sent",
+  "code": null,
+  "created_at": "2026-12-16T13:43:21.580Z",
+  "expires_at": "2026-12-16T13:43:31.568Z",
+  "accepted_at": null,
+  "finished_at": null
+}
+```
+
+Fragen Sie ihn mit `GET /v1/devices/{id}/commands/{commandId}` erneut ab: 0,1 s später war er `accepted` und 8 s später `done`, mit dem Rotor bei 44,5° (er hält innerhalb seines Totbands, standardmäßig 1°).
+
+| Befehl | `args` | Was er tut |
+|---|---|---|
+| `rotate` | `ch` (1 oder 2), `deg` (0–360) | Dreht den Rotor auf `deg`, in seiner eigenen Achse: Azimut, oder Elevation bei einem Elevationsrotor. |
+| `stop` | `ch` (optional) | Hält diesen Rotor an, ohne `ch` alle Rotoren. |
+| `goto_preset` | `preset` (die `id` des Presets) | Bewegt alle Rotoren des Presets. |
+| `clear_fault` | `ch` (optional) | Löscht einen Fehler durch Blockieren, Überstrom oder Einfrieren, damit der Rotor wieder Bewegungen annimmt. Nichts bewegt sich. |
+| `identify` | — | Der Bildschirm des Drive blinkt 10 s lang, um ihn unter mehreren zu finden. |
+
+### Was mit einem Befehl geschieht [#command-status]
+
+| `status` | Bedeutung |
+|---|---|
+| `sent` | Unterwegs zum Drive. |
+| `accepted` | Der Drive hat ihn begonnen. Eine Bewegung bleibt `accepted`, bis sie endet, auch nach `expires_at`. |
+| `done` | Fertig: Der Rotor ist angekommen, oder der Stopp ist abgeschlossen. |
+| `rejected` | Der Drive hat ihn abgelehnt; `code` nennt den Grund (Tabelle unten). Nichts hat sich bewegt. |
+| `failed` | Er wurde begonnen, aber nicht beendet; `code` nennt den Grund. |
+| `expired` | Der Drive hat ihn nicht vor `expires_at` angenommen: standardmäßig 10 s, oder `expires_in_s` (1–60) in der Anfrage. |
+
+| `code` | Bedeutung |
+|---|---|
+| `invalid_args` | Falsche Argumente, zum Beispiel ein unbekanntes Preset. |
+| `out_of_limits` | Das Ziel liegt außerhalb der Grenzen des Rotors. |
+| `local_control_active` | Jemand bedient den Knopf, den Schalter oder den Bildschirm des Drive: Der Drive hat Vorrang und lehnt Fernbefehle bis 30 s nach der letzten lokalen Bedienung ab. |
+| `fault_active` | Der Rotor ist im Fehlerzustand, hat keine Position, oder der Nortif Sense wird aktualisiert. Löschen Sie einen Fehler mit `clear_fault` oder am Drive. |
+| `sense_missing` | Der Rotor nutzt den Nortif Sense, und der Sense antwortet nicht. |
+| `superseded` | Ein neuerer Befehl für denselben Rotor hat diesen ersetzt (`failed`). |
+| `local_override` | Die Bewegung wurde am Drive angehalten (`failed`). |
+| `stall`, `overcurrent`, `end_stop` | Der Rotor blockierte, zog zu viel Strom oder erreichte seine Grenze (`failed`). |
+
+Der Drive nimmt pro Rotor einen Befehl gleichzeitig an: Ein neues `rotate` ersetzt die laufende Bewegung, die als `failed` mit `superseded` endet.
+
+## Wiederholungen und Limits
+
+- **Mit demselben Schlüssel wiederholen.** Erhält ein Befehl keine Antwort (Netzwerkfehler, Zeitüberschreitung), senden Sie ihn erneut mit **demselben** `Idempotency-Key`. Die API liefert die erste Antwort mit dem Header `Idempotent-Replayed: true`, und der Rotor bewegt sich nur einmal.
+- **Befehle werden nie zwischengespeichert.** Ein Drive ohne Verbindung antwortet sofort mit `409` und dem Code `device_offline`.
+- **Limits pro Token:** 120 Anfragen und 60 Befehle pro Minute sowie zwei offene Live-Streams. Darüber lautet die Antwort `429` mit `Retry-After`: die Sekunden, die Sie warten müssen. Jede Antwort enthält die Header `RateLimit-Limit`, `RateLimit-Remaining` und `RateLimit-Reset`.
+
+## Fehler
+
+Fehler sind [Problem Details](/de/interfaces/control-api/errors): ein JSON-Objekt mit einem stabilen `code`, einem `title` in der Sprache Ihres Headers `Accept-Language` und einer `request_id` für den Support.
+
+```json
+{
+  "type": "https://docs.nortif.com/api/errors/validation_failed",
+  "title": "The request contains invalid values",
+  "status": 422,
+  "detail": "See errors for each field",
+  "code": "validation_failed",
+  "request_id": "84a4d0c8-f224-4222-9261-3299464f5014",
+  "errors": [{ "location": "body", "path": "args.deg", "message": "Too big: expected number to be <=360" }]
+}
+```
+
+| Status | `code` | Was tun |
+|---|---|---|
+| `400` | `idempotency_key_invalid` | Fügen Sie dem Befehl einen Header `Idempotency-Key` hinzu. |
+| `401` | `unauthorized` | Der Token ist unbekannt, abgelaufen oder widerrufen: Erstellen Sie einen neuen. |
+| `403` | `forbidden` | Die Rolle des Tokens reicht nicht: ein Befehl mit einem Lesetoken, oder Ihre eigene Rolle in der Station ist Beobachter. |
+| `404` | `not_found` | Keine solche Station, kein solcher Drive oder Befehl für diesen Token: eine falsche ID, eine Station, für die der Token nicht erstellt wurde, oder ein Drive, der die Station verlassen hat. |
+| `409` | `device_offline` | Der Drive ist nicht verbunden. Prüfen Sie sein Netzwerk und versuchen Sie es erneut. |
+| `422` | `validation_failed` | Ein Wert ist falsch; `errors` nennt das Feld. |
+| `429` | `too_many_requests` | Warten Sie `Retry-After` Sekunden. |

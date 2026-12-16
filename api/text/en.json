@@ -38,7 +38,7 @@
     "rotctldDescription": "Turn a Nortif rotator from logging and contest software that speaks Hamlib rotctld.",
     "rotctldIntro": "Many logging and contest programs control rotators through Hamlib rotctld. This Python script acts as a rotctld server on your computer and passes the commands to Nortif Control: the program reads the heading and turns the rotator as with any other Hamlib rotator.",
     "rotctldSetup": "Set up",
-    "rotctldStep1": "In Nortif Control, create an API token with read and control access for the station (Account → API tokens).",
+    "rotctldStep1": "In Nortif Control, create an API token with read and control access for the station (avatar menu › Settings › API).",
     "rotctldStep2": "Copy the Drive ID: it is the ID in the address of the Drive page, or the `id` from `GET /v1/stations/{id}/devices`.",
     "rotctldStep3": "Start the script with Python 3.9 or newer (no other packages needed):",
     "rotctldStep4": "In your logging or contest software, choose the Hamlib rotator \"NET rotctl\" (model 2) at `localhost:4533`.",

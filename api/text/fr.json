@@ -38,7 +38,7 @@
     "rotctldDescription": "Tourner un rotor Nortif depuis un logiciel de log ou de concours compatible Hamlib rotctld.",
     "rotctldIntro": "De nombreux logiciels de log et de concours commandent les rotors via Hamlib rotctld. Ce script Python fait office de serveur rotctld sur votre ordinateur et transmet les commandes à Nortif Control : le logiciel lit l’azimut et tourne le rotor comme avec tout autre rotor Hamlib.",
     "rotctldSetup": "Mise en place",
-    "rotctldStep1": "Dans Nortif Control, créez un jeton d’API avec l’accès en lecture et commande pour la station (Compte → Jetons d’API).",
+    "rotctldStep1": "Dans Nortif Control, créez un jeton d’API avec l’accès en lecture et commande pour la station (menu de l’avatar › Paramètres › API).",
     "rotctldStep2": "Copiez l’ID du Drive : c’est l’ID dans l’adresse de la page du Drive, ou l’`id` renvoyé par `GET /v1/stations/{id}/devices`.",
     "rotctldStep3": "Lancez le script avec Python 3.9 ou plus récent (aucun autre paquet nécessaire) :",
     "rotctldStep4": "Dans votre logiciel de log ou de concours, choisissez le rotor Hamlib « NET rotctl » (modèle 2) sur `localhost:4533`.",

@@ -1,0 +1,199 @@
+---
+title: "Premiers pas"
+description: "Créer un jeton d’API, lire vos stations, Drives et azimuts, et envoyer votre première commande."
+---
+
+Ce guide vous mène d’un nouveau jeton à un rotor qui tourne, avec `curl`. Les [scénarios](/fr/interfaces/control-api/scenarios) montrent ensuite des programmes complets en Python.
+
+## 1. Créer un jeton
+
+Dans Nortif Control, ouvrez le menu de votre avatar › **Paramètres** › **API** et choisissez **Créer un jeton** :
+
+- **Nom** : pour le reconnaître plus tard, par exemple le programme auquel il est destiné.
+- **Accès** : **Lecture seule** (stations, Drives, azimuts et flux en direct) ou **Lecture et commande** (il fait aussi tourner les rotors : rotation, arrêt et presets).
+- **Stations** : **Toutes mes stations**, ou **Seulement les stations choisies**.
+- **Expire après** : un an au maximum.
+
+Copiez le jeton maintenant : il n’est affiché qu’une fois. Gardez-le comme un mot de passe ; **Révoquer**, sur la même page, l’arrête aussitôt.
+
+```sh
+export NORTIF_TOKEN=nt_...
+```
+
+## 2. Vos stations
+
+```sh
+curl https://api.nortif.com/v1/stations \
+  -H "Authorization: Bearer $NORTIF_TOKEN"
+```
+
+```json
+[
+  {
+    "id": "019a8b00-0000-7000-8000-000000000001",
+    "name": "Home station",
+    "latitude": 40.416775,
+    "longitude": -3.70379,
+    "locator": "IN80dk50na",
+    "role": "operator",
+    "member_count": 2,
+    "callsign": null,
+    …
+  }
+]
+```
+
+`role` indique ce que le jeton peut faire dans cette station : `viewer` en lecture seule, `operator` en lecture et commande. Un jeton ne fait jamais plus que ce que permet votre propre rôle.
+
+## 3. Les Drives d’une station
+
+```sh
+curl https://api.nortif.com/v1/stations/$STATION_ID/devices \
+  -H "Authorization: Bearer $NORTIF_TOKEN"
+```
+
+```json
+[
+  {
+    "id": "019a8b00-0000-7000-8000-0000000000d1",
+    "uid": "drv-020000000001",
+    "type": "drive",
+    "hw_rev": "0.1",
+    "online": true,
+    "fw_version": "1.0.0",
+    …
+  }
+]
+```
+
+L’`id` d’un élément avec `"type": "drive"` est l’ID du Drive utilisé ci-dessous. `GET /v1/devices/{id}` donne ses détails, dont les noms des rotors (`config.rotators[].name`) et les presets (`config.presets[]`).
+
+## 4. L’azimut de chaque rotor
+
+```sh
+curl https://api.nortif.com/v1/devices/$DRIVE_ID/state \
+  -H "Authorization: Bearer $NORTIF_TOKEN"
+```
+
+```json
+{
+  "device_id": "019a8b00-0000-7000-8000-0000000000d1",
+  "online": true,
+  "fw_version": "1.0.0",
+  "telemetry": {
+    "ts": "2026-12-16T13:45:10.760Z",
+    "rotators": [
+      { "ch": 1, "state": "moving_ccw", "position_deg": 185.66, "target_deg": 30, "current_a": 2.3 },
+      { "ch": 2, "state": "idle", "position_deg": 0, "target_deg": null, "current_a": 0 }
+    ],
+    "sense": { "ok": true, "heading_deg": 186.26, "pitch_deg": 1.2, "roll_deg": -0.4 },
+    …
+  },
+  …
+}
+```
+
+| Champ | Signification |
+|---|---|
+| `online` | Le Drive est connecté à Nortif Control. |
+| `telemetry.rotators[].ch` | Le rotor : `1` ou `2`. |
+| `telemetry.rotators[].state` | `idle`, `moving_cw`, `moving_ccw`, `stopping` ou `fault`. |
+| `telemetry.rotators[].position_deg` | L’azimut en degrés (l’élévation pour un rotor d’élévation) ; `null` quand le rotor n’a pas de position. |
+| `telemetry.rotators[].target_deg` | La cible pendant le mouvement, sinon `null`. |
+| `telemetry.sense` | Le Nortif Sense, s’il y en a un : azimut, tangage et roulis. |
+
+Un Drive envoie ses données plusieurs fois par seconde pendant qu’un rotor bouge, et moins souvent au repos. Pour le suivre sans demander sans cesse, utilisez le [flux en direct](/fr/interfaces/control-api/scenarios#live-updates).
+
+## 5. Tourner un rotor
+
+Les commandes demandent un jeton avec l’accès **Lecture et commande** et un en-tête `Idempotency-Key` : une nouvelle valeur aléatoire, par exemple un UUID, pour chaque commande.
+
+```sh
+curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
+  -H "Authorization: Bearer $NORTIF_TOKEN" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"rotate","args":{"ch":1,"deg":45}}'
+```
+
+L’API répond `202` dès que la commande est en route :
+
+```json
+{
+  "id": "01a27f17-e2e1-73a9-99fd-f660747e1ec9",
+  "name": "rotate",
+  "args": { "ch": 1, "deg": 45 },
+  "status": "sent",
+  "code": null,
+  "created_at": "2026-12-16T13:43:21.580Z",
+  "expires_at": "2026-12-16T13:43:31.568Z",
+  "accepted_at": null,
+  "finished_at": null
+}
+```
+
+Demandez-la à nouveau avec `GET /v1/devices/{id}/commands/{commandId}` : 0,1 s plus tard elle était `accepted`, et 8 s plus tard `done`, avec le rotor à 44,5° (il s’arrête dans sa bande morte, 1° par défaut).
+
+| Commande | `args` | Ce qu’elle fait |
+|---|---|---|
+| `rotate` | `ch` (1 ou 2), `deg` (0–360) | Tourne le rotor jusqu’à `deg`, dans son propre axe : azimut, ou élévation pour un rotor d’élévation. |
+| `stop` | `ch` (facultatif) | Arrête ce rotor, ou tous les rotors sans `ch`. |
+| `goto_preset` | `preset` (l’`id` du preset) | Déplace tous les rotors du preset. |
+| `clear_fault` | `ch` (facultatif) | Efface un défaut de blocage, de surintensité ou de gel pour que le rotor accepte à nouveau les mouvements. Rien ne bouge. |
+| `identify` | — | L’écran du Drive clignote pendant 10 s, pour le trouver parmi plusieurs. |
+
+### Ce que devient une commande [#command-status]
+
+| `status` | Signification |
+|---|---|
+| `sent` | En route vers le Drive. |
+| `accepted` | Le Drive l’a commencée. Un mouvement reste `accepted` jusqu’à sa fin, même après `expires_at`. |
+| `done` | Terminée : le rotor est arrivé, ou l’arrêt est effectué. |
+| `rejected` | Le Drive l’a refusée ; `code` dit pourquoi (tableau ci-dessous). Rien n’a bougé. |
+| `failed` | Elle a commencé mais ne s’est pas terminée ; `code` dit pourquoi. |
+| `expired` | Le Drive ne l’a pas acceptée avant `expires_at` : 10 s par défaut, ou `expires_in_s` (1–60) dans la requête. |
+
+| `code` | Signification |
+|---|---|
+| `invalid_args` | Arguments incorrects, par exemple un preset inconnu. |
+| `out_of_limits` | La cible est hors des limites du rotor. |
+| `local_control_active` | Quelqu’un utilise le bouton, le commutateur ou l’écran du Drive : le Drive a la priorité et refuse les commandes à distance pendant 30 s après la dernière action locale. |
+| `fault_active` | Le rotor est en défaut, n’a pas de position, ou le Nortif Sense est en cours de mise à jour. Effacez un défaut avec `clear_fault` ou sur le Drive. |
+| `sense_missing` | Le rotor utilise le Nortif Sense, et le Sense ne répond pas. |
+| `superseded` | Une commande plus récente pour le même rotor a remplacé celle-ci (`failed`). |
+| `local_override` | Le mouvement a été arrêté sur le Drive (`failed`). |
+| `stall`, `overcurrent`, `end_stop` | Le rotor s’est bloqué, a consommé trop de courant ou a atteint sa limite (`failed`). |
+
+Le Drive prend une commande par rotor à la fois : un nouveau `rotate` remplace le mouvement en cours, qui se termine en `failed` avec `superseded`.
+
+## Nouvelles tentatives et limites
+
+- **Réessayez avec la même clé.** Si une commande n’obtient pas de réponse (erreur réseau, délai dépassé), renvoyez-la avec la **même** `Idempotency-Key`. L’API renvoie la première réponse, avec l’en-tête `Idempotent-Replayed: true`, et le rotor ne bouge qu’une fois.
+- **Les commandes ne sont jamais mises en attente.** Un Drive hors ligne répond aussitôt `409` avec le code `device_offline`.
+- **Limites par jeton :** 120 requêtes et 60 commandes par minute, et deux flux en direct ouverts. Au-delà, la réponse est `429` avec `Retry-After` : les secondes à attendre. Chaque réponse contient les en-têtes `RateLimit-Limit`, `RateLimit-Remaining` et `RateLimit-Reset`.
+
+## Erreurs
+
+Les erreurs sont des [Problem Details](/fr/interfaces/control-api/errors) : un objet JSON avec un `code` stable, un `title` dans la langue de votre en-tête `Accept-Language` et un `request_id` à communiquer à l’assistance.
+
+```json
+{
+  "type": "https://docs.nortif.com/api/errors/validation_failed",
+  "title": "The request contains invalid values",
+  "status": 422,
+  "detail": "See errors for each field",
+  "code": "validation_failed",
+  "request_id": "84a4d0c8-f224-4222-9261-3299464f5014",
+  "errors": [{ "location": "body", "path": "args.deg", "message": "Too big: expected number to be <=360" }]
+}
+```
+
+| Statut | `code` | Que faire |
+|---|---|---|
+| `400` | `idempotency_key_invalid` | Ajoutez un en-tête `Idempotency-Key` à la commande. |
+| `401` | `unauthorized` | Le jeton est inconnu, expiré ou révoqué : créez-en un nouveau. |
+| `403` | `forbidden` | Le rôle du jeton ne suffit pas : une commande avec un jeton en lecture seule, ou votre propre rôle dans la station est observateur. |
+| `404` | `not_found` | Aucune station, aucun Drive ou aucune commande de ce type pour ce jeton : un ID erroné, une station pour laquelle le jeton n’a pas été créé, ou un Drive qui a quitté la station. |
+| `409` | `device_offline` | Le Drive n’est pas connecté. Vérifiez son réseau, puis réessayez. |
+| `422` | `validation_failed` | Une valeur est incorrecte ; `errors` nomme le champ. |
+| `429` | `too_many_requests` | Attendez `Retry-After` secondes. |

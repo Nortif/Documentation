@@ -1,0 +1,199 @@
+---
+title: "Get started"
+description: "Create an API token, read your stations, Drives and headings, and send your first command."
+---
+
+This guide takes you from a new token to a rotator that turns, with `curl`. The [scenarios](/en/interfaces/control-api/scenarios) then show complete programs in Python.
+
+## 1. Create a token
+
+In Nortif Control, open your avatar menu › **Settings** › **API** and choose **Create token**:
+
+- **Name**: so you recognise it later, for example the program it is for.
+- **Access**: **Read only** (stations, Drives, headings and the live stream) or **Read and control** (it also turns the rotators: rotate, stop and go to presets).
+- **Stations**: **All my stations**, or **Only the stations I choose**.
+- **Expires after**: at most one year.
+
+Copy the token now: it is shown only once. Keep it like a password; **Revoke** on the same page stops it at once.
+
+```sh
+export NORTIF_TOKEN=nt_...
+```
+
+## 2. Your stations
+
+```sh
+curl https://api.nortif.com/v1/stations \
+  -H "Authorization: Bearer $NORTIF_TOKEN"
+```
+
+```json
+[
+  {
+    "id": "019a8b00-0000-7000-8000-000000000001",
+    "name": "Home station",
+    "latitude": 40.416775,
+    "longitude": -3.70379,
+    "locator": "IN80dk50na",
+    "role": "operator",
+    "member_count": 2,
+    "callsign": null,
+    …
+  }
+]
+```
+
+`role` is what the token may do in that station: `viewer` with read-only access, `operator` with read and control access. A token never does more than your own role allows.
+
+## 3. The Drives of a station
+
+```sh
+curl https://api.nortif.com/v1/stations/$STATION_ID/devices \
+  -H "Authorization: Bearer $NORTIF_TOKEN"
+```
+
+```json
+[
+  {
+    "id": "019a8b00-0000-7000-8000-0000000000d1",
+    "uid": "drv-020000000001",
+    "type": "drive",
+    "hw_rev": "0.1",
+    "online": true,
+    "fw_version": "1.0.0",
+    …
+  }
+]
+```
+
+The `id` of an item with `"type": "drive"` is the Drive ID used below. `GET /v1/devices/{id}` gives its details, among them the rotator names (`config.rotators[].name`) and the presets (`config.presets[]`).
+
+## 4. The heading of each rotator
+
+```sh
+curl https://api.nortif.com/v1/devices/$DRIVE_ID/state \
+  -H "Authorization: Bearer $NORTIF_TOKEN"
+```
+
+```json
+{
+  "device_id": "019a8b00-0000-7000-8000-0000000000d1",
+  "online": true,
+  "fw_version": "1.0.0",
+  "telemetry": {
+    "ts": "2026-12-16T13:45:10.760Z",
+    "rotators": [
+      { "ch": 1, "state": "moving_ccw", "position_deg": 185.66, "target_deg": 30, "current_a": 2.3 },
+      { "ch": 2, "state": "idle", "position_deg": 0, "target_deg": null, "current_a": 0 }
+    ],
+    "sense": { "ok": true, "heading_deg": 186.26, "pitch_deg": 1.2, "roll_deg": -0.4 },
+    …
+  },
+  …
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `online` | The Drive is connected to Nortif Control. |
+| `telemetry.rotators[].ch` | The rotator: `1` or `2`. |
+| `telemetry.rotators[].state` | `idle`, `moving_cw`, `moving_ccw`, `stopping` or `fault`. |
+| `telemetry.rotators[].position_deg` | The heading in degrees (elevation for an elevation rotator); `null` when the rotator has no position. |
+| `telemetry.rotators[].target_deg` | The target while it moves, otherwise `null`. |
+| `telemetry.sense` | The Nortif Sense, when there is one: heading, pitch and roll. |
+
+A Drive reports several times per second while a rotator moves, and less often at rest. To follow it without asking again and again, use the [live stream](/en/interfaces/control-api/scenarios#live-updates).
+
+## 5. Turn a rotator
+
+Commands need a token with **Read and control** access, and an `Idempotency-Key` header: a new random value, such as a UUID, for every command.
+
+```sh
+curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
+  -H "Authorization: Bearer $NORTIF_TOKEN" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"rotate","args":{"ch":1,"deg":45}}'
+```
+
+The API answers `202` as soon as the command is on its way:
+
+```json
+{
+  "id": "01a27f17-e2e1-73a9-99fd-f660747e1ec9",
+  "name": "rotate",
+  "args": { "ch": 1, "deg": 45 },
+  "status": "sent",
+  "code": null,
+  "created_at": "2026-12-16T13:43:21.580Z",
+  "expires_at": "2026-12-16T13:43:31.568Z",
+  "accepted_at": null,
+  "finished_at": null
+}
+```
+
+Ask for it again with `GET /v1/devices/{id}/commands/{commandId}`: 0.1 s later it was `accepted`, and 8 s later `done`, with the rotator at 44.5° (it stops within its dead band, 1° by default).
+
+| Command | `args` | What it does |
+|---|---|---|
+| `rotate` | `ch` (1 or 2), `deg` (0–360) | Turns the rotator to `deg`, in its own axis: azimuth, or elevation for an elevation rotator. |
+| `stop` | `ch` (optional) | Stops that rotator, or every rotator without `ch`. |
+| `goto_preset` | `preset` (the preset `id`) | Moves every rotator of the preset. |
+| `clear_fault` | `ch` (optional) | Clears a stall, over-current or frozen fault so the rotator accepts moves again. Nothing moves. |
+| `identify` | — | The Drive's screen blinks for 10 s, to find it among several. |
+
+### What happens to a command [#command-status]
+
+| `status` | Meaning |
+|---|---|
+| `sent` | On its way to the Drive. |
+| `accepted` | The Drive started it. A move stays `accepted` until it ends, also after `expires_at`. |
+| `done` | Finished: the rotator arrived, or the stop is complete. |
+| `rejected` | The Drive refused it; `code` says why (table below). Nothing moved. |
+| `failed` | It started but did not finish; `code` says why. |
+| `expired` | The Drive did not accept it before `expires_at`: 10 s by default, or `expires_in_s` (1–60) in the request. |
+
+| `code` | Meaning |
+|---|---|
+| `invalid_args` | Wrong arguments, for example an unknown preset. |
+| `out_of_limits` | The target is outside the rotator's limits. |
+| `local_control_active` | Someone uses the Drive's knob, switch or screen: the Drive has priority and refuses remote commands for 30 s after the last local action. |
+| `fault_active` | The rotator is in fault, has no position, or the Nortif Sense is being updated. Clear a fault with `clear_fault` or on the Drive. |
+| `sense_missing` | The rotator uses the Nortif Sense, and the Sense does not answer. |
+| `superseded` | A newer command for the same rotator replaced this one (`failed`). |
+| `local_override` | The move was stopped on the Drive (`failed`). |
+| `stall`, `overcurrent`, `end_stop` | The rotator stalled, drew too much current or reached its limit (`failed`). |
+
+The Drive takes one command per rotator at a time: a new `rotate` replaces the move in progress, which ends as `failed` with `superseded`.
+
+## Retries and limits
+
+- **Retry with the same key.** If a command gets no answer (a network error, a timeout), send it again with the **same** `Idempotency-Key`. The API returns the first answer, with the header `Idempotent-Replayed: true`, and the rotator moves once.
+- **Commands are never queued.** A Drive that is offline answers at once with `409` and the code `device_offline`.
+- **Limits per token:** 120 requests and 60 commands per minute, and two open live streams. Over the limit the answer is `429` with `Retry-After`: the seconds to wait. Every answer has `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset` headers.
+
+## Errors
+
+Errors are [Problem Details](/en/interfaces/control-api/errors): a JSON object with a stable `code`, a `title` in the language of your `Accept-Language` header, and a `request_id` to quote to support.
+
+```json
+{
+  "type": "https://docs.nortif.com/api/errors/validation_failed",
+  "title": "The request contains invalid values",
+  "status": 422,
+  "detail": "See errors for each field",
+  "code": "validation_failed",
+  "request_id": "84a4d0c8-f224-4222-9261-3299464f5014",
+  "errors": [{ "location": "body", "path": "args.deg", "message": "Too big: expected number to be <=360" }]
+}
+```
+
+| Status | `code` | What to do |
+|---|---|---|
+| `400` | `idempotency_key_invalid` | Add an `Idempotency-Key` header to the command. |
+| `401` | `unauthorized` | The token is unknown, expired or revoked: create a new one. |
+| `403` | `forbidden` | The token's role is too low: a command with a read-only token, or your own role in the station is viewer. |
+| `404` | `not_found` | No such station, Drive or command for this token: a wrong ID, a station the token was not created for, or a Drive that left the station. |
+| `409` | `device_offline` | The Drive is not connected. Check its network, then try again. |
+| `422` | `validation_failed` | A value is wrong; `errors` names the field. |
+| `429` | `too_many_requests` | Wait `Retry-After` seconds. |
