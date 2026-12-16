@@ -1,0 +1,174 @@
+---
+title: "Troubleshooting"
+description: "Common problems with Nortif Drive, Nortif Sense and Nortif Control, and how to solve them."
+---
+
+Look for the message you see, or for what happens. **Switch the Drive off before you touch any wire.**
+
+## Nortif Drive
+
+### The screen is dark [#dark-screen]
+
+- Touch the screen or turn the knob: the screen may be off to save it (**Menu › Display › Screen off after**). The first touch only wakes it.
+- Check the **POWER** switch and the power supply: 12–24 V DC, centre positive.
+
+### Rotator stalled [#stalled]
+
+The Drive powered the motor, but the rotator did not turn.
+
+1. Check the motor wires on **MOTOR**.
+2. If the rotator has a brake, check **BRAKE**: without it the brake stays closed.
+3. Check that nothing blocks the rotator or the antenna.
+4. If you lowered **Maximum power**, raise it.
+
+Press **OK** on the Drive to clear the fault, then try a short move.
+
+### Over-current [#over-current]
+
+The motor drew too much current. Look for a short circuit in the rotator cable, and for a jam in the rotator.
+
+### Position lost [#position-lost]
+
+The Drive cannot read the position, so it does not move the rotator.
+
+- **Feedback** on **Potentiometer**: check the three wires on **POT**, first the wiper `W`.
+- **Feedback** on the **Nortif Sense**: see [Nortif Sense not answering](#sense-not-answering).
+
+### Rotator may be frozen [#frozen]
+
+In the cold, the rotator did not turn within 3 s at low power. Wait for a thaw, then try again. If it was not that cold, correct the temperature the Drive estimates: [Options of the Sense](/en/sense/setup#options).
+
+### Restarted after a fault [#restarted]
+
+The position reading stopped and the Drive restarted to stay safe. Nothing moved after the restart. Check the position on the screen, then move again. If it comes back, [contact support](#contact).
+
+### The rotator turns the wrong way [#wrong-way]
+
+Switch the Drive off and swap the two motor wires, `A` and `B`. The potentiometer wires can stay as they are: calibrate it again and the Drive learns its direction.
+
+### The rotator stops early or refuses a target [#limits]
+
+**End-stop reached** and **That target is outside the rotator limits** mean that the rotator is at one of its limits. Compare **CCW limit** and **CW limit** with your rotator's manual: [Limits](/en/drive/rotators#limits).
+
+### The position is wrong [#wrong-position]
+
+| What you see | What to do |
+|---|---|
+| Always wrong by the same angle | Calibrate the potentiometer again and check the heading at the CCW end. With a Nortif Sense, **Verify the potentiometer** corrects it. |
+| The error grows as the antenna turns | The rotation range is wrong: [calibrate the potentiometer](/en/drive/rotators#calibrate-the-potentiometer) again. |
+| It jumps, or stays fixed while the rotator turns | Check the wiper wire `W`. |
+| It comes from the Nortif Sense | See [The heading is wrong](#wrong-heading). |
+
+### The two ends are too close [#ends-too-close]
+
+The calibration of the potentiometer did not reach both end-stops. Start again, and at each end keep moving until the motor stops by itself.
+
+## Wi-Fi
+
+### The Drive does not find your network [#no-network]
+
+The Drive joins **2.4 GHz** networks only. Check that your router offers one, that the Wi-Fi antenna is screwed on, and that it is away from metal. For a hidden network, choose **Other network…** and type its name.
+
+### The network refused the password [#wrong-password]
+
+Type it again: capital letters matter. It is easier from a phone: **Menu › Network › Set up from my phone (hotspot)**.
+
+### The phone does not open the setup page [#no-setup-page]
+
+Stay connected to the Drive's network `Nortif-Drive-XXXX` and open `192.168.4.1` in the phone's browser. The hotspot stops after 10 minutes: start it again if it is gone.
+
+### Connected, but the internet is not reachable [#no-internet]
+
+Check the internet with another device on the same Wi-Fi. If it works there, your network may block the Drive: it needs to reach [these addresses and ports](/en/drive/connections#what-the-drive-connects-to). Meanwhile the Drive works with its own knob and screen.
+
+## Nortif Control
+
+### Drive offline [#drive-offline]
+
+1. Is the Drive switched on?
+2. On the Drive, open **Menu › Network**. If it is not connected, see [Wi-Fi](#wi-fi).
+3. If it is connected, see [the internet is not reachable](#no-internet).
+
+Nortif Control does not keep commands for an offline Drive: send the move again when it is back.
+
+### This code is not active [#code-not-active]
+
+Each code works once and for 10 minutes. On the Drive, open **Menu › Nortif Control › Add to my account** again for a new one. After **Too many attempts**, wait 10 minutes. [Add a Drive](/en/control/add-drive).
+
+### You cannot turn the antenna [#cannot-turn]
+
+| What you see | Why |
+|---|---|
+| **Go** stays grey while the Drive is online | You are **Viewer** in this station. Ask an admin to make you **Operator**. |
+| The Drive is being used locally | Someone used its knob, switch or screen less than 30 s ago. Wait, then try again. |
+| **Clear the fault** | A fault stopped the rotator. Solve it, then clear it. |
+| **Fault to clear on the Drive** | The fault started with a move made on the Drive: press **OK** there. |
+
+### The e-mail does not arrive [#no-email]
+
+- Look in the spam folder, and check the address you typed.
+- For the code of a new account, choose **Send a new code**. A code is valid for 15 minutes.
+- An invitation is valid for 7 days. An admin can send it again in **Station settings › Members**.
+
+### This invitation is for another address [#other-address]
+
+An invitation works only with the address it was sent to. Sign in with that account, or ask for an invitation to the address you use.
+
+## Nortif Sense
+
+### Nortif Sense not answering [#sense-not-answering]
+
+1. Check both ends of the M8 cable.
+2. On the Drive, open **Menu › Nortif Sense** and check that **Enabled** is on.
+3. With one Sense on the cable, its termination switch **SW1** must be **ON**: [Bus termination](/en/sense/installation#bus-termination).
+
+Rotators that use the Sense as feedback do not move until it answers.
+
+### Nortif Sense heading undefined [#heading-undefined]
+
+The Drive does not know which side of the Sense points along the antenna. Do the [mounting setup](/en/sense/setup#1-mounting-setup), and choose an axis that is not vertical.
+
+### The heading is wrong [#wrong-heading]
+
+| What you see | What to do |
+|---|---|
+| Wrong by 90° or 180° | Choose the right axis in the [mounting setup](/en/sense/setup#1-mounting-setup). |
+| Wrong by a different amount in each direction | Iron near the Sense: [calibrate the compass](/en/sense/setup#2-calibrate-the-compass). If the calibration fails, move the Sense away from the metal. |
+| Wrong by a few degrees everywhere | Turn on **Correct the magnetic declination**. It needs the GNSS position. |
+| Wrong only while the motor runs | Keep the Sense away from the motor and its cable. |
+
+### No fix yet [#no-fix]
+
+The Sense does not see enough satellites. Its cover must face up, with a clear view of the sky. Indoors it may never get a position. The heading works without it.
+
+### Nortif Sense moved [#sense-moved]
+
+The antenna moved while the rotator was at rest. Check the mast, the clamps and the Sense. If only the wind moves it, allow more degrees in the [movement alarm](/en/sense/movement-alarm).
+
+### Nortif Sense sensor error [#sensor-error]
+
+The Sense answers, but its compass does not. Switch the Drive off and on to restart it. If it comes back, [contact support](#contact).
+
+### Update not completed [#update-not-completed]
+
+Check the M8 cable and install the update again from **Menu › Nortif Sense › Protocol & Firmware**. The Sense waits for it; there is no heading until it ends.
+
+## Nortif Control API
+
+| Status | Usual reason |
+|---|---|
+| `401` | The token is missing, expired or revoked. Create another one in **Settings › API**. |
+| `403` | Your role in the station, or the token, does not allow it. |
+| `409` `device_offline` | The Drive is offline. Commands are not queued. |
+| `429` | Too many requests. Wait the number of seconds in `Retry-After`, and use the live stream instead of asking again and again. |
+
+The answer carries a `code`: see [all the error codes](/en/interfaces/control-api/errors).
+
+## Still not solved? [#contact]
+
+Write to Nortif support through [nortif.com](https://nortif.com), and tell us:
+
+- the message, word for word, or a photo of the screen;
+- what you were doing when it appeared;
+- the **Firmware** version and the **Device ID**, from **Menu › About and update** on the Drive;
+- if the Drive is in Nortif Control, the log of the antenna (**Log › Export CSV**).

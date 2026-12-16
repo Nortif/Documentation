@@ -2,6 +2,7 @@
   "title": "Assistance",
   "pages": [
     "index",
+    "troubleshooting",
     "security"
   ]
 }

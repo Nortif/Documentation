@@ -1,0 +1,174 @@
+---
+title: "Dépannage"
+description: "Problèmes courants avec Nortif Drive, Nortif Sense et Nortif Control, et comment les résoudre."
+---
+
+Cherchez le message affiché, ou ce qui se passe. **Éteignez le Drive avant de toucher un fil.**
+
+## Nortif Drive
+
+### L’écran est noir [#dark-screen]
+
+- Touchez l’écran ou tournez le bouton : il s’est peut-être éteint tout seul (**Menu › Écran › Éteindre l’écran après**). Le premier appui ne fait que le rallumer.
+- Vérifiez l’interrupteur **POWER** et l’alimentation : 12–24 V CC, positif au centre.
+
+### Rotor bloqué [#stalled]
+
+Le Drive a alimenté le moteur, mais le rotor n’a pas tourné.
+
+1. Vérifiez les fils du moteur sur **MOTOR**.
+2. Si le rotor a un frein, vérifiez **BRAKE** : sans lui, le frein reste serré.
+3. Vérifiez que rien ne bloque le rotor ni l’antenne.
+4. Si vous avez baissé la **Puissance maximale**, augmentez-la.
+
+Appuyez sur **OK** sur le Drive pour effacer le défaut, puis essayez une courte rotation.
+
+### Surintensité [#over-current]
+
+Le moteur a consommé trop de courant. Cherchez un court-circuit dans le câble du rotor et un blocage dans le rotor.
+
+### Position perdue [#position-lost]
+
+Le Drive ne peut pas lire la position : il ne fait donc pas tourner le rotor.
+
+- **Retour de position** sur **Potentiomètre** : vérifiez les trois fils sur **POT**, d’abord le curseur `W`.
+- **Retour de position** sur le **Nortif Sense** : voir [Nortif Sense ne répond pas](#sense-not-answering).
+
+### Rotor peut-être gelé [#frozen]
+
+Par temps froid, le rotor n’a pas tourné en 3 s à faible puissance. Attendez le dégel, puis réessayez. S’il ne faisait pas si froid, corrigez la température estimée par le Drive : [Options du Sense](/fr/sense/setup#options).
+
+### Redémarré après un défaut [#restarted]
+
+La lecture de position s’est arrêtée et le Drive a redémarré par sécurité. Rien n’a bougé après le redémarrage. Vérifiez la position à l’écran, puis relancez. Si cela se reproduit, [contactez l’assistance](#contact).
+
+### Le rotor tourne dans le mauvais sens [#wrong-way]
+
+Éteignez le Drive et inversez les deux fils du moteur, `A` et `B`. Les fils du potentiomètre peuvent rester en place : étalonnez-le à nouveau et le Drive apprend son sens.
+
+### Le rotor s’arrête trop tôt ou refuse une cible [#limits]
+
+**Butée atteinte** et **Cette cible est hors des limites du rotor** signifient que le rotor est à l’une de ses limites. Comparez **Limite antihoraire** et **Limite horaire** avec le manuel de votre rotor : [Limites](/fr/drive/rotators#limites).
+
+### La position est fausse [#wrong-position]
+
+| Ce que vous voyez | Que faire |
+|---|---|
+| Toujours fausse du même angle | Étalonnez à nouveau le potentiomètre et vérifiez le cap en butée antihoraire. Avec un Nortif Sense, **Vérifier le potentiomètre** corrige l’erreur. |
+| L’erreur augmente quand l’antenne tourne | La plage de rotation est fausse : [étalonnez à nouveau le potentiomètre](/fr/drive/rotators#étalonner-le-potentiomètre). |
+| Elle saute, ou ne change pas quand le rotor tourne | Vérifiez le fil du curseur `W`. |
+| Elle vient du Nortif Sense | Voir [Le cap est faux](#wrong-heading). |
+
+### Les deux butées sont trop proches [#ends-too-close]
+
+L’étalonnage du potentiomètre n’a pas atteint les deux butées. Recommencez et, à chaque extrémité, continuez jusqu’à ce que le moteur s’arrête tout seul.
+
+## Wi-Fi
+
+### Le Drive ne trouve pas votre réseau [#no-network]
+
+Le Drive se connecte uniquement aux réseaux **2,4 GHz**. Vérifiez que votre routeur en propose un, que l’antenne Wi-Fi est vissée et qu’elle est loin du métal. Pour un réseau masqué, choisissez **Autre réseau…** et tapez son nom.
+
+### Le réseau a refusé le mot de passe [#wrong-password]
+
+Tapez-le à nouveau : les majuscules comptent. C’est plus facile depuis un téléphone : **Menu › Réseau › Configurer depuis mon téléphone (point d’accès)**.
+
+### Le téléphone n’ouvre pas la page de configuration [#no-setup-page]
+
+Restez connecté au réseau du Drive, `Nortif-Drive-XXXX`, et ouvrez `192.168.4.1` dans le navigateur du téléphone. Le point d’accès s’arrête au bout de 10 minutes : relancez-le s’il a disparu.
+
+### Connecté, mais internet n’est pas accessible [#no-internet]
+
+Essayez internet avec un autre appareil sur le même Wi-Fi. S’il fonctionne, votre réseau bloque peut-être le Drive : il doit pouvoir joindre [ces adresses et ces ports](/fr/drive/connections#à-quoi-se-connecte-le-drive). En attendant, le Drive fonctionne avec son bouton et son écran.
+
+## Nortif Control
+
+### Drive hors ligne [#drive-offline]
+
+1. Le Drive est-il allumé ?
+2. Sur le Drive, ouvrez **Menu › Réseau**. S’il n’est pas connecté, voir [Wi-Fi](#wi-fi).
+3. S’il est connecté, voir [internet n’est pas accessible](#no-internet).
+
+Nortif Control ne garde pas les commandes pour un Drive hors ligne : renvoyez la rotation quand il est de retour.
+
+### Ce code n’est pas actif [#code-not-active]
+
+Chaque code sert une fois et pendant 10 minutes. Sur le Drive, ouvrez à nouveau **Menu › Nortif Control › Ajouter à mon compte** pour en obtenir un autre. Après **Trop de tentatives**, attendez 10 minutes. [Ajouter un Drive](/fr/control/add-drive).
+
+### Vous ne pouvez pas tourner l’antenne [#cannot-turn]
+
+| Ce que vous voyez | Pourquoi |
+|---|---|
+| **Aller** reste gris alors que le Drive est en ligne | Vous êtes **Observateur** dans cette station. Demandez à un administrateur de vous faire **Opérateur**. |
+| Le Drive est utilisé sur place | Quelqu’un a utilisé son bouton, son commutateur ou son écran il y a moins de 30 s. Attendez, puis réessayez. |
+| **Effacer le défaut** | Un défaut a arrêté le rotor. Réglez-le, puis effacez-le. |
+| **Défaut à effacer sur le Drive** | Le défaut a commencé lors d’une rotation lancée sur le Drive : appuyez sur **OK** sur celui-ci. |
+
+### L’e-mail n’arrive pas [#no-email]
+
+- Regardez dans les courriers indésirables et vérifiez l’adresse saisie.
+- Pour le code d’un nouveau compte, choisissez **Envoyer un nouveau code**. Un code est valable 15 minutes.
+- Une invitation est valable 7 jours. Un administrateur peut la renvoyer dans **Paramètres de la station › Membres**.
+
+### Cette invitation est destinée à une autre adresse [#other-address]
+
+Une invitation ne fonctionne qu’avec l’adresse à laquelle elle a été envoyée. Connectez-vous avec ce compte, ou demandez une invitation pour l’adresse que vous utilisez.
+
+## Nortif Sense
+
+### Nortif Sense ne répond pas [#sense-not-answering]
+
+1. Vérifiez les deux extrémités du câble M8.
+2. Sur le Drive, ouvrez **Menu › Nortif Sense** et vérifiez que **Activé** est en marche.
+3. Avec un seul Sense sur le câble, son interrupteur de terminaison **SW1** doit être sur **ON** : [Terminaison du bus](/fr/sense/installation#terminaison-du-bus).
+
+Les rotors qui utilisent le Sense comme retour de position ne bougent pas tant qu’il ne répond pas.
+
+### Cap du Nortif Sense indéfini [#heading-undefined]
+
+Le Drive ne sait pas quel côté du Sense pointe comme l’antenne. Faites le [montage](/fr/sense/setup#1-montage) et choisissez un axe qui n’est pas vertical.
+
+### Le cap est faux [#wrong-heading]
+
+| Ce que vous voyez | Que faire |
+|---|---|
+| Faux de 90° ou 180° | Choisissez le bon axe dans le [montage](/fr/sense/setup#1-montage). |
+| Faux différemment dans chaque direction | Il y a du fer près du Sense : [étalonnez la boussole](/fr/sense/setup#2-étalonner-la-boussole). Si l’étalonnage échoue, éloignez le Sense du métal. |
+| Faux de quelques degrés partout | Activez **Corriger la déclinaison magnétique**. La position GNSS est nécessaire. |
+| Faux seulement quand le moteur tourne | Éloignez le Sense du moteur et de son câble. |
+
+### Pas encore de position [#no-fix]
+
+Le Sense ne voit pas assez de satellites. Son couvercle doit être tourné vers le haut, avec une vue dégagée du ciel. En intérieur, il peut ne jamais obtenir de position. Le cap fonctionne sans elle.
+
+### Nortif Sense déplacé [#sense-moved]
+
+L’antenne a bougé alors que le rotor était à l’arrêt. Vérifiez le mât, les colliers et le Sense. Si seul le vent la fait bouger, autorisez plus de degrés dans l’[alarme de mouvement](/fr/sense/movement-alarm).
+
+### Erreur capteur du Nortif Sense [#sensor-error]
+
+Le Sense répond, mais pas sa boussole. Éteignez puis rallumez le Drive pour le redémarrer. Si cela se reproduit, [contactez l’assistance](#contact).
+
+### Mise à jour non terminée [#update-not-completed]
+
+Vérifiez le câble M8 et installez à nouveau la mise à jour depuis **Menu › Nortif Sense › Protocole et firmware**. Le Sense l’attend ; il n’y a pas de cap avant la fin.
+
+## API Nortif Control
+
+| Statut | Raison habituelle |
+|---|---|
+| `401` | Le jeton manque, a expiré ou a été révoqué. Créez-en un autre dans **Paramètres › API**. |
+| `403` | Votre rôle dans la station, ou le jeton, ne le permet pas. |
+| `409` `device_offline` | Le Drive est hors ligne. Les commandes ne sont pas mises en attente. |
+| `429` | Trop de requêtes. Attendez le nombre de secondes indiqué dans `Retry-After` et utilisez le flux en direct au lieu d’interroger sans cesse. |
+
+La réponse contient un `code` : voir [tous les codes d’erreur](/fr/interfaces/control-api/errors).
+
+## Toujours pas résolu ? [#contact]
+
+Écrivez à l’assistance Nortif via [nortif.com](https://nortif.com) et indiquez :
+
+- le message, mot pour mot, ou une photo de l’écran ;
+- ce que vous faisiez quand il est apparu ;
+- la version du **Firmware** et l’**ID de l’appareil**, dans **Menu › À propos et mise à jour** sur le Drive ;
+- si le Drive est dans Nortif Control, le journal de l’antenne (**Journal › Exporter en CSV**).
