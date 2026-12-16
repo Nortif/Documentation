@@ -7,7 +7,7 @@
     "api:generate": "node scripts/api/generate.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
     "predev": "npm run api:generate",
-    "build": "npm run api:generate && npm run check:i18n && next build",
+    "build": "npm run api:generate && npm run check:i18n && next build && node scripts/redirects.mjs",
     "dev": "next dev",
     "start": "serve out",
     "types:check": "npm run api:generate && next typegen && tsc --noEmit",

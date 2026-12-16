@@ -24,11 +24,14 @@ app/global-not-found.tsx   404 page in all four languages
 lib/                   i18n setup, content source, navigation, fonts
 public/brand/          logos from the Nortif brand style guide
 scripts/check-i18n.mjs translation check, run before every build
+scripts/redirects.mjs  out/_redirects: addresses without a language → English, run after every build
 ```
 
 ## Languages
 
 Every URL starts with the language: `/en/…`, `/es/…`, `/de/…`, `/fr/…`. The bare `/` opens the language the visitor used last on this site, else the first supported browser language, else English.
+
+An address without a language opens the English page, English being the default language: `/drive` → `/en/drive`, `/drive/connections` → `/en/drive/connections` (the QR code on the Drive points to `docs.nortif.com/drive`). `scripts/redirects.mjs` writes these rules to `out/_redirects` for Cloudflare Pages after every build, one pair per top-level page or folder of `content/docs`, so a new section needs no extra step; on other static hosts the 404 page forwards to `/en` the same way (`next dev` cannot, it shows its own 404).
 
 Each page exists in four files: `name.mdx` (English) and `name.es.mdx`, `name.de.mdx`, `name.fr.mdx`. Folder metadata works the same way (`meta.json`, `meta.es.json`, …). `npm run check:i18n` fails when a page, a folder title or an interface string is missing in any language, and `npm run build` runs it first, so a mixed-language site cannot be built.
 
