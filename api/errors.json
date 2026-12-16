@@ -24,7 +24,8 @@
     "two_factor_setup_required",
     "not_configured",
     "device_offline",
-    "invalid_firmware"
+    "invalid_firmware",
+    "confirmation_required"
   ],
   "titles": {
     "en": {
@@ -52,7 +53,8 @@
       "two_factor_setup_required": "Set up two-factor authentication to continue",
       "not_configured": "This feature is not set up yet",
       "device_offline": "The device is offline",
-      "invalid_firmware": "The firmware image was refused"
+      "invalid_firmware": "The firmware image was refused",
+      "confirmation_required": "Confirm it is you first"
     },
     "es": {
       "bad_request": "La solicitud no es válida",
@@ -79,7 +81,8 @@
       "two_factor_setup_required": "Configura la verificación en dos pasos para continuar",
       "not_configured": "Esta función aún no está configurada",
       "device_offline": "El dispositivo está desconectado",
-      "invalid_firmware": "Se rechazó la imagen de firmware"
+      "invalid_firmware": "Se rechazó la imagen de firmware",
+      "confirmation_required": "Confirma antes que eres tú"
     },
     "de": {
       "bad_request": "Die Anfrage ist fehlerhaft",
@@ -106,7 +109,8 @@
       "two_factor_setup_required": "Richten Sie die Zwei-Faktor-Authentifizierung ein, um fortzufahren",
       "not_configured": "Diese Funktion ist noch nicht eingerichtet",
       "device_offline": "Das Gerät ist offline",
-      "invalid_firmware": "Das Firmware-Image wurde abgelehnt"
+      "invalid_firmware": "Das Firmware-Image wurde abgelehnt",
+      "confirmation_required": "Bestätigen Sie zuerst Ihre Identität"
     },
     "fr": {
       "bad_request": "La requête est mal formée",
@@ -133,7 +137,8 @@
       "two_factor_setup_required": "Configurez l’authentification à deux facteurs pour continuer",
       "not_configured": "Cette fonction n’est pas encore configurée",
       "device_offline": "L’appareil est hors ligne",
-      "invalid_firmware": "L'image du firmware a été refusée"
+      "invalid_firmware": "L'image du firmware a été refusée",
+      "confirmation_required": "Confirmez d’abord votre identité"
     }
   }
 }

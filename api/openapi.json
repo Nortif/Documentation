@@ -1415,7 +1415,8 @@
               "two_factor_setup_required",
               "not_configured",
               "device_offline",
-              "invalid_firmware"
+              "invalid_firmware",
+              "confirmation_required"
             ],
             "description": "Stable machine-readable error code"
           },
