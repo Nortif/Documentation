@@ -324,8 +324,8 @@
       "text": "Cuándo terminó una orden"
     },
     "schema.DeviceLogEntry.by": {
-      "source": "Who sent a command: call sign or name of the station member; null for events",
-      "text": "Quién envió una orden: indicativo o nombre del miembro de la estación; null para los eventos"
+      "source": "Who sent a command, or closed an alarm in Nortif Control: call sign or name of the station member; null for other events",
+      "text": "Quién envió una orden o cerró una alarma en Nortif Control: indicativo o nombre del miembro de la estación; null en los demás eventos"
     },
     "schema.DeviceLogEntry.via_token": {
       "source": "The command came through a personal API token",
@@ -494,6 +494,10 @@
     "schema.DeviceDetail.settings_v10_supported": {
       "source": "The Drive firmware takes presets and auto park per rotator, 10-character names and number icons (configuration v10): it reported auto park on its rotators",
       "text": "El firmware del Drive admite presets y aparcado automático por rotor, nombres de 10 caracteres e iconos de número (configuración v10): ha informado del aparcado automático en sus rotores"
+    },
+    "schema.DeviceDetail.alarm_clear_supported": {
+      "source": "An alarm closed in Nortif Control also closes on the Drive, and the other way round",
+      "text": "Una alarma cerrada en Nortif Control también se cierra en el Drive, y al revés"
     }
   }
 }

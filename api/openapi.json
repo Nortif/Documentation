@@ -49,7 +49,8 @@
               "proc_cancel",
               "jog",
               "track_state",
-              "stats_reset"
+              "stats_reset",
+              "clear_alarm"
             ]
           },
           "args": {
@@ -833,6 +834,10 @@
             "type": "boolean",
             "description": "The Drive firmware supports display, language, time and cold-start in the configuration, the raw Sense vectors and the procedures"
           },
+          "alarm_clear_supported": {
+            "type": "boolean",
+            "description": "An alarm closed in Nortif Control also closes on the Drive, and the other way round"
+          },
           "settings_v6_supported": {
             "type": "boolean",
             "description": "The Drive firmware takes the cold-start maximum power coldstart.max_power_pct (configuration v6): it reported it"
@@ -1109,6 +1114,7 @@
           "description",
           "rotator_models",
           "settings_supported",
+          "alarm_clear_supported",
           "settings_v6_supported",
           "settings_v7_supported",
           "settings_v8_supported",
@@ -1214,7 +1220,7 @@
             "description": "When a command finished"
           },
           "by": {
-            "description": "Who sent a command: call sign or name of the station member; null for events",
+            "description": "Who sent a command, or closed an alarm in Nortif Control: call sign or name of the station member; null for other events",
             "type": [
               "string",
               "null"

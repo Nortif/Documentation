@@ -324,8 +324,8 @@
       "text": "Wann ein Befehl beendet wurde"
     },
     "schema.DeviceLogEntry.by": {
-      "source": "Who sent a command: call sign or name of the station member; null for events",
-      "text": "Wer einen Befehl gesendet hat: Rufzeichen oder Name des Stationsmitglieds; null bei Ereignissen"
+      "source": "Who sent a command, or closed an alarm in Nortif Control: call sign or name of the station member; null for other events",
+      "text": "Wer einen Befehl gesendet oder einen Alarm in Nortif Control geschlossen hat: Rufzeichen oder Name des Stationsmitglieds; null bei anderen Ereignissen"
     },
     "schema.DeviceLogEntry.via_token": {
       "source": "The command came through a personal API token",
@@ -494,6 +494,10 @@
     "schema.DeviceDetail.settings_v10_supported": {
       "source": "The Drive firmware takes presets and auto park per rotator, 10-character names and number icons (configuration v10): it reported auto park on its rotators",
       "text": "Die Drive-Firmware unterstützt Presets und automatisches Parken pro Rotor, Namen mit 10 Zeichen und Zahlensymbole (Konfiguration v10): Sie hat das automatische Parken an ihren Rotoren gemeldet"
+    },
+    "schema.DeviceDetail.alarm_clear_supported": {
+      "source": "An alarm closed in Nortif Control also closes on the Drive, and the other way round",
+      "text": "Ein in Nortif Control geschlossener Alarm wird auch am Drive geschlossen, und umgekehrt"
     }
   }
 }
