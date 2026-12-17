@@ -5,7 +5,7 @@ description: "See where your antennas point, turn them, and read their log and a
 
 ## The station page
 
-The sidebar lists your stations with your role in each. Choose one to open its page. The chevron next to a station shows its antennas: choose one to open its details.
+The sidebar lists your stations with your role in each. Choose one to open its page. The chevron next to a station shows its antennas: choose one to open its details. The button at the top makes the sidebar narrow: your stations and targets stay one tap away.
 
 The station page has:
 
@@ -69,7 +69,22 @@ To aim at places, satellites and celestial bodies instead of degrees, see [Targe
 
 ## Alerts
 
-A fault (for example a stalled rotator), an unusual move or a movement of the Nortif Sense pops up only when it happens while you are on the page. Otherwise it shows as a banner under the station's name. With several alerts you see one banner, a fault first and otherwise the newest; for example, "2 more alerts" in it opens the others. On an unusual move or a movement of the Nortif Sense, an operator's **x** (or **Close** in the window) closes the alert for every member and on the Nortif Drive, and closing it on the Drive closes it in Nortif Control. If the Drive is offline, it closes its own when it is back. Closing a movement of the Nortif Sense takes its present position as the new reference, so first make sure the antenna is where it should be. For example, after you straighten a mast that the wind turned, press **x** here or **OK** on the Drive, once. For a viewer, and on the wind alert, the **x** hides the alert only in that browser. The Drive needs a firmware that supports this; with an older one, close the message on the Drive too. On a fault from a command sent by Nortif Control, an operator's **x** clears the fault, as OK on the Drive does. A fault from a move started on the Drive is cleared on the Drive.
+An alert opens in a window when it happens while you are on the page: a fault (for example a stalled rotator), an unusual move, a movement of the Nortif Sense or the wind alert. An alert that was there before shows as a banner under the station's name. You see one banner at a time, a fault first and otherwise the newest; "2 more alerts" in it opens the others.
+
+What an operator's **x** (or **Close** in the window) does depends on the alert:
+
+| Alert | What the x does |
+|---|---|
+| Fault after a command from Nortif Control | Clears the fault, like **OK** on the Drive. |
+| Fault after a move started on the Drive | Hides the alert in this browser. Press **OK** on the Drive to clear the fault. |
+| Unusual move | Closes the alert for every member and on the Drive. |
+| Movement of the Nortif Sense | Closes the alert for every member and on the Drive, and takes the present position as the new reference. |
+| Wind alert | Hides the alert in this browser. It ends by itself when the wind drops. |
+
+For a viewer, the **x** always hides the alert only in that browser.
+
+- Closing an unusual move or a movement of the Nortif Sense on the Drive closes it in Nortif Control too. An offline Drive closes its own when it is back. A Drive with older firmware does not do this: close the message on the Drive as well.
+- Before you close a movement of the Nortif Sense, make sure the antenna is where it should be. For example: the wind turned the mast. Straighten it first, then press **x** here or **OK** on the Drive, once.
 
 The bell at the top shows notifications about your stations for 90 days. See [Statistics](/en/drive/statistics) and [Movement alarm](/en/sense/movement-alarm).
 

@@ -5,7 +5,7 @@ description: "Voir où pointent vos antennes, les tourner, et lire leur journal 
 
 ## La page de la station
 
-La barre latérale liste vos stations avec votre rôle dans chacune. Choisissez-en une pour ouvrir sa page. La flèche à côté d’une station affiche ses antennes : choisissez-en une pour ouvrir ses détails.
+La barre latérale liste vos stations avec votre rôle dans chacune. Choisissez-en une pour ouvrir sa page. La flèche à côté d’une station affiche ses antennes : choisissez-en une pour ouvrir ses détails. Le bouton du haut rétrécit la barre latérale : vos stations et vos cibles restent accessibles d’un toucher.
 
 La page de la station contient :
 
@@ -69,7 +69,22 @@ Pour viser des lieux, des satellites et des corps célestes plutôt que des degr
 
 ## Alertes
 
-Un défaut (par exemple un rotor bloqué), une rotation inhabituelle ou un déplacement du Nortif Sense ne s’ouvrent en fenêtre que s’ils surviennent pendant que vous êtes sur la page. Sinon, ils apparaissent en bandeau sous le nom de la station. S’il y en a plusieurs, un seul s’affiche : d’abord un défaut, sinon le plus récent ; par exemple, « 2 autres alertes » y ouvre les suivants. Sur une rotation inhabituelle ou un déplacement du Nortif Sense, le **x** d’un opérateur (ou **Fermer** dans la fenêtre) ferme l’alerte pour tous les membres et sur le Nortif Drive, et la fermer sur le Drive la ferme dans Nortif Control. Si le Drive est hors ligne, il ferme la sienne à son retour. En fermant un déplacement du Nortif Sense, sa position actuelle devient la nouvelle référence : vérifiez d’abord que l’antenne est bien placée. Par exemple, après avoir redressé un mât que le vent a tourné, appuyez une fois sur le **x** ici ou sur **OK** sur le Drive. Pour un observateur, et sur l’alerte de vent, le **x** masque l’alerte dans ce navigateur seulement. Le Drive a besoin d’un firmware compatible ; avec une version plus ancienne, fermez aussi le message sur le Drive. Sur un défaut causé par une commande de Nortif Control, le **x** d’un opérateur efface le défaut, comme OK sur le Drive. Un défaut causé par un mouvement lancé sur le Drive s’efface sur le Drive.
+Une alerte s’ouvre dans une fenêtre quand elle survient pendant que vous êtes sur la page : un défaut (par exemple un rotor bloqué), une rotation inhabituelle, un déplacement du Nortif Sense ou l’alerte de vent. Une alerte déjà présente apparaît en bandeau sous le nom de la station. Un seul bandeau s’affiche : d’abord un défaut, sinon le plus récent ; « 2 autres alertes » y ouvre les suivantes.
+
+L’effet du **x** d’un opérateur (ou de **Fermer** dans la fenêtre) dépend de l’alerte :
+
+| Alerte | Ce que fait le x |
+|---|---|
+| Défaut après une commande de Nortif Control | Efface le défaut, comme **OK** sur le Drive. |
+| Défaut après un mouvement lancé sur le Drive | Masque l’alerte dans ce navigateur. Appuyez sur **OK** sur le Drive pour effacer le défaut. |
+| Rotation inhabituelle | Ferme l’alerte pour tous les membres et sur le Drive. |
+| Déplacement du Nortif Sense | Ferme l’alerte pour tous les membres et sur le Drive, et prend la position actuelle comme nouvelle référence. |
+| Alerte de vent | Masque l’alerte dans ce navigateur. Elle se termine d’elle-même quand le vent baisse. |
+
+Pour un observateur, le **x** masque toujours l’alerte dans son navigateur seulement.
+
+- Fermer sur le Drive une rotation inhabituelle ou un déplacement du Nortif Sense le ferme aussi dans Nortif Control. Un Drive hors ligne ferme la sienne à son retour. Un Drive au firmware plus ancien ne le fait pas : fermez aussi le message sur le Drive.
+- Avant de fermer un déplacement du Nortif Sense, vérifiez que l’antenne est bien placée. Par exemple : le vent a tourné le mât. Redressez-le d’abord, puis appuyez une fois sur le **x** ici ou sur **OK** sur le Drive.
 
 La cloche en haut affiche les notifications de vos stations pendant 90 jours. Voir [Statistiques](/fr/drive/statistics) et [Alarme de mouvement](/fr/sense/movement-alarm).
 

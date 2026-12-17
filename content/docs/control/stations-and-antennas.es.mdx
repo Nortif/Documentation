@@ -5,7 +5,7 @@ description: "Mira hacia dónde apuntan tus antenas, gíralas y consulta su regi
 
 ## La página de la estación
 
-La barra lateral muestra tus estaciones con tu rol en cada una. Elige una para abrir su página. La flecha junto a una estación muestra sus antenas: elige una para abrir sus detalles.
+La barra lateral muestra tus estaciones con tu rol en cada una. Elige una para abrir su página. La flecha junto a una estación muestra sus antenas: elige una para abrir sus detalles. El botón de arriba estrecha la barra lateral: tus estaciones y objetivos siguen a un toque.
 
 La página de la estación tiene:
 
@@ -69,7 +69,22 @@ Para apuntar a lugares, satélites y cuerpos celestes en vez de a grados, consul
 
 ## Avisos
 
-Un fallo (por ejemplo un rotor bloqueado), un giro inusual o un movimiento del Nortif Sense solo aparecen en una ventana cuando ocurren mientras estás en la página. Si no, se muestran como un aviso bajo el nombre de la estación. Si hay varios ves uno solo: primero un fallo y, si no, el más reciente; por ejemplo, «2 alertas más» abre los demás. En un giro inusual o un movimiento del Nortif Sense, la **x** de un operador (o **Cerrar** en la ventana) cierra el aviso para todos los miembros y en el Nortif Drive, y al cerrarlo en el Drive se cierra en Nortif Control. Si el Drive está sin conexión, cierra el suyo cuando vuelve. Al cerrar un movimiento del Nortif Sense, su posición actual pasa a ser la nueva referencia: comprueba antes que la antena está donde debe. Por ejemplo, después de enderezar un mástil que giró el viento, pulsa la **x** aquí u **OK** en el Drive, una sola vez. Para un observador, y en el aviso de viento, la **x** oculta el aviso solo en ese navegador. El Drive necesita un firmware compatible; con uno anterior, cierra también el mensaje en el Drive. En un fallo de una orden enviada desde Nortif Control, la **x** de un operador borra el fallo, como el OK del Drive. Un fallo de un movimiento iniciado en el Drive se borra en el Drive.
+Un aviso se abre en una ventana cuando ocurre mientras estás en la página: un fallo (por ejemplo, un rotor bloqueado), un giro inusual, un movimiento del Nortif Sense o la alerta de viento. Un aviso que ya estaba aparece como una franja bajo el nombre de la estación. Ves una sola franja: primero un fallo y, si no hay, el más reciente; «2 alertas más» en ella abre los demás.
+
+Lo que hace la **x** de un operador (o **Cerrar** en la ventana) depende del aviso:
+
+| Aviso | Qué hace la x |
+|---|---|
+| Fallo tras una orden de Nortif Control | Borra el fallo, como **OK** en el Drive. |
+| Fallo tras un giro iniciado en el Drive | Oculta el aviso en este navegador. Pulsa **OK** en el Drive para borrar el fallo. |
+| Giro inusual | Cierra el aviso para todos los miembros y en el Drive. |
+| Movimiento del Nortif Sense | Cierra el aviso para todos los miembros y en el Drive, y toma la posición actual como nueva referencia. |
+| Alerta de viento | Oculta el aviso en este navegador. Termina sola cuando baja el viento. |
+
+Para un observador, la **x** siempre oculta el aviso solo en ese navegador.
+
+- Cerrar en el Drive un giro inusual o un movimiento del Nortif Sense lo cierra también en Nortif Control. Un Drive sin conexión cierra el suyo cuando vuelve. Un Drive con firmware antiguo no lo hace: cierra el mensaje también en el Drive.
+- Antes de cerrar un movimiento del Nortif Sense, asegúrate de que la antena está donde debe. Por ejemplo: el viento giró el mástil. Enderézalo primero y después pulsa la **x** aquí u **OK** en el Drive, una sola vez.
 
 La campana de arriba muestra las notificaciones de tus estaciones durante 90 días. Consulta [Estadísticas](/es/drive/statistics) y [Alarma de movimiento](/es/sense/movement-alarm).
 
