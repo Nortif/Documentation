@@ -32,7 +32,8 @@
           "device_id": {
             "type": "string",
             "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The Drive it was sent to"
           },
           "name": {
             "type": "string",
@@ -51,14 +52,16 @@
               "track_state",
               "stats_reset",
               "clear_alarm"
-            ]
+            ],
+            "description": "The command"
           },
           "args": {
             "type": "object",
             "propertyNames": {
               "type": "string"
             },
-            "additionalProperties": {}
+            "additionalProperties": {},
+            "description": "Its arguments, as you sent them"
           },
           "status": {
             "type": "string",
@@ -70,7 +73,8 @@
               "failed",
               "expired",
               "device_offline"
-            ]
+            ],
+            "description": "How far it is: sent, accepted, then done, or rejected, failed or expired"
           },
           "code": {
             "description": "Rejection or failure code reported by the Drive",
@@ -82,12 +86,14 @@
           "created_at": {
             "type": "string",
             "format": "date-time",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "When it was sent"
           },
           "expires_at": {
             "type": "string",
             "format": "date-time",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "The Drive refuses to start it after this time"
           },
           "accepted_at": {
             "anyOf": [
@@ -99,7 +105,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "When the Drive started it, or null"
           },
           "finished_at": {
             "anyOf": [
@@ -111,7 +118,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "When it ended, or null while it runs"
           }
         },
         "required": [
@@ -608,29 +616,35 @@
           "id": {
             "type": "string",
             "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Drive ID, used in the other requests"
           },
           "uid": {
-            "type": "string"
+            "type": "string",
+            "description": "Device ID of the Drive, as on its screen under About and update"
           },
           "type": {
             "type": "string",
             "enum": [
               "drive",
               "sense"
-            ]
+            ],
+            "description": "Use the entries with drive: they take the other requests"
           },
           "hw_rev": {
-            "type": "string"
+            "type": "string",
+            "description": "Hardware version, major.minor"
           },
           "fw_version": {
+            "description": "Firmware version, or null before the first connection",
             "type": [
               "string",
               "null"
             ]
           },
           "online": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "The Drive is connected to Nortif Control now"
           },
           "last_seen_at": {
             "anyOf": [
@@ -642,7 +656,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "When its last message arrived, or null"
           },
           "claimed_at": {
             "anyOf": [
@@ -654,7 +669,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "When it was added to your account"
           },
           "station_id": {
             "anyOf": [
@@ -701,7 +717,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Number of the latest configuration in Nortif Control"
           },
           "reported_rev": {
             "anyOf": [
@@ -713,7 +730,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Number of the configuration the Drive uses; lower than config_rev until it applies the latest"
           },
           "sync": {
             "type": "string",
@@ -733,7 +751,8 @@
                   "rev": {
                     "type": "integer",
                     "minimum": -9007199254740991,
-                    "maximum": 9007199254740991
+                    "maximum": 9007199254740991,
+                    "description": "Number of the refused configuration"
                   },
                   "errors": {
                     "type": "array",
@@ -741,10 +760,12 @@
                       "type": "object",
                       "properties": {
                         "path": {
-                          "type": "string"
+                          "type": "string",
+                          "description": "The setting, for example rotators.0.limits"
                         },
                         "code": {
-                          "type": "string"
+                          "type": "string",
+                          "description": "The reason, as a code"
                         }
                       },
                       "required": [
@@ -752,7 +773,8 @@
                         "code"
                       ],
                       "additionalProperties": false
-                    }
+                    },
+                    "description": "What the Drive did not accept"
                   }
                 },
                 "required": [
@@ -764,7 +786,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Why the Drive refused the latest configuration; null when it did not"
           },
           "sense": {
             "anyOf": [
@@ -772,9 +795,11 @@
                 "type": "object",
                 "properties": {
                   "ok": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "The Sense answers and its heading is valid"
                   },
                   "heading_deg": {
+                    "description": "Heading in degrees, 0 to 360, or null",
                     "type": [
                       "number",
                       "null"
@@ -811,12 +836,14 @@
             "type": "object",
             "properties": {
               "1": {
+                "description": "Model of rotator 1",
                 "type": [
                   "string",
                   "null"
                 ]
               },
               "2": {
+                "description": "Model of rotator 2",
                 "type": [
                   "string",
                   "null"
@@ -872,7 +899,8 @@
                 "type": "object",
                 "properties": {
                   "fw": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Firmware version of the Sense"
                   },
                   "build": {
                     "type": "integer",
@@ -885,7 +913,8 @@
                     "maximum": 9007199254740991
                   },
                   "hw": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Hardware version of the Sense"
                   },
                   "boot": {
                     "type": "integer",
@@ -901,12 +930,14 @@
                     "type": "string"
                   },
                   "axis": {
+                    "description": "Axis of the Sense that points along the antenna, for example +X; null when not set",
                     "type": [
                       "string",
                       "null"
                     ]
                   },
                   "elevation_axle": {
+                    "description": "Axis of the Sense along the elevation axle; null when it measures azimuth",
                     "type": [
                       "string",
                       "null"
@@ -951,9 +982,11 @@
                       "gnss",
                       "sntp",
                       "none"
-                    ]
+                    ],
+                    "description": "gnss: satellites through the Sense; sntp: internet; none: no time yet"
                   },
                   "utc_offset_min": {
+                    "description": "Local time minus UTC, in minutes",
                     "type": "integer",
                     "minimum": -9007199254740991,
                     "maximum": 9007199254740991
@@ -1002,7 +1035,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Compass calibration in 3D"
               },
               "sense_cal_rotor": {
                 "anyOf": [
@@ -1014,7 +1048,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Compass calibration on the rotor"
               },
               "pot_cal": {
                 "type": "object",
@@ -1029,7 +1064,8 @@
                       {
                         "type": "null"
                       }
-                    ]
+                    ],
+                    "description": "Rotator 1"
                   },
                   "2": {
                     "anyOf": [
@@ -1041,14 +1077,16 @@
                       {
                         "type": "null"
                       }
-                    ]
+                    ],
+                    "description": "Rotator 2"
                   }
                 },
                 "required": [
                   "1",
                   "2"
                 ],
-                "additionalProperties": false
+                "additionalProperties": false,
+                "description": "Potentiometer calibration of each rotator"
               },
               "temp_cal": {
                 "anyOf": [
@@ -1080,7 +1118,8 @@
                   {
                     "type": "null"
                   }
-                ]
+                ],
+                "description": "Temperature calibration of the cold-start protection"
               }
             },
             "required": [
@@ -1138,7 +1177,8 @@
             "enum": [
               "command",
               "event"
-            ]
+            ],
+            "description": "A command somebody sent, or an event the Drive reported"
           },
           "time": {
             "type": "string",
@@ -1252,7 +1292,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/DeviceLogEntry"
-            }
+            },
+            "description": "The entries of this page"
           },
           "next_cursor": {
             "description": "Cursor of the next page; null on the last page",
@@ -1274,14 +1315,17 @@
           "device_id": {
             "type": "string",
             "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Drive ID, used in the other requests"
           },
           "uid": {
             "type": "string",
+            "description": "Device ID of the Drive, as on its screen under About and update",
             "example": "drv-a0b1c2d3e4f5"
           },
           "online": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "The Drive is connected to Nortif Control now"
           },
           "last_seen_at": {
             "anyOf": [
@@ -1293,9 +1337,11 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "When its last message arrived, or null"
           },
           "fw_version": {
+            "description": "Firmware version, or null before the first connection",
             "type": [
               "string",
               "null"
@@ -1314,7 +1360,7 @@
                 "type": "null"
               }
             ],
-            "description": "Last telemetry message from the Drive"
+            "description": "Last report of the Drive: rotators, Sense and its own readings. The fields you need are in Get started, step 4"
           },
           "config_desired_rev": {
             "anyOf": [
@@ -1326,7 +1372,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Number of the latest configuration in Nortif Control"
           },
           "config_reported_rev": {
             "anyOf": [
@@ -1338,7 +1385,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Number of the configuration the Drive uses; lower than config_desired_rev until it applies the latest"
           },
           "invalid_messages": {
             "type": "integer",
@@ -1384,6 +1432,7 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
+            "description": "HTTP status, as in the response",
             "example": 404
           },
           "detail": {
@@ -1443,7 +1492,8 @@
                     "query",
                     "path",
                     "header"
-                  ]
+                  ],
+                  "description": "Where the wrong value was"
                 },
                 "path": {
                   "type": "string",
@@ -1451,7 +1501,8 @@
                   "example": "limit"
                 },
                 "message": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "What is wrong with it (English)"
                 }
               },
               "required": [
@@ -1478,17 +1529,20 @@
           "id": {
             "type": "string",
             "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Station ID, used in the other requests"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "Name of the station"
           },
           "latitude": {
             "type": "number",
-            "description": "Exact location; home-location data, members only"
+            "description": "Degrees, positive north. Exact location of the station: treat it as a home address"
           },
           "longitude": {
-            "type": "number"
+            "type": "number",
+            "description": "Degrees, positive east"
           },
           "locator": {
             "type": "string",
@@ -1502,21 +1556,25 @@
           "member_count": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "How many people share the station"
           },
           "callsign": {
+            "description": "Callsign of the station, or null",
             "type": [
               "string",
               "null"
             ]
           },
           "website": {
+            "description": "Website of the station, or null",
             "type": [
               "string",
               "null"
             ]
           },
           "description": {
+            "description": "Free text about the station, or null",
             "type": [
               "string",
               "null"
@@ -1537,12 +1595,14 @@
           "created_at": {
             "type": "string",
             "format": "date-time",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "When the station was created"
           },
           "updated_at": {
             "type": "string",
             "format": "date-time",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "When its name, place or details last changed"
           }
         },
         "required": [
@@ -1568,10 +1628,12 @@
           "id": {
             "type": "string",
             "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Drive ID, used in the other requests"
           },
           "uid": {
             "type": "string",
+            "description": "Device ID of the Drive, as on its screen under About and update",
             "example": "drv-a0b1c2d3e4f5"
           },
           "type": {
@@ -1579,10 +1641,12 @@
             "enum": [
               "drive",
               "sense"
-            ]
+            ],
+            "description": "Use the entries with drive: they take the other requests"
           },
           "hw_rev": {
-            "type": "string"
+            "type": "string",
+            "description": "Hardware version, major.minor"
           },
           "claimed_at": {
             "anyOf": [
@@ -1594,12 +1658,15 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "When it was added to your account"
           },
           "online": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "The Drive is connected to Nortif Control now"
           },
           "fw_version": {
+            "description": "Firmware version, or null before the first connection",
             "type": [
               "string",
               "null"
@@ -1607,7 +1674,7 @@
           },
           "revoked": {
             "type": "boolean",
-            "description": "Refused by the broker; only Nortif support can restore it"
+            "description": "The Drive was blocked; only Nortif support can allow it again"
           },
           "can_manage": {
             "type": "boolean",
@@ -1751,7 +1818,7 @@
       "post": {
         "operationId": "sendCommand",
         "summary": "Send a command to a Drive",
-        "description": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `reboot` is reserved for Nortif platform administrators and is not available here. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while. `proc_start`, `proc_input`, `proc_cancel` and `jog` run a guided procedure (calibrations, mounting setup, Sense firmware update, factory reset) on the Drive's own screen; they need a signed-in session, and the Sense firmware update and the factory reset need the station owner or an admin. These commands need current Drive firmware (409 otherwise). A `rotate`, `jog`, `stop`, `goto_preset` or `proc_start` that moves a rotator under satellite tracking ends that tracking first, so the new aim is not overridden.",
+        "description": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while and needs current Drive firmware (409 otherwise). A command that moves a rotator under satellite tracking, or stops it, ends that tracking first, so the new aim is not overridden. Commands for guided procedures (`proc_start`, `proc_input`, `proc_cancel`, `jog`) need a signed-in session.",
         "tags": [
           "Devices"
         ],

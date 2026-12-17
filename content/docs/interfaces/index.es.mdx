@@ -3,7 +3,12 @@ title: "Interfaces"
 description: "Especificaciones para integradores y desarrolladores."
 ---
 
-Esta sección reúne las especificaciones de interfaz de los productos Nortif:
+Conecta Nortif con tu propio software o tus equipos. Elige según lo que quieras hacer:
 
-- [API REST de Nortif Control](/es/interfaces/control-api)
-- [Interfaz Modbus RTU de Nortif Sense](/es/interfaces/sense-modbus)
+| Quieres | Usa |
+|---|---|
+| Mover la antena desde un programa de registro o de concursos compatible con Hamlib | El [puente rotctld](/es/interfaces/control-api/rotctld): un script, sin programar |
+| Leer rumbos o mover rotores desde tu propio programa, desde cualquier lugar | La [API REST de Nortif Control](/es/interfaces/control-api): empieza por [Primeros pasos](/es/interfaces/control-api/get-started) y copia un [escenario](/es/interfaces/control-api/scenarios) |
+| Leer un Nortif Sense desde un PLC, un ordenador o tu propio controlador, sin Drive | La [interfaz Modbus RTU de Nortif Sense](/es/interfaces/sense-modbus) |
+
+La API REST pasa por Nortif Control, así que necesita el Drive conectado y una cuenta. La interfaz Modbus es un cable en tu mesa o en el mástil: sin cuenta y sin internet.

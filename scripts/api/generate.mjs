@@ -12,10 +12,31 @@ const root = new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/
 const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const doc = read('api/openapi.json');
 const errors = read('api/errors.json');
+const examples = read('api/examples.json');
 const text = Object.fromEntries(LANGS.map((l) => [l, read(`api/text/${l}.json`)]));
 const schemas = doc.components.schemas;
 const OUT = join(root, 'content', 'docs', 'interfaces', 'control-api');
 const SERVER = doc.servers?.[0]?.url ?? 'https://api.nortif.com';
+
+/** Commands that need a signed-in session: an API token cannot send them, so the reference leaves them out. */
+const SESSION_COMMANDS = ['proc_start', 'proc_input', 'proc_cancel', 'jog'];
+schemas.CommandRequest.oneOf = schemas.CommandRequest.oneOf.filter((v) => !SESSION_COMMANDS.includes(v.properties.name.const));
+
+/** Fields that only the web app needs: named in one sentence instead of filling the tables. */
+const WEB_ONLY = {
+  StationDevice: ['can_manage'],
+  DeviceDetail: [/^settings_(v\d+_)?supported$/, 'alarm_clear_supported', 'can_manage'],
+  'DeviceDetail.sense_info': ['build', 'map', 'boot', 'baud', 'format', 'bundled'],
+};
+const isWebOnly = (key, prop) =>
+  (WEB_ONLY[key.replace(/^schema\./, '')] ?? []).some((w) => (w instanceof RegExp ? w.test(prop) : w === prop));
+
+/** Error codes a request with an API token can get; the others belong to the web app and are only listed. */
+const TOKEN_ERRORS = [
+  'bad_request', 'validation_failed', 'unauthorized', 'forbidden', 'not_found', 'method_not_allowed', 'conflict',
+  'device_offline', 'idempotency_key_invalid', 'idempotency_key_reused', 'idempotency_in_progress', 'too_many_requests',
+  'unsupported_media_type', 'payload_too_large', 'not_configured', 'not_ready', 'internal',
+];
 
 /** Pages of the reference: one per OpenAPI tag, in this order. */
 const GROUPS = [
@@ -51,11 +72,14 @@ function collectSchema(s, key, seen = new Set()) {
   }
   if (!s || typeof s !== 'object') return;
   add(`${key}._`, s.description);
+  // a list: the texts of its items
+  if (s.type === 'array') return collectSchema(s.items, `${key}.items`, seen);
   if (s.oneOf && variantOf(s.oneOf[0])) {
     for (const v of s.oneOf) collectSchema(v, `${key}.${variantOf(v)}`, seen);
     return;
   }
   for (const [p, ps] of Object.entries(s.properties ?? {})) {
+    if (isWebOnly(key, p)) continue;
     add(`${key}.${p}`, ps.description ?? deref(ps)?.description);
     const inner = nonNull(ps);
     const target = inner.type === 'array' ? inner.items : inner;
@@ -164,14 +188,19 @@ function typeOf(s) {
   return nullable ? `${t} \\| null` : t;
 }
 
+/** The name and arguments of a command, which the OpenAPI document leaves undescribed. */
+const commandText = (lang, key, p) =>
+  key.startsWith('schema.CommandRequest.') && (p === 'name' || p === 'args') ? L(lang, p === 'name' ? 'commandName' : 'commandArgs') : '';
+
 /** Table rows for an object schema: nested objects become `parent.child`, arrays of objects `parent[].child`. */
 function rows(lang, s, key, prefix = '') {
   const obj = deref(s);
   const out = [];
   for (const [p, ps] of Object.entries(obj?.properties ?? {})) {
+    if (isWebOnly(key, p)) continue;
     const name = `${prefix}${p}`;
     const required = (obj.required ?? []).includes(p);
-    out.push(`| \`${name}\` | ${typeOf(ps)} | ${required ? L(lang, 'yes') : L(lang, 'no')} | ${md(tr(lang, `${key}.${p}`), true)} |`);
+    out.push(`| \`${name}\` | ${typeOf(ps)} | ${required ? L(lang, 'yes') : L(lang, 'no')} | ${md(tr(lang, `${key}.${p}`) ?? commandText(lang, key, p), true)} |`);
     const inner = nonNull(ps);
     const target = inner.type === 'array' ? inner.items : inner;
     const t = deref(target);
@@ -179,6 +208,19 @@ function rows(lang, s, key, prefix = '') {
     if (t?.properties) out.push(...rows(lang, target, childKey, `${name}${inner.type === 'array' ? '[]' : ''}.`));
   }
   return out;
+}
+
+/** One sentence with the fields the tables leave out. */
+function webOnlyNote(lang, obj, key, prefix = '') {
+  const names = [];
+  const visit = (o, k, pre) => {
+    for (const [p, ps] of Object.entries(deref(o)?.properties ?? {})) {
+      if (isWebOnly(k, p)) names.push(`\`${pre}${p}\``);
+      else if (deref(nonNull(ps))?.properties) visit(nonNull(ps), `${k}.${p}`, `${pre}${p}.`);
+    }
+  };
+  visit(obj, key, prefix);
+  return names.length ? [`${L(lang, 'webOnly')} ${names.join(', ')}.`] : [];
 }
 
 function schemaBlock(lang, s, key) {
@@ -191,66 +233,53 @@ function schemaBlock(lang, s, key) {
     for (const v of obj.oneOf) {
       parts.push(`**\`name: "${variantOf(v)}"\`**\n\n${head}\n${rows(lang, v, `${key}.${variantOf(v)}`).join('\n')}`);
     }
-  } else if (obj?.properties) parts.push(`${head}\n${rows(lang, s, key).join('\n')}`);
+  } else if (obj?.properties) parts.push(`${head}\n${rows(lang, s, key).join('\n')}`, ...webOnlyNote(lang, obj, key));
   else if (obj?.type === 'array' && deref(obj.items)?.properties) {
     const item = refName(obj.items) ? `schema.${refName(obj.items)}` : `${key}.items`;
-    parts.push(`${L(lang, 'arrayOf')}\n\n${head}\n${rows(lang, obj.items, item, '[].').join('\n')}`);
+    parts.push(`${L(lang, 'arrayOf')}\n\n${head}\n${rows(lang, obj.items, item, '[].').join('\n')}`, ...webOnlyNote(lang, deref(obj.items), item));
   } else parts.push(`${L(lang, 'type')}: ${typeOf(s)}`);
   return parts.join('\n\n');
 }
 
-// ---------- examples (generated from the schemas) ----------
-const UUIDS = {
-  station: '0193f1a2-5b6c-7d8e-9f01-23456789abcd',
-  device: '0193f1a2-6c7d-7e8f-a012-3456789abcde',
-  command: '0193f1a2-7d8e-7f90-b123-456789abcdef',
-};
-/** Example values for string fields without an `example` in the OpenAPI document. */
-const STRINGS = {
-  name: 'Home QTH',
-  hw_rev: 'A',
-  fw_version: '1.0.0',
-  locator: 'IN83fg01aa',
-  title: 'Not found',
-  detail: 'No such station on your account',
-  instance: '/v1/stations',
-  path: 'args.deg',
-  message: 'Too big',
-  request_id: 'req_01H8Z',
-  preset: 'EU',
-};
-function example(s, name = '') {
-  if (!s) return null;
-  if (s.$ref) return example(schemas[refName(s)], name);
-  if (s.example !== undefined) return s.example;
-  if (s.const !== undefined) return s.const;
-  if (s.default !== undefined) return s.default;
-  if (s.enum) return s.enum[0];
-  if (s.oneOf || s.anyOf) return example((s.oneOf ?? s.anyOf).find((a) => a.type !== 'null'), name);
-  const type = Array.isArray(s.type) ? s.type.find((t) => t !== 'null') : s.type;
-  switch (type) {
-    case 'object': {
-      if (!s.properties) return {};
-      return Object.fromEntries(Object.entries(s.properties).map(([k, v]) => [k, example(v, k)]));
-    }
-    case 'array':
-      return [example(s.items, name)];
-    case 'string':
-      if (s.format === 'uuid') return name.includes('command') ? UUIDS.command : name.includes('station') ? UUIDS.station : UUIDS.device;
-      if (s.format === 'date-time') return '2026-11-17T10:00:00.000Z';
-      if (s.format === 'uri') return 'https://docs.nortif.com';
-      return STRINGS[name] ?? 'string';
-    case 'number':
-    case 'integer':
-      if (s.minimum !== undefined && s.maximum !== undefined && s.maximum < 1e6) return Math.round((s.minimum + s.maximum) / 2);
-      return s.minimum ?? 0;
-    case 'boolean':
-      return false;
-    default:
-      return null;
+// ---------- examples (api/examples.json, checked against the schemas) ----------
+const DEVICE_ID = examples.StationDevice.id;
+
+/** The example must have every field the reference shows and no other, so it cannot drift from the API. */
+function checkExample(name, value, s, key, path = name) {
+  const obj = deref(nonNull(s));
+  if (value === null) {
+    if (!isNullable(s) && !(Array.isArray(s.type) && s.type.includes('null'))) throw new Error(`examples.json: ${path} cannot be null`);
+    return;
   }
+  if (obj?.oneOf) {
+    const v = obj.oneOf.find((o) => variantOf(o) === value.name);
+    if (!v) throw new Error(`examples.json: ${path} has an unknown name`);
+    return checkExample(name, value, v, `${key}.${value.name}`, path);
+  }
+  if (obj?.enum && !obj.enum.includes(value)) throw new Error(`examples.json: ${path} is not one of ${obj.enum.join(', ')}`);
+  if (Array.isArray(value)) return value.forEach((v, i) => checkExample(name, v, obj.items, key, `${path}[${i}]`));
+  if (!obj?.properties) return;
+  for (const [p, ps] of Object.entries(obj.properties)) {
+    if (isWebOnly(key, p) || !(p in value)) {
+      if (!isWebOnly(key, p) && (obj.required ?? []).includes(p)) throw new Error(`examples.json: ${path}.${p} is missing`);
+      continue;
+    }
+    const inner = nonNull(ps);
+    checkExample(name, value[p], ps, refName(inner) ? `schema.${refName(inner)}` : `${key}.${p}`, `${path}.${p}`);
+  }
+  for (const p of Object.keys(value)) if (!(p in obj.properties)) throw new Error(`examples.json: ${path}.${p} is not in the API`);
 }
-const json = (v) => `\`\`\`json\n${JSON.stringify(v, null, 2)}\n\`\`\``;
+for (const [name, value] of Object.entries(examples)) checkExample(name, value, { $ref: `#/components/schemas/${name}` }, `schema.${name}`);
+
+/** The example of a request or response body: its own, or a list with one item. */
+function example(s) {
+  if (s?.type === 'array') return [example(s.items)];
+  const value = examples[refName(s)];
+  if (!value) throw new Error(`examples.json: no example for ${refName(s) ?? 'an unnamed schema'}`);
+  return value;
+}
+/** Pretty JSON; "…": "…" in an example becomes a bare … (fields left out). */
+const json = (v) => `\`\`\`json\n${JSON.stringify(v, null, 2).replaceAll('"…": "…"', '…')}\n\`\`\``;
 
 function successOf(op) {
   const [status, response] = Object.entries(op.responses).find(([s]) => /^2/.test(s));
@@ -306,6 +335,7 @@ function operationSection(lang, { path, method, op }) {
   const body = op.requestBody?.content?.['application/json']?.schema;
   if (body) {
     out.push(`### ${L(lang, 'requestBody')} [#${id.toLowerCase()}-request]`);
+    if (id === 'sendCommand') out.push(L(lang, 'commandsNote'));
     out.push(schemaBlock(lang, body, `schema.${refName(body) ?? `${id}.body`}`));
     out.push(`${L(lang, 'example')}:\n\n${json(example(body))}`);
   }
@@ -314,7 +344,7 @@ function operationSection(lang, { path, method, op }) {
   out.push(`### ${L(lang, 'response')} \`${ok.status}\` [#${id.toLowerCase()}-response]`);
   out.push(md(tr(lang, `op.${id}.response`)));
   if (res?.type === 'text/event-stream') {
-    out.push(`${L(lang, 'eventStream')}\n\n\`\`\`text\nevent: state\ndata: {"device_id":"${UUIDS.device}","state":{…}}\n\n: ping\n\`\`\``);
+    out.push(`${L(lang, 'eventStream')}\n\n\`\`\`text\nevent: state\ndata: {"device_id":"${DEVICE_ID}","state":{…}}\n\n: ping\n\`\`\``);
   } else if (res) {
     out.push(schemaBlock(lang, res.schema, `schema.${refName(res.schema) ?? `${id}.response`}`));
     out.push(`${L(lang, 'example')}:\n\n${json(example(res.schema))}`);
@@ -337,10 +367,24 @@ for (const lang of LANGS) {
     writeFileSync(fileFor(g.slug, lang), page(lang, L(lang, `${g.slug}Title`), L(lang, `${g.slug}Description`), body));
   }
   const problemBlock = schemaBlock(lang, { $ref: '#/components/schemas/Problem' }, 'schema.Problem');
-  const codes = errors.codes
-    .map((c) => `### \`${c}\` [#${c}]\n\n${md(errors.titles[lang][c])}`)
+  const codes = TOKEN_ERRORS.map(
+    (c) => `### \`${c}\` [#${c}]\n\n**${md(errors.titles[lang][c])}.** ${L(lang, `error_${c}`)}`,
+  ).join('\n\n');
+  // the web app's codes keep their anchors: https://docs.nortif.com/api/errors/<code> opens them
+  const webCodes = errors.codes
+    .filter((c) => !TOKEN_ERRORS.includes(c))
+    .map((c) => `### \`${c}\` [#${c}]\n\n${md(errors.titles[lang][c])}.`)
     .join('\n\n');
-  const body = [md(L(lang, 'errorsIntro')), problemBlock, `## ${L(lang, 'errorCodes')}`, codes].join('\n\n');
+  const body = [
+    md(L(lang, 'errorsIntro')),
+    `${L(lang, 'example')}:\n\n${json({ type: 'https://docs.nortif.com/api/errors/device_offline', title: errors.titles[lang].device_offline, status: 409, detail: 'The Drive is offline; commands are never queued', code: 'device_offline', request_id: '84a4d0c8-f224-4222-9261-3299464f5014' })}`,
+    problemBlock,
+    `## ${L(lang, 'errorCodes')}`,
+    codes,
+    `## ${L(lang, 'webErrorCodes')}`,
+    L(lang, 'webErrorsIntro'),
+    webCodes,
+  ].join('\n\n');
   writeFileSync(fileFor('errors', lang), page(lang, L(lang, 'errorsTitle'), L(lang, 'errorsDescription'), body));
 
   // rotctld bridge example: translated text around the one script in public/examples

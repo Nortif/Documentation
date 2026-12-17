@@ -3,7 +3,12 @@ title: "Schnittstellen"
 description: "Spezifikationen für Integratoren und Entwickler."
 ---
 
-Dieser Bereich enthält die Schnittstellenspezifikationen der Nortif-Produkte:
+Verbinden Sie Nortif mit Ihrer eigenen Software oder Ihren Geräten. Wählen Sie nach dem, was Sie vorhaben:
 
-- [REST-API von Nortif Control](/de/interfaces/control-api)
-- [Modbus-RTU-Schnittstelle von Nortif Sense](/de/interfaces/sense-modbus)
+| Sie möchten | Verwenden Sie |
+|---|---|
+| Die Antenne aus einem Log- oder Contestprogramm drehen, das Hamlib unterstützt | Die [rotctld-Brücke](/de/interfaces/control-api/rotctld): ein Skript, ohne Programmieren |
+| Richtungen lesen oder Rotoren drehen, aus Ihrem eigenen Programm und von überall | Die [REST-API von Nortif Control](/de/interfaces/control-api): Beginnen Sie mit [Erste Schritte](/de/interfaces/control-api/get-started) und kopieren Sie dann ein [Szenario](/de/interfaces/control-api/scenarios) |
+| Einen Nortif Sense ohne Drive aus einer SPS, einem Computer oder Ihrer eigenen Steuerung lesen | Die [Modbus-RTU-Schnittstelle von Nortif Sense](/de/interfaces/sense-modbus) |
+
+Die REST-API läuft über Nortif Control und braucht daher einen Drive, der online ist, und ein Konto. Die Modbus-Schnittstelle ist ein Kabel auf Ihrem Tisch oder am Mast: kein Konto, kein Internet.
