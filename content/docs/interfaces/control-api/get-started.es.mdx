@@ -139,7 +139,7 @@ Pídela de nuevo con `GET /v1/devices/{id}/commands/{commandId}`: 0,1 s después
 | `rotate` | `ch` (1 o 2), `deg` (0–360) | Gira el rotor hasta `deg`, en su propio eje: acimut, o elevación en un rotor de elevación. |
 | `stop` | `ch` (opcional) | Para ese rotor, o todos los rotores sin `ch`. |
 | `goto_preset` | `preset` (el `id` del preset) | Mueve todos los rotores del preset. |
-| `clear_fault` | `ch` (opcional) | Borra un fallo de bloqueo, sobrecorriente o congelación para que el rotor vuelva a aceptar movimientos. No se mueve nada. |
+| `clear_fault` | `ch` (opcional) | Borra un fallo de bloqueo, sobrecorriente o congelación para que el rotor vuelva a aceptar movimientos. No se mueve nada. Un fallo tras un giro iniciado en el Drive solo se borra en el Drive (`local_fault`). |
 | `identify` | — | La pantalla del Drive parpadea durante 10 s, para encontrarlo entre varios. |
 
 ### Qué pasa con una orden [#command-status]
@@ -159,6 +159,7 @@ Pídela de nuevo con `GET /v1/devices/{id}/commands/{commandId}`: 0,1 s después
 | `out_of_limits` | El objetivo está fuera de los límites del rotor. |
 | `local_control_active` | Alguien usa el mando, el conmutador o la pantalla del Drive: el Drive tiene prioridad y rechaza las órdenes remotas durante 30 s después de la última acción local. |
 | `fault_active` | El rotor está en fallo, no tiene posición o el Nortif Sense se está actualizando. Borra un fallo con `clear_fault` o en el Drive. |
+| `local_fault` | Solo `clear_fault`: el fallo viene de un giro iniciado en la pantalla o los botones del Drive, así que solo **OK** en el Drive lo borra. Un fallo durante el aparcado automático no es uno de ellos: `clear_fault` lo borra. |
 | `sense_missing` | El rotor usa el Nortif Sense y el Sense no responde. |
 | `superseded` | Una orden más reciente para el mismo rotor ha sustituido a esta (`failed`). |
 | `local_override` | El movimiento se ha parado en el Drive (`failed`). |

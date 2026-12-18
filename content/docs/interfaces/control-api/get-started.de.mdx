@@ -139,7 +139,7 @@ Fragen Sie ihn mit `GET /v1/devices/{id}/commands/{commandId}` erneut ab: 0,1 s 
 | `rotate` | `ch` (1 oder 2), `deg` (0–360) | Dreht den Rotor auf `deg`, in seiner eigenen Achse: Azimut, oder Elevation bei einem Elevationsrotor. |
 | `stop` | `ch` (optional) | Hält diesen Rotor an, ohne `ch` alle Rotoren. |
 | `goto_preset` | `preset` (die `id` des Presets) | Bewegt alle Rotoren des Presets. |
-| `clear_fault` | `ch` (optional) | Löscht einen Fehler durch Blockieren, Überstrom oder Einfrieren, damit der Rotor wieder Bewegungen annimmt. Nichts bewegt sich. |
+| `clear_fault` | `ch` (optional) | Löscht einen Fehler durch Blockieren, Überstrom oder Einfrieren, damit der Rotor wieder Bewegungen annimmt. Nichts bewegt sich. Ein Fehler nach einer am Drive gestarteten Drehung lässt sich nur am Drive löschen (`local_fault`). |
 | `identify` | — | Der Bildschirm des Drive blinkt 10 s lang, um ihn unter mehreren zu finden. |
 
 ### Was mit einem Befehl geschieht [#command-status]
@@ -159,6 +159,7 @@ Fragen Sie ihn mit `GET /v1/devices/{id}/commands/{commandId}` erneut ab: 0,1 s 
 | `out_of_limits` | Das Ziel liegt außerhalb der Grenzen des Rotors. |
 | `local_control_active` | Jemand bedient den Knopf, den Schalter oder den Bildschirm des Drive: Der Drive hat Vorrang und lehnt Fernbefehle bis 30 s nach der letzten lokalen Bedienung ab. |
 | `fault_active` | Der Rotor ist im Fehlerzustand, hat keine Position, oder der Nortif Sense wird aktualisiert. Löschen Sie einen Fehler mit `clear_fault` oder am Drive. |
+| `local_fault` | Nur `clear_fault`: Der Fehler stammt von einer Drehung, die am Bildschirm oder an den Tasten des Drive gestartet wurde; nur **OK** am Drive löscht ihn. Ein Fehler beim automatischen Parken gehört nicht dazu: `clear_fault` löscht ihn. |
 | `sense_missing` | Der Rotor nutzt den Nortif Sense, und der Sense antwortet nicht. |
 | `superseded` | Ein neuerer Befehl für denselben Rotor hat diesen ersetzt (`failed`). |
 | `local_override` | Die Bewegung wurde am Drive angehalten (`failed`). |

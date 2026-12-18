@@ -139,7 +139,7 @@ Demandez-la à nouveau avec `GET /v1/devices/{id}/commands/{commandId}` : 0,1 s 
 | `rotate` | `ch` (1 ou 2), `deg` (0–360) | Tourne le rotor jusqu’à `deg`, dans son propre axe : azimut, ou élévation pour un rotor d’élévation. |
 | `stop` | `ch` (facultatif) | Arrête ce rotor, ou tous les rotors sans `ch`. |
 | `goto_preset` | `preset` (l’`id` du preset) | Déplace tous les rotors du preset. |
-| `clear_fault` | `ch` (facultatif) | Efface un défaut de blocage, de surintensité ou de gel pour que le rotor accepte à nouveau les mouvements. Rien ne bouge. |
+| `clear_fault` | `ch` (facultatif) | Efface un défaut de blocage, de surintensité ou de gel pour que le rotor accepte à nouveau les mouvements. Rien ne bouge. Un défaut après un mouvement lancé sur le Drive ne s’efface que sur le Drive (`local_fault`). |
 | `identify` | — | L’écran du Drive clignote pendant 10 s, pour le trouver parmi plusieurs. |
 
 ### Ce que devient une commande [#command-status]
@@ -159,6 +159,7 @@ Demandez-la à nouveau avec `GET /v1/devices/{id}/commands/{commandId}` : 0,1 s 
 | `out_of_limits` | La cible est hors des limites du rotor. |
 | `local_control_active` | Quelqu’un utilise le bouton, le commutateur ou l’écran du Drive : le Drive a la priorité et refuse les commandes à distance pendant 30 s après la dernière action locale. |
 | `fault_active` | Le rotor est en défaut, n’a pas de position, ou le Nortif Sense est en cours de mise à jour. Effacez un défaut avec `clear_fault` ou sur le Drive. |
+| `local_fault` | `clear_fault` seulement : le défaut vient d’un mouvement lancé depuis l’écran ou les boutons du Drive, seul **OK** sur le Drive l’efface. Un défaut pendant le parcage automatique n’en fait pas partie : `clear_fault` l’efface. |
 | `sense_missing` | Le rotor utilise le Nortif Sense, et le Sense ne répond pas. |
 | `superseded` | Une commande plus récente pour le même rotor a remplacé celle-ci (`failed`). |
 | `local_override` | Le mouvement a été arrêté sur le Drive (`failed`). |

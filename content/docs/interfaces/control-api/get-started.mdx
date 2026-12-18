@@ -139,7 +139,7 @@ Ask for it again with `GET /v1/devices/{id}/commands/{commandId}`: 0.1 s later i
 | `rotate` | `ch` (1 or 2), `deg` (0–360) | Turns the rotator to `deg`, in its own axis: azimuth, or elevation for an elevation rotator. |
 | `stop` | `ch` (optional) | Stops that rotator, or every rotator without `ch`. |
 | `goto_preset` | `preset` (the preset `id`) | Moves every rotator of the preset. |
-| `clear_fault` | `ch` (optional) | Clears a stall, over-current or frozen fault so the rotator accepts moves again. Nothing moves. |
+| `clear_fault` | `ch` (optional) | Clears a stall, over-current or frozen fault so the rotator accepts moves again. Nothing moves. A fault after a move started on the Drive is cleared only on the Drive (`local_fault`). |
 | `identify` | — | The Drive's screen blinks for 10 s, to find it among several. |
 
 ### What happens to a command [#command-status]
@@ -159,6 +159,7 @@ Ask for it again with `GET /v1/devices/{id}/commands/{commandId}`: 0.1 s later i
 | `out_of_limits` | The target is outside the rotator's limits. |
 | `local_control_active` | Someone uses the Drive's knob, switch or screen: the Drive has priority and refuses remote commands for 30 s after the last local action. |
 | `fault_active` | The rotator is in fault, has no position, or the Nortif Sense is being updated. Clear a fault with `clear_fault` or on the Drive. |
+| `local_fault` | `clear_fault` only: the fault came from a move started on the Drive's screen or buttons, so only **OK** on the Drive clears it. A fault during auto park is not one of them: `clear_fault` clears it. |
 | `sense_missing` | The rotator uses the Nortif Sense, and the Sense does not answer. |
 | `superseded` | A newer command for the same rotator replaced this one (`failed`). |
 | `local_override` | The move was stopped on the Drive (`failed`). |
