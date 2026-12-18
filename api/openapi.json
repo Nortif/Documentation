@@ -3,7 +3,7 @@
   "info": {
     "title": "Nortif Control API",
     "version": "1.0.0",
-    "description": "Public REST API of Nortif Control. Every function of the web app is available here (API-first). Errors are RFC 9457 problem details; titles follow Accept-Language (en, es, de, fr)."
+    "description": "Public REST API of Nortif Control. Every function of the web app is available here (API-first). Errors are RFC 9457 problem details; titles follow Accept-Language (en, es, de, fr, it, pt, ja)."
   },
   "servers": [
     {

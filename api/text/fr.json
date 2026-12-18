@@ -28,7 +28,7 @@
     "devicesIntro": "Chaque Drive appartient à une station. Les endpoints de lecture demandent la portée `read` ; envoyer des commandes demande la portée `control` et au moins le rôle d’opérateur dans la station.",
     "errorsTitle": "Erreurs",
     "errorsDescription": "Réponses d’erreur et codes d’erreur de l’API Nortif Control.",
-    "errorsIntro": "Les erreurs sont renvoyées sous forme de détails de problème (RFC 9457) avec le type de média `application/problem+json`. Le champ `code` est stable ; utilisez-le dans vos logiciels. Le `title` suit l’en-tête `Accept-Language` (anglais, espagnol, allemand ou français).",
+    "errorsIntro": "Les erreurs sont renvoyées sous forme de détails de problème (RFC 9457) avec le type de média `application/problem+json`. Le champ `code` est stable ; utilisez-le dans vos logiciels. Le `title` suit l’en-tête `Accept-Language` (anglais, espagnol, allemand, français, italien, portugais ou japonais).",
     "errorCodes": "Erreurs que votre logiciel peut recevoir",
     "arrayOf": "Une liste ; chaque élément :",
     "idStation": "ID de la station",

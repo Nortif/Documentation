@@ -28,7 +28,7 @@
     "devicesIntro": "Jedes Drive gehört zu einer Station. Lesende Endpunkte brauchen den Bereich `read`; Befehle brauchen den Bereich `control` und mindestens die Rolle Operator in der Station.",
     "errorsTitle": "Fehler",
     "errorsDescription": "Fehlerantworten und Fehlercodes der Nortif Control API.",
-    "errorsIntro": "Fehler werden als Problem Details (RFC 9457) mit dem Medientyp `application/problem+json` beantwortet. Das Feld `code` ist stabil; verwenden Sie es in Ihrer Software. Der `title` folgt dem Header `Accept-Language` (Englisch, Spanisch, Deutsch oder Französisch).",
+    "errorsIntro": "Fehler werden als Problem Details (RFC 9457) mit dem Medientyp `application/problem+json` beantwortet. Das Feld `code` ist stabil; verwenden Sie es in Ihrer Software. Der `title` folgt dem Header `Accept-Language` (Englisch, Spanisch, Deutsch, Französisch, Italienisch, Portugiesisch oder Japanisch).",
     "errorCodes": "Fehler, die Ihre Software erhalten kann",
     "arrayOf": "Eine Liste; jedes Element:",
     "idStation": "Stations-ID",

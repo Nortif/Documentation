@@ -28,7 +28,7 @@
     "devicesIntro": "Every Drive belongs to a station. Read endpoints need the `read` scope; sending commands needs the `control` scope and the operator role or higher on the station.",
     "errorsTitle": "Errors",
     "errorsDescription": "Error responses and error codes of the Nortif Control API.",
-    "errorsIntro": "Errors are answered as problem details (RFC 9457) with the media type `application/problem+json`. The `code` field is stable; use it in your software. The `title` follows the `Accept-Language` header (English, Spanish, German or French).",
+    "errorsIntro": "Errors are answered as problem details (RFC 9457) with the media type `application/problem+json`. The `code` field is stable; use it in your software. The `title` follows the `Accept-Language` header (English, Spanish, German, French, Italian, Portuguese or Japanese).",
     "errorCodes": "Errors your software can get",
     "arrayOf": "A list; each item:",
     "idStation": "Station ID",

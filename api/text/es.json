@@ -28,7 +28,7 @@
     "devicesIntro": "Cada Drive pertenece a una estación. Los endpoints de lectura necesitan el ámbito `read`; enviar órdenes necesita el ámbito `control` y el rol de operador o superior en la estación.",
     "errorsTitle": "Errores",
     "errorsDescription": "Respuestas de error y códigos de error de la API de Nortif Control.",
-    "errorsIntro": "Los errores se responden como detalles de problema (RFC 9457) con el tipo de contenido `application/problem+json`. El campo `code` es estable; úsalo en tu software. El `title` sigue la cabecera `Accept-Language` (inglés, español, alemán o francés).",
+    "errorsIntro": "Los errores se responden como detalles de problema (RFC 9457) con el tipo de contenido `application/problem+json`. El campo `code` es estable; úsalo en tu software. El `title` sigue la cabecera `Accept-Language` (inglés, español, alemán, francés, italiano, portugués o japonés).",
     "errorCodes": "Errores que puede recibir tu software",
     "arrayOf": "Una lista; cada elemento:",
     "idStation": "ID de la estación",
