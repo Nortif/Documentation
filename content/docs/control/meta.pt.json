@@ -1,0 +1,15 @@
+{
+  "title": "Nortif Control",
+  "pages": [
+    "index",
+    "getting-started",
+    "wifi",
+    "add-drive",
+    "stations-and-antennas",
+    "targets",
+    "station-settings",
+    "drive-settings",
+    "sharing",
+    "account"
+  ]
+}

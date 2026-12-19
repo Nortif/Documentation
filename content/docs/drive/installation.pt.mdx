@@ -1,0 +1,71 @@
+---
+title: "Instalação"
+description: "Ligar a alimentação, os rotores e o Nortif Sense ao Nortif Drive."
+---
+
+**Desligue o Drive antes de ligar o que quer que seja.** Use uma fonte de alimentação e cabos adequados à corrente do motor do seu rotor.
+
+## O painel traseiro
+
+<Figure name="drive-rear" alt="Painel traseiro do Nortif Drive com os seus conectores" />
+
+<Legend>
+1. **12–24 V ⎓**: a fonte de alimentação, ficha de 5,5 × 2,5 mm, centro positivo.
+2. **POWER**: liga e desliga o Drive.
+3. **USB**: apenas para assistência técnica (firmware e diagnóstico).
+4. **WI-FI**: aparafuse a antena Wi-Fi no conector dourado.
+5. **POT 1 / POT 2**: o potenciómetro de cada rotor.
+6. **ROTOR 1 / 2 · MOTOR**: o motor de cada rotor.
+7. **ROTOR 1 / 2 · BRAKE**: o travão de cada rotor.
+8. **Código QR**: abre esta documentação.
+9. **SENSE**: o Nortif Sense, M8 de 4 pinos, RS-485.
+</Legend>
+
+## Ligar um rotor
+
+| Terminal | Pino | Ligar |
+|---|---|---|
+| **MOTOR** | `A`, `B` | Os dois fios do motor. O rotor roda no sentido horário quando `A` é positivo. |
+| **BRAKE** | `+`, `−` | O travão, se o rotor tiver um. O Drive alimenta-o com a tensão de alimentação, 12–24 V, para o soltar enquanto o motor roda. |
+| **POT** | `+` | Uma extremidade do potenciómetro: o Drive alimenta-a com 3,3 V. |
+| | `W` | O cursor (o contacto central). |
+| | `−` | A outra extremidade do potenciómetro (massa). |
+
+- O potenciómetro pode ter até 10 kΩ. As duas extremidades são intercambiáveis: a [calibração](/pt/drive/rotators#calibrar-o-potenciómetro) aprende qual é qual.
+- O manual do seu rotor indica as cores dos fios ou os pinos do cabo.
+- Ligue o primeiro rotor a **POT 1** e **ROTOR 1**, e um segundo a **POT 2** e **ROTOR 2**.
+
+Se o rotor rodar no sentido errado ao movê-lo manualmente, troque os dois fios do motor.
+
+### O potenciómetro
+
+O potenciómetro do rotor é uma resistência com um contacto deslizante, o cursor. As duas extremidades correspondem aos dois batentes do rotor; o cursor desloca-se entre elas à medida que o rotor roda, e o Drive lê a posição a partir da tensão nele.
+
+<Figure name="pot-wiring" alt="Esquema de um potenciómetro de rotor ligado a POT 1: uma extremidade a +, o cursor a W, a outra extremidade a −" />
+
+<Legend>
+1. **O potenciómetro no rotor**: uma extremidade no batente CCW, a outra no batente CW; no máximo 10 kΩ.
+2. **`+`**: uma extremidade do potenciómetro. O Drive alimenta-a com 3,3 V.
+3. **`W`**: o cursor.
+4. **`−`**: a outra extremidade, à massa.
+</Legend>
+
+- Qualquer extremidade pode ir para `+`: a [calibração](/pt/drive/rotators#calibrar-o-potenciómetro) aprende em que sentido muda a tensão.
+- Use três fios separados até ao Drive. Um rotor que partilha um fio entre o motor e o potenciómetro não é compatível.
+- Se a posição saltar ou ficar parada enquanto o rotor roda, verifique primeiro o fio do cursor `W`.
+
+## Ligar o Nortif Sense
+
+Ligue o cabo M8 do Sense a **SENSE**. O Drive alimenta o Sense e termina o barramento. Consulte [Instalação do Nortif Sense](/pt/sense/installation).
+
+## Primeiro arranque
+
+1. Ligue o Drive com **POWER**.
+2. **Bem-vindo**: escolha o seu idioma.
+3. **Ligar ao Wi-Fi?**: ligue agora ou escolha **Mais tarde**. O Drive funciona sem rede; é necessária para o Nortif Control e para as atualizações.
+4. Configure cada rotor em **Menu › Rotores**: consulte [Rotores](/pt/drive/rotators).
+
+<Screens>
+  <Screen name="screen-f2" caption="Escolher o idioma" />
+  <Screen name="screen-f3" caption="Ligar ao Wi-Fi agora, a partir do telemóvel ou mais tarde" />
+</Screens>

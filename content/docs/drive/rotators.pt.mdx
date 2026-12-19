@@ -1,0 +1,69 @@
+---
+title: "Rotores"
+description: "Configurar cada rotor no Nortif Drive: função, leitura da posição, limites, movimento e calibração do potenciómetro."
+---
+
+Abra **Menu › Rotores** e escolha um rotor. As alterações são guardadas no Drive e sincronizadas com o Nortif Control.
+
+| Linha | O que define |
+|---|---|
+| **Ativado** | Liga ou desliga o rotor. Um rotor desligado sai das predefinições. |
+| **Nome** | O nome mostrado nos ecrãs e no Nortif Control. |
+| **Função** | **Azimute** (roda) ou **Elevação** (inclina para cima e para baixo). |
+| **Leitura da posição** | De onde vem a posição: o **Potenciómetro** ou o **Nortif Sense**. |
+| **Limite anti-horário** / **Limite horário** | Os extremos que o rotor nunca deve ultrapassar. Para a elevação: **Limite inferior** / **Limite superior**. |
+| **Rampa de subida** / **Rampa de descida** | De parado a potência máxima e de volta, de 0,1 s a 5,0 s. |
+| **Potência máxima** | Limite da potência do motor, de 20 % a 100 %; a velocidade acompanha-a. |
+| **Banda morta** | O rotor para a esta distância do alvo. |
+| **Calibrar o potenciómetro** | Ensina ao Drive o potenciómetro do rotor, em 4 passos. |
+
+<Screens>
+  <Screen name="screen-s2" caption="Menu › Rotores" />
+  <Screen name="screen-s3" caption="As definições de um rotor" />
+  <Screen name="screen-s5" caption="Leitura da posição: potenciómetro ou Nortif Sense" />
+</Screens>
+
+## Configurar por esta ordem
+
+1. **Função** e **Leitura da posição**.
+2. **Calibrar o potenciómetro**, se o rotor tiver um.
+3. **Limites**, a partir do manual do seu rotor.
+4. Com um Nortif Sense, a sua [configuração e calibração](/pt/sense/setup).
+
+## Leitura da posição
+
+Cada rotor usa uma origem de posição:
+
+- **Potenciómetro**: o potenciómetro dentro do rotor, ligado a **POT 1** ou **POT 2**. Calibre-o uma vez.
+- **Nortif Sense**: o rumo medido na antena (azimute), ou o ângulo de elevação num braço de elevação. O Sense tem de ser [configurado](/pt/sense/setup) primeiro.
+
+Se o Sense deixar de responder, um rotor que o usa fica sem posição e não se move. Se desligar o Sense, os seus rotores passam para o potenciómetro; voltar a ligar o Sense não os faz regressar.
+
+## Calibrar o potenciómetro
+
+Abra **Calibrar o potenciómetro**. Os quatro passos preenchem um rascunho; nada é guardado até premir **Guardar** no fim. **Cancelar** sai sem alterações.
+
+1. **Extremo CCW**: **Leve o rotor até ao batente CCW.** Mantenha premido **< CCW** no ecrã ou o comutador CW/CCW. Continue até parar sozinho: o motor para após 2 s sem movimento. Prima **Seguinte** para guardar este extremo.
+2. **Extremo CW**: agora leve-o até ao batente CW da mesma forma e prima **Seguinte**.
+3. **Amplitude de rotação**: quanto roda o rotor de um extremo ao outro: 360° ou 450° para o azimute, 90° ou 180° para a elevação. O manual do seu rotor indica-a.
+4. **Rumo no extremo CCW**: para onde aponta a antena no batente CCW: 180° para rotores que param a sul, 0° para norte.
+
+Verifique os valores e prima **Guardar**. Se o Drive indicar **os dois extremos estão demasiado próximos**, o rotor não chegou aos batentes: repita os passos.
+
+Com um Nortif Sense na mesma antena, **Menu › Nortif Sense › Calibração › Verificar o potenciómetro** compara as duas posições e corrige um desvio constante. Consulte [Configuração do Sense](/pt/sense/setup#3-verificar-o-potenciómetro-com-o-sense).
+
+<Screens>
+  <Screen name="screen-c2" caption="1 · Extremo CCW" />
+  <Screen name="screen-c3" caption="2 · Extremo CW" />
+  <Screen name="screen-c4" caption="3 · Amplitude de rotação" />
+  <Screen name="screen-c5" caption="4 · Rumo no extremo CCW" />
+  <Screen name="screen-c6" caption="Verificar os valores e Guardar" />
+</Screens>
+
+## A partir do Nortif Control
+
+O Nortif Control pode iniciar à distância a calibração do potenciómetro, as calibrações do Sense e a configuração da montagem: o mesmo ecrã abre-se no Drive e mostra cada passo. Voltar, Parar ou uma rotação do botão no Drive terminam uma execução à distância, tal como uma ligação perdida.
+
+## Limites
+
+Os limites mantêm o rotor afastado dos batentes mecânicos. Defina-os a partir do manual do seu rotor: de 0,0° a 360,0°. O Drive para num limite (**Batente atingido**) e recusa um alvo para além dele.

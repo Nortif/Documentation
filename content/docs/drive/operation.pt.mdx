@@ -1,0 +1,118 @@
+---
+title: "Utilização"
+description: "Rodar a antena a partir do Nortif Drive: alvo, Ir e Parar, predefinições e o significado das mensagens."
+---
+
+## O ecrã Comando
+
+O Drive arranca em **Comando**. Mostra cada rotor com o nome, a origem da posição, o rumo, o alvo e o estado. A linha inferior do ecrã indica sempre o que faz o botão rotativo no ecrã atual.
+
+- **Um rotor**: o ecrã mostra esse rotor.
+- **Dois rotores**: a **Vista geral** mostra os dois. Rodar o botão rotativo para escolher um rotor, premir para o abrir.
+
+O botão **Menu** abre as [definições](/pt/drive/settings).
+
+<Screens>
+  <Screen name="screen-o1" caption="Comando: rumo, alvo, Ir e a barra de predefinições" />
+</Screens>
+
+## Rodar a antena
+
+1. **Definir o alvo**: rode o botão rotativo, 1° por clique. Rode-o mantendo-o premido para 10° por clique. Ou toque no alvo para o escrever no teclado: escreva o valor, ou rode o botão para ±1°; **Guardar** aceita-o, manter o botão premido cancela.
+2. **Ir**: prima o botão rotativo ou toque em **Ir**. O rotor arranca suavemente, abranda antes do alvo e para aí.
+3. **Parar**: prima o botão rotativo ou toque em **Parar** a qualquer momento.
+
+O Drive recusa um alvo fora dos limites do rotor (**O alvo está fora dos limites do rotor**).
+
+<Screens>
+  <Screen name="screen-o2" caption="Rodar o botão rotativo define um novo alvo" />
+  <Screen name="screen-k1" caption="Escrever o alvo no teclado" />
+  <Screen name="screen-o4" caption="Em movimento: Parar, velocidade, corrente e tempo restante" />
+  <Screen name="screen-o5" caption="Chegou ao alvo" />
+</Screens>
+
+### Mover manualmente com o comutador CW/CCW
+
+Mantenha o comutador em **CW** ou **CCW** para rodar o rotor selecionado enquanto o mantiver. **Prima** o comutador para parar todos os rotores, em qualquer ecrã.
+
+<Screens>
+  <Screen name="screen-o7" caption="Mover manualmente com o comutador CW/CCW" />
+</Screens>
+
+## Predefinições
+
+Uma predefinição guarda uma direção, para um rotor ou para os dois. O Drive tem cinco lugares.
+
+- **Mantenha o botão rotativo premido** em Comando para abrir a barra de predefinições. Rode para escolher uma predefinição, prima para ir para lá.
+- Num lugar **vazio**, prima para guardar lá a posição atual.
+- Para editar predefinições, escolha a **estrela** no fim da barra: abre-se a lista **Predefinições**. Prima uma predefinição para alterar o nome, o alvo, o lugar na lista ou a categoria, ou para a eliminar. Mantenha o botão premido para voltar e guardar.
+
+<Screens>
+  <Screen name="screen-o1b" caption="Barra de predefinições: rodar para escolher, premir para ir" />
+  <Screen name="screen-p1" caption="A lista Predefinições, aberta a partir da estrela" />
+</Screens>
+
+### Editar uma predefinição
+
+| Linha | O que define |
+|---|---|
+| **Nome** | Até 16 caracteres. |
+| **Move** | **Rotor 1**, **Rotor 2** ou **ambos**. Com ambos, a predefinição tem um alvo para cada rotor. |
+| **Alvo do rotor 1** / **Alvo do rotor 2** | A direção. **Usar a posição atual** toma a posição em que o rotor está agora. |
+| **Lugar na lista** | O seu lugar na barra, de 1 a 5. |
+| **Categoria** | **Nenhuma**, ou **Estacionamento** para o [estacionamento automático](#estacionamento-automático). Uma categoria definida no Nortif Control é mantida e mostrada pelo seu ícone. |
+| **Eliminar** | Retira a predefinição do Drive e do Nortif Control. |
+
+As predefinições são partilhadas com o Nortif Control: uma alteração de um lado aparece no outro.
+
+<Screens>
+  <Screen name="screen-p2" caption="Editar uma predefinição" />
+</Screens>
+
+### Predefinições em movimento
+
+O Nortif Control pode adicionar predefinições **em movimento** que seguem um satélite ou um corpo celeste. No Drive, uma predefinição deste tipo mostra **Seguir agora**: pede ao Nortif Control que a siga, por isso precisa do Drive online (caso contrário, **Precisa do Nortif Control**). O Drive mostra **À espera de …** até a passagem começar e depois **A seguir …**. No Drive só pode alterar o seu lugar ou eliminá-la.
+
+<Screens>
+  <Screen name="screen-p9" caption="Uma predefinição em movimento: Seguir agora" />
+</Screens>
+
+## Estacionamento automático
+
+O estacionamento automático envia a antena para a predefinição com a categoria **Estacionamento** após um tempo sem movimento. Há uma predefinição de Estacionamento por Drive.
+
+- Ative-o e escolha o tempo, de 30 minutos a 12 horas (30 minutos por omissão), no Nortif Control. Depois funciona no Drive, também sem rede.
+- Quando começa, o Drive mostra **Estacionamento automático: a ir para o Estacionamento**. **Parar**, o botão rotativo ou um toque cancelam-no.
+- Cada comando, rotação do botão, botão premido ou toque, e cada alteração de definições, reinicia o tempo.
+- Nunca começa durante o seguimento de um satélite, enquanto um rotor se move ou está em falha, sem posição, durante uma calibração ou durante uma atualização.
+
+<Screens>
+  <Screen name="screen-o8" caption="Estacionamento automático a caminho da predefinição de Estacionamento" />
+</Screens>
+
+## Comando local e remoto
+
+- Quando o Nortif Control move um rotor, o Drive mostra **A ir para … a partir do Nortif Control**. Prima o botão rotativo ou **Parar** para assumir o comando.
+- Sempre que usa o botão rotativo, o comutador ou o ecrã, o Drive tem prioridade: os comandos do Nortif Control esperam **30 s** (**Assumiu o comando**).
+
+## Mensagens
+
+As notas e os avisos fecham-se sozinhos após alguns segundos. As falhas param o rotor e esperam que prima **OK**; o OK limpa as falhas de todos os rotores.
+
+| Mensagem | O que aconteceu | O que fazer |
+|---|---|---|
+| **Batente atingido** | O rotor parou no seu limite. | Rode no sentido contrário para continuar. |
+| **Rotor bloqueado** | O rotor não se moveu enquanto era acionado, e o Drive parou-o. | Verifique o rotor, o cabo e a ligação do travão. |
+| **Sobrecorrente** | O motor consumiu demasiada corrente. | Verifique o rotor e o cabo: um curto-circuito ou um bloqueio. |
+| **Posição perdida** | Nenhuma leitura do potenciómetro ou do Nortif Sense. | Verifique o cabo do rotor, ou o cabo M8 do Sense. |
+| **O rotor pode estar congelado** | Com frio, o rotor não rodou em 3 s com pouca potência e foi parado. | Espere pelo degelo e tente de novo. Consulte a proteção no arranque a frio na [Configuração do Sense](/pt/sense/setup#opções). |
+| **Reiniciado após uma falha** | A leitura da posição parou e o Drive reiniciou-se por segurança. | Nada se moveu após o reinício: verifique a posição e mova de novo. |
+| **O Nortif Sense não responde** | O Sense não responde no cabo M8. | Os rotores que o usam para a leitura da posição não se movem: verifique o cabo e o conector. |
+| ***Rotor*: movimento invulgar** | O rotor moveu-se mais devagar, ou consumiu mais corrente, do que o habitual. | Verifique o rotor: desgaste, gelo ou um bloqueio. Consulte [Estatísticas](/pt/drive/statistics). |
+
+Para mais informações, consulte [Resolução de problemas](/pt/support/troubleshooting).
+
+<Screens>
+  <Screen name="screen-b2" caption="Um aviso: Batente atingido" />
+  <Screen name="screen-x1" caption="Uma falha: Rotor bloqueado, fechada com OK" />
+</Screens>

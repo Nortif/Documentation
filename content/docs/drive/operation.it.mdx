@@ -1,0 +1,118 @@
+---
+title: "Uso"
+description: "Ruota l'antenna dal Nortif Drive: obiettivo, Vai e Ferma, preset e il significato dei messaggi."
+---
+
+## La schermata Comando
+
+Il Drive si avvia su **Comando**. Mostra ogni rotore con il suo nome, la fonte della posizione, l'orientamento, l'obiettivo e il suo stato. La riga in fondo allo schermo dice sempre cosa fa la manopola nella schermata attuale.
+
+- **Un rotore**: lo schermo mostra quel rotore.
+- **Due rotori**: la **Panoramica** li mostra entrambi. Ruota la manopola per scegliere un rotore, premila per aprirlo.
+
+Il pulsante **Menu** apre le [impostazioni](/it/drive/settings).
+
+<Screens>
+  <Screen name="screen-o1" caption="Comando: orientamento, obiettivo, Vai e la barra dei preset" />
+</Screens>
+
+## Ruotare l'antenna
+
+1. **Imposta l'obiettivo**: ruota la manopola, 1° a scatto. Ruotala tenendola premuta per 10° a scatto. Oppure tocca l'obiettivo per scriverlo sul tastierino: scrivi il valore, o ruota la manopola per ±1°; **Salva** lo accetta, tenere premuta la manopola annulla.
+2. **Vai**: premi la manopola, o tocca **Vai**. Il rotore parte dolcemente, rallenta prima dell'obiettivo e si ferma lì.
+3. **Ferma**: premi la manopola o tocca **Ferma** in qualsiasi momento.
+
+Il Drive rifiuta un obiettivo fuori dai limiti del rotore (**L'obiettivo è fuori dai limiti del rotore**).
+
+<Screens>
+  <Screen name="screen-o2" caption="Ruotare la manopola imposta un nuovo obiettivo" />
+  <Screen name="screen-k1" caption="Scrivere l'obiettivo sul tastierino" />
+  <Screen name="screen-o4" caption="In movimento: Ferma, velocità, corrente e tempo rimanente" />
+  <Screen name="screen-o5" caption="Arrivato all'obiettivo" />
+</Screens>
+
+### Muovere a mano con il selettore CW/CCW
+
+Tieni il selettore su **CW** o **CCW** per ruotare il rotore selezionato finché lo tieni. **Premi** il selettore per fermare tutti i rotori, in qualsiasi schermata.
+
+<Screens>
+  <Screen name="screen-o7" caption="Muovere a mano con il selettore CW/CCW" />
+</Screens>
+
+## Preset
+
+Un preset salva una direzione, per un rotore o per entrambi. Il Drive ha cinque posti.
+
+- **Tieni premuta la manopola** su Comando per aprire la barra dei preset. Ruota per scegliere un preset, premi per andarci.
+- Su un posto **vuoto**, premi per salvarci la posizione attuale.
+- Per modificare i preset, scegli la **stella** alla fine della barra: si apre l'elenco **Preset**. Premi un preset per cambiarne il nome, l'obiettivo, il posto nell'elenco o la categoria, oppure per eliminarlo. Tieni premuta la manopola per tornare indietro e salvare.
+
+<Screens>
+  <Screen name="screen-o1b" caption="Barra dei preset: ruota per scegliere, premi per andare" />
+  <Screen name="screen-p1" caption="L'elenco Preset, aperto dalla stella" />
+</Screens>
+
+### Modificare un preset
+
+| Riga | Cosa imposta |
+|---|---|
+| **Nome** | Fino a 16 caratteri. |
+| **Muove** | **Rotore 1**, **Rotore 2** o **entrambi**. Con entrambi, il preset ha un obiettivo per ogni rotore. |
+| **Obiettivo rotore 1** / **Obiettivo rotore 2** | La direzione. **Usa la posizione attuale** prende dove si trova ora il rotore. |
+| **Posto nell'elenco** | Il suo posto nella barra, da 1 a 5. |
+| **Categoria** | **Nessuna**, oppure **Parcheggio** per il [parcheggio automatico](#parcheggio-automatico). Una categoria impostata in Nortif Control viene mantenuta e mostrata con la sua icona. |
+| **Elimina** | Toglie il preset dal Drive e da Nortif Control. |
+
+I preset sono condivisi con Nortif Control: una modifica da una parte compare dall'altra.
+
+<Screens>
+  <Screen name="screen-p2" caption="Modifica di un preset" />
+</Screens>
+
+### Preset in movimento
+
+Nortif Control può aggiungere preset **in movimento** che seguono un satellite o un corpo celeste. Sul Drive, un preset di questo tipo mostra **Insegui ora**: chiede a Nortif Control di seguirlo, quindi richiede il Drive online (altrimenti **Richiede Nortif Control**). Il Drive mostra **In attesa di …** finché il passaggio non inizia, poi **Inseguimento di …**. Sul Drive puoi solo cambiarne il posto o eliminarlo.
+
+<Screens>
+  <Screen name="screen-p9" caption="Un preset in movimento: Insegui ora" />
+</Screens>
+
+## Parcheggio automatico
+
+Il parcheggio automatico manda l'antenna al preset con la categoria **Parcheggio** dopo un tempo senza movimenti. C'è un preset di Parcheggio per Drive.
+
+- Attivalo e scegli il tempo, da 30 minuti a 12 ore (30 minuti di default), in Nortif Control. Poi funziona sul Drive, anche senza rete.
+- Quando inizia, il Drive mostra **Parcheggio automatico: verso il Parcheggio**. **Ferma**, la manopola o un tocco lo annullano.
+- Ogni comando, giro di manopola, pulsante o tocco, e ogni modifica delle impostazioni, fa ripartire il tempo.
+- Non parte mai durante l'inseguimento di un satellite, mentre un rotore si muove o è in guasto, senza una posizione, durante una calibrazione o durante un aggiornamento.
+
+<Screens>
+  <Screen name="screen-o8" caption="Parcheggio automatico verso il preset di Parcheggio" />
+</Screens>
+
+## Comando locale e remoto
+
+- Quando Nortif Control muove un rotore, il Drive mostra **Verso … da Nortif Control**. Premi la manopola o **Ferma** per prendere il controllo.
+- Ogni volta che usi la manopola, il selettore o lo schermo, il Drive ha la precedenza: i comandi di Nortif Control aspettano **30 s** (**Hai preso il controllo**).
+
+## Messaggi
+
+Note e avvisi si chiudono da soli dopo qualche secondo. I guasti fermano il rotore e aspettano che premi **OK**; OK azzera i guasti di tutti i rotori.
+
+| Messaggio | Cosa è successo | Cosa fare |
+|---|---|---|
+| **Fine corsa raggiunto** | Il rotore si è fermato al suo limite. | Ruota nell'altro senso per continuare. |
+| **Rotore bloccato** | Il rotore non si è mosso mentre era comandato, e il Drive l'ha fermato. | Controlla il rotore, il suo cavo e il cablaggio del freno. |
+| **Sovracorrente** | Il motore ha assorbito troppa corrente. | Controlla il rotore e il suo cavo: un cortocircuito o un blocco. |
+| **Posizione persa** | Nessuna lettura dal potenziometro o dal Nortif Sense. | Controlla il cavo del rotore, o il cavo M8 del Sense. |
+| **Il rotore potrebbe essere congelato** | Al freddo, il rotore non ha girato entro 3 s a bassa potenza ed è stato fermato. | Aspetta il disgelo, poi riprova. Vedi la protezione dall'avvio a freddo nella [Configurazione del Sense](/it/sense/setup#opzioni). |
+| **Riavviato dopo un guasto** | La lettura della posizione si è interrotta e il Drive si è riavviato per sicurezza. | Dopo il riavvio non si è mosso nulla: controlla la posizione e muovi di nuovo. |
+| **Il Nortif Sense non risponde** | Il Sense non risponde sul cavo M8. | I rotori che lo usano come rilevamento non si muovono: controlla il cavo e il suo connettore. |
+| ***Rotore*: movimento insolito** | Il rotore si è mosso più lentamente, o ha assorbito più corrente, del solito. | Controlla il rotore: usura, ghiaccio o un blocco. Vedi [Statistiche](/it/drive/statistics). |
+
+Per saperne di più, vedi [Risoluzione dei problemi](/it/support/troubleshooting).
+
+<Screens>
+  <Screen name="screen-b2" caption="Un avviso: Fine corsa raggiunto" />
+  <Screen name="screen-x1" caption="Un guasto: Rotore bloccato, chiuso con OK" />
+</Screens>

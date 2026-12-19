@@ -1,13 +1,13 @@
-// Writes the Nortif Control REST API reference pages in four languages from api/openapi.json,
+// Writes the Nortif Control REST API reference pages in seven languages from api/openapi.json,
 // api/errors.json and the texts in api/text/<lang>.json. Runs before `next dev` and `next build`.
 //
-// English texts come from the OpenAPI document; each Spanish, German and French text records the English
+// English texts come from the OpenAPI document; each translated text records the English
 // `source` it was translated from. A missing translation, or one whose source no longer matches the
 // OpenAPI text, fails the run with the list of texts to translate (`--report` prints them as JSON).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const LANGS = ['en', 'es', 'de', 'fr'];
+const LANGS = ['en', 'es', 'de', 'fr', 'it', 'pt', 'ja'];
 const root = new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const doc = read('api/openapi.json');

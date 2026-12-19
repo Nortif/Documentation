@@ -1,0 +1,46 @@
+---
+title: "Nortif Sense"
+description: "O sensor de rumo: o que mede, o seu LED e as suas especificações."
+---
+
+O Nortif Sense é um pequeno sensor que se fixa à parte da antena que roda. Mede para onde aponta a antena e envia essa informação ao Nortif Drive por um cabo RS-485, para que o Drive conheça a direção real da antena e não apenas a posição do rotor.
+
+## O que mede
+
+- **Rumo**: a direção para onde aponta a antena, de 0° a 360°, corrigida para inclinações até ±45°.
+- **Inclinação e rolamento**: quanto o Sense se inclina para a frente e para o lado. Num braço de elevação pode medir, em vez disso, o ângulo de **elevação**.
+- **Campo magnético e temperatura**, usados para detetar perturbações.
+- **Posição e hora por satélite (GNSS)**: o Drive usa-as para acertar o relógio e o fuso horário e para corrigir a declinação magnética. A posição não é enviada para o Nortif Control.
+
+O Drive pode usar o Sense como **leitura da posição** de um rotor, em vez do potenciómetro do rotor ou em conjunto com ele.
+
+## Os guias
+
+- [Instalação](/pt/sense/installation): montá-lo, ligá-lo e verificar que funciona.
+- [Configuração e calibração](/pt/sense/setup): configuração da montagem, calibração e opções, a partir do Drive.
+- [Alarme de movimento](/pt/sense/movement-alarm): receber um aviso quando a antena se move em repouso.
+- [Interface Modbus RTU](/pt/interfaces/sense-modbus): ler o Sense a partir do seu próprio equipamento.
+
+## O LED
+
+Um LED de duas cores na placa mostra o estado do Sense:
+
+| LED | Significado |
+|---|---|
+| Verde, fixo | O Sense está alimentado. |
+| Vermelho, flash curto a cada segundo | O rumo é válido. |
+| Vermelho, piscar lento (1 por segundo, metade aceso) | Ainda sem rumo válido: espere, ou verifique a configuração da montagem. |
+| Vermelho, 2 piscares por segundo | Está a decorrer uma calibração. |
+| Vermelho, 5 piscares por segundo | O chip da bússola não responde: reinicie o Sense. |
+
+## Especificações
+
+| | |
+|---|---|
+| Alimentação | 12–24 V DC, pelo cabo M8 |
+| Interface | RS-485, Modbus RTU; 9600 baud 8N1 e endereço 1 por omissão |
+| Conector | M8, 4 pinos |
+| Rumo | resolução de 0,01°, atualizado 20 vezes por segundo |
+| Compensação da inclinação | até ±45° |
+| GNSS | posição e hora UTC, atualizadas uma vez por segundo |
+| Caixa | caixa de plástico estanque, cerca de 52 × 65 mm, com duas abraçadeiras para mastro |

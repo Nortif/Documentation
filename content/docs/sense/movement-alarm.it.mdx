@@ -1,0 +1,27 @@
+---
+title: "Allarme di movimento"
+description: "Ricevi un avviso quando l'antenna si muove mentre dovrebbe essere ferma."
+---
+
+L'allarme di movimento ti avvisa quando il Nortif Sense si muove mentre l'antenna è ferma, per esempio quando la fascetta del palo scivola, il palo si inclina dopo una tempesta o qualcuno urta l'antenna.
+
+## Attivarlo
+
+In Nortif Control, apri le **Impostazioni** del Drive, poi **Nortif Sense › Opzioni** e attiva **Allarme di movimento**. Imposta di quanti gradi può cambiare ogni direzione:
+
+| Direzione | Cosa sorveglia |
+|---|---|
+| **Orientamento** | La direzione in cui punta l'antenna (azimut). |
+| **Beccheggio** | L'inclinazione in avanti o all'indietro. |
+| **Rollio** | L'inclinazione di lato. |
+
+Ogni limite va da 1° a 45° (5° di default). Imposta **0** per escludere una direzione. L'allarme è spento finché non lo attivi. Richiede un firmware del Drive recente: Nortif Control ti avvisa quando il firmware del Drive è troppo vecchio.
+
+## Come funziona
+
+- L'allarme sorveglia solo mentre tutti i rotori del Drive sono fermi, non durante un movimento, una procedura o i pochi secondi dopo un movimento.
+- Il Drive ricorda dove si trovava il Sense quando è finito l'ultimo movimento. L'allarme scatta quando il Sense resta oltre un limite da quella posizione per qualche secondo; le raffiche brevi non lo fanno scattare.
+- Il Drive mostra l'allarme sul suo schermo finché non lo confermi. Nortif Control avvisa i membri della stazione nella campanella, e via e-mail chi ha attivato l'**E-mail** per **Movimenti insoliti**, con la direzione e di quanti gradi si è mosso. L'evento compare anche nel registro del Drive.
+- L'allarme non muove mai un rotore. Dopo che lo confermi, o dopo il movimento successivo, il Drive prende la nuova posizione come riferimento.
+
+Se l'allarme si ripresenta, controlla il montaggio del Sense e il palo prima di muovere di nuovo l'antenna.

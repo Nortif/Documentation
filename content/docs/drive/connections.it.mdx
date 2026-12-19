@@ -1,0 +1,58 @@
+---
+title: "Connessioni e i tuoi dati"
+description: "A cosa si collega il tuo Nortif Drive, cosa rileva e come cancellare i tuoi dati."
+---
+
+## Wi-Fi
+
+Il Drive si collega al Wi-Fi di casa (2,4 GHz). Il Wi-Fi è facoltativo: senza, il Drive funziona con la sua manopola e il suo schermo. Il Bluetooth non viene usato.
+
+Per scollegarlo, vai in **Menu › Rete › Dimentica questa rete**.
+
+## A cosa si collega il Drive
+
+| Per | Indirizzo | Porta |
+|---|---|---|
+| Nortif Control | `mqtt.nortif.com` | TCP 8883, cifrata |
+| Aggiornamenti del firmware | L'indirizzo inviato da Nortif Control | TCP 443, cifrata |
+| L'ora | `pool.ntp.org` | UDP 123 |
+
+È il Drive ad aprire queste connessioni, quindi non devi aprire nessuna porta sul router.
+
+## L'hotspot di configurazione
+
+Puoi configurare il Wi-Fi dal telefono: **Menu › Rete › Configura dal mio telefono (hotspot)**. Il Drive crea allora una sua rete Wi-Fi, `Nortif-Drive-` seguito da quattro caratteri.
+
+- È **spento** finché non lo avvii, e si ferma dopo 10 minuti o appena il Drive è collegato.
+- Ha ogni volta una nuova password, mostrata solo sullo schermo del Drive.
+- Mentre è acceso, il Drive offre una pagina di configurazione (TCP 80) e i servizi di nomi e indirizzi di cui hanno bisogno i telefoni (UDP 53 e 67).
+
+In qualsiasi altro momento, il Drive non offre servizi di rete.
+
+## USB
+
+La porta USB-C serve per l'assistenza: firmware e diagnostica. Non ti serve per l'uso normale.
+
+## Cosa rileva
+
+| Dispositivo | Rileva |
+|---|---|
+| Nortif Drive | La posizione dei tuoi rotori, e la tensione e la corrente di alimentazione |
+| Nortif Sense | Orientamento della bussola, inclinazione, temperatura e **la sua posizione via satellite (GNSS)** |
+
+La posizione di un Nortif Sense di solito indica **dove abiti**. Il Drive la usa per impostare l'orologio e il fuso orario e per correggere la bussola, e la mostra sul suo schermo. Non la invia a Nortif Control: lì la posizione della tua stazione è quella che inserisci tu.
+
+Non c'è né microfono né fotocamera.
+
+## Cancellare i tuoi dati
+
+1. Togli il Drive dal tuo account in Nortif Control.
+2. Sul Drive, vai in **Menu › Ripristino di fabbrica** e tieni premuta la manopola per 3 secondi.
+
+Questo cancella le reti Wi-Fi e le loro password, le impostazioni dei rotori, la calibrazione e i preset. Fallo prima di vendere o regalare il tuo Drive. Un Nortif Sense mantiene la propria calibrazione.
+
+Per i dati conservati in Nortif Control, vedi l'[informativa sulla privacy](https://nortif.com/it/privacy/).
+
+## Aggiornamenti di sicurezza
+
+Il tuo Drive riceve aggiornamenti di sicurezza per **5 anni** dalla data di acquisto. Hai trovato una vulnerabilità? Vedi [Sicurezza](/it/support/security).

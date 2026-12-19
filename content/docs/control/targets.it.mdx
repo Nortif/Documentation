@@ -1,0 +1,48 @@
+---
+title: "Obiettivi, preset e satelliti"
+description: "Tieni i luoghi verso cui punti, salva preset sul Drive e segui i satelliti."
+---
+
+## Obiettivi e preset
+
+Un **obiettivo** è un luogo, un satellite o un corpo celeste verso cui punti; è tuo e Nortif Control calcola la sua direzione da ogni stazione. Un **preset** è una direzione salvata in un Drive; ce l'ha chiunque usi il Drive.
+
+Apri questa pagina con il menu accanto a **Obiettivi** nella barra laterale. Mostra i tuoi obiettivi su una mappa oppure, con **Globo**, su un globo 3D. Cercali e filtrali per categoria, trascinali per cambiarne l'ordine nella barra laterale e usa la matita per modificarne uno. **Aggiungi** ne crea uno nuovo; lo fa anche un clic su un punto vuoto della mappa.
+
+<Shot name="targets.it" alt="La pagina Obiettivi: la mappa e l'elenco degli obiettivi" />
+
+Un obiettivo può essere una località, un locator, un nominativo, un'altra stazione, un satellite o un corpo celeste come la Luna. Gli altri membri non vedono i tuoi obiettivi. Luoghi e satelliti vengono trovati mentre scrivi; **Visto da** sceglie la stazione da cui viene calcolata l'anteprima. Quando aggiungi un obiettivo, attiva **Anche come preset** per salvarlo anche in un Drive di quella stazione: scegli l'antenna, poi un posto vuoto o un preset da sostituire, e il nome mostrato sul Drive.
+
+<Shot name="add-target.it" alt="La finestra Aggiungi obiettivo con Anche come preset attivo" />
+
+I **preset** sono salvati nel Drive stesso, quindi funzionano anche sul suo schermo senza rete. Un Drive ne conserva fino a cinque, per i suoi due rotori insieme. Un preset ha un nome di massimo 16 caratteri e punta a una direzione o a uno dei tuoi obiettivi. Un satellite o un corpo celeste crea un preset in movimento, che il Drive segue solo mentre è collegato a Nortif Control. Crea e modifica i preset nelle impostazioni del Drive, scheda **Preset**, oppure con **+** nella pagina dell'antenna (o creane uno da un nuovo obiettivo, vedi sopra); toccane uno nella pagina dell'antenna per andare lì.
+
+Un preset del Drive può essere il suo preset di **Parcheggio**. Con **Parcheggio automatico** attivo, il Drive ci va da solo dopo il tempo che scegli (da 30 minuti a 12 ore) senza movimenti. Anche l'allerta vento della stazione può parcheggiare lì le antenne.
+
+Per mandare un'antenna verso un obiettivo:
+
+- in una stazione con più antenne, seleziona le loro schede con la casella, poi tocca l'obiettivo nella barra laterale;
+- in una stazione con una sola antenna, tocca semplicemente l'obiettivo;
+- nella pagina di un'antenna, tocca l'obiettivo per vederlo con la sua direzione, poi scegli **Vai**.
+
+Funziona anche nella barra laterale stretta, dove ogni obiettivo è un'icona con un nome breve; tieni il mouse sopra per vedere il nome completo.
+
+Nortif Control calcola la direzione dalla stazione. Un obiettivo fuori dai limiti del rotore non viene inviato.
+
+## Seguire un satellite o un corpo celeste
+
+Tocca un satellite o un corpo celeste come obiettivo. Nortif Control lo segue dal server: prima che sorga, l'antenna aspetta all'azimut in cui sorgerà; durante il passaggio ruota con esso, anche quando il browser è chiuso. La scheda mostra **Inseguimento** con il suo nome.
+
+**Interrompi l'inseguimento** lo termina. Lo terminano anche un comando alla stessa antenna da parte di qualcun altro, un guasto o la fine del passaggio. Nella pagina dell'antenna, **Insegui** lo avvia per il satellite scelto.
+
+L'inseguimento richiede il Drive online. Un preset in movimento scelto sullo schermo del Drive chiede a Nortif Control di seguirlo allo stesso modo.
+
+### Esempio: seguire il prossimo passaggio della ISS
+
+1. Nel menu accanto a **Obiettivi**, scegli **Aggiungi obiettivo**, poi **Satellite**. Scrivi `ISS`, sceglila e scegli **Salva l'obiettivo**.
+2. Apri la pagina della tua antenna azimut ed elevazione e tocca la ISS nella barra laterale. La finestra mostra dove si trova ora e il suo **Prossimo passaggio**: quando sorge e quanto sale.
+3. Scegli **Insegui**. Finché la ISS non sorge, l'antenna aspetta dove comparirà.
+4. Durante il passaggio l'antenna la segue. Puoi chiudere il browser.
+5. Per terminare prima, scegli **Interrompi l'inseguimento**.
+
+<Shot name="track.it" alt="Il prossimo passaggio della ISS nella pagina di un'antenna" />

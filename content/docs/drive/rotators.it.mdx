@@ -1,0 +1,69 @@
+---
+title: "Rotori"
+description: "Configura ogni rotore sul Nortif Drive: ruolo, rilevamento della posizione, limiti, movimento e calibrazione del potenziometro."
+---
+
+Apri **Menu › Rotori** e scegli un rotore. Le modifiche vengono salvate sul Drive e sincronizzate con Nortif Control.
+
+| Riga | Cosa imposta |
+|---|---|
+| **Attivo** | Accende o spegne il rotore. Un rotore spento esce dai preset. |
+| **Nome** | Il nome mostrato sulle schermate e in Nortif Control. |
+| **Ruolo** | **Azimut** (gira su sé stesso) o **Elevazione** (si inclina in su e in giù). |
+| **Rilevamento** | Da dove arriva la posizione: il **Potenziometro** o il **Nortif Sense**. |
+| **Limite antiorario** / **Limite orario** | Gli estremi che il rotore non deve mai superare. Per l'elevazione: **Limite inferiore** / **Limite superiore**. |
+| **Rampa di salita** / **Rampa di discesa** | Da fermo a piena potenza e ritorno, da 0,1 s a 5,0 s. |
+| **Potenza massima** | Limite della potenza del motore, dal 20 % al 100 %; la velocità la segue. |
+| **Banda morta** | Il rotore si ferma a questa distanza dall'obiettivo. |
+| **Calibra il potenziometro** | Insegna al Drive il potenziometro del rotore, in 4 passaggi. |
+
+<Screens>
+  <Screen name="screen-s2" caption="Menu › Rotori" />
+  <Screen name="screen-s3" caption="Le impostazioni di un rotore" />
+  <Screen name="screen-s5" caption="Rilevamento: potenziometro o Nortif Sense" />
+</Screens>
+
+## Configuralo in questo ordine
+
+1. **Ruolo** e **Rilevamento**.
+2. **Calibra il potenziometro**, se il rotore ne ha uno.
+3. **Limiti**, dal manuale del tuo rotore.
+4. Con un Nortif Sense, la sua [configurazione e calibrazione](/it/sense/setup).
+
+## Rilevamento della posizione
+
+Ogni rotore usa una fonte di posizione:
+
+- **Potenziometro**: il potenziometro dentro il rotore, collegato a **POT 1** o **POT 2**. Calibralo una volta.
+- **Nortif Sense**: l'orientamento misurato all'antenna (azimut), o l'angolo di elevazione su un braccio di elevazione. Il Sense deve prima essere [configurato](/it/sense/setup).
+
+Se il Sense smette di rispondere, un rotore che lo usa non ha una posizione e non si muove. Se spegni il Sense, i suoi rotori passano al potenziometro; riaccendere il Sense non li riporta indietro.
+
+## Calibrare il potenziometro
+
+Apri **Calibra il potenziometro**. I quattro passaggi compilano una bozza; nulla viene salvato finché non premi **Salva** alla fine. **Annulla** esce senza modifiche.
+
+1. **Estremo CCW**: **Porta il rotore al suo fine corsa CCW.** Tieni premuto **< CCW** sullo schermo o il selettore CW/CCW. Continua finché non si ferma da solo: il motore si ferma dopo 2 s senza movimento. Premi **Avanti** per salvare questo estremo.
+2. **Estremo CW**: ora portalo al fine corsa CW allo stesso modo, e premi **Avanti**.
+3. **Ampiezza di rotazione**: quanto gira il rotore da un estremo all'altro: 360° o 450° per l'azimut, 90° o 180° per l'elevazione. Lo indica il manuale del tuo rotore.
+4. **Orientamento all'estremo CCW**: dove punta l'antenna al fine corsa CCW: 180° per i rotori che si fermano a sud, 0° per il nord.
+
+Controlla i valori e premi **Salva**. Se il Drive dice **i due estremi sono troppo vicini**, il rotore non ha raggiunto i suoi fine corsa: ripeti i passaggi.
+
+Con un Nortif Sense sulla stessa antenna, **Menu › Nortif Sense › Calibrazione › Verifica il potenziometro** confronta le due posizioni e corregge uno scostamento costante. Vedi [Configurazione del Sense](/it/sense/setup#3-verificare-il-potenziometro-con-il-sense).
+
+<Screens>
+  <Screen name="screen-c2" caption="1 · Estremo CCW" />
+  <Screen name="screen-c3" caption="2 · Estremo CW" />
+  <Screen name="screen-c4" caption="3 · Ampiezza di rotazione" />
+  <Screen name="screen-c5" caption="4 · Orientamento all'estremo CCW" />
+  <Screen name="screen-c6" caption="Controlla i valori, poi Salva" />
+</Screens>
+
+## Da Nortif Control
+
+Nortif Control può avviare a distanza la calibrazione del potenziometro, le calibrazioni del Sense e la configurazione del montaggio: sul Drive si apre la stessa schermata e mostra ogni passaggio. Indietro, Ferma o un giro di manopola sul Drive terminano un'esecuzione a distanza, e così anche una connessione persa.
+
+## Limiti
+
+I limiti tengono il rotore lontano dai suoi fine corsa meccanici. Impostali dal manuale del tuo rotore: da 0,0° a 360,0°. Il Drive si ferma a un limite (**Fine corsa raggiunto**) e rifiuta un obiettivo oltre di esso.

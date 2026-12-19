@@ -1,4 +1,4 @@
-import { languages } from '@/lib/i18n';
+import { langTag, languages } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
 
 /**
@@ -28,7 +28,7 @@ export function LanguagePicker({ target = '' }: { target?: string }) {
       <img className="nt-logo-dark" src="/brand/logo-horizontal-on-dark.svg" alt="Nortif" height={40} />
       <ul>
         {languages.map((l) => (
-          <li key={l} lang={l}>
+          <li key={l} lang={langTag(l)}>
             <a href={`/${l}${target}`}>{messages[l].ui.displayName}</a>
             <span>{messages[l].site.title}</span>
           </li>

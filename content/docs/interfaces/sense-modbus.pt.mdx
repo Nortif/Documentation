@@ -1,0 +1,287 @@
+---
+title: "Nortif Sense Modbus RTU"
+description: "Ler o rumo, a inclinação e os dados GNSS de um Nortif Sense a partir do seu próprio equipamento, e configurá-lo."
+---
+
+O Nortif Sense é um **escravo Modbus RTU** num barramento RS-485. O Nortif Drive lê-o desta forma, tal como um PLC, um computador com um adaptador USB–RS-485 ou o seu próprio controlador. Esta página descreve tudo o que é preciso para ler as suas medições e alterar as suas definições.
+
+## Ligação
+
+| | |
+|---|---|
+| Camada física | RS-485, 2 fios (A, B) e massa, conector M8 de 4 pinos |
+| Pinagem | 1 alimentação + (12–24 V DC), 2 A, 3 massa, 4 B |
+| Definições por omissão | endereço **1**, **9600** baud, **8N1** |
+| Terminação | interruptor de 120 Ω **SW1** na placa: ON apenas quando o Sense está na extremidade do barramento |
+| Polarização | não está no Sense: é fornecida pelo mestre |
+
+O Sense responde em 10 ms. Deixe entre tramas pelo menos o intervalo de silêncio padrão Modbus (3,5 caracteres).
+
+## Convenções
+
+- Os **endereços** são os endereços de protocolo, a partir de 0, usados nas tramas. Na notação Modicon, o input register 1 é 30002 e o holding register 4 é 40005.
+- **Valores de 16 bits**: sem sinal ou com sinal (complemento para dois), conforme indicado; os valores escalados são inteiros, por exemplo um rumo de 12345 significa 123,45°.
+- Os **valores de 32 bits** ocupam dois registos, **primeiro a palavra alta**.
+- Os valores **indisponíveis** leem-se `0x8000` (com sinal), `0xFFFF` (sem sinal) ou `0x80000000` (32 bits), por exemplo a posição antes do primeiro fix GNSS.
+- **CRC**: CRC-16 Modbus padrão (polinómio 0xA001, valor inicial 0xFFFF), primeiro o byte baixo.
+- Todas as sequências de bytes nesta página são tramas completas com o seu CRC, em hexadecimal.
+
+## Códigos de função
+
+| Código | Função | Uso |
+|---|---|---|
+| `0x04` | Read Input Registers | medições (só leitura) |
+| `0x03` | Read Holding Registers | definições e estado dos comandos |
+| `0x06` | Write Single Register | uma definição, ou um comando |
+| `0x10` | Write Multiple Registers | várias definições de uma vez |
+| `0x08` / `0x0000` | Diagnostics: return query data | teste da ligação (eco) |
+| `0x2B` / `0x0E` | Read Device Identification, basic | fabricante `Nortif`, produto `Nortif Sense`, versão do firmware `major.minor.patch` |
+
+- Uma leitura devolve no máximo **64** registos; uma escrita múltipla aceita no máximo **32**.
+- Uma leitura só pode abranger **registos mapeados**: um intervalo que inclua um endereço não mapeado devolve a exceção 02.
+- Uma escrita múltipla é verificada no seu conjunto antes de qualquer coisa ser guardada: se um valor for recusado, **nada** muda.
+- O endereço **0** é um broadcast: o Sense executa as escritas enviadas para ele e não responde.
+
+### Exceções
+
+| Código | Significado |
+|---|---|
+| 01 | Código de função não suportado |
+| 02 | Endereço de registo não mapeado, ou só de leitura |
+| 03 | Valor fora do intervalo, ou número de registos errado |
+| 04 | Dispositivo ocupado: um comando ainda está em execução, ou o Sense não o pode executar agora |
+
+## Input registers (medições)
+
+Leia-os com a função `0x04`. São atualizados continuamente: a bússola **20 vezes por segundo**, os dados GNSS **uma vez por segundo**.
+
+| Endereço | Nome | Tipo | Unidade | Notas |
+|---|---|---|---|---|
+| 0 | Estado | bits | — | consulte [Bits de estado](#status-bits) |
+| 1 | Rumo | uint16 | 0,01° | 0–35999; compensado pela inclinação, com a declinação e o desvio aplicados |
+| 2 | Inclinação | int16 | 0,01° | no referencial de montagem |
+| 3 | Rolamento | int16 | 0,01° | no referencial de montagem |
+| 4 | Rumo magnético | uint16 | 0,01° | sem declinação nem desvio |
+| 5 | Intensidade do campo | uint16 | 0,1 µT | |
+| 6 | Inclinação do campo | int16 | 0,1° | ângulo de inclinação magnética |
+| 7 | Temperatura | int16 | 0,1 °C | chip da bússola, quente dentro da caixa |
+| 8 | Idade da amostra | uint16 | ms | tempo desde a última atualização do rumo |
+| 9 | Contador de atualizações | uint16 | — | aumenta a cada novo rumo; recomeça do zero |
+| 10 | Qualidade do fix GNSS | uint16 | — | 0 nenhum, 1 GNSS, 2 DGNSS |
+| 11 | Tipo de fix GNSS | uint16 | — | 1 nenhum, 2 2D, 3 3D |
+| 12 | Satélites usados | uint16 | — | |
+| 13 | HDOP | uint16 | 0,01 | |
+| 14–15 | Latitude | int32 | 1e-7° | positiva a norte |
+| 16–17 | Longitude | int32 | 1e-7° | positiva a este |
+| 18–19 | Altitude | int32 | cm | acima do nível médio do mar |
+| 20 | Velocidade sobre o solo | uint16 | cm/s | |
+| 21 | Rumo sobre o solo | uint16 | 0,01° | válido em movimento |
+| 22–27 | Ano, mês, dia, hora, minuto, segundo UTC | uint16 | segundo em 0,01 s | por exemplo 2026, 12, 16, 9, 30, 1520 |
+| 28–29 | Hora UTC | uint32 | s | hora Unix, segundos desde 1970-01-01 |
+| 30 | Idade do fix | uint16 | s | `0xFFFF`: nunca teve fix |
+| 31 | Contador PPS | uint16 | — | impulsos de hora GNSS desde o arranque; recomeça do zero |
+| 39 | Eixo da antena | uint16 | — | da configuração da montagem: 0 não definido (usa-se +X), 1–6 = +X, −X, +Y, −Y, +Z, −Z |
+| 40 | Elevação | int16 | 0,01° | −180…180 à volta do eixo de elevação; `0x8000` quando o eixo está desligado |
+| 41 | Temperatura do processador | int16 | 0,1 °C | |
+| 100 | Versão do firmware | uint16 | — | major × 256 + minor |
+| 101 | Versão do hardware | uint16 | — | major × 256 + minor |
+| 102–103 | Número de série | uint32 | — | |
+| 104 | Versão do mapa de registos | uint16 | — | 8 para o mapa desta página |
+
+Os registos 32–38 e 105–107 estão reservados para ferramentas de assistência técnica.
+
+### Bits de estado [#status-bits]
+
+| Bit | Significado quando está ativo |
+|---|---|
+| 0 | Dados da bússola válidos: o rumo, a inclinação e o rolamento podem ser usados |
+| 1 | Bússola calibrada |
+| 2 | Calibração em curso |
+| 3 | Inclinação fora do intervalo (mais de ±45°): rumo não válido |
+| 4 | Perturbação magnética: o campo é diferente do calibrado |
+| 5 | Fix GNSS válido |
+| 6 | Hora GNSS válida |
+| 7 | Zero relativo ativo |
+| 8 | Erro do sensor: o chip da bússola não responde |
+| 15 | Definições alteradas desde o arranque |
+
+Use o rumo apenas enquanto o **bit 0** estiver ativo. O bit 4 indica que o rumo pode estar errado por causa de aço ou de um íman perto do Sense.
+
+## Holding registers (definições)
+
+Leia-os com `0x03` e escreva-os com `0x06` ou `0x10`. As definições ficam guardadas no Sense e mantêm-se sem alimentação.
+
+| Endereço | Nome | Intervalo | Por omissão | Notas |
+|---|---|---|---|---|
+| 0 | Endereço do escravo | 1–247 | 1 | aplicado após a resposta |
+| 1 | Velocidade | 0 = 2400, 1 = 4800, 2 = 9600, 3 = 19200, 4 = 38400, 5 = 57600, 6 = 115200 | 2 | aplicada após a resposta |
+| 2 | Formato | 0 = 8N1, 1 = 8E1, 2 = 8O1, 3 = 8N2 | 0 | aplicado após a resposta |
+| 3 | Protocolo | 0 = Modbus RTU | 0 | outros valores são recusados |
+| 4 | Declinação magnética | −1800…1800 | 0 | 0,1°, somada ao rumo |
+| 5 | Desvio do rumo | −18000…18000 | 0 | 0,01°, somado ao rumo; definido pelo zero relativo |
+| 6 | Filtro de saída | 0 desligado, 1 adaptativo, 2 médio (1 s), 3 forte (4 s) | 1 | adaptativo: rápido enquanto a antena roda, suave quando está parada |
+| 7 | Reservado | — | 0 | manter 0 |
+| 8 | GNSS ligado | 0–1 | 1 | 0 desliga o recetor GNSS (os bits de estado 5 e 6 ficam a zero) |
+| 9–13 | Curva de desvio A, B, C, D, E | −18000…18000 | 0 | 0,01°; correção = A + B·sin h + C·cos h + D·sin 2h + E·cos 2h; escrita pela calibração no rotor |
+| 20 | Comando | consulte [Comandos](#commands) | — | só escrita; lê 0 |
+| 21 | Estado do comando | — | — | 0 inativo, 1 ocupado, 2 concluído, 3 falhou; só leitura |
+| 45 | Eixo de elevação | 0 desligado, 1–6 = +X, −X, +Y, −Y, +Z, −Z | 0 | recusado quando o eixo está a menos de 60° da vertical |
+
+## Comandos [#commands]
+
+Escreva o código do comando no holding register **20** com `0x06` e depois leia o registo **21** até valer 2 (concluído) ou 3 (falhou). Um novo comando enquanto outro está em curso devolve a exceção 04.
+
+| Código | Comando |
+|---|---|
+| `0xA501` | Iniciar a calibração da bússola: rode o Sense uma volta completa, e incline-o se puder |
+| `0xA502` | Parar e guardar a calibração (estado 3 se o resultado for recusado) |
+| `0xA503` | Cancelar a calibração |
+| `0xA504` | Configuração da montagem automática: mantenha o Sense parado tal como está instalado; o primeiro de +X, +Y, +Z que estiver na horizontal passa a ser o eixo da antena |
+| `0xA505` | Definir o zero relativo: o rumo atual passa a ser 0° |
+| `0xA506` | Apagar o zero relativo |
+| `0xA507` | Reinício a frio do GNSS |
+| `0xA508` | Reiniciar o Sense |
+| `0xA509` | Reposição de fábrica das definições: endereço 1, 9600 8N1, declinação 0, desvio 0 |
+| `0xA50A`–`0xA50F` | Configuração da montagem com o eixo da antena +X, −X, +Y, −Y, +Z, −Z (estado 3 se esse eixo estiver a menos de 60° da vertical) |
+| `0xA510` | Repor nos valores de fábrica a calibração, a curva de desvio, a montagem e o eixo de elevação; o endereço, as definições série, a declinação e o desvio mantêm-se |
+
+Os eixos são os da placa do Sense. Se não souber que eixo aponta ao longo da sua antena, use a configuração da montagem automática `0xA504` e depois defina o zero relativo `0xA505` com a antena a apontar para uma direção conhecida.
+
+## Colocação em serviço
+
+### Vários Sense num barramento
+
+Cada Sense sai de fábrica com o endereço 1. Ligue-os um de cada vez e dê a cada um o seu próprio endereço (exemplo abaixo) antes de ligar o seguinte.
+
+### Endereço de recuperação
+
+Se não souber o endereço ou as definições série de um Sense, ligue-o e, **em 5 s**, envie o seu pedido para o endereço **248** a **9600 8N1**. O Sense responde aí, sejam quais forem as suas definições, e mantém a janela aberta enquanto a usar. Use-o com apenas um Sense no barramento.
+
+Ler o endereço, a velocidade e o formato através do endereço de recuperação:
+
+```text
+Request   F8 03 00 00 00 03 11 A2
+Response  F8 03 06 00 07 00 02 00 00 5B 21
+```
+
+O Sense tem o endereço 7, 9600 baud (código 2), 8N1 (código 0).
+
+## Exemplos
+
+Todos os exemplos usam o endereço 1, exceto os que o alteram.
+
+### Consultar o rumo
+
+Ler o estado e o rumo (input registers 0–1):
+
+```text
+Request   01 04 00 00 00 02 71 CB
+Response  01 04 04 00 03 30 39 DF 96
+```
+
+Estado `0x0003`: bússola válida e calibrada. Rumo `0x3039` = 12345 → **123,45°**.
+
+### Ler o bloco completo da bússola
+
+Input registers 0–8 num só pedido:
+
+```text
+Request   01 04 00 00 00 09 30 0C
+Response  01 04 12 00 23 6A 50 FF 38 00 64 69 E2 01 E3 02 94 00 D2 00 10 9B 37
+```
+
+| Registo | Bruto | Valor |
+|---|---|---|
+| 0 Estado | `0x0023` | bússola válida, calibrada, fix GNSS |
+| 1 Rumo | `0x6A50` | 272,16° |
+| 2 Inclinação | `0xFF38` | −2,00° |
+| 3 Rolamento | `0x0064` | 1,00° |
+| 4 Rumo magnético | `0x69E2` | 271,06° |
+| 5 Intensidade do campo | `0x01E3` | 48,3 µT |
+| 6 Inclinação do campo | `0x0294` | 66,0° |
+| 7 Temperatura | `0x00D2` | 21,0 °C |
+| 8 Idade da amostra | `0x0010` | 16 ms |
+
+### Ler a posição GNSS
+
+Latitude e longitude (input registers 14–17, dois valores de 32 bits):
+
+```text
+Request   01 04 00 0E 00 04 90 0A
+Response  01 04 08 1E AE E3 90 FF FF C5 68 6F 93
+```
+
+Latitude `0x1EAEE390` = 514778000 → **51,4778000° N**. Longitude `0xFFFFC568` = −15000 → **0,0015000° O**. Antes do primeiro fix, ambas leem `0x80000000`.
+
+### Dar um novo endereço a um Sense
+
+Defina o endereço como 5 (holding register 0). A resposta vem do endereço antigo; o novo aplica-se logo a seguir:
+
+```text
+Request   01 06 00 00 00 05 49 C9
+Response  01 06 00 00 00 05 49 C9
+```
+
+Depois mude-o para 19200 baud (holding register 1, código 3), já no endereço 5. Mude o seu mestre para 19200 após a resposta:
+
+```text
+Request   05 06 00 01 00 03 99 8F
+Response  05 06 00 01 00 03 99 8F
+```
+
+### Definir a declinação magnética
+
+Declinação de +2,5° (holding register 4, valor 25):
+
+```text
+Request   01 06 00 04 00 19 09 C1
+Response  01 06 00 04 00 19 09 C1
+```
+
+Para −1,2°, escreva −12 (`0xFFF4`):
+
+```text
+Request   01 06 00 04 FF F4 88 7C
+```
+
+### Definir o zero relativo
+
+Aponte a antena para a direção que deve ler 0°, escreva o comando `0xA505` e verifique o seu estado:
+
+```text
+Request   01 06 00 14 A5 05 72 9D
+Response  01 06 00 14 A5 05 72 9D
+Request   01 03 00 15 00 01 95 CE
+Response  01 03 02 00 02 39 85
+```
+
+Estado 2: concluído. O bit de estado 7 fica ativo, e o holding register 5 contém o desvio.
+
+### Alterar várias definições de uma vez
+
+Filtro de saída adaptativo, registo 7 a 0 e GNSS ligado (holding registers 6–8):
+
+```text
+Request   01 10 00 06 00 03 06 00 01 00 00 00 01 FA 9F
+Response  01 10 00 06 00 03 60 09
+```
+
+### Testar a ligação
+
+O Sense devolve em eco a subfunção de diagnóstico 0:
+
+```text
+Request   01 08 00 00 12 34 ED 7C
+Response  01 08 00 00 12 34 ED 7C
+```
+
+### Uma exceção
+
+O input register 42 não está mapeado:
+
+```text
+Request   01 04 00 2A 00 01 10 02
+Response  01 84 02 C2 C1
+```
+
+Função `0x84` = `0x04` + `0x80`, exceção 02.

@@ -1,0 +1,58 @@
+---
+title: "Ligações e os seus dados"
+description: "A que se liga o seu Nortif Drive, o que deteta e como apagar os seus dados."
+---
+
+## Wi-Fi
+
+O Drive liga-se ao Wi-Fi de casa (2,4 GHz). O Wi-Fi é opcional: sem ele, o Drive funciona com o seu botão rotativo e o seu ecrã. O Bluetooth não é usado.
+
+Para o desligar, vá a **Menu › Rede › Esquecer esta rede**.
+
+## A que se liga o Drive
+
+| Para | Endereço | Porta |
+|---|---|---|
+| Nortif Control | `mqtt.nortif.com` | TCP 8883, cifrada |
+| Atualizações de firmware | O endereço que o Nortif Control envia | TCP 443, cifrada |
+| A hora | `pool.ntp.org` | UDP 123 |
+
+É o Drive que abre estas ligações, por isso não é preciso abrir nenhuma porta no router.
+
+## O hotspot de configuração
+
+Pode configurar o Wi-Fi a partir do telemóvel: **Menu › Rede › Configurar a partir do telemóvel (hotspot)**. O Drive cria então a sua própria rede Wi-Fi, `Nortif-Drive-` seguido de quatro caracteres.
+
+- Está **desligado** até o iniciar, e para após 10 minutos ou logo que o Drive esteja ligado.
+- Tem uma nova palavra-passe de cada vez, mostrada apenas no ecrã do Drive.
+- Enquanto está ligado, o Drive oferece uma página de configuração (TCP 80) e os serviços de nomes e endereços de que os telemóveis precisam (UDP 53 e 67).
+
+Em qualquer outro momento, o Drive não oferece serviços de rede.
+
+## USB
+
+A porta USB-C é para assistência técnica: firmware e diagnóstico. Não é necessária na utilização normal.
+
+## O que deteta
+
+| Dispositivo | Deteta |
+|---|---|
+| Nortif Drive | A posição dos seus rotores, e a tensão e a corrente de alimentação |
+| Nortif Sense | Rumo da bússola, inclinação, temperatura e **a sua posição por satélite (GNSS)** |
+
+A posição de um Nortif Sense mostra normalmente **onde vive**. O Drive usa-a para acertar o relógio e o fuso horário e para corrigir a bússola, e mostra-a no seu ecrã. Não a envia para o Nortif Control: aí, a posição da sua estação é a que introduz.
+
+Não há microfone nem câmara.
+
+## Apagar os seus dados
+
+1. Retire o Drive da sua conta no Nortif Control.
+2. No Drive, vá a **Menu › Reposição de fábrica** e mantenha o botão rotativo premido durante 3 segundos.
+
+Isto apaga as redes Wi-Fi e as palavras-passe, as definições dos rotores, a calibração e as predefinições. Faça-o antes de vender ou oferecer o seu Drive. Um Nortif Sense mantém a sua própria calibração.
+
+Para os dados guardados no Nortif Control, consulte a [política de privacidade](https://nortif.com/pt/privacy/).
+
+## Atualizações de segurança
+
+O seu Drive recebe atualizações de segurança durante **5 anos** a partir da data de compra. Encontrou uma vulnerabilidade? Consulte [Segurança](/pt/support/security).

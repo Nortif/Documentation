@@ -1,0 +1,48 @@
+---
+title: "Alvos, predefinições e satélites"
+description: "Guardar os locais para onde aponta, guardar predefinições no Drive e seguir satélites."
+---
+
+## Alvos e predefinições
+
+Um **alvo** é um local, um satélite ou um corpo celeste para onde aponta; é seu, e o Nortif Control calcula o seu rumo a partir de cada estação. Uma **predefinição** é uma direção guardada num Drive; todos os que usam o Drive a têm.
+
+Abra esta página com o menu ao lado de **Alvos** na barra lateral. Mostra os seus alvos num mapa ou, com **Globo**, num globo 3D. Pesquise e filtre-os por categoria, arraste-os para mudar a ordem na barra lateral e use o lápis para editar um. **Adicionar** cria um novo; um clique num local vazio do mapa também.
+
+<Shot name="targets.pt" alt="A página Alvos: o mapa e a lista de alvos" />
+
+Um alvo pode ser uma localização, um locator, um indicativo de chamada, outra estação, um satélite ou um corpo celeste como a Lua. Os outros membros não veem os seus alvos. Locais e satélites são encontrados à medida que escreve; **Visto de** escolhe a estação a partir da qual a pré-visualização é calculada. Ao adicionar um alvo, ative **Também como predefinição** para o guardar também num Drive dessa estação: escolha a antena, depois um lugar vazio ou uma predefinição a substituir, e o nome mostrado no Drive.
+
+<Shot name="add-target.pt" alt="A janela Adicionar alvo com Também como predefinição ativado" />
+
+As **predefinições** ficam guardadas no próprio Drive, por isso também funcionam no seu ecrã sem rede. Um Drive guarda até cinco, para os seus dois rotores em conjunto. Uma predefinição tem um nome de até 16 caracteres e aponta para uma direção ou para um dos seus alvos. Um satélite ou um corpo celeste cria uma predefinição em movimento, que o Drive só segue enquanto está ligado ao Nortif Control. Crie e altere predefinições nas definições do Drive, separador **Predefinições**, ou com **+** na página da antena (ou crie uma a partir de um novo alvo, ver acima); toque numa na página da antena para ir para lá.
+
+Uma predefinição do Drive pode ser a sua predefinição de **Estacionamento**. Com **Estacionamento automático** ativado, o Drive vai para lá sozinho após o tempo escolhido (de 30 minutos a 12 horas) sem movimento. O alerta de vento da estação também pode estacionar lá as antenas.
+
+Para enviar uma antena para um alvo:
+
+- numa estação com várias antenas, selecione os cartões com a caixa de verificação e toque no alvo na barra lateral;
+- numa estação com uma antena, basta tocar no alvo;
+- na página de uma antena, toque no alvo para o ver com o seu rumo e escolha **Ir**.
+
+Também funciona na barra lateral estreita, onde cada alvo é um ícone com um nome curto; mantenha o rato sobre um para ver o nome completo.
+
+O Nortif Control calcula o rumo a partir da estação. Um alvo fora dos limites do rotor não é enviado.
+
+## Seguir um satélite ou um corpo celeste
+
+Toque num satélite ou num corpo celeste como alvo. O Nortif Control segue-o a partir do servidor: antes de nascer, a antena espera no azimute onde vai nascer; durante a passagem roda com ele, também com o navegador fechado. O cartão mostra **Seguimento** com o seu nome.
+
+**Parar o seguimento** termina-o. Também o terminam um comando para a mesma antena de outra pessoa, uma falha ou o fim da passagem. Na página da antena, **Seguir** inicia-o para o satélite escolhido.
+
+O seguimento precisa do Drive online. Uma predefinição em movimento escolhida no ecrã do Drive pede ao Nortif Control que a siga da mesma forma.
+
+### Exemplo: seguir a próxima passagem da ISS
+
+1. No menu ao lado de **Alvos**, escolha **Adicionar alvo** e depois **Satélite**. Escreva `ISS`, escolha-a e escolha **Guardar alvo**.
+2. Abra a página da sua antena de azimute e elevação e toque na ISS na barra lateral. A janela mostra onde está agora e a sua **Próxima passagem**: quando nasce e a que altura chega.
+3. Escolha **Seguir**. Até a ISS nascer, a antena espera onde ela vai aparecer.
+4. Durante a passagem, a antena segue-a. Pode fechar o navegador.
+5. Para terminar antes, escolha **Parar o seguimento**.
+
+<Shot name="track.pt" alt="A próxima passagem da ISS na página de uma antena" />

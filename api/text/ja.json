@@ -1,0 +1,710 @@
+{
+  "labels": {
+    "scope": "トークンのスコープ",
+    "scopeRead": "読み取り (read)",
+    "scopeControl": "操作 (control)",
+    "parameters": "パラメーター",
+    "name": "名前",
+    "in": "場所",
+    "type": "型",
+    "required": "必須",
+    "description": "説明",
+    "yes": "はい",
+    "no": "いいえ",
+    "in_path": "パス",
+    "in_query": "クエリ",
+    "in_header": "ヘッダー",
+    "requestBody": "リクエスト本文",
+    "response": "レスポンス",
+    "example": "例",
+    "request": "リクエスト",
+    "field": "フィールド",
+    "eventStream": "`text/event-stream` です。各イベントには種類 (`event:`) と JSON データ (`data:`) があります。例:",
+    "stationsTitle": "ステーション",
+    "stationsDescription": "ステーションの一覧を取得し、1 つを読み取ります。",
+    "stationsIntro": "ステーションは、アンテナがある場所です。トークンには、作成時に指定したステーションが見え、役割は最大で閲覧者 (read) またはオペレーター (control) です。",
+    "devicesTitle": "Drive",
+    "devicesDescription": "Drive とその状態を読み取り、ライブストリームを追い、コマンドを送ります。",
+    "devicesIntro": "各 Drive はステーションに属します。読み取りのエンドポイントには `read` スコープが、コマンドの送信には `control` スコープとステーションでのオペレーター以上の役割が必要です。",
+    "errorsTitle": "エラー",
+    "errorsDescription": "Nortif Control API のエラーレスポンスとエラーコード。",
+    "errorsIntro": "エラーは、メディアタイプ `application/problem+json` の problem details (RFC 9457) として返されます。`code` フィールドは変わらないので、ソフトウェアではこれを使ってください。`title` は `Accept-Language` ヘッダー (英語、スペイン語、ドイツ語、フランス語、イタリア語、ポルトガル語、日本語) に従います。",
+    "errorCodes": "ソフトウェアが受け取る可能性のあるエラー",
+    "arrayOf": "リスト。各項目:",
+    "idStation": "ステーション ID",
+    "idDevice": "Drive ID",
+    "idCommand": "コマンド ID",
+    "rotctldTitle": "例: rotctld ブリッジ",
+    "rotctldDescription": "Hamlib rotctld に対応したログソフトやコンテストソフトから Nortif のローテーターを回します。",
+    "rotctldIntro": "多くのログソフトやコンテストソフトは、Hamlib rotctld を通じてローテーターを制御します。この Python スクリプトは、お使いのコンピューター上で rotctld サーバーとして動作し、コマンドを Nortif Control に渡します。ソフトは、ほかの Hamlib ローテーターと同じように方位を読み取り、ローテーターを回します。",
+    "rotctldSetup": "セットアップ",
+    "rotctldStep1": "Nortif Control で、そのステーションに対して閲覧と操作のアクセスを持つ API トークンを作成します (アバターのメニュー › 設定 › API)。",
+    "rotctldStep2": "Drive ID をコピーします。Drive のページのアドレスにある ID、または `GET /v1/stations/{id}/devices` の `id` です。",
+    "rotctldStep3": "Python 3.9 以降でスクリプトを起動します (ほかのパッケージは不要です)。",
+    "rotctldStep4": "ログソフトやコンテストソフトで、Hamlib ローテーター \"NET rotctl\" (モデル 2) を `localhost:4533` で選びます。",
+    "rotctldNotes": "スクリプトは 1 台のローテーター (`--channel 1` または `2`) を回します。ソフトが問い合わせるたびに 1 回のリクエストで方位を読み取ります。ほとんどのソフトは 1 秒に 1 回程度問い合わせるので、トークンの上限である毎分 120 リクエストを十分下回ります。オフラインの Drive へのコマンドはすぐに失敗し、ソフトはエラーを受け取ります。ソフトが何を送っても、Drive の停止は常に機能します。",
+    "rotctldScript": "スクリプト",
+    "rotctldDownload": "ダウンロード:",
+    "webOnly": "レスポンスには Nortif Control ウェブアプリだけが使うフィールドもあります。ソフトウェアでは無視してかまいません:",
+    "commandsNote": "各コマンドの働き、終わり方、コードの意味: [はじめに](/ja/interfaces/control-api/get-started#command-status)。",
+    "webErrorCodes": "ウェブアプリのエラー",
+    "webErrorsIntro": "これらのコードは、Nortif Control へのログインと設定に関するものです。API トークンを使うリクエストでは返されません。",
+    "error_bad_request": "ステータス `400`。本文が正しい JSON でないか、リクエストにほかの問題があります。エンドポイントの `curl` の例と比べて確認してください。",
+    "error_validation_failed": "ステータス `422`。`errors` に、たとえば 360 を超える `args.deg` のような、誤った各フィールドが示されます。修正して、もう一度リクエストを送ってください。",
+    "error_unauthorized": "ステータス `401`。トークンがない、誤っている、期限切れ、または無効にされています。`Authorization: Bearer nt_…` ヘッダーを確認するか、**設定 › API** で新しいトークンを作成してください。",
+    "error_forbidden": "ステータス `403`。閲覧のみのトークンでコマンドを送った、ステーションでのあなたの役割が閲覧者である、または API トークンではこのエンドポイントを使えません。どれに当たるかは `detail` でわかります。",
+    "error_not_found": "ステータス `404`。このトークンでは、そのステーション、Drive、コマンドが見つかりません。ID の間違い、トークンの対象外のステーション、ステーションから外れた Drive などです。`GET /v1/stations` で、トークンから見えるものを一覧できます。",
+    "error_method_not_allowed": "ステータス `405`。アドレスは存在しますが、このメソッドでは使えません。たとえば `GET` の代わりに `POST` を使った場合です。",
+    "error_conflict": "ステータス `409`。Drive は今これを実行できません。たとえば、ファームウェアがそのコマンドには古すぎる場合です。理由は `detail` でわかります。もう一度送っても解決しません。",
+    "error_device_offline": "ステータス `409`。Drive が接続しておらず、コマンドは後のために保持されませんでした。電源と Wi-Fi を確認してから ([Drive オフライン](/ja/support/troubleshooting#drive-offline))、新しいコマンドを送ってください。",
+    "error_idempotency_key_invalid": "ステータス `400`。コマンドには、印字可能な ASCII 文字 8〜255 文字の `Idempotency-Key` ヘッダーが必要です。コマンドごとに新しい UUID を使ってください。",
+    "error_idempotency_key_reused": "ステータス `422`。すでに使ったキーで別のコマンドを送りました。キーは同じコマンドを再送するときだけ使い回し、それ以外は新しいキーを作成してください。",
+    "error_idempotency_in_progress": "ステータス `409`。このキーを使った最初のリクエストにまだ応答していません。1 秒待ってから、同じキーで再送してください。",
+    "error_too_many_requests": "ステータス `429`。1 分間に 120 リクエストまたは 60 コマンドを超えた、または 3 つ目のライブストリームを開こうとしました。`Retry-After` の秒数だけ待ってください。ローテーターを追うには、何度も問い合わせる代わりに [ライブストリーム](/ja/interfaces/control-api/scenarios#live-updates) を使ってください。",
+    "error_unsupported_media_type": "ステータス `415`。本文は `Content-Type: application/json` ヘッダー付きの JSON で送ってください。",
+    "error_payload_too_large": "ステータス `413`。コマンドの大きさは数十バイトです。プログラムが送っている内容を確認してください。",
+    "error_not_configured": "ステータス `503`。サービスのこの部分はサーバーで無効になっています。`request_id` を添えてサポートにお問い合わせください。",
+    "error_not_ready": "ステータス `503`。サービスは起動中またはメンテナンス中です。1 分後にもう一度試してください。",
+    "error_internal": "ステータス `500`。私たち側の問題です。アンテナが 2 回動かないよう、コマンドは **同じ** `Idempotency-Key` で再送してください。続く場合は `request_id` をお送りください。",
+    "commandName": "コマンド",
+    "commandArgs": "引数"
+  },
+  "openapi": {
+    "op.getCommand.response": {
+      "source": "The command",
+      "text": "コマンド"
+    },
+    "op.getCommand.summary": {
+      "source": "A command and its status",
+      "text": "コマンドとその状態"
+    },
+    "op.getDevice.description": {
+      "source": "Viewer or above on its station.",
+      "text": "そのステーションで閲覧者以上。"
+    },
+    "op.getDevice.response": {
+      "source": "The Drive",
+      "text": "Drive"
+    },
+    "op.getDevice.summary": {
+      "source": "A Drive: details and configuration",
+      "text": "Drive: 詳細と設定"
+    },
+    "op.getDeviceState.description": {
+      "source": "Viewer or above. Online status, firmware, the last telemetry message and configuration revisions.",
+      "text": "閲覧者以上。オンライン状態、ファームウェア、最新のテレメトリーメッセージ、設定のリビジョン。"
+    },
+    "op.getDeviceState.response": {
+      "source": "Latest state",
+      "text": "最新の状態"
+    },
+    "op.getDeviceState.summary": {
+      "source": "Latest state of a Drive",
+      "text": "Drive の最新の状態"
+    },
+    "op.getStation.param.If-None-Match": {
+      "source": "ETag from a previous response",
+      "text": "以前のレスポンスの ETag"
+    },
+    "op.getStation.response": {
+      "source": "The station",
+      "text": "ステーション"
+    },
+    "op.getStation.summary": {
+      "source": "A station",
+      "text": "ステーション"
+    },
+    "op.listStationDevices.param.If-None-Match": {
+      "source": "ETag from a previous response",
+      "text": "以前のレスポンスの ETag"
+    },
+    "op.listStationDevices.response": {
+      "source": "Devices",
+      "text": "デバイス"
+    },
+    "op.listStationDevices.summary": {
+      "source": "Devices of a station",
+      "text": "ステーションのデバイス"
+    },
+    "op.listStations.param.If-None-Match": {
+      "source": "ETag from a previous response",
+      "text": "以前のレスポンスの ETag"
+    },
+    "op.listStations.response": {
+      "source": "Stations where the caller is a member",
+      "text": "呼び出し元がメンバーであるステーション"
+    },
+    "op.listStations.summary": {
+      "source": "My stations",
+      "text": "自分のステーション"
+    },
+    "op.sendCommand.description": {
+      "source": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while and needs current Drive firmware (409 otherwise). A command that moves a rotator under satellite tracking, or stops it, ends that tracking first, so the new aim is not overridden. Commands for guided procedures (`proc_start`, `proc_input`, `proc_cancel`, `jog`) need a signed-in session.",
+      "text": "Drive のステーションでオペレーター以上。コマンドが送信されるとすぐに 202 を返します。状態は GET またはステーションのライブストリームで追ってください。オフラインの Drive はすぐに 409 device_offline を返し、コマンドがキューに入ることはありません。`sense_raw` は一定時間、テレメトリーに Nortif Sense の生のベクトルを追加します。最新の Drive ファームウェアが必要です (ない場合は 409)。衛星を追尾中のローテーターを動かす、または止めるコマンドは、まずその追尾を終了させるので、新しい向きが上書きされることはありません。ガイド付き手順のコマンド (`proc_start`、`proc_input`、`proc_cancel`、`jog`) には、ログインしたセッションが必要です。"
+    },
+    "op.sendCommand.param.Idempotency-Key": {
+      "source": "Unique key per logical request (e.g. a UUID); retries reuse it",
+      "text": "論理的なリクエストごとに一意のキー (UUID など)。再試行では同じキーを使います"
+    },
+    "op.sendCommand.response": {
+      "source": "Sent",
+      "text": "送信済み"
+    },
+    "op.sendCommand.summary": {
+      "source": "Send a command to a Drive",
+      "text": "Drive にコマンドを送る"
+    },
+    "op.streamStation.description": {
+      "source": "Viewer or above. API tokens keep at most 2 streams open. A `text/event-stream` with the events `state` (telemetry), `status` (online, firmware), `command` (lifecycle), `event` (Drive events), `config` (revisions), `proc` (progress of a remote procedure) and `removed` (the Drive left the station); each `data` is JSON. The stream starts with a `status` and `state` snapshot of every Drive (and `proc` while a procedure runs), also after a reconnect (Last-Event-ID is accepted, the snapshot replaces replay). A comment line every 20 s keeps proxies open.",
+      "text": "閲覧者以上。API トークンで同時に開けるストリームは最大 2 つです。`state` (テレメトリー)、`status` (オンライン、ファームウェア)、`command` (状態の推移)、`event` (Drive のイベント)、`config` (リビジョン)、`proc` (リモート手順の進捗)、`removed` (Drive がステーションから外れた) のイベントを送る `text/event-stream` で、各 `data` は JSON です。ストリームは、各 Drive の `status` と `state` のスナップショット (手順の実行中は `proc` も) から始まります。再接続後も同様です (Last-Event-ID は受け付けますが、再送の代わりにスナップショットを送ります)。20 秒ごとのコメント行で、プロキシの接続を保ちます。"
+    },
+    "op.streamStation.response": {
+      "source": "Event stream",
+      "text": "イベントストリーム"
+    },
+    "op.streamStation.summary": {
+      "source": "Live updates of a station (Server-Sent Events)",
+      "text": "ステーションのライブ更新 (Server-Sent Events)"
+    },
+    "schema.Command.code": {
+      "source": "Rejection or failure code reported by the Drive",
+      "text": "Drive が報告した拒否または失敗のコード"
+    },
+    "schema.Command.id": {
+      "source": "Command ID, also sent to the Drive",
+      "text": "コマンド ID。Drive にも送られます"
+    },
+    "schema.CommandRequest.goto_preset.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "期限までの秒数。それを過ぎると Drive は期限切れとして拒否します (初期値 10)"
+    },
+    "schema.CommandRequest.identify.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "期限までの秒数。それを過ぎると Drive は期限切れとして拒否します (初期値 10)"
+    },
+    "schema.CommandRequest.rotate.args.ch": {
+      "source": "Rotator channel",
+      "text": "ローテーターのチャンネル"
+    },
+    "schema.CommandRequest.rotate.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "期限までの秒数。それを過ぎると Drive は期限切れとして拒否します (初期値 10)"
+    },
+    "schema.CommandRequest.stop.args.ch": {
+      "source": "Rotator channel",
+      "text": "ローテーターのチャンネル"
+    },
+    "schema.CommandRequest.stop.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "期限までの秒数。それを過ぎると Drive は期限切れとして拒否します (初期値 10)"
+    },
+    "schema.DeviceDetail.config": {
+      "source": "Latest configuration of the Drive: name, rotators (role, feedback, limits, calibration, motion), presets and Sense",
+      "text": "Drive の最新の設定: 名前、ローテーター (役割、位置の検出、リミット、キャリブレーション、動き)、プリセット、Sense"
+    },
+    "schema.DeviceDetail.name": {
+      "source": "Name of the Drive, from its configuration",
+      "text": "設定にある Drive の名前"
+    },
+    "schema.DeviceDetail.sense": {
+      "source": "From the last telemetry; null without a Sense",
+      "text": "最新のテレメトリーから。Sense がない場合は null"
+    },
+    "schema.DeviceDetail.sync": {
+      "source": "waiting: the Drive has not applied the latest revision yet (it gets it when online); rejected: see rejection",
+      "text": "waiting: Drive はまだ最新のリビジョンを適用していません (オンラインになると受け取ります)。rejected: rejection を参照"
+    },
+    "schema.DeviceState.invalid_messages": {
+      "source": "Messages dropped because they failed their JSON Schema",
+      "text": "JSON Schema に適合しなかったために破棄されたメッセージ"
+    },
+    "schema.DeviceState.rate_faults": {
+      "source": "Times the Drive sent messages faster than allowed (10 per second, bursts of 40)",
+      "text": "Drive が許容される速さ (毎秒 10、バースト 40) を超えてメッセージを送った回数"
+    },
+    "schema.DeviceState.telemetry": {
+      "source": "Last report of the Drive: rotators, Sense and its own readings. The fields you need are in Get started, step 4",
+      "text": "Drive の最新の報告: ローテーター、Sense、Drive 自身の測定値。必要なフィールドは「はじめに」の手順 4 にあります"
+    },
+    "schema.Problem._": {
+      "source": "RFC 9457 problem details",
+      "text": "RFC 9457 の problem details"
+    },
+    "schema.Problem.code": {
+      "source": "Stable machine-readable error code",
+      "text": "変わらない、機械が読めるエラーコード"
+    },
+    "schema.Problem.detail": {
+      "source": "Explanation of this occurrence (English)",
+      "text": "この発生についての説明 (英語)"
+    },
+    "schema.Problem.errors": {
+      "source": "Field errors for validation_failed",
+      "text": "validation_failed のフィールドエラー"
+    },
+    "schema.Problem.errors.path": {
+      "source": "Dotted path of the invalid field",
+      "text": "無効なフィールドのドット区切りのパス"
+    },
+    "schema.Problem.instance": {
+      "source": "Request path",
+      "text": "リクエストのパス"
+    },
+    "schema.Problem.request_id": {
+      "source": "Correlates with the server logs; quote it to support",
+      "text": "サーバーのログと対応します。サポートにお伝えください"
+    },
+    "schema.Problem.title": {
+      "source": "Short summary, localised from Accept-Language",
+      "text": "短い要約。Accept-Language に合わせて翻訳されます"
+    },
+    "schema.Problem.type": {
+      "source": "URI of the error type documentation",
+      "text": "エラーの種類のドキュメントの URI"
+    },
+    "schema.Station.latitude": {
+      "source": "Degrees, positive north. Exact location of the station: treat it as a home address",
+      "text": "度、北が正。ステーションの正確な位置です。自宅の住所と同じように扱ってください"
+    },
+    "schema.Station.locator": {
+      "source": "Maidenhead locator, 10 characters",
+      "text": "マイデンヘッドロケーター、10 文字"
+    },
+    "schema.Station.image_url": {
+      "source": "Photo of the station (512 px square WebP), valid for an hour; null when there is none",
+      "text": "ステーションの写真 (512 px 四方の WebP)、1 時間有効。ない場合は null"
+    },
+    "schema.Station.role": {
+      "source": "The caller's role in this station",
+      "text": "このステーションでの呼び出し元の役割"
+    },
+    "schema.CommandRequest.rotate.args.deg": {
+      "source": "Target in the rotator's own axis: azimuth, or elevation for an elevation rotator",
+      "text": "ローテーター自身の軸でのターゲット: 方位、仰角ローテーターでは仰角"
+    },
+    "schema.CommandRequest.goto_preset.args.preset": {
+      "source": "Preset ID; moves every rotator in the preset",
+      "text": "プリセット ID。プリセットのすべてのローテーターを動かします"
+    },
+    "op.getDeviceLog.summary": {
+      "source": "Log of a Drive",
+      "text": "Drive のログ"
+    },
+    "op.getDeviceLog.description": {
+      "source": "Viewer or above. The commands sent to the Drive (with their status and who sent them) and the events the Drive reported, newest first, since the Drive joined its current station.",
+      "text": "閲覧者以上。Drive が現在のステーションに加わってから、Drive に送られたコマンド (状態と送信者を含む) と Drive が報告したイベントを、新しい順に返します。"
+    },
+    "op.getDeviceLog.param.limit": {
+      "source": "Items per page (1-100)",
+      "text": "1 ページの件数 (1〜100)"
+    },
+    "op.getDeviceLog.param.cursor": {
+      "source": "Opaque cursor from next_cursor of the previous page",
+      "text": "前のページの next_cursor にある不透明なカーソル"
+    },
+    "op.getDeviceLog.param.kind": {
+      "source": "Only commands or only Drive events",
+      "text": "コマンドだけ、または Drive のイベントだけ"
+    },
+    "op.getDeviceLog.param.ch": {
+      "source": "Only entries for this rotator (entries for the whole Drive are kept)",
+      "text": "このローテーターの項目だけ (Drive 全体の項目は残ります)"
+    },
+    "op.getDeviceLog.param.from": {
+      "source": "Only entries at or after this time",
+      "text": "この時刻以降の項目だけ"
+    },
+    "op.getDeviceLog.response": {
+      "source": "A page of the log",
+      "text": "ログの 1 ページ"
+    },
+    "schema.DeviceLogEntry.time": {
+      "source": "When the command was sent, or when the Drive reported the event",
+      "text": "コマンドが送られた時刻、または Drive がイベントを報告した時刻"
+    },
+    "schema.DeviceLogEntry.name": {
+      "source": "Command name (interface v1) or event type",
+      "text": "コマンド名 (インターフェース v1) またはイベントの種類"
+    },
+    "schema.DeviceLogEntry.ch": {
+      "source": "The rotator, or null for the whole Drive",
+      "text": "ローテーター。Drive 全体の場合は null"
+    },
+    "schema.DeviceLogEntry.status": {
+      "source": "Command status; null for events",
+      "text": "コマンドの状態。イベントの場合は null"
+    },
+    "schema.DeviceLogEntry.code": {
+      "source": "Rejection or failure code of a command",
+      "text": "コマンドの拒否または失敗のコード"
+    },
+    "schema.DeviceLogEntry.data": {
+      "source": "Command arguments, or the event details reported by the Drive",
+      "text": "コマンドの引数、または Drive が報告したイベントの詳細"
+    },
+    "schema.DeviceLogEntry.finished_at": {
+      "source": "When a command finished",
+      "text": "コマンドが終わった時刻"
+    },
+    "schema.DeviceLogEntry.by": {
+      "source": "Who sent a command, or closed an alarm in Nortif Control: call sign or name of the station member; null for other events",
+      "text": "コマンドを送った人、または Nortif Control でアラームを閉じた人: ステーションのメンバーのコールサインまたは名前。ほかのイベントでは null"
+    },
+    "schema.DeviceLogEntry.via_token": {
+      "source": "The command came through a personal API token",
+      "text": "コマンドは個人用 API トークン経由で届きました"
+    },
+    "schema.DeviceLogPage.next_cursor": {
+      "source": "Cursor of the next page; null on the last page",
+      "text": "次のページのカーソル。最後のページでは null"
+    },
+    "schema.CommandRequest.clear_fault.args": {
+      "source": "Clears a stall, over-current or frozen fault so the rotator accepts moves again; nothing moves. Without ch, every rotator.",
+      "text": "停動、過電流、凍結の故障を解除し、ローテーターが再び移動を受け付けるようにします。何も動きません。ch を省略するとすべてのローテーター。"
+    },
+    "schema.CommandRequest.clear_fault.args._": {
+      "source": "Clears a stall, over-current or frozen fault so the rotator accepts moves again; nothing moves. Without ch, every rotator.",
+      "text": "停動、過電流、凍結の故障を解除し、ローテーターが再び移動を受け付けるようにします。何も動きません。ch を省略するとすべてのローテーター。"
+    },
+    "schema.CommandRequest.clear_fault.args.ch": {
+      "source": "Rotator channel",
+      "text": "ローテーターのチャンネル"
+    },
+    "schema.CommandRequest.clear_fault.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "期限までの秒数。それを過ぎると Drive は期限切れとして拒否します (初期値 10)"
+    },
+    "schema.DeviceDetail.station_id": {
+      "source": "Its station; null when the Drive is on your account but on no station (unassigned)",
+      "text": "所属するステーション。Drive がアカウントにはあるがどのステーションにも属していない (未割り当ての) 場合は null"
+    },
+    "schema.DeviceDetail.callsign": {
+      "source": "The Drive's callsign, kept in Nortif Control only",
+      "text": "Drive のコールサイン。Nortif Control の中だけに保存されます"
+    },
+    "schema.DeviceDetail.description": {
+      "source": "A note about the Drive, kept in Nortif Control only",
+      "text": "Drive についてのメモ。Nortif Control の中だけに保存されます"
+    },
+    "schema.DeviceDetail.rotator_models": {
+      "source": "The rotator model chosen per channel, kept in Nortif Control only; null: none chosen",
+      "text": "チャンネルごとに選んだローテーターの機種。Nortif Control の中だけに保存されます。null: 未選択"
+    },
+    "schema.DeviceDetail.rotator_models._": {
+      "source": "The rotator model chosen per channel, kept in Nortif Control only; null: none chosen",
+      "text": "チャンネルごとに選んだローテーターの機種。Nortif Control の中だけに保存されます。null: 未選択"
+    },
+    "schema.DeviceDetail.sense_info": {
+      "source": "The Nortif Sense identity and mounting as the Drive reports them; null without a Sense",
+      "text": "Drive が報告する Nortif Sense の識別情報と取り付け。Sense がない場合は null"
+    },
+    "schema.DeviceDetail.clock": {
+      "source": "Where the Drive's clock comes from, and its local offset",
+      "text": "Drive の時計の取得元と、ローカルの時差"
+    },
+    "schema.DeviceDetail.procedure": {
+      "source": "The latest progress message of a procedure running on the Drive, or null",
+      "text": "Drive で実行中の手順の最新の進捗メッセージ、または null"
+    },
+    "schema.DeviceDetail.calibrations": {
+      "source": "When each calibration was last done, from Nortif Control's records: procedure runs started from Control that ended done, and the configuration revisions that changed the temperature points; null when not recorded",
+      "text": "Nortif Control の記録による、各キャリブレーションを最後に行った時刻: Control から開始して done で終わった手順と、温度ポイントを変更した設定のリビジョン。記録がない場合は null"
+    },
+    "schema.DeviceDetail.calibrations._": {
+      "source": "When each calibration was last done, from Nortif Control's records: procedure runs started from Control that ended done, and the configuration revisions that changed the temperature points; null when not recorded",
+      "text": "Nortif Control の記録による、各キャリブレーションを最後に行った時刻: Control から開始して done で終わった手順と、温度ポイントを変更した設定のリビジョン。記録がない場合は null"
+    },
+    "schema.DeviceDetail.calibrations.temp_cal.at": {
+      "source": "When the points last changed",
+      "text": "ポイントが最後に変わった時刻"
+    },
+    "schema.DeviceDetail.calibrations.temp_cal.points_at": {
+      "source": "When each point of coldstart.temp_cal first appeared, in the same order",
+      "text": "coldstart.temp_cal の各ポイントが最初に現れた時刻 (同じ順序)"
+    },
+    "schema.CommandRequest.sense_raw.args.duration_s": {
+      "source": "Seconds during which the telemetry carries the raw Nortif Sense vectors",
+      "text": "テレメトリーに Nortif Sense の生のベクトルを含める秒数"
+    },
+    "schema.CommandRequest.sense_raw.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "期限までの秒数。それを過ぎると Drive は期限切れとして拒否します (初期値 10)"
+    },
+    "schema.Station.id": {
+      "source": "Station ID, used in the other requests",
+      "text": "ステーション ID。ほかのリクエストで使います"
+    },
+    "schema.Station.name": {
+      "source": "Name of the station",
+      "text": "ステーションの名前"
+    },
+    "schema.Station.longitude": {
+      "source": "Degrees, positive east",
+      "text": "度、東が正"
+    },
+    "schema.Station.member_count": {
+      "source": "How many people share the station",
+      "text": "ステーションを共有している人数"
+    },
+    "schema.Station.callsign": {
+      "source": "Callsign of the station, or null",
+      "text": "ステーションのコールサイン、または null"
+    },
+    "schema.Station.website": {
+      "source": "Website of the station, or null",
+      "text": "ステーションのウェブサイト、または null"
+    },
+    "schema.Station.description": {
+      "source": "Free text about the station, or null",
+      "text": "ステーションについての自由なテキスト、または null"
+    },
+    "schema.Station.created_at": {
+      "source": "When the station was created",
+      "text": "ステーションが作成された時刻"
+    },
+    "schema.Station.updated_at": {
+      "source": "When its name, place or details last changed",
+      "text": "名前、場所、詳細が最後に変わった時刻"
+    },
+    "schema.StationDevice.id": {
+      "source": "Drive ID, used in the other requests",
+      "text": "Drive ID。ほかのリクエストで使います"
+    },
+    "schema.StationDevice.uid": {
+      "source": "Device ID of the Drive, as on its screen under About and update",
+      "text": "Drive のデバイス ID。画面の「情報とアップデート」に表示されるものと同じです"
+    },
+    "schema.StationDevice.hw_rev": {
+      "source": "Hardware version, major.minor",
+      "text": "ハードウェアバージョン、major.minor"
+    },
+    "schema.StationDevice.fw_version": {
+      "source": "Firmware version, or null before the first connection",
+      "text": "ファームウェアバージョン。最初の接続前は null"
+    },
+    "schema.StationDevice.online": {
+      "source": "The Drive is connected to Nortif Control now",
+      "text": "Drive は現在 Nortif Control に接続しています"
+    },
+    "schema.StationDevice.claimed_at": {
+      "source": "When it was added to your account",
+      "text": "アカウントに追加された時刻"
+    },
+    "schema.StationDevice.type": {
+      "source": "Use the entries with drive: they take the other requests",
+      "text": "drive の項目を使ってください。ほかのリクエストに使えるのはこれです"
+    },
+    "schema.DeviceDetail.id": {
+      "source": "Drive ID, used in the other requests",
+      "text": "Drive ID。ほかのリクエストで使います"
+    },
+    "schema.DeviceDetail.uid": {
+      "source": "Device ID of the Drive, as on its screen under About and update",
+      "text": "Drive のデバイス ID。画面の「情報とアップデート」に表示されるものと同じです"
+    },
+    "schema.DeviceDetail.hw_rev": {
+      "source": "Hardware version, major.minor",
+      "text": "ハードウェアバージョン、major.minor"
+    },
+    "schema.DeviceDetail.fw_version": {
+      "source": "Firmware version, or null before the first connection",
+      "text": "ファームウェアバージョン。最初の接続前は null"
+    },
+    "schema.DeviceDetail.online": {
+      "source": "The Drive is connected to Nortif Control now",
+      "text": "Drive は現在 Nortif Control に接続しています"
+    },
+    "schema.DeviceDetail.claimed_at": {
+      "source": "When it was added to your account",
+      "text": "アカウントに追加された時刻"
+    },
+    "schema.DeviceDetail.type": {
+      "source": "Use the entries with drive: they take the other requests",
+      "text": "drive の項目を使ってください。ほかのリクエストに使えるのはこれです"
+    },
+    "schema.DeviceDetail.last_seen_at": {
+      "source": "When its last message arrived, or null",
+      "text": "最後のメッセージが届いた時刻、または null"
+    },
+    "schema.DeviceDetail.config_rev": {
+      "source": "Number of the latest configuration in Nortif Control",
+      "text": "Nortif Control にある最新の設定の番号"
+    },
+    "schema.DeviceDetail.reported_rev": {
+      "source": "Number of the configuration the Drive uses; lower than config_rev until it applies the latest",
+      "text": "Drive が使っている設定の番号。最新の設定を適用するまでは config_rev より小さくなります"
+    },
+    "schema.DeviceDetail.rejection": {
+      "source": "Why the Drive refused the latest configuration; null when it did not",
+      "text": "Drive が最新の設定を拒否した理由。拒否していない場合は null"
+    },
+    "schema.DeviceDetail.sense.ok": {
+      "source": "The Sense answers and its heading is valid",
+      "text": "Sense が応答し、方位が有効です"
+    },
+    "schema.DeviceDetail.sense.heading_deg": {
+      "source": "Heading in degrees, 0 to 360, or null",
+      "text": "方位 (度、0〜360)、または null"
+    },
+    "schema.DeviceDetail.rotator_models.1": {
+      "source": "Model of rotator 1",
+      "text": "ローテーター 1 の機種"
+    },
+    "schema.DeviceDetail.rotator_models.2": {
+      "source": "Model of rotator 2",
+      "text": "ローテーター 2 の機種"
+    },
+    "schema.DeviceDetail.sense_info.fw": {
+      "source": "Firmware version of the Sense",
+      "text": "Sense のファームウェアバージョン"
+    },
+    "schema.DeviceDetail.sense_info.hw": {
+      "source": "Hardware version of the Sense",
+      "text": "Sense のハードウェアバージョン"
+    },
+    "schema.DeviceDetail.sense_info.axis": {
+      "source": "Axis of the Sense that points along the antenna, for example +X; null when not set",
+      "text": "アンテナに沿った Sense の軸 (たとえば +X)。未設定の場合は null"
+    },
+    "schema.DeviceDetail.sense_info.elevation_axle": {
+      "source": "Axis of the Sense along the elevation axle; null when it measures azimuth",
+      "text": "仰角軸に沿った Sense の軸。方位を測定している場合は null"
+    },
+    "schema.DeviceDetail.clock.source": {
+      "source": "gnss: satellites through the Sense; sntp: internet; none: no time yet",
+      "text": "gnss: Sense 経由の衛星、sntp: インターネット、none: まだ時刻なし"
+    },
+    "schema.DeviceDetail.clock.utc_offset_min": {
+      "source": "Local time minus UTC, in minutes",
+      "text": "現地時刻と UTC の差 (分)"
+    },
+    "schema.DeviceDetail.calibrations.sense_cal_3d": {
+      "source": "Compass calibration in 3D",
+      "text": "3D でのコンパスのキャリブレーション"
+    },
+    "schema.DeviceDetail.calibrations.sense_cal_rotor": {
+      "source": "Compass calibration on the rotor",
+      "text": "ローテーター上でのコンパスのキャリブレーション"
+    },
+    "schema.DeviceDetail.calibrations.pot_cal": {
+      "source": "Potentiometer calibration of each rotator",
+      "text": "各ローテーターのポテンショメーターのキャリブレーション"
+    },
+    "schema.DeviceDetail.calibrations.pot_cal.1": {
+      "source": "Rotator 1",
+      "text": "ローテーター 1"
+    },
+    "schema.DeviceDetail.calibrations.pot_cal.2": {
+      "source": "Rotator 2",
+      "text": "ローテーター 2"
+    },
+    "schema.DeviceDetail.calibrations.temp_cal": {
+      "source": "Temperature calibration of the cold-start protection",
+      "text": "低温時の保護の温度のキャリブレーション"
+    },
+    "schema.DeviceState.device_id": {
+      "source": "Drive ID, used in the other requests",
+      "text": "Drive ID。ほかのリクエストで使います"
+    },
+    "schema.DeviceState.uid": {
+      "source": "Device ID of the Drive, as on its screen under About and update",
+      "text": "Drive のデバイス ID。画面の「情報とアップデート」に表示されるものと同じです"
+    },
+    "schema.DeviceState.online": {
+      "source": "The Drive is connected to Nortif Control now",
+      "text": "Drive は現在 Nortif Control に接続しています"
+    },
+    "schema.DeviceState.last_seen_at": {
+      "source": "When its last message arrived, or null",
+      "text": "最後のメッセージが届いた時刻、または null"
+    },
+    "schema.DeviceState.fw_version": {
+      "source": "Firmware version, or null before the first connection",
+      "text": "ファームウェアバージョン。最初の接続前は null"
+    },
+    "schema.DeviceState.config_desired_rev": {
+      "source": "Number of the latest configuration in Nortif Control",
+      "text": "Nortif Control にある最新の設定の番号"
+    },
+    "schema.DeviceState.config_reported_rev": {
+      "source": "Number of the configuration the Drive uses; lower than config_desired_rev until it applies the latest",
+      "text": "Drive が使っている設定の番号。最新の設定を適用するまでは config_desired_rev より小さくなります"
+    },
+    "schema.Command.device_id": {
+      "source": "The Drive it was sent to",
+      "text": "送信先の Drive"
+    },
+    "schema.Command.name": {
+      "source": "The command",
+      "text": "コマンド"
+    },
+    "schema.Command.args": {
+      "source": "Its arguments, as you sent them",
+      "text": "送ったときのままの引数"
+    },
+    "schema.Command.status": {
+      "source": "How far it is: sent, accepted, then done, or rejected, failed or expired",
+      "text": "進み具合: sent、accepted、その後 done、または rejected、failed、expired"
+    },
+    "schema.Command.created_at": {
+      "source": "When it was sent",
+      "text": "送信された時刻"
+    },
+    "schema.Command.expires_at": {
+      "source": "The Drive refuses to start it after this time",
+      "text": "この時刻を過ぎると Drive は開始を拒否します"
+    },
+    "schema.Command.accepted_at": {
+      "source": "When the Drive started it, or null",
+      "text": "Drive が開始した時刻、または null"
+    },
+    "schema.Command.finished_at": {
+      "source": "When it ended, or null while it runs",
+      "text": "終わった時刻。実行中は null"
+    },
+    "schema.DeviceLogEntry.kind": {
+      "source": "A command somebody sent, or an event the Drive reported",
+      "text": "誰かが送ったコマンド、または Drive が報告したイベント"
+    },
+    "schema.DeviceLogPage.data": {
+      "source": "The entries of this page",
+      "text": "このページの項目"
+    },
+    "schema.Problem.status": {
+      "source": "HTTP status, as in the response",
+      "text": "レスポンスと同じ HTTP ステータス"
+    },
+    "schema.Problem.errors.location": {
+      "source": "Where the wrong value was",
+      "text": "誤った値があった場所"
+    },
+    "schema.Problem.errors.message": {
+      "source": "What is wrong with it (English)",
+      "text": "何が誤っているか (英語)"
+    },
+    "schema.DeviceDetail.rejection.rev": {
+      "source": "Number of the refused configuration",
+      "text": "拒否された設定の番号"
+    },
+    "schema.DeviceDetail.rejection.errors": {
+      "source": "What the Drive did not accept",
+      "text": "Drive が受け付けなかったもの"
+    },
+    "schema.DeviceDetail.rejection.errors.path": {
+      "source": "The setting, for example rotators.0.limits",
+      "text": "設定。たとえば rotators.0.limits"
+    },
+    "schema.DeviceDetail.rejection.errors.code": {
+      "source": "The reason, as a code",
+      "text": "理由 (コード)"
+    },
+    "schema.DeviceDetail.calibrations.pot_cal._": {
+      "source": "Potentiometer calibration of each rotator",
+      "text": "各ローテーターのポテンショメーターのキャリブレーション"
+    },
+    "schema.StationDevice.revoked": {
+      "source": "The Drive was blocked; only Nortif support can allow it again",
+      "text": "Drive はブロックされました。再び許可できるのは Nortif サポートだけです"
+    }
+  }
+}

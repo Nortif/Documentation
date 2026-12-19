@@ -1,0 +1,64 @@
+---
+title: "Visão geral"
+description: "Os produtos Nortif, como funcionam em conjunto e onde encontrar a sua documentação."
+---
+
+import { Gauge, Compass, MonitorSmartphone, Rocket, Plug, LifeBuoy } from 'lucide-react';
+
+A Nortif faz controlo de rotores de antena para radioamadores: aponte as suas antenas a partir da estação, de um navegador ou do seu próprio software, e saiba para onde apontam realmente.
+
+<Cards>
+  <Card icon={<Rocket />} title="Início rápido" href="/pt/quickstart">
+    Da caixa ao primeiro movimento remoto em seis passos.
+  </Card>
+  <Card icon={<Gauge />} title="Nortif Drive" href="/pt/drive">
+    O controlador de rotores. Comanda até dois rotores, mostra o rumo no seu ecrã e liga-se ao Nortif Control por Wi-Fi.
+  </Card>
+  <Card icon={<Compass />} title="Nortif Sense" href="/pt/sense">
+    O sensor de rumo. Fica junto à antena e indica para onde ela aponta, para que o rumo não dependa só do rotor.
+  </Card>
+  <Card icon={<MonitorSmartphone />} title="Nortif Control" href="/pt/control">
+    A aplicação web e a API. Ver e rodar os seus rotores a partir de qualquer navegador, partilhar uma estação e ligar o seu próprio software.
+  </Card>
+  <Card icon={<Plug />} title="Interfaces" href="/pt/interfaces">
+    Especificações para integradores: a interface Modbus RTU do Nortif Sense e a API REST do Nortif Control.
+  </Card>
+  <Card icon={<LifeBuoy />} title="Apoio" href="/pt/support">
+    Resolução de problemas e onde obter ajuda.
+  </Card>
+</Cards>
+
+## Como funciona
+
+<Figure name="system" alt="A sua estação com o Nortif Sense no mastro, o rotor e o Nortif Drive, ligados através do router Wi-Fi ao Nortif Control, que usa a partir de um navegador, de um telemóvel ou do seu próprio software" />
+
+<Legend>
+1. **A sua estação**: tudo aqui fica em sua casa.
+2. **Nortif Sense** no mastro: mede para onde a antena aponta e envia o rumo ao Drive pelo seu cabo M8 (RS-485, Modbus RTU), que também o alimenta.
+3. **O rotor**: o Drive aciona o motor, solta o travão e lê o potenciómetro, se o tiver.
+4. **Um computador na sua estação**: usa o Nortif Control no navegador como qualquer outro dispositivo.
+5. **O seu router Wi-Fi**: através dele, o Drive liga-se ao Nortif Control com uma ligação cifrada (MQTT sobre TLS). É o Drive que abre a ligação; nada da internet se liga a ele.
+6. **Um telemóvel ou um computador em qualquer lugar**: abrir control.nortif.com para ver e rodar as suas antenas.
+7. **O seu próprio software**: os programas de registo e de seguimento usam a API REST do Nortif Control, ou uma ponte rotctld para os programas Hamlib.
+</Legend>
+
+- O **Nortif Drive** fica na estação. Comanda até dois rotores (ou um par de azimute e elevação), para-os nos seus limites e continua a funcionar sozinho, com o seu ecrã e o seu botão rotativo, quando não há ligação à internet.
+- O **Nortif Sense** é montado com a antena. O seu rumo não depende das engrenagens nem do potenciómetro do rotor, e pode também avisar quando a antena se move em repouso.
+- O **Nortif Control** é a plataforma online em control.nortif.com: estações partilhadas com outras pessoas, mapas e alvos, seguimento de satélites, predefinições, estatísticas, notificações e a API REST.
+
+## O que acontece ao rodar uma antena
+
+<Figure name="move-flow" alt="Um comando vai do Nortif Control ao Nortif Drive, que roda o rotor; o Nortif Sense devolve o rumo ao Drive, que o comunica ao Nortif Control" />
+
+<Legend>
+1. O **Nortif Control** verifica a sua função e os limites do rotor e depois envia o comando ao Drive.
+2. O **Nortif Drive** aceita-o, a menos que alguém esteja a usar os comandos do próprio Drive: quem está junto ao Drive tem sempre prioridade.
+3. **O rotor** roda. O Drive acelera e abranda o motor de forma gradual e para-o nos limites ou em caso de falha.
+4. O **Nortif Sense** (ou o potenciómetro) mede o rumo enquanto a antena roda.
+5. O rumo volta ao Drive pelo cabo RS-485 durante todo o tempo em que o Drive está ligado.
+6. O Drive comunica ao Nortif Control a posição, o progresso e o fim do movimento, que são mostrados em direto em todas as páginas abertas.
+</Legend>
+
+## Idiomas
+
+A documentação está disponível em inglês, espanhol, alemão, francês, italiano, português e japonês. Use o menu de idiomas para mudar.

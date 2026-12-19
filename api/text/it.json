@@ -1,0 +1,710 @@
+{
+  "labels": {
+    "scope": "Ambito del token",
+    "scopeRead": "lettura (read)",
+    "scopeControl": "controllo (control)",
+    "parameters": "Parametri",
+    "name": "Nome",
+    "in": "In",
+    "type": "Tipo",
+    "required": "Obbligatorio",
+    "description": "Descrizione",
+    "yes": "sì",
+    "no": "no",
+    "in_path": "percorso",
+    "in_query": "query",
+    "in_header": "intestazione",
+    "requestBody": "Corpo della richiesta",
+    "response": "Risposta",
+    "example": "Esempio",
+    "request": "Richiesta",
+    "field": "Campo",
+    "eventStream": "Un `text/event-stream`: ogni evento ha un tipo (`event:`) e dati JSON (`data:`). Esempio:",
+    "stationsTitle": "Stazioni",
+    "stationsDescription": "Elenca le tue stazioni e leggine una.",
+    "stationsIntro": "Una stazione è il luogo in cui si trovano le tue antenne. Un token vede le stazioni per cui è stato creato, al massimo con il ruolo di osservatore (read) o di operatore (control).",
+    "devicesTitle": "Drive",
+    "devicesDescription": "Leggi i Drive e il loro stato, segui il flusso in tempo reale e invia comandi.",
+    "devicesIntro": "Ogni Drive appartiene a una stazione. Gli endpoint di lettura richiedono l'ambito `read`; per inviare comandi servono l'ambito `control` e il ruolo di operatore o superiore nella stazione.",
+    "errorsTitle": "Errori",
+    "errorsDescription": "Risposte di errore e codici di errore dell'API di Nortif Control.",
+    "errorsIntro": "Gli errori vengono restituiti come problem details (RFC 9457) con il tipo di contenuto `application/problem+json`. Il campo `code` è stabile; usalo nel tuo software. Il `title` segue l'intestazione `Accept-Language` (inglese, spagnolo, tedesco, francese, italiano, portoghese o giapponese).",
+    "errorCodes": "Errori che il tuo software può ricevere",
+    "arrayOf": "Un elenco; ogni elemento:",
+    "idStation": "ID della stazione",
+    "idDevice": "ID del Drive",
+    "idCommand": "ID del comando",
+    "rotctldTitle": "Esempio: ponte rotctld",
+    "rotctldDescription": "Ruota un rotore Nortif da software di log e di contest che parlano Hamlib rotctld.",
+    "rotctldIntro": "Molti programmi di log e di contest controllano i rotori tramite Hamlib rotctld. Questo script Python fa da server rotctld sul tuo computer e passa i comandi a Nortif Control: il programma legge l'orientamento e ruota il rotore come con qualsiasi altro rotore Hamlib.",
+    "rotctldSetup": "Configurazione",
+    "rotctldStep1": "In Nortif Control, crea un token API con accesso in lettura e controllo per la stazione (menu dell'avatar › Impostazioni › API).",
+    "rotctldStep2": "Copia l'ID del Drive: è l'ID nell'indirizzo della pagina del Drive, oppure l'`id` di `GET /v1/stations/{id}/devices`.",
+    "rotctldStep3": "Avvia lo script con Python 3.9 o successivo (non servono altri pacchetti):",
+    "rotctldStep4": "Nel tuo software di log o di contest, scegli il rotore Hamlib \"NET rotctl\" (modello 2) su `localhost:4533`.",
+    "rotctldNotes": "Lo script ruota un rotore (`--channel 1` o `2`). Legge l'orientamento con una richiesta ogni volta che il programma lo chiede; la maggior parte dei programmi lo chiede circa una volta al secondo, ben dentro il limite del token di 120 richieste al minuto. I comandi a un Drive offline falliscono subito e il programma riceve un errore. Ferma sul Drive funziona sempre, qualunque cosa invii il software.",
+    "rotctldScript": "Script",
+    "rotctldDownload": "Scarica:",
+    "webOnly": "La risposta contiene anche campi che servono solo all'app web di Nortif Control; il tuo software può ignorarli:",
+    "commandsNote": "Cosa fa ogni comando, come termina e cosa significano i suoi codici: [Primi passi](/it/interfaces/control-api/get-started#command-status).",
+    "webErrorCodes": "Errori dell'app web",
+    "webErrorsIntro": "Questi codici riguardano l'accesso e le impostazioni in Nortif Control. Una richiesta con un token API non li riceve.",
+    "error_bad_request": "Stato `400`. Il corpo non è JSON valido, o la richiesta è malformata in un altro modo. Controllala con l'esempio `curl` dell'endpoint.",
+    "error_validation_failed": "Stato `422`. `errors` indica ogni campo sbagliato, per esempio `args.deg` oltre 360. Correggilo e invia di nuovo la richiesta.",
+    "error_unauthorized": "Stato `401`. Il token manca, è scritto male, è scaduto o revocato. Controlla l'intestazione `Authorization: Bearer nt_…`, oppure crea un nuovo token in **Impostazioni › API**.",
+    "error_forbidden": "Stato `403`. Hai inviato un comando con un token in sola lettura, il tuo ruolo nella stazione è osservatore, oppure i token API non possono usare questo endpoint. `detail` dice quale caso.",
+    "error_not_found": "Stato `404`. Non esiste una stazione, un Drive o un comando di questo tipo per questo token: un ID sbagliato, una stazione per cui il token non è stato creato, o un Drive che ha lasciato la stazione. `GET /v1/stations` elenca ciò che il token vede.",
+    "error_method_not_allowed": "Stato `405`. L'indirizzo esiste ma non con questo metodo, per esempio `POST` invece di `GET`.",
+    "error_conflict": "Stato `409`. Il Drive non può farlo ora, per esempio perché il suo firmware è troppo vecchio per il comando. `detail` dice perché; inviarlo di nuovo non serve.",
+    "error_device_offline": "Stato `409`. Il Drive non è connesso, e il comando non è stato conservato per dopo. Controlla l'alimentazione e il Wi-Fi ([Drive offline](/it/support/troubleshooting#drive-offline)), poi invia un nuovo comando.",
+    "error_idempotency_key_invalid": "Stato `400`. Un comando richiede l'intestazione `Idempotency-Key` con da 8 a 255 caratteri ASCII stampabili. Usa un nuovo UUID per ogni comando.",
+    "error_idempotency_key_reused": "Stato `422`. Hai inviato un comando diverso con una chiave già usata. Riusa la chiave solo per ripetere lo stesso comando; altrimenti creane una nuova.",
+    "error_idempotency_in_progress": "Stato `409`. La prima richiesta con questa chiave non ha ancora ricevuto risposta. Aspetta un secondo e ripetila con la stessa chiave.",
+    "error_too_many_requests": "Stato `429`. Più di 120 richieste o 60 comandi in un minuto, o un terzo flusso in tempo reale. Aspetta i secondi indicati in `Retry-After`. Per seguire un rotore, usa il [flusso in tempo reale](/it/interfaces/control-api/scenarios#live-updates) invece di chiedere di continuo.",
+    "error_unsupported_media_type": "Stato `415`. Invia il corpo come JSON, con l'intestazione `Content-Type: application/json`.",
+    "error_payload_too_large": "Stato `413`. Un comando occupa qualche decina di byte: controlla cosa invia il tuo programma.",
+    "error_not_configured": "Stato `503`. Questa parte del servizio è disattivata sul server. Contatta l'assistenza con il `request_id`.",
+    "error_not_ready": "Stato `503`. Il servizio si sta avviando o è in manutenzione. Riprova tra un minuto.",
+    "error_internal": "Stato `500`. L'errore è nostro. Ripeti un comando con la **stessa** `Idempotency-Key`, così l'antenna non si muove due volte. Se continua, inviaci il `request_id`.",
+    "commandName": "Il comando",
+    "commandArgs": "I suoi argomenti"
+  },
+  "openapi": {
+    "op.getCommand.response": {
+      "source": "The command",
+      "text": "Il comando"
+    },
+    "op.getCommand.summary": {
+      "source": "A command and its status",
+      "text": "Un comando e il suo stato"
+    },
+    "op.getDevice.description": {
+      "source": "Viewer or above on its station.",
+      "text": "Osservatore o superiore nella sua stazione."
+    },
+    "op.getDevice.response": {
+      "source": "The Drive",
+      "text": "Il Drive"
+    },
+    "op.getDevice.summary": {
+      "source": "A Drive: details and configuration",
+      "text": "Un Drive: dettagli e configurazione"
+    },
+    "op.getDeviceState.description": {
+      "source": "Viewer or above. Online status, firmware, the last telemetry message and configuration revisions.",
+      "text": "Osservatore o superiore. Stato online, firmware, l'ultimo messaggio di telemetria e le revisioni della configurazione."
+    },
+    "op.getDeviceState.response": {
+      "source": "Latest state",
+      "text": "Ultimo stato"
+    },
+    "op.getDeviceState.summary": {
+      "source": "Latest state of a Drive",
+      "text": "Ultimo stato di un Drive"
+    },
+    "op.getStation.param.If-None-Match": {
+      "source": "ETag from a previous response",
+      "text": "ETag di una risposta precedente"
+    },
+    "op.getStation.response": {
+      "source": "The station",
+      "text": "La stazione"
+    },
+    "op.getStation.summary": {
+      "source": "A station",
+      "text": "Una stazione"
+    },
+    "op.listStationDevices.param.If-None-Match": {
+      "source": "ETag from a previous response",
+      "text": "ETag di una risposta precedente"
+    },
+    "op.listStationDevices.response": {
+      "source": "Devices",
+      "text": "Dispositivi"
+    },
+    "op.listStationDevices.summary": {
+      "source": "Devices of a station",
+      "text": "Dispositivi di una stazione"
+    },
+    "op.listStations.param.If-None-Match": {
+      "source": "ETag from a previous response",
+      "text": "ETag di una risposta precedente"
+    },
+    "op.listStations.response": {
+      "source": "Stations where the caller is a member",
+      "text": "Stazioni di cui il chiamante è membro"
+    },
+    "op.listStations.summary": {
+      "source": "My stations",
+      "text": "Le mie stazioni"
+    },
+    "op.sendCommand.description": {
+      "source": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while and needs current Drive firmware (409 otherwise). A command that moves a rotator under satellite tracking, or stops it, ends that tracking first, so the new aim is not overridden. Commands for guided procedures (`proc_start`, `proc_input`, `proc_cancel`, `jog`) need a signed-in session.",
+      "text": "Operatore o superiore nella stazione del Drive. Risponde 202 appena il comando è in viaggio; segui il suo stato con GET o con il flusso in tempo reale della stazione. Un Drive offline risponde subito 409 device_offline: i comandi non vengono mai messi in coda. `sense_raw` aggiunge per un po' alla telemetria i vettori grezzi del Nortif Sense e richiede un firmware del Drive aggiornato (altrimenti 409). Un comando che muove o ferma un rotore durante l'inseguimento di un satellite termina prima quell'inseguimento, così il nuovo puntamento non viene sovrascritto. I comandi delle procedure guidate (`proc_start`, `proc_input`, `proc_cancel`, `jog`) richiedono una sessione con accesso."
+    },
+    "op.sendCommand.param.Idempotency-Key": {
+      "source": "Unique key per logical request (e.g. a UUID); retries reuse it",
+      "text": "Chiave univoca per richiesta logica (per esempio un UUID); i nuovi tentativi la riusano"
+    },
+    "op.sendCommand.response": {
+      "source": "Sent",
+      "text": "Inviato"
+    },
+    "op.sendCommand.summary": {
+      "source": "Send a command to a Drive",
+      "text": "Inviare un comando a un Drive"
+    },
+    "op.streamStation.description": {
+      "source": "Viewer or above. API tokens keep at most 2 streams open. A `text/event-stream` with the events `state` (telemetry), `status` (online, firmware), `command` (lifecycle), `event` (Drive events), `config` (revisions), `proc` (progress of a remote procedure) and `removed` (the Drive left the station); each `data` is JSON. The stream starts with a `status` and `state` snapshot of every Drive (and `proc` while a procedure runs), also after a reconnect (Last-Event-ID is accepted, the snapshot replaces replay). A comment line every 20 s keeps proxies open.",
+      "text": "Osservatore o superiore. I token API tengono aperti al massimo 2 flussi. Un `text/event-stream` con gli eventi `state` (telemetria), `status` (online, firmware), `command` (ciclo di vita), `event` (eventi del Drive), `config` (revisioni), `proc` (avanzamento di una procedura remota) e `removed` (il Drive ha lasciato la stazione); ogni `data` è JSON. Il flusso inizia con un'istantanea `status` e `state` di ogni Drive (e `proc` mentre è in corso una procedura), anche dopo una riconnessione (Last-Event-ID è accettato, l'istantanea sostituisce la ripetizione). Una riga di commento ogni 20 s tiene aperti i proxy."
+    },
+    "op.streamStation.response": {
+      "source": "Event stream",
+      "text": "Flusso di eventi"
+    },
+    "op.streamStation.summary": {
+      "source": "Live updates of a station (Server-Sent Events)",
+      "text": "Aggiornamenti in tempo reale di una stazione (Server-Sent Events)"
+    },
+    "schema.Command.code": {
+      "source": "Rejection or failure code reported by the Drive",
+      "text": "Codice di rifiuto o di errore segnalato dal Drive"
+    },
+    "schema.Command.id": {
+      "source": "Command ID, also sent to the Drive",
+      "text": "ID del comando, inviato anche al Drive"
+    },
+    "schema.CommandRequest.goto_preset.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Secondi fino alla scadenza; dopo, il Drive lo rifiuta come scaduto (default 10)"
+    },
+    "schema.CommandRequest.identify.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Secondi fino alla scadenza; dopo, il Drive lo rifiuta come scaduto (default 10)"
+    },
+    "schema.CommandRequest.rotate.args.ch": {
+      "source": "Rotator channel",
+      "text": "Canale del rotore"
+    },
+    "schema.CommandRequest.rotate.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Secondi fino alla scadenza; dopo, il Drive lo rifiuta come scaduto (default 10)"
+    },
+    "schema.CommandRequest.stop.args.ch": {
+      "source": "Rotator channel",
+      "text": "Canale del rotore"
+    },
+    "schema.CommandRequest.stop.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Secondi fino alla scadenza; dopo, il Drive lo rifiuta come scaduto (default 10)"
+    },
+    "schema.DeviceDetail.config": {
+      "source": "Latest configuration of the Drive: name, rotators (role, feedback, limits, calibration, motion), presets and Sense",
+      "text": "Ultima configurazione del Drive: nome, rotori (ruolo, rilevamento, limiti, calibrazione, movimento), preset e Sense"
+    },
+    "schema.DeviceDetail.name": {
+      "source": "Name of the Drive, from its configuration",
+      "text": "Nome del Drive, dalla sua configurazione"
+    },
+    "schema.DeviceDetail.sense": {
+      "source": "From the last telemetry; null without a Sense",
+      "text": "Dall'ultima telemetria; null senza un Sense"
+    },
+    "schema.DeviceDetail.sync": {
+      "source": "waiting: the Drive has not applied the latest revision yet (it gets it when online); rejected: see rejection",
+      "text": "waiting: il Drive non ha ancora applicato l'ultima revisione (la riceve quando è online); rejected: vedi rejection"
+    },
+    "schema.DeviceState.invalid_messages": {
+      "source": "Messages dropped because they failed their JSON Schema",
+      "text": "Messaggi scartati perché non rispettavano il loro JSON Schema"
+    },
+    "schema.DeviceState.rate_faults": {
+      "source": "Times the Drive sent messages faster than allowed (10 per second, bursts of 40)",
+      "text": "Volte in cui il Drive ha inviato messaggi più velocemente del consentito (10 al secondo, raffiche di 40)"
+    },
+    "schema.DeviceState.telemetry": {
+      "source": "Last report of the Drive: rotators, Sense and its own readings. The fields you need are in Get started, step 4",
+      "text": "Ultimo rapporto del Drive: rotori, Sense e le sue letture. I campi che ti servono sono in Primi passi, passaggio 4"
+    },
+    "schema.Problem._": {
+      "source": "RFC 9457 problem details",
+      "text": "Problem details RFC 9457"
+    },
+    "schema.Problem.code": {
+      "source": "Stable machine-readable error code",
+      "text": "Codice di errore stabile, leggibile dalle macchine"
+    },
+    "schema.Problem.detail": {
+      "source": "Explanation of this occurrence (English)",
+      "text": "Spiegazione di questo caso (in inglese)"
+    },
+    "schema.Problem.errors": {
+      "source": "Field errors for validation_failed",
+      "text": "Errori dei campi per validation_failed"
+    },
+    "schema.Problem.errors.path": {
+      "source": "Dotted path of the invalid field",
+      "text": "Percorso con punti del campo non valido"
+    },
+    "schema.Problem.instance": {
+      "source": "Request path",
+      "text": "Percorso della richiesta"
+    },
+    "schema.Problem.request_id": {
+      "source": "Correlates with the server logs; quote it to support",
+      "text": "Correlato ai log del server; citalo all'assistenza"
+    },
+    "schema.Problem.title": {
+      "source": "Short summary, localised from Accept-Language",
+      "text": "Breve riepilogo, localizzato secondo Accept-Language"
+    },
+    "schema.Problem.type": {
+      "source": "URI of the error type documentation",
+      "text": "URI della documentazione del tipo di errore"
+    },
+    "schema.Station.latitude": {
+      "source": "Degrees, positive north. Exact location of the station: treat it as a home address",
+      "text": "Gradi, positivi a nord. Posizione esatta della stazione: trattala come un indirizzo di casa"
+    },
+    "schema.Station.locator": {
+      "source": "Maidenhead locator, 10 characters",
+      "text": "Locator Maidenhead, 10 caratteri"
+    },
+    "schema.Station.image_url": {
+      "source": "Photo of the station (512 px square WebP), valid for an hour; null when there is none",
+      "text": "Foto della stazione (WebP quadrata da 512 px), valida per un'ora; null quando non c'è"
+    },
+    "schema.Station.role": {
+      "source": "The caller's role in this station",
+      "text": "Il ruolo del chiamante in questa stazione"
+    },
+    "schema.CommandRequest.rotate.args.deg": {
+      "source": "Target in the rotator's own axis: azimuth, or elevation for an elevation rotator",
+      "text": "Obiettivo nell'asse del rotore: azimut, o elevazione per un rotore di elevazione"
+    },
+    "schema.CommandRequest.goto_preset.args.preset": {
+      "source": "Preset ID; moves every rotator in the preset",
+      "text": "ID del preset; muove tutti i rotori del preset"
+    },
+    "op.getDeviceLog.summary": {
+      "source": "Log of a Drive",
+      "text": "Registro di un Drive"
+    },
+    "op.getDeviceLog.description": {
+      "source": "Viewer or above. The commands sent to the Drive (with their status and who sent them) and the events the Drive reported, newest first, since the Drive joined its current station.",
+      "text": "Osservatore o superiore. I comandi inviati al Drive (con il loro stato e chi li ha inviati) e gli eventi segnalati dal Drive, dal più recente, da quando il Drive è entrato nella sua stazione attuale."
+    },
+    "op.getDeviceLog.param.limit": {
+      "source": "Items per page (1-100)",
+      "text": "Voci per pagina (1-100)"
+    },
+    "op.getDeviceLog.param.cursor": {
+      "source": "Opaque cursor from next_cursor of the previous page",
+      "text": "Cursore opaco da next_cursor della pagina precedente"
+    },
+    "op.getDeviceLog.param.kind": {
+      "source": "Only commands or only Drive events",
+      "text": "Solo comandi o solo eventi del Drive"
+    },
+    "op.getDeviceLog.param.ch": {
+      "source": "Only entries for this rotator (entries for the whole Drive are kept)",
+      "text": "Solo le voci di questo rotore (le voci dell'intero Drive restano)"
+    },
+    "op.getDeviceLog.param.from": {
+      "source": "Only entries at or after this time",
+      "text": "Solo le voci da questo momento in poi"
+    },
+    "op.getDeviceLog.response": {
+      "source": "A page of the log",
+      "text": "Una pagina del registro"
+    },
+    "schema.DeviceLogEntry.time": {
+      "source": "When the command was sent, or when the Drive reported the event",
+      "text": "Quando è stato inviato il comando, o quando il Drive ha segnalato l'evento"
+    },
+    "schema.DeviceLogEntry.name": {
+      "source": "Command name (interface v1) or event type",
+      "text": "Nome del comando (interfaccia v1) o tipo di evento"
+    },
+    "schema.DeviceLogEntry.ch": {
+      "source": "The rotator, or null for the whole Drive",
+      "text": "Il rotore, o null per l'intero Drive"
+    },
+    "schema.DeviceLogEntry.status": {
+      "source": "Command status; null for events",
+      "text": "Stato del comando; null per gli eventi"
+    },
+    "schema.DeviceLogEntry.code": {
+      "source": "Rejection or failure code of a command",
+      "text": "Codice di rifiuto o di errore di un comando"
+    },
+    "schema.DeviceLogEntry.data": {
+      "source": "Command arguments, or the event details reported by the Drive",
+      "text": "Argomenti del comando, o i dettagli dell'evento segnalati dal Drive"
+    },
+    "schema.DeviceLogEntry.finished_at": {
+      "source": "When a command finished",
+      "text": "Quando un comando è terminato"
+    },
+    "schema.DeviceLogEntry.by": {
+      "source": "Who sent a command, or closed an alarm in Nortif Control: call sign or name of the station member; null for other events",
+      "text": "Chi ha inviato un comando, o chiuso un allarme in Nortif Control: nominativo o nome del membro della stazione; null per gli altri eventi"
+    },
+    "schema.DeviceLogEntry.via_token": {
+      "source": "The command came through a personal API token",
+      "text": "Il comando è arrivato tramite un token API personale"
+    },
+    "schema.DeviceLogPage.next_cursor": {
+      "source": "Cursor of the next page; null on the last page",
+      "text": "Cursore della pagina successiva; null nell'ultima pagina"
+    },
+    "schema.CommandRequest.clear_fault.args": {
+      "source": "Clears a stall, over-current or frozen fault so the rotator accepts moves again; nothing moves. Without ch, every rotator.",
+      "text": "Azzera un guasto di blocco, sovracorrente o congelamento, così il rotore accetta di nuovo i movimenti; non si muove nulla. Senza ch, tutti i rotori."
+    },
+    "schema.CommandRequest.clear_fault.args._": {
+      "source": "Clears a stall, over-current or frozen fault so the rotator accepts moves again; nothing moves. Without ch, every rotator.",
+      "text": "Azzera un guasto di blocco, sovracorrente o congelamento, così il rotore accetta di nuovo i movimenti; non si muove nulla. Senza ch, tutti i rotori."
+    },
+    "schema.CommandRequest.clear_fault.args.ch": {
+      "source": "Rotator channel",
+      "text": "Canale del rotore"
+    },
+    "schema.CommandRequest.clear_fault.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Secondi fino alla scadenza; dopo, il Drive lo rifiuta come scaduto (default 10)"
+    },
+    "schema.DeviceDetail.station_id": {
+      "source": "Its station; null when the Drive is on your account but on no station (unassigned)",
+      "text": "La sua stazione; null quando il Drive è nel tuo account ma in nessuna stazione (non assegnato)"
+    },
+    "schema.DeviceDetail.callsign": {
+      "source": "The Drive's callsign, kept in Nortif Control only",
+      "text": "Il nominativo del Drive, conservato solo in Nortif Control"
+    },
+    "schema.DeviceDetail.description": {
+      "source": "A note about the Drive, kept in Nortif Control only",
+      "text": "Una nota sul Drive, conservata solo in Nortif Control"
+    },
+    "schema.DeviceDetail.rotator_models": {
+      "source": "The rotator model chosen per channel, kept in Nortif Control only; null: none chosen",
+      "text": "Il modello di rotore scelto per canale, conservato solo in Nortif Control; null: nessuno scelto"
+    },
+    "schema.DeviceDetail.rotator_models._": {
+      "source": "The rotator model chosen per channel, kept in Nortif Control only; null: none chosen",
+      "text": "Il modello di rotore scelto per canale, conservato solo in Nortif Control; null: nessuno scelto"
+    },
+    "schema.DeviceDetail.sense_info": {
+      "source": "The Nortif Sense identity and mounting as the Drive reports them; null without a Sense",
+      "text": "L'identità e il montaggio del Nortif Sense come li segnala il Drive; null senza un Sense"
+    },
+    "schema.DeviceDetail.clock": {
+      "source": "Where the Drive's clock comes from, and its local offset",
+      "text": "Da dove arriva l'orologio del Drive, e il suo scostamento locale"
+    },
+    "schema.DeviceDetail.procedure": {
+      "source": "The latest progress message of a procedure running on the Drive, or null",
+      "text": "L'ultimo messaggio di avanzamento di una procedura in corso sul Drive, o null"
+    },
+    "schema.DeviceDetail.calibrations": {
+      "source": "When each calibration was last done, from Nortif Control's records: procedure runs started from Control that ended done, and the configuration revisions that changed the temperature points; null when not recorded",
+      "text": "Quando è stata fatta l'ultima volta ogni calibrazione, secondo i dati di Nortif Control: le procedure avviate da Control terminate con done, e le revisioni della configurazione che hanno cambiato i punti di temperatura; null quando non registrato"
+    },
+    "schema.DeviceDetail.calibrations._": {
+      "source": "When each calibration was last done, from Nortif Control's records: procedure runs started from Control that ended done, and the configuration revisions that changed the temperature points; null when not recorded",
+      "text": "Quando è stata fatta l'ultima volta ogni calibrazione, secondo i dati di Nortif Control: le procedure avviate da Control terminate con done, e le revisioni della configurazione che hanno cambiato i punti di temperatura; null quando non registrato"
+    },
+    "schema.DeviceDetail.calibrations.temp_cal.at": {
+      "source": "When the points last changed",
+      "text": "Quando sono cambiati l'ultima volta i punti"
+    },
+    "schema.DeviceDetail.calibrations.temp_cal.points_at": {
+      "source": "When each point of coldstart.temp_cal first appeared, in the same order",
+      "text": "Quando è comparso per la prima volta ogni punto di coldstart.temp_cal, nello stesso ordine"
+    },
+    "schema.CommandRequest.sense_raw.args.duration_s": {
+      "source": "Seconds during which the telemetry carries the raw Nortif Sense vectors",
+      "text": "Secondi durante i quali la telemetria contiene i vettori grezzi del Nortif Sense"
+    },
+    "schema.CommandRequest.sense_raw.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Secondi fino alla scadenza; dopo, il Drive lo rifiuta come scaduto (default 10)"
+    },
+    "schema.Station.id": {
+      "source": "Station ID, used in the other requests",
+      "text": "ID della stazione, usato nelle altre richieste"
+    },
+    "schema.Station.name": {
+      "source": "Name of the station",
+      "text": "Nome della stazione"
+    },
+    "schema.Station.longitude": {
+      "source": "Degrees, positive east",
+      "text": "Gradi, positivi a est"
+    },
+    "schema.Station.member_count": {
+      "source": "How many people share the station",
+      "text": "Quante persone condividono la stazione"
+    },
+    "schema.Station.callsign": {
+      "source": "Callsign of the station, or null",
+      "text": "Nominativo della stazione, o null"
+    },
+    "schema.Station.website": {
+      "source": "Website of the station, or null",
+      "text": "Sito web della stazione, o null"
+    },
+    "schema.Station.description": {
+      "source": "Free text about the station, or null",
+      "text": "Testo libero sulla stazione, o null"
+    },
+    "schema.Station.created_at": {
+      "source": "When the station was created",
+      "text": "Quando è stata creata la stazione"
+    },
+    "schema.Station.updated_at": {
+      "source": "When its name, place or details last changed",
+      "text": "Quando sono cambiati l'ultima volta il nome, il luogo o i dettagli"
+    },
+    "schema.StationDevice.id": {
+      "source": "Drive ID, used in the other requests",
+      "text": "ID del Drive, usato nelle altre richieste"
+    },
+    "schema.StationDevice.uid": {
+      "source": "Device ID of the Drive, as on its screen under About and update",
+      "text": "ID del dispositivo del Drive, come sul suo schermo in Informazioni e aggiornamento"
+    },
+    "schema.StationDevice.hw_rev": {
+      "source": "Hardware version, major.minor",
+      "text": "Versione dell'hardware, major.minor"
+    },
+    "schema.StationDevice.fw_version": {
+      "source": "Firmware version, or null before the first connection",
+      "text": "Versione del firmware, o null prima della prima connessione"
+    },
+    "schema.StationDevice.online": {
+      "source": "The Drive is connected to Nortif Control now",
+      "text": "Il Drive è connesso ora a Nortif Control"
+    },
+    "schema.StationDevice.claimed_at": {
+      "source": "When it was added to your account",
+      "text": "Quando è stato aggiunto al tuo account"
+    },
+    "schema.StationDevice.type": {
+      "source": "Use the entries with drive: they take the other requests",
+      "text": "Usa le voci con drive: accettano le altre richieste"
+    },
+    "schema.DeviceDetail.id": {
+      "source": "Drive ID, used in the other requests",
+      "text": "ID del Drive, usato nelle altre richieste"
+    },
+    "schema.DeviceDetail.uid": {
+      "source": "Device ID of the Drive, as on its screen under About and update",
+      "text": "ID del dispositivo del Drive, come sul suo schermo in Informazioni e aggiornamento"
+    },
+    "schema.DeviceDetail.hw_rev": {
+      "source": "Hardware version, major.minor",
+      "text": "Versione dell'hardware, major.minor"
+    },
+    "schema.DeviceDetail.fw_version": {
+      "source": "Firmware version, or null before the first connection",
+      "text": "Versione del firmware, o null prima della prima connessione"
+    },
+    "schema.DeviceDetail.online": {
+      "source": "The Drive is connected to Nortif Control now",
+      "text": "Il Drive è connesso ora a Nortif Control"
+    },
+    "schema.DeviceDetail.claimed_at": {
+      "source": "When it was added to your account",
+      "text": "Quando è stato aggiunto al tuo account"
+    },
+    "schema.DeviceDetail.type": {
+      "source": "Use the entries with drive: they take the other requests",
+      "text": "Usa le voci con drive: accettano le altre richieste"
+    },
+    "schema.DeviceDetail.last_seen_at": {
+      "source": "When its last message arrived, or null",
+      "text": "Quando è arrivato il suo ultimo messaggio, o null"
+    },
+    "schema.DeviceDetail.config_rev": {
+      "source": "Number of the latest configuration in Nortif Control",
+      "text": "Numero dell'ultima configurazione in Nortif Control"
+    },
+    "schema.DeviceDetail.reported_rev": {
+      "source": "Number of the configuration the Drive uses; lower than config_rev until it applies the latest",
+      "text": "Numero della configurazione che usa il Drive; inferiore a config_rev finché non applica l'ultima"
+    },
+    "schema.DeviceDetail.rejection": {
+      "source": "Why the Drive refused the latest configuration; null when it did not",
+      "text": "Perché il Drive ha rifiutato l'ultima configurazione; null se non l'ha rifiutata"
+    },
+    "schema.DeviceDetail.sense.ok": {
+      "source": "The Sense answers and its heading is valid",
+      "text": "Il Sense risponde e il suo orientamento è valido"
+    },
+    "schema.DeviceDetail.sense.heading_deg": {
+      "source": "Heading in degrees, 0 to 360, or null",
+      "text": "Orientamento in gradi, da 0 a 360, o null"
+    },
+    "schema.DeviceDetail.rotator_models.1": {
+      "source": "Model of rotator 1",
+      "text": "Modello del rotore 1"
+    },
+    "schema.DeviceDetail.rotator_models.2": {
+      "source": "Model of rotator 2",
+      "text": "Modello del rotore 2"
+    },
+    "schema.DeviceDetail.sense_info.fw": {
+      "source": "Firmware version of the Sense",
+      "text": "Versione del firmware del Sense"
+    },
+    "schema.DeviceDetail.sense_info.hw": {
+      "source": "Hardware version of the Sense",
+      "text": "Versione dell'hardware del Sense"
+    },
+    "schema.DeviceDetail.sense_info.axis": {
+      "source": "Axis of the Sense that points along the antenna, for example +X; null when not set",
+      "text": "Asse del Sense che punta lungo l'antenna, per esempio +X; null quando non è impostato"
+    },
+    "schema.DeviceDetail.sense_info.elevation_axle": {
+      "source": "Axis of the Sense along the elevation axle; null when it measures azimuth",
+      "text": "Asse del Sense lungo l'asse di elevazione; null quando misura l'azimut"
+    },
+    "schema.DeviceDetail.clock.source": {
+      "source": "gnss: satellites through the Sense; sntp: internet; none: no time yet",
+      "text": "gnss: satelliti tramite il Sense; sntp: internet; none: ancora nessuna ora"
+    },
+    "schema.DeviceDetail.clock.utc_offset_min": {
+      "source": "Local time minus UTC, in minutes",
+      "text": "Ora locale meno UTC, in minuti"
+    },
+    "schema.DeviceDetail.calibrations.sense_cal_3d": {
+      "source": "Compass calibration in 3D",
+      "text": "Calibrazione della bussola in 3D"
+    },
+    "schema.DeviceDetail.calibrations.sense_cal_rotor": {
+      "source": "Compass calibration on the rotor",
+      "text": "Calibrazione della bussola sul rotore"
+    },
+    "schema.DeviceDetail.calibrations.pot_cal": {
+      "source": "Potentiometer calibration of each rotator",
+      "text": "Calibrazione del potenziometro di ogni rotore"
+    },
+    "schema.DeviceDetail.calibrations.pot_cal.1": {
+      "source": "Rotator 1",
+      "text": "Rotore 1"
+    },
+    "schema.DeviceDetail.calibrations.pot_cal.2": {
+      "source": "Rotator 2",
+      "text": "Rotore 2"
+    },
+    "schema.DeviceDetail.calibrations.temp_cal": {
+      "source": "Temperature calibration of the cold-start protection",
+      "text": "Calibrazione della temperatura della protezione dall'avvio a freddo"
+    },
+    "schema.DeviceState.device_id": {
+      "source": "Drive ID, used in the other requests",
+      "text": "ID del Drive, usato nelle altre richieste"
+    },
+    "schema.DeviceState.uid": {
+      "source": "Device ID of the Drive, as on its screen under About and update",
+      "text": "ID del dispositivo del Drive, come sul suo schermo in Informazioni e aggiornamento"
+    },
+    "schema.DeviceState.online": {
+      "source": "The Drive is connected to Nortif Control now",
+      "text": "Il Drive è connesso ora a Nortif Control"
+    },
+    "schema.DeviceState.last_seen_at": {
+      "source": "When its last message arrived, or null",
+      "text": "Quando è arrivato il suo ultimo messaggio, o null"
+    },
+    "schema.DeviceState.fw_version": {
+      "source": "Firmware version, or null before the first connection",
+      "text": "Versione del firmware, o null prima della prima connessione"
+    },
+    "schema.DeviceState.config_desired_rev": {
+      "source": "Number of the latest configuration in Nortif Control",
+      "text": "Numero dell'ultima configurazione in Nortif Control"
+    },
+    "schema.DeviceState.config_reported_rev": {
+      "source": "Number of the configuration the Drive uses; lower than config_desired_rev until it applies the latest",
+      "text": "Numero della configurazione che usa il Drive; inferiore a config_desired_rev finché non applica l'ultima"
+    },
+    "schema.Command.device_id": {
+      "source": "The Drive it was sent to",
+      "text": "Il Drive a cui è stato inviato"
+    },
+    "schema.Command.name": {
+      "source": "The command",
+      "text": "Il comando"
+    },
+    "schema.Command.args": {
+      "source": "Its arguments, as you sent them",
+      "text": "I suoi argomenti, come li hai inviati"
+    },
+    "schema.Command.status": {
+      "source": "How far it is: sent, accepted, then done, or rejected, failed or expired",
+      "text": "A che punto è: sent, accepted, poi done, oppure rejected, failed o expired"
+    },
+    "schema.Command.created_at": {
+      "source": "When it was sent",
+      "text": "Quando è stato inviato"
+    },
+    "schema.Command.expires_at": {
+      "source": "The Drive refuses to start it after this time",
+      "text": "Dopo questo momento il Drive si rifiuta di avviarlo"
+    },
+    "schema.Command.accepted_at": {
+      "source": "When the Drive started it, or null",
+      "text": "Quando il Drive l'ha avviato, o null"
+    },
+    "schema.Command.finished_at": {
+      "source": "When it ended, or null while it runs",
+      "text": "Quando è terminato, o null mentre è in corso"
+    },
+    "schema.DeviceLogEntry.kind": {
+      "source": "A command somebody sent, or an event the Drive reported",
+      "text": "Un comando inviato da qualcuno, o un evento segnalato dal Drive"
+    },
+    "schema.DeviceLogPage.data": {
+      "source": "The entries of this page",
+      "text": "Le voci di questa pagina"
+    },
+    "schema.Problem.status": {
+      "source": "HTTP status, as in the response",
+      "text": "Stato HTTP, come nella risposta"
+    },
+    "schema.Problem.errors.location": {
+      "source": "Where the wrong value was",
+      "text": "Dove si trovava il valore sbagliato"
+    },
+    "schema.Problem.errors.message": {
+      "source": "What is wrong with it (English)",
+      "text": "Cosa c'è di sbagliato (in inglese)"
+    },
+    "schema.DeviceDetail.rejection.rev": {
+      "source": "Number of the refused configuration",
+      "text": "Numero della configurazione rifiutata"
+    },
+    "schema.DeviceDetail.rejection.errors": {
+      "source": "What the Drive did not accept",
+      "text": "Ciò che il Drive non ha accettato"
+    },
+    "schema.DeviceDetail.rejection.errors.path": {
+      "source": "The setting, for example rotators.0.limits",
+      "text": "L'impostazione, per esempio rotators.0.limits"
+    },
+    "schema.DeviceDetail.rejection.errors.code": {
+      "source": "The reason, as a code",
+      "text": "Il motivo, come codice"
+    },
+    "schema.DeviceDetail.calibrations.pot_cal._": {
+      "source": "Potentiometer calibration of each rotator",
+      "text": "Calibrazione del potenziometro di ogni rotore"
+    },
+    "schema.StationDevice.revoked": {
+      "source": "The Drive was blocked; only Nortif support can allow it again",
+      "text": "Il Drive è stato bloccato; solo l'assistenza Nortif può riabilitarlo"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+---
+title: "インターフェース"
+description: "インテグレーターと開発者向けの仕様。"
+---
+
+Nortif をご自身のソフトウェアや機器に接続します。目的に合わせて選んでください。
+
+| 目的 | 使うもの |
+|---|---|
+| Hamlib に対応したログソフトやコンテストソフトからアンテナを回す | [rotctld ブリッジ](/ja/interfaces/control-api/rotctld): スクリプト 1 つ、プログラミング不要 |
+| ご自身のプログラムから、どこからでも方位を読み取ったりローテーターを回したりする | [Nortif Control REST API](/ja/interfaces/control-api): [はじめに](/ja/interfaces/control-api/get-started) から始め、[シナリオ](/ja/interfaces/control-api/scenarios) をコピーします |
+| Drive を使わずに、PLC、コンピューター、ご自身のコントローラーから Nortif Sense を読み取る | [Nortif Sense Modbus RTU インターフェース](/ja/interfaces/sense-modbus) |
+
+REST API は Nortif Control を経由するため、Drive がオンラインであることとアカウントが必要です。Modbus インターフェースは作業台やマスト上のケーブル接続で、アカウントもインターネットも不要です。

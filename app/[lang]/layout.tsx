@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Provider } from '@/components/provider';
 import { fontClasses } from '@/lib/fonts';
-import { isLang, languages } from '@/lib/i18n';
+import { isLang, langTag, languages } from '@/lib/i18n';
 import { baseOptions } from '@/lib/layout.shared';
 import { messages } from '@/lib/messages';
 import { source } from '@/lib/source';
@@ -20,7 +20,7 @@ export async function generateMetadata(props: LayoutProps<'/[lang]'>): Promise<M
     title: { template: `%s · ${site.title}`, default: site.title },
     description: site.description,
     metadataBase: new URL('https://docs.nortif.com'),
-    alternates: { languages: Object.fromEntries(languages.map((l) => [l, `/${l}`])) },
+    alternates: { languages: Object.fromEntries(languages.map((l) => [langTag(l), `/${l}`])) },
   };
 }
 
@@ -29,7 +29,7 @@ export default async function Layout(props: LayoutProps<'/[lang]'>) {
   const { lang } = await props.params;
   if (!isLang(lang)) notFound();
   return (
-    <html lang={lang} className={fontClasses} suppressHydrationWarning>
+    <html lang={langTag(lang)} className={fontClasses} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen">
         <Provider lang={lang}>
           <DocsLayout tree={source.getPageTree(lang)} {...baseOptions(lang)}>

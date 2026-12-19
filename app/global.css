@@ -238,3 +238,18 @@ html > body[data-scroll-locked] {
   font-size: 14px;
   color: var(--nt-text-muted);
 }
+
+/* Japanese: the brand fonts have no Japanese characters, so they fall back to the device's own Japanese fonts
+   (brand guide, Typography). Latin text keeps the brand fonts. */
+html[lang='ja'] {
+  --nt-font-ja:
+    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', Meiryo, 'Noto Sans JP', 'Noto Sans CJK JP',
+    sans-serif;
+  --nt-font-brand: var(--font-montserrat), 'Montserrat', 'Inter', var(--nt-font-ja);
+  --nt-font-sans: var(--font-inter), 'Inter', var(--nt-font-ja);
+}
+
+/* Japanese has no spaces: break headings between phrases, not inside a word. */
+html[lang='ja'] :is(h1, h2, h3) {
+  word-break: auto-phrase;
+}

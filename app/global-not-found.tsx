@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { THEME_SCRIPT } from '@/components/language-picker';
 import { fontClasses } from '@/lib/fonts';
-import { languages } from '@/lib/i18n';
+import { langTag, languages } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
 import './global.css';
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: messages.en.site.notFound, robots: { 
 const ENGLISH_SCRIPT = `(function(){var p=location.pathname,s=p.split('/')[1];
 if(s&&${JSON.stringify(languages)}.indexOf(s)<0)location.replace('/en'+p+location.search+location.hash)})();`;
 
-/** One 404 page for the whole site, in all four languages (a static host cannot tell the visitor's language). */
+/** One 404 page for the whole site, in all seven languages (a static host cannot tell the visitor's language). */
 export default function GlobalNotFound() {
   return (
     <html lang="en" className={fontClasses} suppressHydrationWarning>
@@ -28,7 +28,7 @@ export default function GlobalNotFound() {
           <img className="nt-logo-dark" src="/brand/logo-horizontal-on-dark.svg" alt="Nortif" height={40} />
           <ul>
             {languages.map((l) => (
-              <li key={l} lang={l}>
+              <li key={l} lang={langTag(l)}>
                 <a href={`/${l}`}>{messages[l].site.notFound}</a>
                 <span>{messages[l].site.notFoundText}</span>
               </li>

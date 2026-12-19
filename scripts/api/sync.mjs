@@ -1,7 +1,7 @@
 // Copies the public part of the Nortif Control API contract into api/:
 // - api/openapi.json: only the operations that accept personal API tokens, the schemas they use and the
 //   apiToken security scheme;
-// - api/errors.json: the problem codes with their titles in English, Spanish, German and French.
+// - api/errors.json: the problem codes with their titles in the seven languages.
 // Usage: node scripts/api/sync.mjs <path to openapi.json> <path to the i18n messages folder>
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,7 +11,7 @@ if (!openapiPath || !messagesDir) {
   console.error('Usage: node scripts/api/sync.mjs <openapi.json> <messages folder>');
   process.exit(1);
 }
-const LANGS = ['en', 'es', 'de', 'fr'];
+const LANGS = ['en', 'es', 'de', 'fr', 'it', 'pt', 'ja'];
 const root = new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const doc = JSON.parse(readFileSync(openapiPath, 'utf8'));
 

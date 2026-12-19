@@ -1,0 +1,59 @@
+---
+title: "Impostazioni della stazione"
+description: "Il nome, il luogo e la foto di una stazione, i suoi Drive, il meteo e l'allerta vento."
+---
+
+Apri una stazione e scegli **Impostazioni della stazione** in alto a destra; la freccia accanto al titolo torna alla stazione. Proprietari e amministratori modificano le impostazioni, e ogni modifica viene salvata man mano.
+
+## Le tue stazioni
+
+<Shot name="stations.it" alt="La pagina Stazioni: la mappa e l'elenco delle stazioni" />
+
+Il menu accanto a **Stazioni** nella barra laterale apre l'elenco di tutte le tue stazioni su una mappa. **Aggiungi** crea una stazione. Trascina le stazioni per cambiarne l'ordine nella barra laterale; quell'ordine lo vedi solo tu. La matita apre le impostazioni di una stazione.
+
+## Stazione
+
+<Shot name="station-settings.it" alt="La scheda Stazione di una stazione di club" />
+
+**Modifica** cambia il nome, la posizione, il **Nominativo della stazione**, il **Sito web** e la **Descrizione**. Direzioni, distanze, passaggi dei satelliti e meteo sono calcolati dalla posizione. **Carica una foto** sostituisce la piccola mappa che rappresenta la stazione.
+
+## Membri
+
+Vedi [Condividere una stazione](/it/control/sharing).
+
+## Drive
+
+<Shot name="drives.it" alt="La scheda Drive: i Drive della stazione con il loro stato e il pulsante Aggiungi un Drive" />
+
+I Drive della stazione, ciascuno con il suo stato e le sue antenne. L'ingranaggio apre le sue impostazioni, e la freccia lì ti riporta indietro; il pulsante di uscita accanto toglie il Drive dalla stazione. **Aggiungi un Drive** apre i [passaggi per collegarne uno](/it/control/add-drive).
+
+Un Drive che è nel tuo account ma in nessuna stazione compare in **I tuoi Drive senza stazione**: il più accanto lo porta qui.
+
+## Meteo
+
+<Shot name="weather.it" alt="La scheda Meteo con l'allerta vento attiva" />
+
+- **Mostra nella pagina della stazione**: tutti i membri vedono il meteo e l'attività solare sopra le antenne.
+- **Meteo da**: MET Norway non richiede una chiave. OpenWeather si aggiorna ogni 10 minuti e richiede una tua chiave, salvata in **Impostazioni › API**.
+
+Il servizio meteo riceve la posizione della stazione arrotondata a circa 1 km.
+
+La freccia sulla scheda meteo della stazione mostra i dettagli: il flusso solare, l'indice K, i raggi X, il numero di macchie solari e le bande. Lo stato delle bande deriva dalla MUF stimata alla stazione, oppure dai report degli ultimi 30 minuti quando in **Impostazioni › API** è salvato un accesso a WSPRnet.
+
+## Allerta vento
+
+**Avvisa i membri** mostra un banner nella pagina della stazione quando il vento o le raffiche raggiungono i limiti che imposti, e invia una notifica. L'allerta finisce quando entrambi sono rimasti sotto i loro limiti per 30 minuti.
+
+**Parcheggia le antenne da sole** fa un passo in più: quando l'allerta inizia, l'inseguimento dei satelliti si ferma e ogni Drive online va al suo preset di **Parcheggio**. L'elenco sotto mostra quali Drive ne hanno uno. Senza questa opzione, i membri possono scegliere **Parcheggia le antenne** nel banner.
+
+<Callout type="warn">
+I valori provengono da un servizio meteo per la zona, non da un sensore sul tuo palo. Le raffiche locali possono essere più forti. Non affidarti solo all'allerta per proteggere le tue antenne.
+</Callout>
+
+### Esempio: parcheggiare le antenne di un club durante una tempesta
+
+1. Dai a ogni Drive un [preset di Parcheggio](/it/control/drive-settings#parking), per esempio 180° con l'elevazione a 0°.
+2. In **Impostazioni della stazione › Meteo**, attiva **Avvisa i membri** e inserisci `45` in **Vento oltre** e `60` in **Raffiche oltre**.
+3. Attiva **Parcheggia le antenne da sole** e controlla che ogni Drive dell'elenco mostri il suo preset di Parcheggio.
+
+Ogni modifica viene salvata man mano; non c'è altro da premere.

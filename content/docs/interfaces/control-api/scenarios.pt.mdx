@@ -1,0 +1,169 @@
+---
+title: "Cenários"
+description: "Programas Python completos para a API REST do Nortif Control: posições, rotação, predefinições, rumos de antena, seguimento, atualizações em tempo real e o registo."
+---
+
+Cada cenário é um programa curto para Python 3.9 ou mais recente, apenas com a biblioteca padrão. Partilham um módulo auxiliar, `nortif_api.py`: transfira-o e os cenários de que precisa para a mesma pasta. É novo na API? Comece por [Primeiros passos](/pt/interfaces/control-api/get-started).
+
+## Antes de começar
+
+Precisa de um token de API com acesso **Leitura e controlo** (só leitura chega para os cenários que apenas leem), o ID da sua estação e o ID do seu Drive. [Primeiros passos](/pt/interfaces/control-api/get-started) mostra como encontrar ambos.
+
+```sh
+export NORTIF_TOKEN=nt_...
+export NORTIF_STATION=019a8b00-0000-7000-8000-000000000001
+export NORTIF_DRIVE=019a8b00-0000-7000-8000-0000000000d1
+```
+
+### O módulo auxiliar
+
+`call(method, path, body)` envia um pedido e devolve a resposta JSON. Um comando (um `POST` com corpo) recebe a sua própria `Idempotency-Key`. Uma resposta de erro lança `ApiError` com o estado HTTP, o `code` e, para `429`, `retry_after`.
+
+Transferir: [nortif_api.py](/examples/api/nortif_api.py)
+
+<include>../../../../public/examples/api/nortif_api.py</include>
+
+## Ler a posição de cada antena
+
+Lista cada rotor de cada Drive das suas estações, com o nome, o rumo e o estado. Basta o acesso só de leitura.
+
+Transferir: [positions.py](/examples/api/positions.py)
+
+<include>../../../../public/examples/api/positions.py</include>
+
+```text
+$ python positions.py
+Home station HF beam 30.5° idle
+Home station VHF yagi 0.0° idle
+```
+
+`—` significa que o rotor não tem posição, por exemplo quando usa o Nortif Sense e o Sense não responde.
+
+## Rodar para um azimute e esperar
+
+Envia `rotate` e consulta o comando a cada segundo até terminar. Para o rotor se não tiver chegado ao fim de três minutos.
+
+Transferir: [turn.py](/examples/api/turn.py)
+
+<include>../../../../public/examples/api/turn.py</include>
+
+```text
+$ python turn.py 1 135
+done
+135.65
+```
+
+O rotor para dentro da sua banda morta (1° por omissão) em relação ao alvo. Se o comando terminar `rejected` ou `failed`, a segunda palavra é o seu `code`: consulte [o que acontece a um comando](/pt/interfaces/control-api/get-started#command-status).
+
+Para parar um rotor a partir do seu programa, envie `stop`: `call("POST", f"/devices/{DRIVE}/commands", {"name": "stop", "args": {"ch": 1}})`. Sem `args`, para todos os rotores do Drive.
+
+## Ir para uma predefinição
+
+As predefinições ficam guardadas no Drive e no Nortif Control. Este programa lê-as da configuração do Drive e vai para uma pelo nome.
+
+Transferir: [preset.py](/examples/api/preset.py)
+
+<include>../../../../public/examples/api/preset.py</include>
+
+```text
+$ python preset.py Japan
+01a27f22-5594-7492-bc6e-45c359a83ec3 sent
+$ python preset.py Europe
+Europe? ['Japan', 'USA']
+```
+
+Uma predefinição pode mover os dois rotores; o comando fica `done` quando todos os rotores chegaram.
+
+## Rodar para um locator
+
+O software de registo conhece o locator da estação com que trabalha. Este programa calcula o rumo da antena (rumo ortodrómico) desde a posição da sua estação até um locator Maidenhead de 4 ou 6 caracteres, e roda para lá o rotor 1.
+
+Transferir: [bearing.py](/examples/api/bearing.py)
+
+<include>../../../../public/examples/api/bearing.py</include>
+
+```text
+$ python bearing.py PM95vq
+29.1
+$ python bearing.py FN31pr
+295.6
+```
+
+A partir de Madrid, Tóquio (PM95vq) está a 29,1° e a Nova Inglaterra (FN31pr) a 295,6°. Para o percurso longo, some 180°.
+
+## Seguir um alvo em movimento
+
+Para seguir um satélite, a Lua ou qualquer alvo cuja direção muda, envie um novo `rotate` apenas quando a direção mudou mais do que um passo. Este programa consulta `target_azimuth()` a cada 5 s e envia um comando quando a variação chega a 2°: no máximo 12 comandos por minuto, bem dentro do limite de 60. Quando recebe `429`, espera `Retry-After` segundos. Cada comando expira após 5 s, por isso um atrasado nunca é executado.
+
+Substitua o alvo de demonstração, que roda 1° por segundo a partir de 200°, pelo seu: por exemplo o azimute que o seu programa de seguimento de satélites calcula.
+
+Transferir: [follow.py](/examples/api/follow.py)
+
+<include>../../../../public/examples/api/follow.py</include>
+
+```text
+$ python follow.py
+200.0
+205.2
+210.3
+215.4
+220.5
+225.6
+```
+
+Cada novo `rotate` substitui o movimento em curso, que termina `failed` com `superseded`: aqui é o esperado.
+
+## Atualizações em tempo real [#live-updates]
+
+Em vez de pedir o estado repetidamente, abra o fluxo em tempo real da estação: um `text/event-stream` que envia de imediato cada alteração. Começa com o estado de cada Drive e depois envia:
+
+| Evento | Quando |
+|---|---|
+| `state` | Nova telemetria: posições, estados, leituras do Sense. |
+| `status` | Um Drive fica online ou offline, ou o seu firmware muda. |
+| `command` | Um comando muda de estado, de qualquer utilizador ou token. |
+| `event` | Aconteceu algo no Drive, por exemplo um batente. |
+| `config` | As definições do Drive mudaram. |
+| `removed` | O Drive saiu da estação. |
+
+Transferir: [live.py](/examples/api/live.py)
+
+<include>../../../../public/examples/api/live.py</include>
+
+```text
+$ python live.py
+00d1 online
+rotate sent
+rotate accepted
+00d1 1 moving_cw 30.2
+00d1 1 moving_cw 31.6
+00d1 1 moving_cw 32.89
+```
+
+- Um token mantém no máximo **dois** fluxos abertos. Abra um por programa, não um por pedido.
+- O fluxo envia uma linha de comentário a cada 20 s para manter a ligação aberta. Se fechar, abra-o de novo: recomeça com o estado de cada Drive.
+- **Consultas ou fluxo?** Para uma pergunta pontual, como o rumo ao registar um contacto, basta um `GET …/state`. Para acompanhar num ecrã um rotor em movimento, use o fluxo: mostra cada alteração, várias vezes por segundo, com um pedido em vez de muitos.
+
+## Ler o registo
+
+O registo lista os comandos enviados ao Drive (quem os enviou e como terminaram) e os eventos comunicados pelo Drive, do mais recente para o mais antigo. Este programa lê até três páginas de 20 entradas com `next_cursor`.
+
+Transferir: [log.py](/examples/api/log.py)
+
+<include>../../../../public/examples/api/log.py</include>
+
+```text
+$ python log.py
+2026-12-16T13:44:02.252Z command rotate 1 done  N0CALL
+2026-12-16T13:43:58.053Z command stop 1 done  N0CALL
+2026-12-16T13:43:52.476Z command rotate 1 failed superseded N0CALL
+2026-12-16T13:39:19.342Z event online None   Drive
+2026-11-15T09:03:00.000Z event end_stop 1   Drive
+```
+
+Filtre-o com `kind=command` ou `kind=event`, `ch=1` ou `ch=2`, e `from=` uma data e hora ISO.
+
+## Usá-la a partir de outro software
+
+- **Hamlib rotctld:** a maioria dos programas de registo e de concursos consegue rodar um rotor através do rotctld. A [ponte rotctld](/pt/interfaces/control-api/rotctld) liga-os ao Nortif Control.
+- **Outras linguagens:** cada cenário é HTTP simples com JSON; os pedidos `curl` em [Primeiros passos](/pt/interfaces/control-api/get-started) e na referência ([Estações](/pt/interfaces/control-api/stations), [Drives](/pt/interfaces/control-api/devices)) traduzem-se para qualquer linguagem.

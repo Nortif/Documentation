@@ -1,0 +1,100 @@
+---
+title: "Definições do Drive"
+description: "Todos os separadores das definições de um Drive no Nortif Control: rotores, predefinições e estacionamento automático, Nortif Sense, ecrã, hora, estatísticas e atualizações."
+---
+
+Abra a página da antena e escolha **Definições**, ou abra um Drive nas definições **Drives** da estação. Veem-nas o proprietário e os administradores da estação, e também a pessoa que adicionou o Drive.
+
+As alterações são guardadas à medida que são feitas: um comutador ou uma escolha de imediato, um texto ao sair do campo. Aparece **Alterações guardadas** no topo de cada vez. Se um valor não for válido, não é guardado e o campo indica o que corrigir. O Drive aplica as alterações de imediato, ou quando volta a estar online. As alterações feitas no ecrã do Drive também aparecem aqui.
+
+## Geral
+
+<Shot name="ds-general.pt" alt="O separador Geral" />
+
+- **Nome**: mostrado no Nortif Control e no ecrã do Drive. O **Indicativo de chamada** e a **Descrição** ficam no Nortif Control.
+- **Posição em tempo real durante o movimento**: com que frequência o Drive comunica enquanto uma antena roda. **Normal** é duas vezes por segundo, **Rápida** cinco vezes por segundo.
+- **Repor as definições de fábrica**: apaga as definições e o Wi-Fi do Drive. Alguém junto ao Drive tem de manter o botão rotativo premido durante 3 s para confirmar.
+- **Eliminar e desassociar**: retira o Drive da sua conta e da sua estação. Continua a funcionar sozinho.
+
+## Rotores
+
+<Shot name="ds-rotators.pt" alt="O separador Rotores com os limites e o perfil de velocidade" />
+
+Uma página para cada uma das duas saídas. Ative **Ativado** nas que tem ligadas.
+
+| Definição | O que faz |
+|---|---|
+| **Modelo do rotor** | Preenche os limites a partir do manual do seu rotor. Confirme-os na sua instalação. |
+| **Função** | Azimute ou elevação. |
+| **Leitura da posição** | De onde vem a posição: o **Potenciómetro** do rotor ou o **Nortif Sense**. |
+| **Limite anti-horário**, **Limite horário** | O Drive nunca roda para além deles, seja quem for que envie o comando. Os rotores de elevação têm **Limite inferior** e **Limite superior**. |
+| **Banda morta** | A que distância do alvo é suficientemente perto. Um movimento mais curto não começa. |
+| **Potência máxima** | A potência máxima do motor, de 20 a 100 %. A velocidade acompanha-a. |
+| **Rampa de subida**, **Rampa de descida** | Quanto tempo o rotor demora a atingir a velocidade máxima e a abrandar, de 0,1 a 5 s. |
+
+**Calibrar…** ensina ao Drive os dois batentes do potenciómetro. Os passos são os mesmos que no Drive: consulte [Rotores](/pt/drive/rotators).
+
+## Predefinições
+
+<Shot name="ds-presets.pt" alt="O separador Predefinições com duas predefinições e o estacionamento automático" />
+
+As predefinições guardadas no Drive: até cinco, partilhadas pelos seus dois rotores. Escolha uma para a alterar, ou um lugar vazio para adicionar uma. Arraste-as para mudar a ordem.
+
+### Exemplo: definir uma predefinição de estacionamento [#parking]
+
+<Shot name="preset.pt" alt="Uma predefinição com Estacionamento ativado" />
+
+1. No separador **Predefinições**, escolha um lugar vazio.
+2. Introduza um **Nome**, por exemplo `Park`, e a direção em que o vento menos carrega a antena.
+3. Com uma antena de azimute e elevação, ative **Definir também a elevação** e introduza a elevação.
+4. Ative **Estacionamento** e guarde a predefinição.
+5. Para o Drive estacionar sozinho, ative **Voltar sozinho ao Estacionamento** em **Estacionamento automático** e escolha o tempo em **Estacionar após**. Ambos são guardados de imediato.
+
+O Drive vai então para esta predefinição quando os rotores não se moveram durante esse tempo e nada está a ser seguido.
+
+<Callout type="warn">
+Com o estacionamento automático ativado, a antena move-se sem que ninguém o peça. Certifique-se de que não pode atingir nada nem ninguém.
+</Callout>
+
+## Nortif Sense
+
+<Shot name="ds-sense.pt" alt="O separador Nortif Sense com a vista em tempo real" />
+
+**Geral** mostra o Sense a rodar em tempo real com a antena, as suas leituras e o fix de satélites. As outras páginas:
+
+- **Calibração**: **Calibrar no rotor**, **Calibrar o Nortif Sense em 3D** e **Calibração da temperatura**.
+- **Configuração da montagem**: como está montado o Sense.
+- **Opções**: a declinação, a **Proteção no arranque a frio** e o **Alarme de movimento**.
+- **Acerca e atualizações**: a versão do Sense e as suas atualizações.
+
+Cada passo está explicado em [Configuração do Sense](/pt/sense/setup) e [Alarme de movimento](/pt/sense/movement-alarm).
+
+## Ecrã
+
+<Shot name="ds-display.pt" alt="O separador Ecrã" />
+
+O **Brilho** do ecrã do Drive, quando escurece e se desliga, e o seu **Tema**, **Escuro** ou **Claro**.
+
+## Idioma
+
+O idioma dos ecrãs do Drive: English, Español, Deutsch ou Français. Se o seu faltar, **Pedir um idioma** envia-nos uma mensagem.
+
+## Data e hora
+
+<Shot name="ds-time.pt" alt="O separador Data e hora" />
+
+De onde o Drive obtém a hora, o **Fuso horário** e a **Hora de verão**. O fuso horário automático precisa de um Nortif Sense que veja satélites.
+
+## Informação e estatísticas
+
+<Shot name="ds-stats.pt" alt="O separador Informação e estatísticas com os contadores e os gráficos" />
+
+As versões e o estado do Drive, quanto trabalhou cada rotor, e a sua velocidade e corrente do motor ao longo do tempo. Consulte [Estatísticas](/pt/drive/statistics).
+
+O distintivo no topo mostra se o Drive tem as suas definições mais recentes: **Definições aplicadas**, **À espera do Drive** ou **Rejeitadas pelo Drive**.
+
+## Atualizações
+
+<Shot name="ds-updates.pt" alt="O separador Atualizações" />
+
+A **Versão instalada** e qualquer versão mais recente, com **Instalar atualização**. Com **Atualizações automáticas**, cada novo firmware instala-se sozinho quando os rotores estão parados; **Instalar automaticamente as atualizações de segurança** fá-lo apenas para correções de segurança. A antena não se move durante uma atualização.

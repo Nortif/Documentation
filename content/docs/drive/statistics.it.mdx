@@ -1,0 +1,52 @@
+---
+title: "Statistiche"
+description: "Quanto lavorano i tuoi rotori, come si muovono di solito e l'avviso quando un movimento è insolito."
+---
+
+Nortif Control conserva statistiche per ogni rotore di un Drive. Apri le **Impostazioni** del Drive e la scheda **Informazioni e statistiche**. Le impostazioni sono per il proprietario e gli amministratori della stazione e per la persona che ha aggiunto il Drive.
+
+## Cosa viene contato
+
+I contatori partono da quando il Drive è stato aggiunto alla tua stazione, o dall'ultimo azzeramento. La riga sotto **Statistiche** dice quale dei due, e per quanto tempo il Drive è stato online in quel periodo.
+
+| Riga | Significato |
+|---|---|
+| **Ore di funzionamento** | Tempo in cui il rotore si è mosso. |
+| **Movimenti** | Movimenti avviati. |
+| **Blocchi** | Il rotore non ha girato mentre era alimentato, e il Drive l'ha fermato. |
+| **Sovracorrenti** | La corrente del motore ha superato il limite del Drive, e il Drive l'ha fermato. |
+
+Un Drive con firmware recente conta da solo, anche mentre è offline, e Nortif Control mostra i suoi valori. Indica anche per quanto tempo è stato acceso. Con un firmware più vecchio, Nortif Control conta dallo storico del Drive mentre il Drive è online. La riga sotto **Statistiche** dice quale caso vale.
+
+L'elenco **Ora** mostra cosa sta facendo ogni rotore in questo momento: in movimento (con direzione, velocità e corrente), fermo, in guasto oppure offline.
+
+## Velocità e corrente abituali
+
+Mentre il rotore si muove in modo regolare, il Drive impara la sua velocità e corrente del motore abituali in ciascun senso (CW e CCW, oppure su e giù per l'elevazione). Tralascia l'inizio e la fine di ogni movimento, dove il rotore accelera o rallenta, e i movimenti mentre la **Protezione dall'avvio a freddo** è attiva.
+
+- **Velocità abituale** e **Corrente abituale** mostrano il valore appreso ± la sua dispersione abituale.
+- *in apprendimento (6 di 10 movimenti)* significa che il Drive ha bisogno di altri movimenti in quel senso prima di poter confrontare.
+- *non ancora appresa* significa che non c'è ancora nessun movimento in quel senso.
+
+Queste righe richiedono un firmware del Drive recente.
+
+## Avviso di movimento insolito
+
+Quando un senso ha 10 movimenti appresi, il Drive confronta ogni movimento regolare con ciò che ha appreso. Quando un movimento è chiaramente più lento del solito, o assorbe chiaramente più corrente, il Drive mostra un avviso sul suo schermo. Nortif Control avvisa allora i membri della stazione nella campanella, e via e-mail chi ha attivato l'**E-mail** per **Movimenti insoliti**. Il messaggio riporta la velocità e la corrente misurate e quelle abituali.
+
+L'avviso non ferma mai il rotore. Le protezioni contro il blocco e la sovracorrente lo fermano come prima. Un rotore più lento o più pesante può indicare ghiaccio, un problema meccanico, un motore che si sta guastando o un cavo allentato: controlla il rotore quando l'avviso si ripete.
+
+## Grafici
+
+**Velocità e corrente** mostra, per un rotore, **Al giorno** (ultimi 30 giorni), **Alla settimana** (ultime 26 settimane) o **Al mese** (ultimi 12 mesi), in UTC:
+
+- **Velocità media durante il movimento**, in °/s. Una linea tratteggiata indica la velocità abituale appresa dal Drive.
+- **Corrente del motore durante il movimento**, in A: la media e il massimo.
+
+Un punto rosso indica un giorno, una settimana o un mese con un blocco o una sovracorrente. Punta il grafico o toccalo per vedere i valori.
+
+## Azzeramento
+
+**Azzera le statistiche…** fa ripartire i contatori e i grafici da adesso, per tutti i membri. Quando il Drive è online e ha un firmware recente, anche il Drive azzera i propri contatori e ciò che ha appreso. Se è offline, mantiene ciò che ha appreso; azzera di nuovo quando è online per cancellare anche quello. Il registro del Drive e le sue impostazioni non cambiano.
+
+Quando un Drive passa a un nuovo proprietario, le statistiche ripartono: il nuovo proprietario non vede mai i valori del proprietario precedente.

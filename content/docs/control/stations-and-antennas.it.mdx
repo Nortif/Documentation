@@ -1,0 +1,91 @@
+---
+title: "Stazioni e antenne"
+description: "Guarda dove puntano le tue antenne, ruotale e leggi il loro registro e le allerte."
+---
+
+## La pagina della stazione
+
+La barra laterale elenca le tue stazioni con il tuo ruolo in ciascuna. Scegline una per aprire la sua pagina. La freccia accanto a una stazione mostra le sue antenne: scegline una per aprire i suoi dettagli. Il pulsante in alto restringe la barra laterale: le tue stazioni e i tuoi obiettivi restano a un tocco.
+
+La pagina della stazione contiene:
+
+- il nome della stazione, il locator e il tuo ruolo, e **Impostazioni della stazione**;
+- il meteo e l'attività solare, quando la stazione li mostra;
+- una scheda per antenna. Un Drive che ruota un'antenna in azimut ed elevazione dà una scheda; un Drive che ruota due antenne ne dà due. In fondo a ogni scheda ci sono i preset dell'antenna: un tocco la manda lì subito.
+
+<Shot name="card.it" alt="Una scheda d'antenna nella pagina della stazione" />
+
+<Legend>
+1. Lo stato: **Fermo**, **In movimento**, **Inseguimento** di un satellite, un guasto, oppure **Offline** con il tempo trascorso da quando il Drive è stato visto l'ultima volta. Una scheda offline è grigia: i suoi valori non sono in diretta.
+2. La rosa dei venti: dove punta ora l'antenna, in blu. Tocca o trascina su di essa per impostare un obiettivo.
+3. La direzione attuale, in numeri.
+4. Il campo dell'obiettivo: scrivi qui una direzione.
+5. **Vai** manda l'antenna verso l'obiettivo. Mentre si muove, il pulsante diventa **Ferma**.
+6. **Dettagli** apre la pagina dell'antenna.
+7. I preset dell'antenna: un tocco la manda lì subito.
+</Legend>
+
+## Ruotare un'antenna
+
+Se nella stazione sei **Operatore** o più:
+
+1. Scrivi la direzione nel campo dell'obiettivo della scheda, oppure tocca o trascina sulla rosa dei venti (e sull'arco dell'elevazione). Non si muove ancora nulla.
+2. Scegli **Vai**. Nortif Control controlla prima i limiti del rotore.
+3. Mentre l'antenna si muove, **Vai** diventa **Ferma**.
+
+Su un telefono, un pulsante **Ferma** resta in fondo allo schermo e ferma tutte le antenne della stazione.
+
+Quando qualcuno usa la manopola o i pulsanti del Drive, il Drive accetta di nuovo i comandi di Nortif Control 30 secondi dopo: chi è al Drive ha sempre la precedenza.
+
+### Esempio: ruotare verso il Giappone per un contest
+
+1. Nella scheda della tua antenna HF, scrivi `30` nel campo dell'obiettivo. Da Madrid il Giappone è a circa 30°.
+2. Scegli **Vai**. Lo stato passa a **In movimento** e la linea blu segue l'antenna.
+3. Per tornare a questa direzione con un tocco, apri **Dettagli** e scegli **+** sotto **Preset**: il nuovo preset parte da dove punta ora l'antenna.
+
+Per puntare verso luoghi, satelliti e corpi celesti invece che in gradi, vedi [Obiettivi, preset e satelliti](/it/control/targets).
+
+## Dettagli dell'antenna
+
+<Shot name="antenna.it" alt="La pagina di un'antenna azimut ed elevazione" />
+
+**Dettagli** su una scheda apre la pagina dell'antenna:
+
+<Legend>
+1. La **Vista**: una rosa dei venti con le tue stazioni e i tuoi obiettivi, un globo polare o una **Mappa** che riempie la scheda; l'interruttore **Globo** trasforma la mappa in un globo 3D. Fai clic o trascina su di essa per impostare l'obiettivo. Il pulsante a imbuto filtra ciò che viene mostrato.
+2. **Cerca** sopra la vista: scrivi un luogo, un nominativo, un locator, un satellite o un corpo celeste, poi scegli un risultato per vederlo sulla vista con la sua direzione. Se il risultato non è ancora tra i tuoi obiettivi, **Aggiungi ai miei obiettivi** sotto **Invia al Drive** apre la finestra **Aggiungi obiettivo** già compilata.
+3. **Stato**: dove punta ora l'antenna. Durante un movimento: l'obiettivo, l'avanzamento, la direzione, la velocità, la corrente del motore e il tempo rimanente.
+4. **Comandi**: i campi dell'obiettivo e le frecce che li cambiano del passo che scegli (da 1° a 30°), e **Vai** / **Ferma**.
+5. **Preset**: i preset di questa antenna. Un tocco manda subito lì l'antenna. Se puoi modificare le impostazioni del Drive, **+** salva un nuovo preset a partire da dove punta ora l'antenna. Li modifichi tutti in **Impostazioni**, scheda **Preset**.
+6. **Registro**: ogni comando, movimento ed evento del Drive da quando è nel tuo account. Puoi scaricarlo come file CSV.
+7. **Impostazioni**: le impostazioni del Drive, per il proprietario e gli amministratori della sua stazione e per la persona che l'ha aggiunto. Le modifiche vengono salvate man mano.
+</Legend>
+
+## Registro
+
+**Registro** nella pagina dell'antenna elenca ciò che è successo, dal più recente: chi ha inviato ogni comando, come è finito, e gli eventi del Drive, per esempio quando va offline o un movimento del Nortif Sense. Scegli l'**Antenna**, il **Tipo** e il **Periodo** in alto. **Esporta CSV** scarica l'elenco. Il file contiene anche i singoli passaggi delle calibrazioni e delle altre procedure, che l'elenco tralascia. Un movimento che fermi, o che sostituisci con un altro, finisce come *Non riuscito: sostituito da un comando più recente*: è normale.
+
+<Shot name="log.it" alt="Il registro di un'antenna: un preset, un arresto, un movimento e un evento" />
+
+## Allerte
+
+Un'allerta si apre in una finestra quando succede mentre sei sulla pagina: un guasto (per esempio un rotore bloccato), un movimento insolito, un movimento del Nortif Sense o l'allerta vento. Un'allerta che c'era già prima compare come banner sotto il nome della stazione. Vedi un banner alla volta, prima un guasto e altrimenti il più recente; "2 allerte in più" al suo interno apre le altre.
+
+Cosa fa la **x** di un operatore (o **Chiudi** nella finestra) dipende dall'allerta:
+
+| Allerta | Cosa fa la x |
+|---|---|
+| Guasto dopo un comando di Nortif Control, o durante il parcheggio automatico | Azzera il guasto, come **OK** sul Drive. |
+| Guasto dopo un movimento avviato sul Drive | Nasconde l'allerta in questo browser. Premi **OK** sul Drive per azzerare il guasto. |
+| Movimento insolito | Chiude l'allerta per tutti i membri e sul Drive. |
+| Movimento del Nortif Sense | Chiude l'allerta per tutti i membri e sul Drive, e prende la posizione attuale come nuovo riferimento. |
+| Allerta vento | Nasconde l'allerta in questo browser. Finisce da sola quando il vento cala. |
+
+Per un osservatore, la **x** nasconde sempre l'allerta solo in quel browser.
+
+- Chiudere un movimento insolito o un movimento del Nortif Sense sul Drive lo chiude anche in Nortif Control. Un Drive offline chiude i suoi quando torna. Un Drive con firmware più vecchio non lo fa: chiudi il messaggio anche sul Drive.
+- Prima di chiudere un movimento del Nortif Sense, assicurati che l'antenna sia dove deve essere. Per esempio: il vento ha girato il palo. Raddrizzalo prima, poi premi **x** qui oppure **OK** sul Drive, una volta.
+
+La campanella in alto mostra le notifiche sulle tue stazioni per 90 giorni. Vedi [Statistiche](/it/drive/statistics) e [Allarme di movimento](/it/sense/movement-alarm).
+
+<Shot name="bell.it" alt="L'elenco delle notifiche sotto la campanella" />

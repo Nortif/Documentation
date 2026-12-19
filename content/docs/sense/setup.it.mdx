@@ -1,0 +1,94 @@
+---
+title: "Configurazione e calibrazione"
+description: "Configura il montaggio, calibra la bussola e scegli le opzioni, dal Nortif Drive."
+---
+
+Configuri il Sense dallo schermo del Drive, in **Menu › Nortif Sense**. Segui i passaggi in questo ordine dopo aver installato il Sense, e di nuovo dopo averlo spostato.
+
+| Pagina | Cosa fa |
+|---|---|
+| **Attivo** | Attiva o disattiva l'uso del Sense. |
+| **Stato** | Mostra orientamento, beccheggio, rollio, temperatura, declinazione e posizione GNSS. |
+| **Calibrazione** | Calibra la bussola, a mano o sul rotore. |
+| **Configurazione del montaggio** | Dice al Sense come è montato sull'antenna. |
+| **Opzioni** | Declinazione magnetica e protezione dall'avvio a freddo. |
+| **Protocollo e firmware** | Mostra il firmware del Sense e lo aggiorna. |
+
+<Screens>
+  <Screen name="screen-s20" caption="Menu › Nortif Sense" />
+</Screens>
+
+## 1. Configurazione del montaggio
+
+Il Sense deve sapere quale dei suoi assi punta lungo l'antenna. Apri **Configurazione del montaggio**:
+
+- Scheda **Azimut**: sotto **L'antenna punta lungo:**, scegli l'asse del Sense che punta nella stessa direzione dell'antenna, poi premi **Imposta il montaggio**. Tieni ferma l'antenna mentre salva. Il Drive mostra quale asse è ora verticale: non scegliere mai quello.
+- Scheda **Elevazione**, solo quando il Sense è su un braccio di elevazione: scegli l'asse del Sense lungo l'asse di elevazione. Il Sense misura allora l'angolo di elevazione. **Spento (beccheggio)** mantiene il semplice beccheggio.
+
+Il Sense rifiuta un asse vicino alla verticale: un orientamento lungo un asse verticale non ha senso. Se il Drive mostra **Orientamento del Nortif Sense non definito**, il montaggio non è ancora impostato.
+
+## 2. Calibrare la bussola
+
+Le parti in acciaio e magnetiche vicino al Sense deformano il campo magnetico. La calibrazione lo misura e lo corregge. Apri **Calibrazione**; mostra la data e il metodo dell'ultima calibrazione.
+
+### Calibrare sul rotore
+
+Usala con il Sense installato sull'antenna. Richiede un rotore di azimut con il Nortif Sense come rilevamento (**Rotori › Rilevamento**).
+
+1. Apri **Calibra sul rotore**.
+2. Fai fare all'antenna un giro completo a passi. Fermati dopo ogni passo: il Drive prende una lettura quando l'antenna è ferma.
+3. Il Drive mostra l'errore residuo prima e dopo la correzione. Salvalo nel Sense.
+
+Se le letture non formano un cerchio, c'è del metallo vicino al Sense o l'antenna si è mossa durante la lettura: riprova.
+
+<Screens>
+  <Screen name="screen-v1" caption="Calibra sul rotore: un giro completo a passi" />
+</Screens>
+
+### Calibrare il Nortif Sense in 3D
+
+Usala prima di installare il Sense, o dopo un ripristino di fabbrica. Prendi il Sense in mano, lontano da ferro, magneti e dal palo. Ci vogliono circa due minuti:
+
+1. **Sei lati**: appoggia il Sense fermo su ciascuno dei suoi sei lati per 2 s. Ogni lato diventa verde quando è fatto.
+2. **Gira intorno alla verticale**: tienilo in piano e fagli fare lentamente un giro completo, come una bussola.
+3. **Gira in verticale**: fagli fare lentamente un giro completo intorno a un asse orizzontale.
+
+Quando il Sense è sull'antenna, calibralo anche sul rotore.
+
+<Screens>
+  <Screen name="screen-q2" caption="3D, passaggio 1: sei lati" />
+  <Screen name="screen-q5" caption="3D: il risultato di ogni passaggio" />
+</Screens>
+
+### Ripristinare i valori predefiniti
+
+**Ripristina i valori predefiniti** fa dimenticare al Sense la calibrazione, il montaggio e l'asse di elevazione, e lo riporta ai valori di fabbrica. Tieni premuta la manopola per 3 s per confermare. L'indirizzo e le impostazioni seriali vengono mantenuti.
+
+## 3. Verificare il potenziometro con il Sense
+
+Se il rotore ha anche un potenziometro, apri **Calibrazione › Verifica il potenziometro** e muovi il rotore in diverse posizioni:
+
+- Una **differenza costante** tra il potenziometro e il Sense è uno scostamento: **Applica lo scostamento dal Sense** lo corregge.
+- Una differenza che **cresce con l'angolo** indica che l'ampiezza è sbagliata: calibra di nuovo il potenziometro.
+
+## Opzioni
+
+- **Correggi la declinazione magnetica**: attiva, l'orientamento si riferisce al nord vero (geografico), con la declinazione del World Magnetic Model alla posizione GNSS del Sense. Disattiva, si riferisce al nord magnetico. Di solito si lascia attiva. La declinazione in uso è mostrata sotto l'interruttore; non si può scrivere a mano.
+- **Protezione dall'avvio a freddo**: protegge un rotore congelato. Il Drive stima la temperatura esterna dal Sense (il suo chip è caldo dentro la custodia). Sotto la soglia, ogni movimento parte a potenza ridotta con rampe lente, e un rotore che non gira entro 3 s viene fermato (**Il rotore potrebbe essere congelato**) invece di essere forzato.
+
+| Riga | Intervallo | Predefinito |
+|---|---|---|
+| **Proteggi un rotore congelato** | attivo o spento | attivo |
+| **Sotto** | da −20 °C a 10 °C | 2 °C |
+| **Potenza al freddo** | dal 20 % al 100 % | 50 % |
+| **Rampa di salita al freddo** / **Rampa di discesa al freddo** | da 2,0 s a 20,0 s | 2,0 s |
+| **Correggi la stima** | la temperatura di un termometro all'esterno | — |
+
+<Screens>
+  <Screen name="screen-s26" caption="Opzioni" />
+  <Screen name="screen-s29" caption="Protezione dall'avvio a freddo" />
+</Screens>
+
+## Aggiornamenti del firmware
+
+Quando il Drive contiene un firmware più recente per il Sense, **Protocollo e firmware** offre **Aggiorna il firmware del Sense**. Il Drive lo installa tramite il cavo RS-485 in circa 40 s. Tieni il Drive acceso e il cavo collegato; i movimenti vengono rifiutati finché non termina. Calibrazione e impostazioni vengono mantenute.

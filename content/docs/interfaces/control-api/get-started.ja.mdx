@@ -1,0 +1,200 @@
+---
+title: "はじめに"
+description: "API トークンを作成し、ステーション、Drive、方位を読み取り、最初のコマンドを送ります。"
+---
+
+このガイドでは、`curl` を使って、新しいトークンの作成からローテーターを回すところまでを説明します。その後、[シナリオ](/ja/interfaces/control-api/scenarios) で Python の完全なプログラムを紹介します。
+
+## 1. トークンを作成する
+
+Nortif Control でアバターのメニュー › **設定** › **API** を開き、**トークンを作成** を選びます。
+
+- **名前**: 後で見分けられるように、たとえば使うプログラムの名前にします。
+- **アクセス**: **閲覧のみ** (ステーション、Drive、方位、ライブストリーム) または **閲覧と操作** (ローテーターも回せます: 回転、停止、プリセットへの移動)。
+- **ステーション**: **すべてのステーション** または **選んだステーションのみ**。
+- **有効期間**: 最長 1 年。
+
+トークンは一度しか表示されないので、すぐにコピーしてください。パスワードと同じように保管してください。同じページの **無効にする** で、すぐに使えなくなります。
+
+```sh
+export NORTIF_TOKEN=nt_...
+```
+
+## 2. ステーション
+
+```sh
+curl https://api.nortif.com/v1/stations \
+  -H "Authorization: Bearer $NORTIF_TOKEN"
+```
+
+```json
+[
+  {
+    "id": "019a8b00-0000-7000-8000-000000000001",
+    "name": "Home station",
+    "latitude": 40.416775,
+    "longitude": -3.70379,
+    "locator": "IN80dk50na",
+    "role": "operator",
+    "member_count": 2,
+    "callsign": null,
+    …
+  }
+]
+```
+
+`role` は、そのステーションでトークンができることです。閲覧のみのアクセスでは `viewer`、閲覧と操作のアクセスでは `operator` です。トークンでできることが、あなた自身の役割を超えることはありません。
+
+## 3. ステーションの Drive
+
+```sh
+curl https://api.nortif.com/v1/stations/$STATION_ID/devices \
+  -H "Authorization: Bearer $NORTIF_TOKEN"
+```
+
+```json
+[
+  {
+    "id": "019a8b00-0000-7000-8000-0000000000d1",
+    "uid": "drv-020000000001",
+    "type": "drive",
+    "hw_rev": "0.1",
+    "online": true,
+    "fw_version": "1.0.0",
+    …
+  }
+]
+```
+
+`"type": "drive"` の項目の `id` が、以下で使う Drive ID です。`GET /v1/devices/{id}` で、ローテーターの名前 (`config.rotators[].name`) やプリセット (`config.presets[]`) などの詳細を取得できます。
+
+## 4. 各ローテーターの方位
+
+```sh
+curl https://api.nortif.com/v1/devices/$DRIVE_ID/state \
+  -H "Authorization: Bearer $NORTIF_TOKEN"
+```
+
+```json
+{
+  "device_id": "019a8b00-0000-7000-8000-0000000000d1",
+  "online": true,
+  "fw_version": "1.0.0",
+  "telemetry": {
+    "ts": "2026-12-16T13:45:10.760Z",
+    "rotators": [
+      { "ch": 1, "state": "moving_ccw", "position_deg": 185.66, "target_deg": 30, "current_a": 2.3 },
+      { "ch": 2, "state": "idle", "position_deg": 0, "target_deg": null, "current_a": 0 }
+    ],
+    "sense": { "ok": true, "heading_deg": 186.26, "pitch_deg": 1.2, "roll_deg": -0.4 },
+    …
+  },
+  …
+}
+```
+
+| フィールド | 意味 |
+|---|---|
+| `online` | Drive が Nortif Control に接続しています。 |
+| `telemetry.rotators[].ch` | ローテーター: `1` または `2`。 |
+| `telemetry.rotators[].state` | `idle`、`moving_cw`、`moving_ccw`、`stopping`、`fault` のいずれか。 |
+| `telemetry.rotators[].position_deg` | 方位 (度)。仰角ローテーターでは仰角。ローテーターの位置が不明なときは `null`。 |
+| `telemetry.rotators[].target_deg` | 移動中のターゲット。それ以外は `null`。 |
+| `telemetry.sense` | Nortif Sense がある場合: 方位、ピッチ、ロール。 |
+
+ローテーターの移動中、Drive は 1 秒に数回報告し、静止中はそれより少なくなります。何度も問い合わせずに追うには、[ライブストリーム](/ja/interfaces/control-api/scenarios#live-updates) を使ってください。
+
+## 5. ローテーターを回す
+
+コマンドには、**閲覧と操作** のアクセスを持つトークンと、`Idempotency-Key` ヘッダーが必要です。コマンドごとに、UUID などの新しいランダムな値を使います。
+
+```sh
+curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
+  -H "Authorization: Bearer $NORTIF_TOKEN" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"rotate","args":{"ch":1,"deg":45}}'
+```
+
+コマンドが送信されるとすぐに、API は `202` を返します。
+
+```json
+{
+  "id": "01a27f17-e2e1-73a9-99fd-f660747e1ec9",
+  "name": "rotate",
+  "args": { "ch": 1, "deg": 45 },
+  "status": "sent",
+  "code": null,
+  "created_at": "2026-12-16T13:43:21.580Z",
+  "expires_at": "2026-12-16T13:43:31.568Z",
+  "accepted_at": null,
+  "finished_at": null
+}
+```
+
+`GET /v1/devices/{id}/commands/{commandId}` でもう一度取得すると、0.1 秒後には `accepted`、8 秒後には `done` になり、ローテーターは 44.5° にあります (不感帯の範囲内で止まります。初期値は 1°)。
+
+| コマンド | `args` | 働き |
+|---|---|---|
+| `rotate` | `ch` (1 または 2)、`deg` (0〜360) | ローテーターを自身の軸 (方位、仰角ローテーターでは仰角) で `deg` まで回します。 |
+| `stop` | `ch` (省略可) | そのローテーターを止めます。`ch` を省略するとすべてのローテーターを止めます。 |
+| `goto_preset` | `preset` (プリセットの `id`) | プリセットのすべてのローテーターを動かします。 |
+| `clear_fault` | `ch` (省略可) | 停動、過電流、凍結の故障を解除し、ローテーターが再び移動を受け付けるようにします。何も動きません。Drive で始めた移動の後の故障は、Drive でしか解除できません (`local_fault`)。 |
+| `identify` | — | Drive の画面が 10 秒間点滅し、複数の中から見つけられます。 |
+
+### コマンドの状態 [#command-status]
+
+| `status` | 意味 |
+|---|---|
+| `sent` | Drive へ送信中。 |
+| `accepted` | Drive が開始しました。移動は終わるまで `accepted` のままで、`expires_at` を過ぎても変わりません。 |
+| `done` | 完了: ローテーターが到着した、または停止が完了しました。 |
+| `rejected` | Drive が拒否しました。理由は `code` (下表) でわかります。何も動いていません。 |
+| `failed` | 開始しましたが完了しませんでした。理由は `code` でわかります。 |
+| `expired` | `expires_at` までに Drive が受け付けませんでした。初期値は 10 秒、またはリクエストの `expires_in_s` (1〜60)。 |
+
+| `code` | 意味 |
+|---|---|
+| `invalid_args` | 引数が正しくありません。たとえば存在しないプリセット。 |
+| `out_of_limits` | ターゲットがローテーターのリミットの外です。 |
+| `local_control_active` | 誰かが Drive のつまみ、スイッチ、画面を使っています。Drive が優先され、最後のローカル操作から 30 秒間はリモートのコマンドを拒否します。 |
+| `fault_active` | ローテーターが故障中、位置が不明、または Nortif Sense のアップデート中です。故障は `clear_fault` または Drive で解除してください。 |
+| `local_fault` | `clear_fault` のみ: 故障は Drive の画面やボタンで始めた移動によるものなので、Drive の **OK** でしか解除できません。自動パーク中の故障はこれに当たらず、`clear_fault` で解除できます。 |
+| `sense_missing` | ローテーターが Nortif Sense を使っていますが、Sense が応答しません。 |
+| `superseded` | 同じローテーターへの新しいコマンドに置き換えられました (`failed`)。 |
+| `local_override` | Drive で移動が止められました (`failed`)。 |
+| `stall`、`overcurrent`、`end_stop` | ローテーターが停動した、電流が流れすぎた、またはリミットに達しました (`failed`)。 |
+
+Drive は、ローテーターごとに一度に 1 つのコマンドを受け付けます。新しい `rotate` は実行中の移動を置き換え、置き換えられた移動は `superseded` で `failed` になります。
+
+## 再試行と制限
+
+- **同じキーで再試行する。** コマンドに応答がない場合 (ネットワークエラー、タイムアウト)、**同じ** `Idempotency-Key` でもう一度送ってください。API は最初の応答を `Idempotent-Replayed: true` ヘッダー付きで返し、ローテーターは 1 回だけ動きます。
+- **コマンドがキューに入ることはありません。** オフラインの Drive には、すぐに `409` とコード `device_offline` が返ります。
+- **トークンごとの制限:** 毎分 120 リクエストと 60 コマンド、ライブストリームは同時に 2 つまで。上限を超えると `429` と `Retry-After` (待つ秒数) が返ります。すべての応答に `RateLimit-Limit`、`RateLimit-Remaining`、`RateLimit-Reset` ヘッダーがあります。
+
+## エラー
+
+エラーは [Problem Details](/ja/interfaces/control-api/errors) です。安定した `code`、`Accept-Language` ヘッダーの言語による `title`、サポートへの問い合わせに使う `request_id` を含む JSON オブジェクトです。
+
+```json
+{
+  "type": "https://docs.nortif.com/api/errors/validation_failed",
+  "title": "The request contains invalid values",
+  "status": 422,
+  "detail": "See errors for each field",
+  "code": "validation_failed",
+  "request_id": "84a4d0c8-f224-4222-9261-3299464f5014",
+  "errors": [{ "location": "body", "path": "args.deg", "message": "Too big: expected number to be <=360" }]
+}
+```
+
+| ステータス | `code` | 対処 |
+|---|---|---|
+| `400` | `idempotency_key_invalid` | コマンドに `Idempotency-Key` ヘッダーを追加してください。 |
+| `401` | `unauthorized` | トークンが不明、期限切れ、または無効にされています。新しいトークンを作成してください。 |
+| `403` | `forbidden` | トークンの役割が足りません。閲覧のみのトークンでコマンドを送った、またはステーションでのあなたの役割が閲覧者です。 |
+| `404` | `not_found` | このトークンでは、そのステーション、Drive、コマンドが見つかりません。ID の間違い、トークンの対象外のステーション、ステーションから外れた Drive などです。 |
+| `409` | `device_offline` | Drive が接続していません。ネットワークを確認してから、もう一度試してください。 |
+| `422` | `validation_failed` | 値が正しくありません。`errors` にフィールドが示されます。 |
+| `429` | `too_many_requests` | `Retry-After` の秒数だけ待ってください。 |

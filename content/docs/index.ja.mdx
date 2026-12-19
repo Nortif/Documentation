@@ -1,0 +1,64 @@
+---
+title: "概要"
+description: "Nortif の製品、それらの連携、各製品のドキュメントの場所。"
+---
+
+import { Gauge, Compass, MonitorSmartphone, Rocket, Plug, LifeBuoy } from 'lucide-react';
+
+Nortif はアマチュア無線家のためのアンテナローテーター制御を作っています。シャックから、ブラウザから、あるいは自作のソフトウェアからアンテナを向け、実際にどこを向いているかを把握できます。
+
+<Cards>
+  <Card icon={<Rocket />} title="クイックスタート" href="/ja/quickstart">
+    開梱から最初のリモート操作まで 6 ステップ。
+  </Card>
+  <Card icon={<Gauge />} title="Nortif Drive" href="/ja/drive">
+    ローテーターコントローラー。最大 2 台のローテーターを駆動し、画面に方位を表示し、Wi-Fi で Nortif Control に接続します。
+  </Card>
+  <Card icon={<Compass />} title="Nortif Sense" href="/ja/sense">
+    方位センサー。アンテナと一緒に取り付けて向いている方向を報告するので、方位がローテーターだけに頼りません。
+  </Card>
+  <Card icon={<MonitorSmartphone />} title="Nortif Control" href="/ja/control">
+    ウェブアプリと API。どのブラウザからでもローテーターを確認・回転でき、ステーションを共有し、自作のソフトウェアを接続できます。
+  </Card>
+  <Card icon={<Plug />} title="インターフェース" href="/ja/interfaces">
+    インテグレーター向けの仕様: Nortif Sense の Modbus RTU インターフェースと Nortif Control REST API。
+  </Card>
+  <Card icon={<LifeBuoy />} title="サポート" href="/ja/support">
+    トラブルシューティングとサポートの窓口。
+  </Card>
+</Cards>
+
+## しくみ
+
+<Figure name="system" alt="マストの Nortif Sense、ローテーター、Nortif Drive を備えたあなたのステーション。Wi-Fi ルーター経由で Nortif Control に接続され、ブラウザ、スマートフォン、自作のソフトウェアから利用します" />
+
+<Legend>
+1. **あなたのステーション**: ここにあるものはすべてあなたの手元にあります。
+2. マストの **Nortif Sense**: アンテナの向きを測り、M8 ケーブル (RS-485、Modbus RTU) で Drive に方位を送ります。このケーブルで給電もされます。
+3. **ローテーター**: Drive がモーターを回し、ブレーキを解除し、ポテンショメーターがあればそれを読み取ります。
+4. **ステーションのコンピューター**: 他の機器と同じように、ブラウザで Nortif Control を使います。
+5. **Wi-Fi ルーター**: Drive はこれを通じて、暗号化された接続 (MQTT over TLS) で Nortif Control に接続します。接続を開くのは Drive で、インターネット側から Drive に接続することはありません。
+6. **どこにあるスマートフォンやコンピューターでも**: control.nortif.com を開いて、アンテナを確認・回転できます。
+7. **自作のソフトウェア**: ログ・追尾ソフトは Nortif Control REST API を使うか、Hamlib のソフトなら rotctld ブリッジを使います。
+</Legend>
+
+- **Nortif Drive** はシャックに置きます。最大 2 台のローテーター (または方位と仰角の 1 組) を駆動し、限界で停止させ、インターネット接続がないときも画面とノブで単独で動作し続けます。
+- **Nortif Sense** はアンテナと一緒に取り付けます。その方位はローテーターのギアやポテンショメーターに左右されず、静止中にアンテナが動いたときに知らせることもできます。
+- **Nortif Control** は control.nortif.com のオンラインプラットフォームです。他の人と共有するステーション、地図とターゲット、衛星の追尾、プリセット、統計、通知、REST API を備えています。
+
+## アンテナを回すときに起きること
+
+<Figure name="move-flow" alt="コマンドは Nortif Control から Nortif Drive へ送られ、Drive がローテーターを回します。Nortif Sense が方位を Drive に返し、Drive がそれを Nortif Control に報告します" />
+
+<Legend>
+1. **Nortif Control** があなたの役割とローテーターの限界を確認し、Drive にコマンドを送ります。
+2. **Nortif Drive** は、誰かが Drive 本体の操作部を使っていない限り、それを受け付けます。Drive の前にいる人が常に優先されます。
+3. **ローテーター** が回ります。Drive はモーターをなめらかに加速・減速し、限界や故障のときに停止させます。
+4. アンテナが回る間、**Nortif Sense** (またはポテンショメーター) が方位を測ります。
+5. Drive の電源が入っている間、方位は RS-485 ケーブルで常に Drive に戻ります。
+6. Drive は位置、進捗、移動の終了を Nortif Control に報告し、開いているすべてのページにリアルタイムで表示されます。
+</Legend>
+
+## 言語
+
+このドキュメントは英語、スペイン語、ドイツ語、フランス語、イタリア語、ポルトガル語、日本語で利用できます。言語メニューで切り替えてください。

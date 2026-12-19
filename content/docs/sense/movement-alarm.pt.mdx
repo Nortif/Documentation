@@ -1,0 +1,27 @@
+---
+title: "Alarme de movimento"
+description: "Receber um aviso quando a antena se move quando devia estar em repouso."
+---
+
+O alarme de movimento avisa quando o Nortif Sense se move enquanto a antena está em repouso, por exemplo quando a abraçadeira do mastro desliza, o mastro se inclina depois de uma tempestade ou alguém bate na antena.
+
+## Ativá-lo
+
+No Nortif Control, abra as **Definições** do Drive, depois **Nortif Sense › Opções** e ative **Alarme de movimento**. Defina quantos graus pode mudar cada direção:
+
+| Direção | O que vigia |
+|---|---|
+| **Rumo** | A direção para onde aponta a antena (azimute). |
+| **Inclinação** | A inclinação para a frente ou para trás. |
+| **Rolamento** | A inclinação para o lado. |
+
+Cada limite vai de 1° a 45° (5° por omissão). Defina **0** para excluir uma direção. O alarme está desativado até o ativar. Precisa de firmware recente no Drive: o Nortif Control avisa quando o firmware do Drive é demasiado antigo.
+
+## Como funciona
+
+- O alarme só vigia enquanto todos os rotores do Drive estão em repouso, não durante um movimento, um procedimento ou os segundos seguintes a um movimento.
+- O Drive memoriza onde estava o Sense quando terminou o último movimento. O alarme dispara quando o Sense fica para além de um limite em relação a essa posição durante alguns segundos; as rajadas curtas não o fazem disparar.
+- O Drive mostra o alarme no seu ecrã até o confirmar. O Nortif Control avisa os membros da estação no sino, e por e-mail quem tem o **E-mail** ativado para **Movimentos invulgares**, com a direção e quantos graus se moveu. O evento aparece também no registo do Drive.
+- O alarme nunca move um rotor. Depois de o confirmar, ou após o movimento seguinte, o Drive toma a nova posição como referência.
+
+Se o alarme voltar a aparecer, verifique a montagem do Sense e o mastro antes de voltar a mover a antena.

@@ -1,10 +1,10 @@
-// Fails the build when a page, a folder title or a UI string is missing in one of the four languages,
+// Fails the build when a page, a folder title or a UI string is missing in one of the seven languages,
 // so the site never mixes languages. Run by `npm run build` before `next build`.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, relative } from 'node:path';
 
-const LANGS = ['en', 'es', 'de', 'fr'];
+const LANGS = ['en', 'es', 'de', 'fr', 'it', 'pt', 'ja'];
 const TRANSLATED = LANGS.slice(1);
 const root = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const problems = [];

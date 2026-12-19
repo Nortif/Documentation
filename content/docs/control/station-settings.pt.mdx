@@ -1,0 +1,59 @@
+---
+title: "Definições da estação"
+description: "O nome, o local e a fotografia de uma estação, os seus Drives, a meteorologia e o alerta de vento."
+---
+
+Abra uma estação e escolha **Definições da estação** no canto superior direito; a seta ao lado do título volta à estação. Os proprietários e os administradores alteram as definições, e cada alteração é guardada à medida que é feita.
+
+## As suas estações
+
+<Shot name="stations.pt" alt="A página Estações: o mapa e a lista de estações" />
+
+O menu ao lado de **Estações** na barra lateral abre a lista de todas as suas estações num mapa. **Adicionar** cria uma estação. Arraste as estações para mudar a ordem na barra lateral; só o utilizador vê essa ordem. O lápis abre as definições de uma estação.
+
+## Estação
+
+<Shot name="station-settings.pt" alt="O separador Estação de uma estação de clube" />
+
+**Editar** altera o nome, a localização, o **Indicativo de chamada da estação**, o **Sítio web** e a **Descrição**. Rumos, distâncias, passagens de satélites e a meteorologia são calculados a partir da localização. **Carregar fotografia** substitui o pequeno mapa que representa a estação.
+
+## Membros
+
+Consulte [Partilhar uma estação](/pt/control/sharing).
+
+## Drives
+
+<Shot name="drives.pt" alt="O separador Drives: os Drives da estação com o seu estado e o botão Adicionar um Drive" />
+
+Os Drives da estação, cada um com o seu estado e as suas antenas. A roda dentada abre as definições, e a seta aí traz de volta; o botão de saída ao lado retira o Drive da estação. **Adicionar um Drive** abre os [passos para ligar um](/pt/control/add-drive).
+
+Um Drive que está na sua conta mas em nenhuma estação aparece em **Os seus Drives sem estação**: o sinal de mais ao lado trá-lo para aqui.
+
+## Meteorologia
+
+<Shot name="weather.pt" alt="O separador Meteorologia com o alerta de vento ativado" />
+
+- **Mostrar na página da estação**: todos os membros veem a meteorologia e a atividade solar por cima das antenas.
+- **Meteorologia de**: o MET Norway não precisa de chave. O OpenWeather é atualizado a cada 10 minutos e precisa da sua própria chave, guardada em **Definições › API**.
+
+O serviço meteorológico recebe a posição da estação arredondada a cerca de 1 km.
+
+A seta no cartão de meteorologia da estação mostra os detalhes: o fluxo solar, o índice K, os raios X, o número de manchas solares e as bandas. O estado das bandas vem da MUF estimada na estação, ou dos relatórios dos últimos 30 minutos quando há um acesso ao WSPRnet guardado em **Definições › API**.
+
+## Alerta de vento
+
+**Avisar os membros** mostra uma faixa na página da estação quando o vento ou as rajadas atingem os limites definidos, e envia uma notificação. O alerta termina quando ambos ficaram abaixo dos limites durante 30 minutos.
+
+**Estacionar as antenas automaticamente** vai mais longe: quando o alerta começa, o seguimento de satélites para e cada Drive online vai para a sua predefinição de **Estacionamento**. A lista abaixo mostra que Drives têm uma. Sem esta opção, os membros podem escolher **Estacionar as antenas** na faixa.
+
+<Callout type="warn">
+Os valores vêm de um serviço meteorológico para a zona, não de um sensor no seu mastro. As rajadas locais podem ser mais fortes. Não confie apenas no alerta para proteger as antenas.
+</Callout>
+
+### Exemplo: estacionar as antenas de um clube numa tempestade
+
+1. Dê a cada Drive uma [predefinição de Estacionamento](/pt/control/drive-settings#parking), por exemplo 180° com a elevação a 0°.
+2. Em **Definições da estação › Meteorologia**, ative **Avisar os membros** e introduza `45` em **Vento acima de** e `60` em **Rajadas acima de**.
+3. Ative **Estacionar as antenas automaticamente** e confirme que cada Drive da lista mostra a sua predefinição de Estacionamento.
+
+Cada alteração é guardada à medida que é feita; não há mais nada a premir.

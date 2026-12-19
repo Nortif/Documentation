@@ -1,0 +1,71 @@
+---
+title: "Installazione"
+description: "Collega l'alimentazione, i rotori e il Nortif Sense al Nortif Drive."
+---
+
+**Spegni il Drive prima di collegare qualsiasi cosa.** Usa un alimentatore e cavi adatti alla corrente del motore del tuo rotore.
+
+## Il pannello posteriore
+
+<Figure name="drive-rear" alt="Pannello posteriore del Nortif Drive con i suoi connettori" />
+
+<Legend>
+1. **12–24 V ⎓**: l'alimentatore, spina 5,5 × 2,5 mm, centrale positivo.
+2. **POWER**: accende e spegne il Drive.
+3. **USB**: solo per l'assistenza (firmware e diagnostica).
+4. **WI-FI**: avvita l'antenna Wi-Fi sul connettore dorato.
+5. **POT 1 / POT 2**: il potenziometro di ogni rotore.
+6. **ROTOR 1 / 2 · MOTOR**: il motore di ogni rotore.
+7. **ROTOR 1 / 2 · BRAKE**: il freno di ogni rotore.
+8. **Codice QR**: apre questa documentazione.
+9. **SENSE**: il Nortif Sense, M8 a 4 pin, RS-485.
+</Legend>
+
+## Cablare un rotore
+
+| Morsetto | Pin | Collega |
+|---|---|---|
+| **MOTOR** | `A`, `B` | I due fili del motore. Il rotore gira in senso orario quando `A` è positivo. |
+| **BRAKE** | `+`, `−` | Il freno, se il rotore ne ha uno. Il Drive lo alimenta con la tensione di alimentazione, 12–24 V, per sbloccarlo mentre il motore gira. |
+| **POT** | `+` | Un capo del potenziometro: il Drive lo alimenta a 3,3 V. |
+| | `W` | Il cursore (il contatto centrale). |
+| | `−` | L'altro capo del potenziometro (massa). |
+
+- Il potenziometro può arrivare a 10 kΩ. I suoi due capi sono intercambiabili: la [calibrazione](/it/drive/rotators#calibrare-il-potenziometro) impara quale capo è quale.
+- Il manuale del tuo rotore indica i colori dei fili o i pin del suo cavo.
+- Collega il primo rotore a **POT 1** e **ROTOR 1**, un secondo a **POT 2** e **ROTOR 2**.
+
+Se il rotore gira nel senso sbagliato quando lo muovi a mano, scambia i due fili del motore.
+
+### Il potenziometro
+
+Il potenziometro del rotore è una resistenza con un contatto strisciante, il cursore. I suoi due capi corrispondono ai due fine corsa del rotore; il cursore si sposta tra di essi mentre il rotore gira, e il Drive legge la posizione dalla tensione su di esso.
+
+<Figure name="pot-wiring" alt="Schema di un potenziometro di rotore collegato a POT 1: un capo a +, il cursore a W, l'altro capo a −" />
+
+<Legend>
+1. **Il potenziometro nel rotore**: un capo al fine corsa CCW, l'altro al fine corsa CW; al massimo 10 kΩ.
+2. **`+`**: un capo del potenziometro. Il Drive lo alimenta a 3,3 V.
+3. **`W`**: il cursore.
+4. **`−`**: l'altro capo, a massa.
+</Legend>
+
+- Qualsiasi capo può andare a `+`: la [calibrazione](/it/drive/rotators#calibrare-il-potenziometro) impara in quale senso cambia la tensione.
+- Usa tre fili separati fino al Drive. Un rotore che condivide un filo tra il motore e il potenziometro non è compatibile.
+- Se la posizione salta o resta ferma mentre il rotore gira, controlla prima il filo del cursore `W`.
+
+## Collegare il Nortif Sense
+
+Inserisci il cavo M8 del Sense in **SENSE**. Il Drive alimenta il Sense e termina il bus. Vedi [Installazione del Nortif Sense](/it/sense/installation).
+
+## Primo avvio
+
+1. Accendi il Drive con **POWER**.
+2. **Benvenuto**: scegli la tua lingua.
+3. **Collegarsi al Wi-Fi?**: collegati ora, oppure scegli **Più tardi**. Il Drive funziona senza rete; ti serve per Nortif Control e per gli aggiornamenti.
+4. Configura ogni rotore in **Menu › Rotori**: vedi [Rotori](/it/drive/rotators).
+
+<Screens>
+  <Screen name="screen-f2" caption="Scegli la tua lingua" />
+  <Screen name="screen-f3" caption="Collegati al Wi-Fi ora, dal telefono o più tardi" />
+</Screens>

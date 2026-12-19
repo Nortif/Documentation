@@ -1,0 +1,64 @@
+---
+title: "Panoramica"
+description: "I prodotti Nortif, come lavorano insieme e dove trovare la loro documentazione."
+---
+
+import { Gauge, Compass, MonitorSmartphone, Rocket, Plug, LifeBuoy } from 'lucide-react';
+
+Nortif realizza il controllo dei rotori d'antenna per i radioamatori: punta le tue antenne dalla stazione, da un browser o dal tuo software, e sai dove puntano davvero.
+
+<Cards>
+  <Card icon={<Rocket />} title="Guida rapida" href="/it/quickstart">
+    Dalla scatola al primo movimento a distanza in sei passi.
+  </Card>
+  <Card icon={<Gauge />} title="Nortif Drive" href="/it/drive">
+    Il controller dei rotori. Comanda fino a due rotori, mostra l'orientamento sul suo schermo e si collega a Nortif Control via Wi-Fi.
+  </Card>
+  <Card icon={<Compass />} title="Nortif Sense" href="/it/sense">
+    Il sensore di orientamento. Sta con l'antenna e indica dove punta, così l'orientamento non dipende solo dal rotore.
+  </Card>
+  <Card icon={<MonitorSmartphone />} title="Nortif Control" href="/it/control">
+    L'app web e l'API. Vedi e ruota i tuoi rotori da qualsiasi browser, condividi una stazione e collega il tuo software.
+  </Card>
+  <Card icon={<Plug />} title="Interfacce" href="/it/interfaces">
+    Specifiche per gli integratori: l'interfaccia Modbus RTU di Nortif Sense e l'API REST di Nortif Control.
+  </Card>
+  <Card icon={<LifeBuoy />} title="Assistenza" href="/it/support">
+    Risoluzione dei problemi e dove trovare aiuto.
+  </Card>
+</Cards>
+
+## Come funziona
+
+<Figure name="system" alt="La tua stazione con il Nortif Sense sul palo, il rotore e il Nortif Drive, collegati tramite il router Wi-Fi a Nortif Control, che usi da un browser, da un telefono o dal tuo software" />
+
+<Legend>
+1. **La tua stazione**: tutto qui resta a casa tua.
+2. **Nortif Sense** sul palo: misura dove punta l'antenna e invia l'orientamento al Drive tramite il suo cavo M8 (RS-485, Modbus RTU), che lo alimenta anche.
+3. **Il rotore**: il Drive ne aziona il motore, ne sblocca il freno e ne legge il potenziometro, se ne ha uno.
+4. **Un computer nella tua stazione**: usa Nortif Control nel browser come qualsiasi altro dispositivo.
+5. **Il tuo router Wi-Fi**: tramite esso il Drive si collega a Nortif Control con una connessione cifrata (MQTT su TLS). È il Drive ad aprire la connessione; nulla da internet si collega a lui.
+6. **Un telefono o un computer ovunque**: apri control.nortif.com per vedere e ruotare le tue antenne.
+7. **Il tuo software**: i programmi di log e di inseguimento usano l'API REST di Nortif Control, oppure un ponte rotctld per i programmi Hamlib.
+</Legend>
+
+- **Nortif Drive** sta in stazione. Comanda fino a due rotori (o una coppia azimut ed elevazione), li ferma ai loro limiti e continua a funzionare da solo, con il suo schermo e la sua manopola, quando manca la connessione a internet.
+- **Nortif Sense** è montato con l'antenna. Il suo orientamento non dipende dagli ingranaggi né dal potenziometro del rotore, e può anche avvisarti quando l'antenna si muove da ferma.
+- **Nortif Control** è la piattaforma online su control.nortif.com: stazioni condivise con altre persone, mappe e obiettivi, inseguimento dei satelliti, preset, statistiche, notifiche e l'API REST.
+
+## Cosa succede quando ruoti un'antenna
+
+<Figure name="move-flow" alt="Un comando va da Nortif Control al Nortif Drive, che ruota il rotore; il Nortif Sense riporta l'orientamento al Drive, che lo riporta a Nortif Control" />
+
+<Legend>
+1. **Nortif Control** controlla il tuo ruolo e i limiti del rotore, poi invia il comando al Drive.
+2. **Nortif Drive** lo accetta, a meno che qualcuno non stia usando i comandi del Drive: chi è al Drive ha sempre la precedenza.
+3. **Il rotore** gira. Il Drive accelera e rallenta il motore in modo graduale, e lo ferma ai limiti o in caso di guasto.
+4. **Nortif Sense** (o il potenziometro) misura l'orientamento mentre l'antenna gira.
+5. L'orientamento torna al Drive tramite il cavo RS-485 per tutto il tempo in cui il Drive è acceso.
+6. Il Drive riporta a Nortif Control la posizione, l'avanzamento e la fine del movimento, che vengono mostrati in diretta in ogni pagina aperta.
+</Legend>
+
+## Lingue
+
+La documentazione è disponibile in inglese, spagnolo, tedesco, francese, italiano, portoghese e giapponese. Usa il menu delle lingue per cambiare.

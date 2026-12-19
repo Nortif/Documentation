@@ -15,6 +15,18 @@
     952,
     323
   ],
+  "account-api.it": [
+    952,
+    323
+  ],
+  "account-api.ja": [
+    952,
+    323
+  ],
+  "account-api.pt": [
+    952,
+    323
+  ],
   "account-notifications.de": [
     912,
     1189
@@ -31,6 +43,18 @@
     912,
     1189
   ],
+  "account-notifications.it": [
+    952,
+    636
+  ],
+  "account-notifications.ja": [
+    952,
+    636
+  ],
+  "account-notifications.pt": [
+    952,
+    636
+  ],
   "account-security.de": [
     952,
     936
@@ -44,6 +68,18 @@
     936
   ],
   "account-security.fr": [
+    952,
+    936
+  ],
+  "account-security.it": [
+    952,
+    936
+  ],
+  "account-security.ja": [
+    952,
+    936
+  ],
+  "account-security.pt": [
     952,
     936
   ],
@@ -63,6 +99,18 @@
     960,
     909
   ],
+  "add-target.it": [
+    960,
+    893
+  ],
+  "add-target.ja": [
+    960,
+    875
+  ],
+  "add-target.pt": [
+    960,
+    893
+  ],
   "antenna.de": [
     952,
     888
@@ -79,6 +127,18 @@
     952,
     888
   ],
+  "antenna.it": [
+    952,
+    1012
+  ],
+  "antenna.ja": [
+    952,
+    1012
+  ],
+  "antenna.pt": [
+    952,
+    1012
+  ],
   "bell.de": [
     430,
     564
@@ -92,6 +152,18 @@
     564
   ],
   "bell.fr": [
+    430,
+    564
+  ],
+  "bell.it": [
+    430,
+    584
+  ],
+  "bell.ja": [
+    430,
+    567
+  ],
+  "bell.pt": [
     430,
     564
   ],
@@ -111,6 +183,18 @@
     484,
     429
   ],
+  "card.it": [
+    484,
+    429
+  ],
+  "card.ja": [
+    484,
+    429
+  ],
+  "card.pt": [
+    484,
+    429
+  ],
   "drive-code.de": [
     680,
     559
@@ -124,6 +208,18 @@
     559
   ],
   "drive-code.fr": [
+    680,
+    559
+  ],
+  "drive-code.it": [
+    680,
+    559
+  ],
+  "drive-code.ja": [
+    680,
+    559
+  ],
+  "drive-code.pt": [
     680,
     559
   ],
@@ -143,6 +239,18 @@
     952,
     394
   ],
+  "drives.it": [
+    952,
+    394
+  ],
+  "drives.ja": [
+    952,
+    394
+  ],
+  "drives.pt": [
+    952,
+    394
+  ],
   "ds-display.de": [
     952,
     468
@@ -156,6 +264,18 @@
     468
   ],
   "ds-display.fr": [
+    952,
+    468
+  ],
+  "ds-display.it": [
+    952,
+    468
+  ],
+  "ds-display.ja": [
+    952,
+    468
+  ],
+  "ds-display.pt": [
     952,
     468
   ],
@@ -175,6 +295,18 @@
     952,
     1044
   ],
+  "ds-general.it": [
+    952,
+    1064
+  ],
+  "ds-general.ja": [
+    952,
+    1044
+  ],
+  "ds-general.pt": [
+    952,
+    1084
+  ],
   "ds-presets.de": [
     952,
     678
@@ -191,6 +323,18 @@
     952,
     678
   ],
+  "ds-presets.it": [
+    952,
+    678
+  ],
+  "ds-presets.ja": [
+    952,
+    678
+  ],
+  "ds-presets.pt": [
+    952,
+    696
+  ],
   "ds-rotators.de": [
     952,
     978
@@ -204,6 +348,18 @@
     978
   ],
   "ds-rotators.fr": [
+    952,
+    978
+  ],
+  "ds-rotators.it": [
+    952,
+    978
+  ],
+  "ds-rotators.ja": [
+    952,
+    958
+  ],
+  "ds-rotators.pt": [
     952,
     978
   ],
@@ -223,6 +379,18 @@
     952,
     809
   ],
+  "ds-sense.it": [
+    952,
+    809
+  ],
+  "ds-sense.ja": [
+    952,
+    809
+  ],
+  "ds-sense.pt": [
+    952,
+    809
+  ],
   "ds-stats.de": [
     952,
     1446
@@ -236,6 +404,18 @@
     1428
   ],
   "ds-stats.fr": [
+    952,
+    1446
+  ],
+  "ds-stats.it": [
+    952,
+    1428
+  ],
+  "ds-stats.ja": [
+    952,
+    1408
+  ],
+  "ds-stats.pt": [
     952,
     1446
   ],
@@ -255,6 +435,18 @@
     952,
     437
   ],
+  "ds-time.it": [
+    952,
+    437
+  ],
+  "ds-time.ja": [
+    952,
+    437
+  ],
+  "ds-time.pt": [
+    952,
+    437
+  ],
   "ds-updates.de": [
     952,
     519
@@ -268,6 +460,18 @@
     519
   ],
   "ds-updates.fr": [
+    952,
+    519
+  ],
+  "ds-updates.it": [
+    952,
+    519
+  ],
+  "ds-updates.ja": [
+    952,
+    519
+  ],
+  "ds-updates.pt": [
     952,
     519
   ],
@@ -287,6 +491,18 @@
     952,
     437
   ],
+  "log.it": [
+    952,
+    427
+  ],
+  "log.ja": [
+    952,
+    427
+  ],
+  "log.pt": [
+    952,
+    427
+  ],
   "members.de": [
     952,
     849
@@ -300,6 +516,18 @@
     849
   ],
   "members.fr": [
+    952,
+    849
+  ],
+  "members.it": [
+    952,
+    849
+  ],
+  "members.ja": [
+    952,
+    849
+  ],
+  "members.pt": [
     952,
     849
   ],
@@ -319,6 +547,18 @@
     1240,
     900
   ],
+  "overview.it": [
+    1240,
+    900
+  ],
+  "overview.ja": [
+    1240,
+    900
+  ],
+  "overview.pt": [
+    1240,
+    900
+  ],
   "phone.de": [
     390,
     780
@@ -332,6 +572,18 @@
     780
   ],
   "phone.fr": [
+    390,
+    780
+  ],
+  "phone.it": [
+    390,
+    780
+  ],
+  "phone.ja": [
+    390,
+    780
+  ],
+  "phone.pt": [
     390,
     780
   ],
@@ -351,6 +603,18 @@
     480,
     614
   ],
+  "preset.it": [
+    480,
+    614
+  ],
+  "preset.ja": [
+    480,
+    614
+  ],
+  "preset.pt": [
+    480,
+    614
+  ],
   "protect.de": [
     760,
     620
@@ -364,6 +628,18 @@
     620
   ],
   "protect.fr": [
+    760,
+    620
+  ],
+  "protect.it": [
+    760,
+    620
+  ],
+  "protect.ja": [
+    760,
+    620
+  ],
+  "protect.pt": [
     760,
     620
   ],
@@ -383,6 +659,18 @@
     1240,
     760
   ],
+  "sign-in.it": [
+    1240,
+    760
+  ],
+  "sign-in.ja": [
+    1240,
+    760
+  ],
+  "sign-in.pt": [
+    1240,
+    760
+  ],
   "station-settings.de": [
     952,
     730
@@ -399,6 +687,18 @@
     952,
     730
   ],
+  "station-settings.it": [
+    952,
+    592
+  ],
+  "station-settings.ja": [
+    952,
+    592
+  ],
+  "station-settings.pt": [
+    952,
+    592
+  ],
   "stations.de": [
     952,
     762
@@ -412,6 +712,18 @@
     762
   ],
   "stations.fr": [
+    952,
+    762
+  ],
+  "stations.it": [
+    952,
+    762
+  ],
+  "stations.ja": [
+    952,
+    762
+  ],
+  "stations.pt": [
     952,
     762
   ],
@@ -431,6 +743,18 @@
     952,
     936
   ],
+  "targets.it": [
+    952,
+    936
+  ],
+  "targets.ja": [
+    952,
+    936
+  ],
+  "targets.pt": [
+    952,
+    936
+  ],
   "track.de": [
     952,
     888
@@ -447,6 +771,18 @@
     952,
     888
   ],
+  "track.it": [
+    952,
+    1012
+  ],
+  "track.ja": [
+    952,
+    1012
+  ],
+  "track.pt": [
+    952,
+    1012
+  ],
   "weather.de": [
     952,
     962
@@ -460,6 +796,18 @@
     962
   ],
   "weather.fr": [
+    952,
+    962
+  ],
+  "weather.it": [
+    952,
+    962
+  ],
+  "weather.ja": [
+    952,
+    942
+  ],
+  "weather.pt": [
     952,
     962
   ]

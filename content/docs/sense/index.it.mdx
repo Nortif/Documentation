@@ -1,0 +1,46 @@
+---
+title: "Nortif Sense"
+description: "Il sensore di orientamento: cosa misura, il suo LED e le sue caratteristiche tecniche."
+---
+
+Nortif Sense è un piccolo sensore che fissi alla parte dell'antenna che ruota. Misura dove punta l'antenna e lo invia al Nortif Drive tramite un cavo RS-485, così il Drive conosce la direzione reale dell'antenna, non solo la posizione del rotore.
+
+## Cosa misura
+
+- **Orientamento**: la direzione in cui punta l'antenna, da 0° a 360°, corretta per l'inclinazione fino a ±45°.
+- **Beccheggio e rollio**: quanto il Sense è inclinato in avanti e di lato. Su un braccio di elevazione può invece misurare l'angolo di **elevazione**.
+- **Campo magnetico e temperatura**, usati per rilevare disturbi.
+- **Posizione e ora via satellite (GNSS)**: il Drive le usa per impostare l'orologio e il fuso orario e per correggere la declinazione magnetica. La posizione non viene inviata a Nortif Control.
+
+Il Drive può usare il Sense come **rilevamento della posizione** di un rotore, al posto del potenziometro del rotore o insieme a esso.
+
+## Le guide
+
+- [Installazione](/it/sense/installation): montarlo, collegarlo e verificare che funzioni.
+- [Configurazione e calibrazione](/it/sense/setup): configurazione del montaggio, calibrazione e opzioni, dal Drive.
+- [Allarme di movimento](/it/sense/movement-alarm): ricevi un avviso quando l'antenna si muove da ferma.
+- [Interfaccia Modbus RTU](/it/interfaces/sense-modbus): leggi il Sense dai tuoi apparati.
+
+## Il LED
+
+Un LED bicolore sulla scheda mostra lo stato del Sense:
+
+| LED | Significato |
+|---|---|
+| Verde, fisso | Il Sense è alimentato. |
+| Rosso, breve lampo ogni secondo | L'orientamento è valido. |
+| Rosso, lampeggio lento (1 al secondo, metà acceso) | Ancora nessun orientamento valido: aspetta, o controlla la configurazione del montaggio. |
+| Rosso, 2 lampeggi al secondo | È in corso una calibrazione. |
+| Rosso, 5 lampeggi al secondo | Il chip della bussola non risponde: riavvia il Sense. |
+
+## Caratteristiche tecniche
+
+| | |
+|---|---|
+| Alimentazione | 12–24 V DC, tramite il cavo M8 |
+| Interfaccia | RS-485, Modbus RTU; 9600 baud 8N1 e indirizzo 1 di default |
+| Connettore | M8, 4 pin |
+| Orientamento | risoluzione 0,01°, aggiornato 20 volte al secondo |
+| Compensazione dell'inclinazione | fino a ±45° |
+| GNSS | posizione e ora UTC, aggiornate una volta al secondo |
+| Custodia | custodia in plastica impermeabile, circa 52 × 65 mm, con due staffe per palo |

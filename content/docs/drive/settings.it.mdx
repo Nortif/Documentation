@@ -1,0 +1,99 @@
+---
+title: "Impostazioni"
+description: "Le impostazioni del Nortif Drive: rete, Nortif Control, schermo, lingua, data e ora, informazioni e ripristino di fabbrica."
+---
+
+Premi **Menu** nella schermata Comando per aprire **Impostazioni**. Ruota la manopola per scegliere, premila per aprire, tienila premuta per tornare indietro; ogni riga si può anche toccare.
+
+| Riquadro | Cosa fa |
+|---|---|
+| **Rotori** | Ruolo, rilevamento, limiti e calibrazione di ogni rotore. Vedi [Rotori](/it/drive/rotators). |
+| **Nortif Sense** | Configurazione e calibrazione del Sense. Vedi [Configurazione del Sense](/it/sense/setup). |
+| **Rete** | La connessione Wi-Fi. |
+| **Nortif Control** | Aggiunge il Drive al tuo account, o lo scollega. |
+| **Schermo** | Luminosità, attenuazione e tema. |
+| **Lingua** | English, Español, Deutsch o Français. |
+| **Data e ora** | Da dove arriva l'ora, e il fuso orario. |
+| **Informazioni e aggiornamento** | Dettagli di firmware, hardware e rete, e il link alla documentazione. |
+| **Ripristino di fabbrica** | Cancella le impostazioni del Drive. |
+
+<Screens>
+  <Screen name="screen-s1" caption="Impostazioni" />
+</Screens>
+
+## Rete
+
+Il Drive si collega a una rete Wi-Fi a **2,4 GHz**. Funziona anche senza, con la manopola e lo schermo; la rete ti serve per Nortif Control e per gli aggiornamenti.
+
+- **Configura su questo schermo**: scegli la tua rete dall'elenco e scrivi la password sulla tastiera a schermo. **Altra rete…** accetta una rete nascosta per nome.
+- **Configura dal mio telefono (hotspot)**: il Drive apre una sua rete Wi-Fi per 10 minuti. Scansiona il codice sullo schermo oppure collegati alla rete mostrata, con la password mostrata; sul telefono si apre una pagina di configurazione (altrimenti visita `192.168.4.1`). Scegli lì la tua rete.
+- **Dimentica questa rete**: tieni premuta la manopola per 3 s. Il Drive si disconnette e funziona in locale finché non configuri di nuovo una rete.
+
+Quando si collega, il Drive mostra i suoi passaggi: collegamento alla rete, lettura dell'ora, connessione a Nortif Control. Se internet non è raggiungibile, continua a funzionare in locale e continua a riprovare. Altro in [Connessioni e i tuoi dati](/it/drive/connections) e [Collegarsi al Wi-Fi](/it/control/wifi).
+
+<Screens>
+  <Screen name="screen-w1" caption="Rete" />
+  <Screen name="screen-w3" caption="Scelta di una rete Wi-Fi sullo schermo" />
+  <Screen name="screen-h1" caption="Configurazione dal telefono (hotspot)" />
+</Screens>
+
+## Nortif Control
+
+- **Aggiungi al mio account**: il Drive mostra un codice; scrivilo in Nortif Control. Vedi [Aggiungere un Drive](/it/control/add-drive).
+- **Scollega da Nortif Control**: Nortif Control perde l'accesso a questo Drive. Le impostazioni locali restano. Aggiungilo di nuovo con un nuovo codice.
+
+Le modifiche fatte sulle schermate del Drive si sincronizzano con Nortif Control, e quelle fatte in Nortif Control compaiono sul Drive.
+
+<Screens>
+  <Screen name="screen-l1" caption="Nortif Control: Aggiungi al mio account" />
+  <Screen name="screen-l2" caption="Il codice da scrivere in Nortif Control" />
+</Screens>
+
+## Schermo
+
+| Riga | Opzioni |
+|---|---|
+| **Luminosità** | La luminosità dello schermo. |
+| **Attenua dopo** | Mai, 30 s, 1 min, 2 min o 5 min di inattività. |
+| **Spegni lo schermo dopo** | Mai, 5 min, 15 min o 30 min di inattività. |
+| **Tema** | **Scuro** o **Chiaro**. |
+
+<Screens>
+  <Screen name="screen-d1" caption="Schermo" />
+</Screens>
+
+## Data e ora
+
+L'orologio compare nella barra in alto appena l'ora è nota.
+
+- **Ora da**: il **GNSS del Nortif Sense** se un Sense vede i satelliti, altrimenti **Internet**.
+- **Fuso orario**: **Automatico (posizione GNSS)** dalla posizione del Sense, oppure scelto dall'elenco.
+- **Ora legale**: segue le regole del fuso orario; disattivala per tenere l'ora solare tutto l'anno.
+
+<Screens>
+  <Screen name="screen-z1" caption="Data e ora" />
+</Screens>
+
+## Informazioni e aggiornamento
+
+Mostra le versioni di **Firmware** e **Hardware**, l'**ID del dispositivo**, l'**Indirizzo IP** e il **Tempo di attività**. **Documentazione** mostra un codice che apre questo sito. **Fusi orari** mostra la licenza dei dati dei fusi orari.
+
+Gli aggiornamenti del firmware arrivano da Nortif Control: ti avvisa quando è disponibile una nuova versione, e il Drive la scarica e la installa via internet, solo mentre tutti i rotori sono fermi. Se dopo il riavvio la nuova versione non riesce a raggiungere Nortif Control, il Drive torna da solo alla precedente.
+
+<Screens>
+  <Screen name="screen-u1" caption="Informazioni e aggiornamento" />
+</Screens>
+
+## Ripristino di fabbrica
+
+**Cancellare tutte le impostazioni?** Tieni premuta la manopola per 3 s per confermare. Cancella:
+
+- le reti Wi-Fi e le password;
+- i limiti, la calibrazione e i preset dei rotori;
+- i registri di questo Drive.
+
+Mantiene l'identità del dispositivo, così il Drive può essere aggiunto di nuovo a un account. Se lo regali, scollegalo prima in Nortif Control. Un Nortif Sense mantiene la propria calibrazione.
+
+<Screens>
+  <Screen name="screen-r1" caption="Ripristino di fabbrica: tieni premuta la manopola per 3 s" />
+</Screens>

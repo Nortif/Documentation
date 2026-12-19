@@ -1,0 +1,24 @@
+---
+title: "API REST di Nortif Control"
+description: "Collega software di log o di contest ai tuoi rotori."
+---
+
+Nortif Control ha un'API REST su `https://api.nortif.com/v1`. I software di log e di contest possono leggere le tue stazioni e gli orientamenti e ruotare i tuoi rotori.
+
+- **Autenticazione:** crea un token API personale in Nortif Control (Impostazioni → API) e invialo come `Authorization: Bearer <token>`. Un token viene mostrato una sola volta; scegli l'accesso in sola lettura o in lettura e comando, le stazioni che può usare e quando scade (al massimo un anno). Revocalo in qualsiasi momento.
+- **Diritti:** un token non fa mai più di quanto permette il tuo ruolo nella stazione.
+- **Limiti:** 120 richieste e 60 comandi al minuto per token, e due flussi in tempo reale aperti. Oltre il limite l'API risponde `429` con un'intestazione `Retry-After`.
+
+Ogni risposta contiene le intestazioni `RateLimit-Limit`, `RateLimit-Remaining` e `RateLimit-Reset` per il budget di richieste del token (su un comando, il suo budget di comandi, anche in un `429`), e un `X-Request-Id` da citare all'assistenza.
+
+## Guide
+
+- [Primi passi](/it/interfaces/control-api/get-started): un token, le prime richieste, i comandi, i limiti e gli errori.
+- [Scenari](/it/interfaces/control-api/scenarios): programmi Python completi: posizioni, rotazione, preset, direzioni d'antenna, inseguimento, aggiornamenti in tempo reale e il registro.
+
+## Riferimento
+
+- [Stazioni](/it/interfaces/control-api/stations)
+- [Drive](/it/interfaces/control-api/devices)
+- [Errori](/it/interfaces/control-api/errors)
+- [Esempio: ponte rotctld](/it/interfaces/control-api/rotctld)

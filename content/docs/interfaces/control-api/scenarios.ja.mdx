@@ -1,0 +1,169 @@
+---
+title: "シナリオ"
+description: "Nortif Control REST API の完全な Python プログラム: 位置、回転、プリセット、ビーム方位、追尾、ライブ更新、ログ。"
+---
+
+各シナリオは、Python 3.9 以降用の短いプログラムで、標準ライブラリだけを使います。共通のヘルパー `nortif_api.py` を使うので、必要なシナリオと一緒に同じフォルダーにダウンロードしてください。API を初めて使う場合は、[はじめに](/ja/interfaces/control-api/get-started) から始めてください。
+
+## 始める前に
+
+**閲覧と操作** のアクセスを持つ API トークン (読み取るだけのシナリオでは閲覧のみで十分)、ステーションの ID、Drive の ID が必要です。どちらの見つけ方も [はじめに](/ja/interfaces/control-api/get-started) で説明しています。
+
+```sh
+export NORTIF_TOKEN=nt_...
+export NORTIF_STATION=019a8b00-0000-7000-8000-000000000001
+export NORTIF_DRIVE=019a8b00-0000-7000-8000-0000000000d1
+```
+
+### ヘルパー
+
+`call(method, path, body)` はリクエストを 1 つ送り、JSON の応答を返します。コマンド (本文付きの `POST`) には専用の `Idempotency-Key` が付きます。エラー応答では、HTTP ステータス、`code`、`429` の場合は `retry_after` を持つ `ApiError` が発生します。
+
+ダウンロード: [nortif_api.py](/examples/api/nortif_api.py)
+
+<include>../../../../public/examples/api/nortif_api.py</include>
+
+## すべてのアンテナの位置を読み取る
+
+ステーションのすべての Drive のすべてのローテーターを、名前、方位、状態とともに一覧表示します。閲覧のみのアクセスで十分です。
+
+ダウンロード: [positions.py](/examples/api/positions.py)
+
+<include>../../../../public/examples/api/positions.py</include>
+
+```text
+$ python positions.py
+Home station HF beam 30.5° idle
+Home station VHF yagi 0.0° idle
+```
+
+`—` は、ローテーターの位置が不明であることを示します。たとえば、Nortif Sense を使っていて Sense が応答しない場合です。
+
+## 方位角を指定して回し、待つ
+
+`rotate` を送り、コマンドが終わるまで毎秒問い合わせます。3 分たっても到着しない場合はローテーターを止めます。
+
+ダウンロード: [turn.py](/examples/api/turn.py)
+
+<include>../../../../public/examples/api/turn.py</include>
+
+```text
+$ python turn.py 1 135
+done
+135.65
+```
+
+ローテーターは、ターゲットから不感帯 (初期値 1°) の範囲内で止まります。コマンドが `rejected` または `failed` で終わった場合、2 番目の語が `code` です。[コマンドの状態](/ja/interfaces/control-api/get-started#command-status) を参照してください。
+
+ご自身のプログラムからローテーターを止めるには、`stop` を送ります: `call("POST", f"/devices/{DRIVE}/commands", {"name": "stop", "args": {"ch": 1}})`。`args` を省略すると、Drive のすべてのローテーターを止めます。
+
+## プリセットへ移動する
+
+プリセットは Drive と Nortif Control に保存されています。このプログラムは Drive の設定からプリセットを読み取り、名前で指定したプリセットへ移動します。
+
+ダウンロード: [preset.py](/examples/api/preset.py)
+
+<include>../../../../public/examples/api/preset.py</include>
+
+```text
+$ python preset.py Japan
+01a27f22-5594-7492-bc6e-45c359a83ec3 sent
+$ python preset.py Europe
+Europe? ['Japan', 'USA']
+```
+
+プリセットは両方のローテーターを動かせます。すべてのローテーターが到着するとコマンドは `done` になります。
+
+## ロケーターの方向へ回す
+
+ログソフトは交信相手のロケーターを知っています。このプログラムは、ステーションの位置から 4 文字または 6 文字のマイデンヘッドロケーターまでのビーム方位 (大圏方位) を計算し、ローテーター 1 をその方向へ回します。
+
+ダウンロード: [bearing.py](/examples/api/bearing.py)
+
+<include>../../../../public/examples/api/bearing.py</include>
+
+```text
+$ python bearing.py PM95vq
+29.1
+$ python bearing.py FN31pr
+295.6
+```
+
+マドリードからは、東京 (PM95vq) は 29.1°、ニューイングランド (FN31pr) は 295.6° です。ロングパスの場合は 180° を足します。
+
+## 動くターゲットを追う
+
+衛星、月、方向が変わるターゲットを追うには、方向が一定のステップを超えて変わったときだけ新しい `rotate` を送ります。このプログラムは 5 秒ごとに `target_azimuth()` を問い合わせ、変化が 2° に達するとコマンドを送ります。毎分最大 12 コマンドで、上限の 60 を十分下回ります。`429` を受け取ったら `Retry-After` の秒数だけ待ちます。各コマンドは 5 秒で期限切れになるため、遅れたコマンドが実行されることはありません。
+
+200° から毎秒 1° 回るデモ用のターゲットを、ご自身のターゲットに置き換えてください。たとえば、衛星追尾プログラムが計算する方位角です。
+
+ダウンロード: [follow.py](/examples/api/follow.py)
+
+<include>../../../../public/examples/api/follow.py</include>
+
+```text
+$ python follow.py
+200.0
+205.2
+210.3
+215.4
+220.5
+225.6
+```
+
+新しい `rotate` は実行中の移動を置き換え、置き換えられた移動は `superseded` で `failed` になります。ここではこれが想定どおりの動作です。
+
+## ライブ更新 [#live-updates]
+
+状態を何度も問い合わせる代わりに、ステーションのライブストリームを開きます。変更をすぐに送る `text/event-stream` です。最初にすべての Drive の状態を送り、その後は次のものを送ります。
+
+| イベント | タイミング |
+|---|---|
+| `state` | 新しいテレメトリー: 位置、状態、Sense の値。 |
+| `status` | Drive がオンラインまたはオフラインになった、またはファームウェアが変わった。 |
+| `command` | ユーザーやトークンを問わず、コマンドの状態が変わった。 |
+| `event` | Drive で何かが起きた。たとえばエンドストップ。 |
+| `config` | Drive の設定が変わった。 |
+| `removed` | Drive がステーションから外れた。 |
+
+ダウンロード: [live.py](/examples/api/live.py)
+
+<include>../../../../public/examples/api/live.py</include>
+
+```text
+$ python live.py
+00d1 online
+rotate sent
+rotate accepted
+00d1 1 moving_cw 30.2
+00d1 1 moving_cw 31.6
+00d1 1 moving_cw 32.89
+```
+
+- 1 つのトークンで同時に開けるストリームは **2 つ** までです。リクエストごとではなく、プログラムごとに 1 つ開いてください。
+- ストリームは接続を保つため、20 秒ごとにコメント行を送ります。閉じた場合はもう一度開いてください。すべての Drive の状態から再び始まります。
+- **ポーリングかストリームか?** 交信をログに記録するときの方位のような 1 回だけの問い合わせなら、`GET …/state` を 1 回送れば十分です。動いているローテーターを画面で追うにはストリームを使ってください。多数のリクエストの代わりに 1 つのリクエストで、1 秒に数回、すべての変化がわかります。
+
+## ログを読み取る
+
+ログには、Drive に送られたコマンド (誰が送り、どう終わったか) と Drive が報告したイベントが、新しい順に表示されます。このプログラムは `next_cursor` を使って、20 件ずつ最大 3 ページを読み取ります。
+
+ダウンロード: [log.py](/examples/api/log.py)
+
+<include>../../../../public/examples/api/log.py</include>
+
+```text
+$ python log.py
+2026-12-16T13:44:02.252Z command rotate 1 done  N0CALL
+2026-12-16T13:43:58.053Z command stop 1 done  N0CALL
+2026-12-16T13:43:52.476Z command rotate 1 failed superseded N0CALL
+2026-12-16T13:39:19.342Z event online None   Drive
+2026-11-15T09:03:00.000Z event end_stop 1   Drive
+```
+
+`kind=command` または `kind=event`、`ch=1` または `ch=2`、`from=` (ISO 形式の日時) で絞り込めます。
+
+## ほかのソフトウェアから使う
+
+- **Hamlib rotctld:** ほとんどのログソフトやコンテストソフトは、rotctld 経由でローテーターを回せます。[rotctld ブリッジ](/ja/interfaces/control-api/rotctld) で Nortif Control に接続できます。
+- **ほかの言語:** どのシナリオも JSON を使う単純な HTTP です。[はじめに](/ja/interfaces/control-api/get-started) とリファレンス ([ステーション](/ja/interfaces/control-api/stations)、[Drive](/ja/interfaces/control-api/devices)) の `curl` リクエストは、どの言語にも置き換えられます。

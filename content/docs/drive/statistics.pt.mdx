@@ -1,0 +1,52 @@
+---
+title: "Estatísticas"
+description: "Quanto trabalham os seus rotores, como se movem habitualmente e o aviso quando um movimento é invulgar."
+---
+
+O Nortif Control guarda estatísticas de cada rotor de um Drive. Abra as **Definições** do Drive e o separador **Informação e estatísticas**. As definições são para o proprietário e os administradores da estação e para a pessoa que adicionou o Drive.
+
+## O que é contado
+
+Os contadores começam quando o Drive foi adicionado à sua estação, ou na última reposição. A linha por baixo de **Estatísticas** indica qual, e quanto tempo o Drive esteve online nesse período.
+
+| Linha | Significado |
+|---|---|
+| **Horas de funcionamento** | Tempo em que o rotor esteve em movimento. |
+| **Movimentos** | Movimentos iniciados. |
+| **Bloqueios** | O rotor não rodou enquanto estava alimentado, e o Drive parou-o. |
+| **Sobrecorrentes** | A corrente do motor ultrapassou o limite do Drive, e o Drive parou-o. |
+
+Um Drive com firmware recente conta sozinho, também enquanto está offline, e o Nortif Control mostra os seus valores. Indica também quanto tempo esteve ligado. Com firmware mais antigo, o Nortif Control conta a partir do histórico do Drive enquanto o Drive está online. A linha por baixo de **Estatísticas** indica qual se aplica.
+
+A lista **Agora** mostra o que cada rotor está a fazer neste momento: em movimento (com sentido, velocidade e corrente), parado, em falha ou offline.
+
+## Velocidade e corrente habituais
+
+Enquanto o rotor se move de forma regular, o Drive aprende a sua velocidade e corrente do motor habituais em cada sentido (CW e CCW, ou para cima e para baixo na elevação). Deixa de fora o início e o fim de cada movimento, onde o rotor acelera ou abranda, e os movimentos com a **Proteção no arranque a frio** ativa.
+
+- **Velocidade habitual** e **Corrente habitual** mostram o valor aprendido ± a sua dispersão habitual.
+- *a aprender (6 de 10 movimentos)* significa que o Drive precisa de mais movimentos nesse sentido antes de poder comparar.
+- *ainda não aprendida* significa que ainda não há nenhum movimento nesse sentido.
+
+Estas linhas precisam de firmware recente no Drive.
+
+## Aviso de movimento invulgar
+
+Quando um sentido tem 10 movimentos aprendidos, o Drive compara cada movimento regular com o que aprendeu. Quando um movimento é claramente mais lento do que o habitual, ou consome claramente mais corrente, o Drive mostra um aviso no seu ecrã. O Nortif Control avisa então os membros da estação no sino, e por e-mail quem tem o **E-mail** ativado para **Movimentos invulgares**. A mensagem indica a velocidade e a corrente medidas e as habituais.
+
+O aviso nunca para o rotor. As proteções contra bloqueio e sobrecorrente continuam a pará-lo como antes. Um rotor mais lento ou mais pesado pode significar gelo, um problema mecânico, um motor a falhar ou um cabo solto: verifique o rotor quando o aviso se repetir.
+
+## Gráficos
+
+**Velocidade e corrente** mostra, para um rotor, **Por dia** (últimos 30 dias), **Por semana** (últimas 26 semanas) ou **Por mês** (últimos 12 meses), em UTC:
+
+- **Velocidade média em movimento**, em °/s. Uma linha tracejada marca a velocidade habitual aprendida pelo Drive.
+- **Corrente do motor em movimento**, em A: a média e o máximo.
+
+Um ponto vermelho marca um dia, uma semana ou um mês com um bloqueio ou uma sobrecorrente. Aponte para o gráfico ou toque nele para ver os valores.
+
+## Reposição
+
+**Repor estatísticas…** reinicia os contadores e os gráficos a partir de agora, para todos os membros. Quando o Drive está online e tem firmware recente, o Drive também limpa os seus próprios contadores e o que aprendeu. Se estiver offline, mantém o que aprendeu; reponha de novo quando estiver online para limpar também isso. O registo do Drive e as suas definições não mudam.
+
+Quando um Drive passa para um novo proprietário, as estatísticas recomeçam: o novo proprietário nunca vê os valores do anterior.
