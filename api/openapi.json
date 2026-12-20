@@ -468,7 +468,7 @@
                           "span_deg": {
                             "type": "number",
                             "minimum": 1,
-                            "maximum": 450
+                            "maximum": 540
                           }
                         },
                         "required": [
@@ -481,8 +481,8 @@
                         "properties": {
                           "offset_deg": {
                             "type": "number",
-                            "minimum": -180,
-                            "maximum": 180
+                            "minimum": -360,
+                            "maximum": 360
                           }
                         },
                         "required": [
@@ -885,6 +885,10 @@
             "type": "boolean",
             "description": "The Drive firmware takes presets and auto park per rotator, 10-character names and number icons (configuration v10): it reported auto park on its rotators"
           },
+          "settings_v11_supported": {
+            "type": "boolean",
+            "description": "The Drive firmware takes signed limits (configuration v11, for example -180 to 180 for a rotator that stops at south): it reported limits.signed on its rotators"
+          },
           "settings_v5_supported": {
             "type": "boolean",
             "description": "The Drive firmware takes the temperature calibration coldstart.temp_cal (configuration v5): it reported it"
@@ -1159,6 +1163,7 @@
           "settings_v8_supported",
           "settings_v9_supported",
           "settings_v10_supported",
+          "settings_v11_supported",
           "settings_v5_supported",
           "settings_v4_supported",
           "sense_info",

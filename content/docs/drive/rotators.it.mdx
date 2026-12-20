@@ -66,4 +66,17 @@ Nortif Control può avviare a distanza la calibrazione del potenziometro, le cal
 
 ## Limiti
 
-I limiti tengono il rotore lontano dai suoi fine corsa meccanici. Impostali dal manuale del tuo rotore: da 0,0° a 360,0°. Il Drive si ferma a un limite (**Fine corsa raggiunto**) e rifiuta un obiettivo oltre di esso.
+I limiti tengono il rotore lontano dai suoi fine corsa meccanici. Scrivili come nel manuale del tuo rotore, in gradi da nord in senso orario:
+
+| Rotore | Limite antiorario | Limite orario |
+|---|---|---|
+| Fine corsa a nord | 0° | 360° |
+| Fine corsa a sud | −180° | 180° |
+| Gira di 450° da nord (sovrapposizione) | 0° | 450° |
+| Fine corsa a 110° a ovest del nord | −110° | 250° |
+
+- Il limite antiorario va da −360° a 360°, il limite orario fino a 720°. La posizione si mostra sempre da 0° a 360°: un obiettivo di 300° su un rotore con fine corsa a sud si raggiunge come −60°.
+- Con il **Potenziometro**, i limiti devono stare nel suo intervallo calibrato, ad almeno l’1,5 % di quell’intervallo da ogni estremo.
+- Con il **Nortif Sense**, i limiti coprono al massimo 360°, e i fine corsa del rotore devono tenerlo tra di essi: il Sense conosce la direzione, non quanti giri ha fatto il rotore. Per un rotore che si sovrappone, usa il potenziometro.
+
+Il Drive si ferma a un limite (**Fine corsa raggiunto**) e rifiuta un obiettivo oltre di esso. Un Drive con un firmware precedente accetta solo limiti da 0° a 360°: aggiornalo prima.

@@ -68,4 +68,17 @@ Nortif Control kann die Kalibrierung des Potentiometers, die Kalibrierungen des 
 
 ## Grenzen
 
-Die Grenzen halten den Rotor von seinen mechanischen Anschlägen fern. Stellen Sie sie laut Anleitung Ihres Rotors ein: 0,0° bis 360,0°. Der Drive hält an einer Grenze an (**Endlage erreicht**) und lehnt ein Ziel dahinter ab.
+Die Grenzen halten den Rotor von seinen mechanischen Anschlägen fern. Geben Sie sie wie in der Anleitung Ihres Rotors an, in Grad von Norden im Uhrzeigersinn:
+
+| Rotor | CCW-Grenze | CW-Grenze |
+|---|---|---|
+| Anschlag im Norden | 0° | 360° |
+| Anschlag im Süden | −180° | 180° |
+| Dreht 450° ab Norden (Überlappung) | 0° | 450° |
+| Anschlag 110° westlich von Norden | −110° | 250° |
+
+- Die CCW-Grenze reicht von −360° bis 360°, die CW-Grenze bis 720°. Die Position wird immer von 0° bis 360° angezeigt: Ein Ziel von 300° wird bei einem Rotor mit Anschlag im Süden als −60° angefahren.
+- Mit dem **Potentiometer** müssen die Grenzen innerhalb seines kalibrierten Bereichs liegen, mindestens 1,5 % dieses Bereichs von jedem Ende entfernt.
+- Mit dem **Nortif Sense** umfassen die Grenzen höchstens 360°, und die eigenen Anschläge des Rotors müssen ihn zwischen ihnen halten: Der Sense kennt die Richtung, nicht die Zahl der Umdrehungen. Für einen Rotor mit Überlappung verwenden Sie das Potentiometer.
+
+Der Drive hält an einer Grenze an (**Endlage erreicht**) und lehnt ein Ziel dahinter ab. Ein Drive mit älterer Firmware nimmt nur Grenzen von 0° bis 360° an: Aktualisieren Sie ihn zuerst.

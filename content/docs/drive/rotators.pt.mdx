@@ -66,4 +66,17 @@ O Nortif Control pode iniciar à distância a calibração do potenciómetro, as
 
 ## Limites
 
-Os limites mantêm o rotor afastado dos batentes mecânicos. Defina-os a partir do manual do seu rotor: de 0,0° a 360,0°. O Drive para num limite (**Batente atingido**) e recusa um alvo para além dele.
+Os limites mantêm o rotor afastado dos batentes mecânicos. Escreva-os como no manual do rotor, em graus a partir do norte no sentido horário:
+
+| Rotor | Limite anti-horário | Limite horário |
+|---|---|---|
+| Batente a norte | 0° | 360° |
+| Batente a sul | −180° | 180° |
+| Roda 450° a partir do norte (sobreposição) | 0° | 450° |
+| Batente a 110° a oeste do norte | −110° | 250° |
+
+- O limite anti-horário vai de −360° a 360°, o limite horário até 720°. A posição é sempre mostrada de 0° a 360°: um alvo de 300° num rotor com batente a sul é atingido como −60°.
+- Com o **Potenciómetro**, os limites têm de ficar dentro do seu intervalo calibrado, a pelo menos 1,5 % desse intervalo de cada extremo.
+- Com o **Nortif Sense**, os limites abrangem no máximo 360°, e os batentes do próprio rotor têm de o manter entre eles: o Sense conhece a direção, não quantas voltas o rotor deu. Para um rotor que se sobrepõe, use o potenciómetro.
+
+O Drive para num limite (**Batente atingido**) e recusa um alvo para além dele. Um Drive com firmware anterior só aceita limites de 0° a 360°: atualize-o primeiro.

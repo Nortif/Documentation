@@ -68,4 +68,17 @@ Nortif Control puede iniciar a distancia la calibración del potenciómetro, las
 
 ## Límites
 
-Los límites mantienen el rotor alejado de sus topes mecánicos. Fíjalos según el manual de tu rotor: de 0,0° a 360,0°. El Drive se para en un límite (**Fin de recorrido**) y rechaza un objetivo más allá.
+Los límites mantienen el rotor alejado de sus topes mecánicos. Escríbelos como en el manual de tu rotor, en grados desde el norte en sentido horario:
+
+| Rotor | Límite CCW | Límite CW |
+|---|---|---|
+| Con tope al norte | 0° | 360° |
+| Con tope al sur | −180° | 180° |
+| Gira 450° desde el norte (solapamiento) | 0° | 450° |
+| Con tope a 110° al oeste del norte | −110° | 250° |
+
+- El límite CCW va de −360° a 360°, el límite CW hasta 720°. La posición se muestra siempre de 0° a 360°: un objetivo de 300° en un rotor con tope al sur se alcanza como −60°.
+- Con el **Potenciómetro**, los límites deben quedar dentro de su rango calibrado, al menos a un 1,5 % de ese rango de cada extremo.
+- Con el **Nortif Sense**, los límites abarcan 360° como máximo, y los topes del propio rotor deben mantenerlo entre ellos: el Sense conoce la dirección, no cuántas vueltas ha dado el rotor. Para un rotor que solapa, usa el potenciómetro.
+
+El Drive se para en un límite (**Fin de recorrido**) y rechaza un objetivo más allá. Un Drive con un firmware anterior solo admite límites de 0° a 360°: actualízalo antes.

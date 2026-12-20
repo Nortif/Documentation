@@ -68,4 +68,17 @@ Nortif Control peut lancer à distance l’étalonnage du potentiomètre, les é
 
 ## Limites
 
-Les limites tiennent le rotor à l’écart de ses butées mécaniques. Réglez-les d’après le manuel de votre rotor : de 0,0° à 360,0°. Le Drive s’arrête à une limite (**Butée atteinte**) et refuse une cible au-delà.
+Les limites tiennent le rotor à l’écart de ses butées mécaniques. Saisissez-les comme dans le manuel de votre rotor, en degrés depuis le nord dans le sens horaire :
+
+| Rotor | Limite CCW | Limite CW |
+|---|---|---|
+| Butée au nord | 0° | 360° |
+| Butée au sud | −180° | 180° |
+| Tourne de 450° depuis le nord (recouvrement) | 0° | 450° |
+| Butée à 110° à l’ouest du nord | −110° | 250° |
+
+- La limite CCW va de −360° à 360°, la limite CW jusqu’à 720°. La position s’affiche toujours de 0° à 360° : une cible de 300° sur un rotor en butée au sud est atteinte comme −60°.
+- Avec le **Potentiomètre**, les limites doivent rester dans sa plage calibrée, à au moins 1,5 % de cette plage de chaque extrémité.
+- Avec le **Nortif Sense**, les limites couvrent 360° au plus, et les butées du rotor doivent le maintenir entre elles : le Sense connaît la direction, pas le nombre de tours du rotor. Pour un rotor à recouvrement, utilisez le potentiomètre.
+
+Le Drive s’arrête à une limite (**Butée atteinte**) et refuse une cible au-delà. Un Drive au firmware plus ancien n’accepte que des limites de 0° à 360° : mettez-le d’abord à jour.
