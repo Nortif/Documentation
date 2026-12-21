@@ -889,6 +889,10 @@
             "type": "boolean",
             "description": "The Drive firmware takes signed limits (configuration v11, for example -180 to 180 for a rotator that stops at south): it reported limits.signed on its rotators"
           },
+          "settings_v12_supported": {
+            "type": "boolean",
+            "description": "The Drive firmware takes the display decimals and easy reading (configuration v12): it reported them in display"
+          },
           "settings_v5_supported": {
             "type": "boolean",
             "description": "The Drive firmware takes the temperature calibration coldstart.temp_cal (configuration v5): it reported it"
@@ -1164,6 +1168,7 @@
           "settings_v9_supported",
           "settings_v10_supported",
           "settings_v11_supported",
+          "settings_v12_supported",
           "settings_v5_supported",
           "settings_v4_supported",
           "sense_info",
