@@ -1,28 +1,29 @@
 ---
 title: "Controller seriali: Ham Radio Deluxe, SatPC32, Logger32, Win-Test"
-description: "Software che pilotano un controller Yaesu GS-232 o Hy-Gain DCU-1 su una porta COM, tramite una coppia di porte COM virtuali."
+description: "Software che pilotano un controller Yaesu GS-232 o Hy-Gain DCU-1 su una porta COM: una porta COM creata dal bridge, una coppia di porte COM virtuali o una porta TCP."
 ---
 
-Alcuni software sanno pilotare un controller di rotore solo su una porta seriale (COM). Il bridge emula un controller **Yaesu GS-232A**, **GS-232B** o **Hy-Gain DCU-1**. Il tuo software e il bridge si incontrano in una **coppia di porte COM virtuali**: due porte collegate, per esempio COM20 e COM21, dove ciò che scrive un capo lo legge l’altro.
+Alcuni software sanno pilotare un controller di rotore solo su una porta seriale (COM). Il bridge emula un controller **Yaesu GS-232A**, **GS-232B** o **Hy-Gain DCU-1** su una porta COM tutta sua: il tuo software apre quella porta come se ci fosse collegato un controller vero.
 
-## 1. Creare una coppia di porte COM virtuali
-
-Il bridge non installa driver seriali. Con uno strumento di porte seriali virtuali di cui ti fidi, crea una coppia collegata, per esempio COM20 ⇄ COM21 (SerialLoom è uno di questi). Tieni lo strumento installato: eliminare la coppia elimina le porte.
-
-## 2. Aggiungere la voce nel bridge
+## 1. Aggiungere la voce nel bridge
 
 In **Software**, scegli **Aggiungi una voce**:
 
-- **Protocollo**: Yaesu GS-232B (il più diffuso), GS-232A o Hy-Gain DCU-1, secondo ciò che offre il tuo software.
-- **Connessione**: **Porta COM**, e scegli **un capo** della coppia, per esempio COM21.
-- **Velocità**: 9600 baud per GS-232, 4800 per DCU-1, o quella del tuo software. Su una coppia virtuale la velocità non conta, ma usa la stessa ai due capi.
-- L’antenna che serve.
+- **Protocollo**: Yaesu GS-232B (il più comune), GS-232A o Hy-Gain DCU-1, secondo ciò che offre il tuo software.
+- **Rotore**: l’antenna che serve.
+- **Connessione**: **Porta COM del bridge**.
 
-## 3. Configurare il software sull’altro capo
+La prima volta, la voce chiede un driver: scegli **Installa driver**. Windows chiede una sola volta l’autorizzazione di amministratore per installare **usbip-win2**, un driver gratuito firmato da Microsoft che permette al bridge di creare porte COM. Il bridge non ha bisogno di nessun altro strumento.
+
+Scegli **Aggiungi voce**. Pochi secondi dopo la voce mostra la sua porta COM, per esempio **COM4**. Mantiene quel numero a ogni avvio del bridge ed esiste finché il bridge è in funzione.
+
+## 2. Configurare il software su quella porta COM
+
+Scegli la porta COM che mostra la voce. Va bene qualsiasi velocità: la porta COM del bridge non ne dipende. Le immagini mostrano COM20: usa invece la porta della tua voce.
 
 ### Ham Radio Deluxe (HRD Rotator)
 
-In **HRD Rotator**, scegli il rotore **Yaesu GS-232A Az/El** o **Yaesu GS-232B Az/El**, l’altro capo della coppia (COM20) e la velocità, poi **Connect**. HRD mostra la posizione sui quadranti e sulla mappa; un doppio clic sulla mappa ruota l’antenna mantenendo l’elevazione.
+In **HRD Rotator**, scegli il rotore **Yaesu GS-232A Az/El** o **Yaesu GS-232B Az/El**, la porta COM del bridge (COM20 nell’immagine) e la velocità, poi **Connect**. HRD mostra la posizione sui quadranti e sulla mappa; un doppio clic sulla mappa ruota l’antenna mantenendo l’elevazione.
 
 <ProgramShot name="hrd-setup" alt="HRD Rotator: Yaesu GS-232B Az/El su COM20 a 9600 baud" />
 
@@ -36,7 +37,7 @@ Con **Hy-Gain DCU-1**, HRD invia solo l’azimut: niente Stop e nessuna posizion
 
    <ProgramShot name="satpc32-rotor" alt="Rotor Setup di SatPC32 con l’interfaccia Yaesu_GS-232" />
 
-2. SatPC32 avvia il suo driver di rotore **ServerSDX**. Nel **Setup** di ServerSDX, scegli l’altro capo della coppia (COM20), 9600 baud e **Az/El**.
+2. SatPC32 avvia il suo driver di rotore **ServerSDX**. Nel **Setup** di ServerSDX, scegli la porta COM del bridge (COM20 nell’immagine), 9600 baud e **Az/El**.
 
    <ProgramShot name="satpc32-serversdx" alt="Setup di ServerSDX: porta COM 20, 9600 baud, Az./El." />
 
@@ -44,7 +45,7 @@ Con **Hy-Gain DCU-1**, HRD invia solo l’azimut: niente Stop e nessuna posizion
 
 ### Logger32
 
-1. **Setup › Rotator**: scegli **Yaesu GS232B**, l’altro capo della coppia (COM20), 9600 baud e **Open rotator port automatically**.
+1. **Setup › Rotator**: scegli **Yaesu GS232B**, la porta COM del bridge (COM20 nell’immagine), 9600 baud e **Open rotator port automatically**.
 
    <ProgramShot name="logger32-rotator" alt="Setup rotator #1 di Logger32: Yaesu GS232B su Com 20 a 9600 baud, porta aperta automaticamente" />
 
@@ -63,7 +64,7 @@ Win-Test non usa una porta COM: invia le direzioni con i suoi messaggi sulla ret
 
    <ProgramShot name="wtrotators-network" alt="Win-Test Communication Network Properties di wtRotators: porta 9871, ID applicazione ROTATOR, comunicazione attiva" />
 
-3. **Controllers › Add › Yaesu**: scegli l’altro capo della coppia (COM20), un nome per il rotore e ogni antenna con la sua banda. wtRotators non ha un’impostazione di velocità.
+3. **Controllers › Add › Yaesu**: scegli la porta COM del bridge (COM20 nell’immagine), un nome per il rotore e ogni antenna con la sua banda. wtRotators non ha un’impostazione di velocità.
 
    <ProgramShot name="wtrotators-yaesu" alt="Controller Yaesu di wtRotators su COM20, rotore HF Yagi, antenna Yagi sui 20 m" />
 
@@ -76,13 +77,19 @@ Win-Test non ha un comando di arresto. Per fermare l’antenna, fai clic su una 
 
 ### Altri software
 
-Qualsiasi software che pilota un controller GS-232A, GS-232B o DCU-1 si configura allo stesso modo: scegli quel controller sull’altro capo della coppia, alla stessa velocità.
+Qualsiasi software che pilota un controller GS-232A, GS-232B o DCU-1 si configura allo stesso modo: scegli quel controller sulla porta COM del bridge.
 
-## Senza coppia di porte COM
+## Con una coppia di porte COM virtuali
 
-Alcuni strumenti trasformano una porta COM in una connessione TCP. Imposta allora **Connessione** su **Porta TCP**: la voce ascolta sulla porta TCP 4535 (GS-232) o 4536 (DCU-1) di questo PC, e lo strumento collega la sua porta COM a quella porta.
+Se usi già uno strumento di porte seriali virtuali, il bridge può usare una delle sue coppie: due porte collegate, per esempio COM20 ⇄ COM21, dove ciò che scrive un capo lo legge l’altro. Imposta **Connessione** su **Porta COM** e scegli **un capo** (COM21) e la velocità: 9600 baud per GS-232, 4800 per DCU-1, o quella del tuo software, uguale sui due lati. Il tuo software apre l’altro capo (COM20). Tieni lo strumento installato: eliminare la coppia elimina le porte.
+
+## Con una porta TCP
+
+Alcuni strumenti trasformano una porta COM in una connessione TCP. Imposta **Connessione** su **Porta TCP**: la voce ascolta sulla porta TCP 4535 (GS-232) o 4536 (DCU-1) di questo PC, e lo strumento collega la sua porta COM a quella porta.
 
 ## Da sapere
 
+- In Gestione dispositivi di Windows, una porta COM del bridge appare come **Dispositivo seriale USB (COM4)**. Mettere in pausa o chiudere il bridge la rimuove; ritorna con lo stesso numero quando il bridge è di nuovo in funzione.
+- Una voce che mostra **Driver mancante** ha bisogno del driver: apri la voce e scegli **Installa driver**. Senza diritti di amministratore, usa una coppia di porte COM virtuali o una porta TCP.
 - Se la coppia scompare mentre il bridge è in funzione, il bridge riapre la porta da solo quando ritorna. Una voce la cui porta non esiste all’avvio mostra **Porta COM mancante**.
 - Comandi GS-232 supportati: posizioni (`C`, `C2`, `B`), rotazioni (`M`, `W`, `R`, `L`, `U`, `D`) e stop (`S`, `A`, `E`). I comandi di velocità e di modo 450° sono accettati e ignorati.

@@ -1,28 +1,29 @@
 ---
 title: "Serielle Controller: Ham Radio Deluxe, SatPC32, Logger32, Win-Test"
-description: "Software, die einen Yaesu-GS-232- oder Hy-Gain-DCU-1-Controller an einem COM-Port steuert, über ein virtuelles COM-Port-Paar."
+description: "Software, die einen Yaesu-GS-232- oder Hy-Gain-DCU-1-Controller an einem COM-Port steuert: an einem COM-Port, den die Bridge anlegt, an einem virtuellen COM-Port-Paar oder über einen TCP-Port."
 ---
 
-Manche Programme können nur einen Rotor-Controller an einem seriellen (COM-)Port steuern. Die Bridge stellt einen Controller **Yaesu GS-232A**, **GS-232B** oder **Hy-Gain DCU-1** dar. Ihre Software und die Bridge treffen sich über ein **virtuelles COM-Port-Paar**: zwei verbundene Ports, zum Beispiel COM20 und COM21, bei denen das, was ein Ende schreibt, das andere liest.
+Manche Programme können nur einen Rotor-Controller an einem seriellen (COM-)Port steuern. Die Bridge stellt einen Controller **Yaesu GS-232A**, **GS-232B** oder **Hy-Gain DCU-1** an einem eigenen COM-Port dar: Ihre Software öffnet diesen Port, als wäre ein echter Controller angeschlossen.
 
-## 1. Ein virtuelles COM-Port-Paar anlegen
-
-Die Bridge installiert keinen seriellen Treiber. Legen Sie mit einem Werkzeug für virtuelle serielle Ports, dem Sie vertrauen, ein verbundenes Paar an, zum Beispiel COM20 ⇄ COM21 (SerialLoom ist ein solches Werkzeug). Lassen Sie das Werkzeug installiert: Wird das Paar entfernt, verschwinden die Ports.
-
-## 2. Den Eintrag in der Bridge hinzufügen
+## 1. Den Eintrag in der Bridge hinzufügen
 
 Wählen Sie unter **Software** **Eintrag hinzufügen**:
 
 - **Protokoll**: Yaesu GS-232B (am häufigsten), GS-232A oder Hy-Gain DCU-1, je nachdem, was Ihre Software anbietet.
-- **Verbindung**: **COM-Port**, und wählen Sie **ein Ende** des Paars, zum Beispiel COM21.
-- **Geschwindigkeit**: 9600 Baud für GS-232, 4800 für DCU-1, oder was Ihre Software verwendet. Bei einem virtuellen Paar spielt die Geschwindigkeit keine Rolle, stellen Sie sie aber auf beiden Seiten gleich ein.
-- Die Antenne, die er bedient.
+- **Rotor**: die Antenne, die er bedient.
+- **Verbindung**: **Bridge-COM-Port**.
 
-## 3. Ihre Software am anderen Ende einrichten
+Beim ersten Mal fragt der Eintrag nach einem Treiber: Wählen Sie **Treiber installieren**. Windows fragt einmal nach Administratorrechten, um **usbip-win2** zu installieren, einen kostenlosen, von Microsoft signierten Treiber, mit dem die Bridge COM-Ports anlegt. Die Bridge braucht kein weiteres Werkzeug.
+
+Wählen Sie **Eintrag hinzufügen**. Einige Sekunden später zeigt der Eintrag seinen COM-Port, zum Beispiel **COM4**. Die Nummer bleibt bei jedem Start der Bridge gleich, und der Port existiert, solange die Bridge läuft.
+
+## 2. Ihre Software an diesem COM-Port einrichten
+
+Wählen Sie den COM-Port, den der Eintrag zeigt. Jede Geschwindigkeit funktioniert: Der COM-Port der Bridge hängt nicht davon ab. Die Bilder zeigen COM20: Verwenden Sie stattdessen den Port Ihres Eintrags.
 
 ### Ham Radio Deluxe (HRD Rotator)
 
-Wählen Sie in **HRD Rotator** den Rotor **Yaesu GS-232A Az/El** oder **Yaesu GS-232B Az/El**, das andere Ende des Paars (COM20) und die Geschwindigkeit, dann **Connect**. HRD zeigt die Position auf seinen Anzeigen und seiner Karte; ein Doppelklick auf die Karte dreht die Antenne und behält die Elevation bei.
+Wählen Sie in **HRD Rotator** den Rotor **Yaesu GS-232A Az/El** oder **Yaesu GS-232B Az/El**, den COM-Port der Bridge (COM20 im Bild) und die Geschwindigkeit, dann **Connect**. HRD zeigt die Position auf seinen Anzeigen und seiner Karte; ein Doppelklick auf die Karte dreht die Antenne und behält die Elevation bei.
 
 <ProgramShot name="hrd-setup" alt="HRD Rotator: Yaesu GS-232B Az/El an COM20 mit 9600 Baud" />
 
@@ -36,7 +37,7 @@ Mit **Hy-Gain DCU-1** sendet HRD nur die Richtung: Es bietet kein Stop und zeigt
 
    <ProgramShot name="satpc32-rotor" alt="SatPC32 Rotor Setup mit der Schnittstelle Yaesu_GS-232" />
 
-2. SatPC32 startet seinen Rotortreiber **ServerSDX**. Wählen Sie im **Setup** von ServerSDX das andere Ende des Paars (COM20), 9600 Baud und **Az/El**.
+2. SatPC32 startet seinen Rotortreiber **ServerSDX**. Wählen Sie im **Setup** von ServerSDX den COM-Port der Bridge (COM20 im Bild), 9600 Baud und **Az/El**.
 
    <ProgramShot name="satpc32-serversdx" alt="ServerSDX Setup: COM-Port 20, 9600 Baud, Az./El." />
 
@@ -44,7 +45,7 @@ Mit **Hy-Gain DCU-1** sendet HRD nur die Richtung: Es bietet kein Stop und zeigt
 
 ### Logger32
 
-1. **Setup › Rotator**: Wählen Sie **Yaesu GS232B**, das andere Ende des Paars (COM20), 9600 Baud und **Open rotator port automatically**.
+1. **Setup › Rotator**: Wählen Sie **Yaesu GS232B**, den COM-Port der Bridge (COM20 im Bild), 9600 Baud und **Open rotator port automatically**.
 
    <ProgramShot name="logger32-rotator" alt="Logger32 Setup rotator #1: Yaesu GS232B an Com 20 mit 9600 Baud, Port wird automatisch geöffnet" />
 
@@ -63,7 +64,7 @@ Win-Test nutzt selbst keinen COM-Port: Es sendet die Richtungen über seine Nach
 
    <ProgramShot name="wtrotators-network" alt="wtRotators Win-Test Communication Network Properties: Port 9871, Anwendungs-ID ROTATOR, Kommunikation aktiviert" />
 
-3. **Controllers › Add › Yaesu**: Wählen Sie das andere Ende des Paars (COM20), einen Rotornamen und jede Antenne mit ihrem Band. wtRotators hat keine Einstellung für die Geschwindigkeit.
+3. **Controllers › Add › Yaesu**: Wählen Sie den COM-Port der Bridge (COM20 im Bild), einen Rotornamen und jede Antenne mit ihrem Band. wtRotators hat keine Einstellung für die Geschwindigkeit.
 
    <ProgramShot name="wtrotators-yaesu" alt="wtRotators Yaesu-Controller an COM20, Rotor HF Yagi, Antenne Yagi auf 20 m" />
 
@@ -76,13 +77,19 @@ Win-Test hat keinen Stopp-Befehl. Um die Antenne anzuhalten, klicken Sie auf ein
 
 ### Andere Software
 
-Jede Software, die einen GS-232A-, GS-232B- oder DCU-1-Controller steuert, wird genauso eingerichtet: Wählen Sie diesen Controller am anderen Ende des Paars mit derselben Geschwindigkeit.
+Jede Software, die einen GS-232A-, GS-232B- oder DCU-1-Controller steuert, wird genauso eingerichtet: Wählen Sie diesen Controller am COM-Port der Bridge.
 
-## Ohne COM-Port-Paar
+## Stattdessen mit einem virtuellen COM-Port-Paar
 
-Manche Werkzeuge machen aus einem COM-Port eine TCP-Verbindung. Stellen Sie **Verbindung** dann auf **TCP-Port**: Der Eintrag wartet auf TCP-Port 4535 (GS-232) oder 4536 (DCU-1) dieses PCs, und das Werkzeug verbindet seinen COM-Port mit diesem Port.
+Wenn Sie bereits ein Werkzeug für virtuelle serielle Ports nutzen, kann die Bridge eines seiner Paare verwenden: zwei verbundene Ports, zum Beispiel COM20 ⇄ COM21, bei denen das, was ein Ende schreibt, das andere liest. Stellen Sie **Verbindung** auf **COM-Port** und wählen Sie **ein Ende** (COM21) und die Geschwindigkeit: 9600 Baud für GS-232, 4800 für DCU-1 oder die Ihrer Software, auf beiden Seiten gleich. Ihre Software öffnet das andere Ende (COM20). Lassen Sie das Werkzeug installiert: Wird das Paar entfernt, verschwinden die Ports.
+
+## Stattdessen mit einem TCP-Port
+
+Manche Werkzeuge machen aus einem COM-Port eine TCP-Verbindung. Stellen Sie **Verbindung** auf **TCP-Port**: Der Eintrag wartet auf TCP-Port 4535 (GS-232) oder 4536 (DCU-1) dieses PCs, und das Werkzeug verbindet seinen COM-Port mit diesem Port.
 
 ## Gut zu wissen
 
+- Im Windows-Geräte-Manager erscheint ein COM-Port der Bridge als **Serielles USB-Gerät (COM4)**. Pausieren oder Beenden der Bridge entfernt ihn; er kehrt mit derselben Nummer zurück, sobald die Bridge wieder läuft.
+- Ein Eintrag mit **Treiber fehlt** braucht den Treiber: Öffnen Sie den Eintrag und wählen Sie **Treiber installieren**. Ohne Administratorrechte nutzen Sie ein virtuelles COM-Port-Paar oder einen TCP-Port.
 - Verschwindet das Paar, während die Bridge läuft, öffnet die Bridge den Port von selbst wieder, sobald er zurück ist. Ein Eintrag, dessen Port beim Start nicht existiert, zeigt **COM-Port fehlt**.
 - Unterstützte GS-232-Befehle: Positionen (`C`, `C2`, `B`), Drehungen (`M`, `W`, `R`, `L`, `U`, `D`) und Stopps (`S`, `A`, `E`). Befehle für Geschwindigkeit und 450°-Modus werden angenommen und ignoriert.

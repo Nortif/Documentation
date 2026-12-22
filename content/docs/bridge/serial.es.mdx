@@ -1,28 +1,29 @@
 ---
 title: "Controladores serie: Ham Radio Deluxe, SatPC32, Logger32, Win-Test"
-description: "Software que maneja un controlador Yaesu GS-232 o Hy-Gain DCU-1 en un puerto COM, mediante un par de puertos COM virtuales."
+description: "Software que maneja un controlador Yaesu GS-232 o Hy-Gain DCU-1 en un puerto COM: un puerto COM que crea el puente, un par de puertos COM virtuales o un puerto TCP."
 ---
 
-Algunos programas solo saben manejar un controlador de rotor en un puerto serie (COM). El puente hace de controlador **Yaesu GS-232A**, **GS-232B** o **Hy-Gain DCU-1**. Tu software y el puente se encuentran en un **par de puertos COM virtuales**: dos puertos enlazados, por ejemplo COM20 y COM21, donde lo que escribe un extremo lo lee el otro.
+Algunos programas solo saben manejar un controlador de rotor en un puerto serie (COM). El puente hace de controlador **Yaesu GS-232A**, **GS-232B** o **Hy-Gain DCU-1** en un puerto COM propio: tu software abre ese puerto como si tuviera conectado un controlador real.
 
-## 1. Crea un par de puertos COM virtuales
-
-El puente no instala ningún controlador serie. Usa una herramienta de puertos serie virtuales de tu confianza para crear un par enlazado, por ejemplo COM20 ⇄ COM21 (SerialLoom es una de ellas). Mantén la herramienta instalada: si quitas el par, desaparecen los puertos.
-
-## 2. Añade la entrada en el puente
+## 1. Añade la entrada en el puente
 
 En **Software**, elige **Añadir una entrada**:
 
 - **Protocolo**: Yaesu GS-232B (el más habitual), GS-232A o Hy-Gain DCU-1, según lo que ofrezca tu software.
-- **Conexión**: **Puerto COM**, y elige **un extremo** del par, por ejemplo COM21.
-- **Velocidad**: 9600 baudios para GS-232, 4800 para DCU-1, o la que use tu software. En un par virtual la velocidad no importa, pero ponla igual en los dos lados.
-- La antena que atiende.
+- **Rotor**: la antena que atiende.
+- **Conexión**: **COM del puente**.
 
-## 3. Configura tu software en el otro extremo
+La primera vez, la entrada pide un controlador: elige **Instalar controlador**. Windows pide una sola vez permiso de administrador para instalar **usbip-win2**, un controlador gratuito firmado por Microsoft que permite al puente crear puertos COM. El puente no necesita ninguna otra herramienta.
+
+Elige **Añadir entrada**. Unos segundos después la entrada muestra su puerto COM, por ejemplo **COM4**. Mantiene ese número cada vez que el puente arranca y existe mientras el puente funciona.
+
+## 2. Configura tu software en ese puerto COM
+
+Elige el puerto COM que muestra la entrada. Cualquier velocidad sirve: el puerto COM del puente no depende de ella. Las imágenes muestran COM20: usa el puerto de tu entrada.
 
 ### Ham Radio Deluxe (HRD Rotator)
 
-En **HRD Rotator**, elige el rotor **Yaesu GS-232A Az/El** o **Yaesu GS-232B Az/El**, el otro extremo del par (COM20) y la velocidad, y después **Connect**. HRD muestra la posición en sus indicadores y su mapa; un doble clic en el mapa gira la antena y mantiene la elevación.
+En **HRD Rotator**, elige el rotor **Yaesu GS-232A Az/El** o **Yaesu GS-232B Az/El**, el puerto COM del puente (COM20 en la imagen) y la velocidad, y después **Connect**. HRD muestra la posición en sus indicadores y su mapa; un doble clic en el mapa gira la antena y mantiene la elevación.
 
 <ProgramShot name="hrd-setup" alt="HRD Rotator: Yaesu GS-232B Az/El en COM20 a 9600 baudios" />
 
@@ -36,7 +37,7 @@ Con **Hy-Gain DCU-1**, HRD solo envía el rumbo: no ofrece Stop ni muestra la po
 
    <ProgramShot name="satpc32-rotor" alt="Rotor Setup de SatPC32 con la interfaz Yaesu_GS-232" />
 
-2. SatPC32 arranca su controlador de rotor **ServerSDX**. En el **Setup** de ServerSDX, elige el otro extremo del par (COM20), 9600 baudios y **Az/El**.
+2. SatPC32 arranca su controlador de rotor **ServerSDX**. En el **Setup** de ServerSDX, elige el puerto COM del puente (COM20 en la imagen), 9600 baudios y **Az/El**.
 
    <ProgramShot name="satpc32-serversdx" alt="Setup de ServerSDX: puerto COM 20, 9600 baudios, Az./El." />
 
@@ -44,7 +45,7 @@ Con **Hy-Gain DCU-1**, HRD solo envía el rumbo: no ofrece Stop ni muestra la po
 
 ### Logger32
 
-1. **Setup › Rotator**: elige **Yaesu GS232B**, el otro extremo del par (COM20), 9600 baudios y **Open rotator port automatically**.
+1. **Setup › Rotator**: elige **Yaesu GS232B**, el puerto COM del puente (COM20 en la imagen), 9600 baudios y **Open rotator port automatically**.
 
    <ProgramShot name="logger32-rotator" alt="Setup rotator #1 de Logger32: Yaesu GS232B en Com 20 a 9600 baudios, puerto abierto automáticamente" />
 
@@ -63,7 +64,7 @@ Win-Test no usa un puerto COM: envía los rumbos por sus mensajes de red local a
 
    <ProgramShot name="wtrotators-network" alt="Win-Test Communication Network Properties de wtRotators: puerto 9871, ID de aplicación ROTATOR, comunicación activada" />
 
-3. **Controllers › Add › Yaesu**: elige el otro extremo del par (COM20), un nombre de rotor y cada antena con su banda. wtRotators no tiene ajuste de velocidad.
+3. **Controllers › Add › Yaesu**: elige el puerto COM del puente (COM20 en la imagen), un nombre de rotor y cada antena con su banda. wtRotators no tiene ajuste de velocidad.
 
    <ProgramShot name="wtrotators-yaesu" alt="Controlador Yaesu de wtRotators en COM20, rotor HF Yagi, antena Yagi en 20 m" />
 
@@ -76,13 +77,19 @@ Win-Test no tiene orden de parada. Para parar la antena, haz clic en una flecha 
 
 ### Otro software
 
-Cualquier software que maneje un controlador GS-232A, GS-232B o DCU-1 se configura igual: elige ese controlador en el otro extremo del par, a la misma velocidad.
+Cualquier software que maneje un controlador GS-232A, GS-232B o DCU-1 se configura igual: elige ese controlador en el puerto COM del puente.
 
-## Sin par de puertos COM
+## Con un par de puertos COM virtuales
 
-Algunas herramientas convierten un puerto COM en una conexión TCP. En ese caso pon **Conexión** en **Puerto TCP**: la entrada escucha en el puerto TCP 4535 (GS-232) o 4536 (DCU-1) de este PC, y la herramienta conecta su puerto COM a ese puerto.
+Si ya usas una herramienta de puertos serie virtuales, el puente puede usar uno de sus pares: dos puertos enlazados, por ejemplo COM20 ⇄ COM21, donde lo que escribe un extremo lo lee el otro. Pon **Conexión** en **Puerto COM** y elige **un extremo** (COM21) y la velocidad: 9600 baudios para GS-232, 4800 para DCU-1, o la que use tu software, igual en los dos lados. Tu software abre el otro extremo (COM20). Mantén la herramienta instalada: si quitas el par, desaparecen los puertos.
+
+## Con un puerto TCP
+
+Algunas herramientas convierten un puerto COM en una conexión TCP. Pon **Conexión** en **Puerto TCP**: la entrada escucha en el puerto TCP 4535 (GS-232) o 4536 (DCU-1) de este PC, y la herramienta conecta su puerto COM a ese puerto.
 
 ## Conviene saber
 
+- En el Administrador de dispositivos de Windows, un puerto COM del puente aparece como **Dispositivo serie USB (COM4)**. Pausar o cerrar el puente lo quita; vuelve con el mismo número cuando el puente funciona de nuevo.
+- Una entrada que muestra **Falta el controlador** necesita el controlador: abre la entrada y elige **Instalar controlador**. Sin permisos de administrador, usa un par de puertos COM virtuales o un puerto TCP.
 - Si el par desaparece con el puente en marcha, el puente vuelve a abrir el puerto por sí mismo cuando reaparece. Una entrada cuyo puerto no existe al arrancar muestra **Falta el puerto COM**.
 - Órdenes GS-232 admitidas: posiciones (`C`, `C2`, `B`), giros (`M`, `W`, `R`, `L`, `U`, `D`) y paradas (`S`, `A`, `E`). Las órdenes de velocidad y de modo 450° se aceptan y se ignoran.
