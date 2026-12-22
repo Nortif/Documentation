@@ -1,5 +1,5 @@
 ---
-title: "Controller seriali: Ham Radio Deluxe, SatPC32, Logger32"
+title: "Controller seriali: Ham Radio Deluxe, SatPC32, Logger32, Win-Test"
 description: "Software che pilotano un controller Yaesu GS-232 o Hy-Gain DCU-1 su una porta COM, tramite una coppia di porte COM virtuali."
 ---
 
@@ -50,6 +50,29 @@ Con **Hy-Gain DCU-1**, HRD invia solo l’azimut: niente Stop e nessuna posizion
 
 2. In **Setup › Bands & Modes**, il rotore serve le bande il cui **Rotator #** è 1.
 3. **Turn antenna to SP/LP** ruota l’antenna. Logger32 non rilegge la posizione.
+
+### Win-Test
+
+Win-Test non usa una porta COM: invia le direzioni con i suoi messaggi sulla rete locale a **wtRotators**, il programma per i rotori installato con Win-Test, e wtRotators pilota il controller. Imposta la voce del bridge su **Yaesu GS-232B**.
+
+1. In Win-Test, **Options › Configure interfaces**: spunta **Enable local network** e lascia l’indirizzo di broadcast e la porta 9871. Nel menu **Options**, **Disable log synchronization on network** deve restare senza spunta.
+
+   <ProgramShot name="wintest-interfaces" alt="Interfaces configuration di Win-Test: Enable local network spuntato, porta 9871" />
+
+2. Avvia **wtRotators**. **Options › Win-Test Network Properties**: togli la spunta a **Disable Communication With Win-Test**.
+
+   <ProgramShot name="wtrotators-network" alt="Win-Test Communication Network Properties di wtRotators: porta 9871, ID applicazione ROTATOR, comunicazione attiva" />
+
+3. **Controllers › Add › Yaesu**: scegli l’altro capo della coppia (COM20), un nome per il rotore e ogni antenna con la sua banda. wtRotators non ha un’impostazione di velocità.
+
+   <ProgramShot name="wtrotators-yaesu" alt="Controller Yaesu di wtRotators su COM20, rotore HF Yagi, antenna Yagi sui 20 m" />
+
+4. Se Windows Firewall lo chiede, consenti Win-Test e wtRotators.
+5. In Win-Test, **Ctrl+F12** ruota l’antenna verso la stazione del campo nominativo (percorso corto) e **Alt+F12** per il percorso lungo. wtRotators legge la posizione ogni secondo e la mostra nella sua finestra del rotore.
+
+   <ProgramShot name="wtrotators-panel" alt="Finestra del rotore di wtRotators con la direzione e, sotto, le frecce di rotazione" />
+
+Win-Test non ha un comando di arresto. Per fermare l’antenna, fai clic su una freccia della finestra del rotore di wtRotators: ruota finché la tieni premuta e si ferma quando la rilasci.
 
 ### Altri software
 

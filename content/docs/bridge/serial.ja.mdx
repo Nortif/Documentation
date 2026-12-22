@@ -1,5 +1,5 @@
 ---
-title: "シリアルコントローラー: Ham Radio Deluxe、SatPC32、Logger32"
+title: "シリアルコントローラー: Ham Radio Deluxe、SatPC32、Logger32、Win-Test"
 description: "仮想 COM ポートのペアを使い、COM ポート上の Yaesu GS-232 や Hy-Gain DCU-1 コントローラーを制御するソフトウェアに対応します。"
 ---
 
@@ -50,6 +50,29 @@ description: "仮想 COM ポートのペアを使い、COM ポート上の Yaesu
 
 2. **Setup › Bands & Modes** で **Rotator #** が 1 のバンドにローテーターが使われます。
 3. **Turn antenna to SP/LP** でアンテナが回ります。Logger32 は位置を読み返しません。
+
+### Win-Test
+
+Win-Test 自体は COM ポートを使いません。方位をローカルネットワークのメッセージで **wtRotators**（Win-Test と一緒にインストールされるローテーター用プログラム）に送り、wtRotators がコントローラーを制御します。ブリッジのエントリーは **Yaesu GS-232B** にします。
+
+1. Win-Test の **Options › Configure interfaces** で **Enable local network** にチェックを入れ、ブロードキャストアドレスとポート 9871 はそのままにします。**Options** メニューの **Disable log synchronization on network** はチェックを外したままにします。
+
+   <ProgramShot name="wintest-interfaces" alt="Win-Test の Interfaces configuration：Enable local network にチェック、ポート 9871" />
+
+2. **wtRotators** を起動します。**Options › Win-Test Network Properties** で **Disable Communication With Win-Test** のチェックを外します。
+
+   <ProgramShot name="wtrotators-network" alt="wtRotators の Win-Test Communication Network Properties：ポート 9871、アプリケーション ID ROTATOR、通信有効" />
+
+3. **Controllers › Add › Yaesu** で、ペアのもう一方 (COM20)、ローテーター名、各アンテナとそのバンドを指定します。wtRotators には速度の設定はありません。
+
+   <ProgramShot name="wtrotators-yaesu" alt="wtRotators の Yaesu コントローラー：COM20、ローテーター HF Yagi、20 m のアンテナ Yagi" />
+
+4. Windows ファイアウォールの確認が出たら、Win-Test と wtRotators を許可します。
+5. Win-Test で **Ctrl+F12** を押すとコールサイン欄の局の方向（ショートパス）に、**Alt+F12** でロングパスにアンテナが回ります。wtRotators は毎秒位置を読み、ローテーターウィンドウに表示します。
+
+   <ProgramShot name="wtrotators-panel" alt="wtRotators のローテーターウィンドウ：方位と、その下の回転矢印" />
+
+Win-Test には停止コマンドがありません。アンテナを止めるには、wtRotators のローテーターウィンドウの矢印をクリックします。押している間は回り、離すと止まります。
 
 ### その他のソフトウェア
 

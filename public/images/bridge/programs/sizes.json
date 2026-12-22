@@ -38,5 +38,21 @@
   "logger32-rotator": [
     519,
     605
+  ],
+  "wintest-interfaces": [
+    712,
+    615
+  ],
+  "wtrotators-network": [
+    281,
+    180
+  ],
+  "wtrotators-yaesu": [
+    512,
+    290
+  ],
+  "wtrotators-panel": [
+    119,
+    90
   ]
 }

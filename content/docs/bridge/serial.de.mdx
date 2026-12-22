@@ -1,5 +1,5 @@
 ---
-title: "Serielle Controller: Ham Radio Deluxe, SatPC32, Logger32"
+title: "Serielle Controller: Ham Radio Deluxe, SatPC32, Logger32, Win-Test"
 description: "Software, die einen Yaesu-GS-232- oder Hy-Gain-DCU-1-Controller an einem COM-Port steuert, über ein virtuelles COM-Port-Paar."
 ---
 
@@ -50,6 +50,29 @@ Mit **Hy-Gain DCU-1** sendet HRD nur die Richtung: Es bietet kein Stop und zeigt
 
 2. Unter **Setup › Bands & Modes** wird der Rotor für die Bänder verwendet, deren **Rotator #** 1 ist.
 3. **Turn antenna to SP/LP** dreht die Antenne. Logger32 liest die Position nicht zurück.
+
+### Win-Test
+
+Win-Test nutzt selbst keinen COM-Port: Es sendet die Richtungen über seine Nachrichten im lokalen Netzwerk an **wtRotators**, das Rotorprogramm, das mit Win-Test installiert wird, und wtRotators steuert den Controller. Stellen Sie den Eintrag der Bridge auf **Yaesu GS-232B**.
+
+1. In Win-Test **Options › Configure interfaces**: Setzen Sie das Häkchen bei **Enable local network** und behalten Sie Broadcast-Adresse und Port 9871 bei. Im Menü **Options** muss **Disable log synchronization on network** ohne Häkchen bleiben.
+
+   <ProgramShot name="wintest-interfaces" alt="Win-Test Interfaces configuration: Enable local network aktiviert, Port 9871" />
+
+2. Starten Sie **wtRotators**. **Options › Win-Test Network Properties**: Entfernen Sie das Häkchen bei **Disable Communication With Win-Test**.
+
+   <ProgramShot name="wtrotators-network" alt="wtRotators Win-Test Communication Network Properties: Port 9871, Anwendungs-ID ROTATOR, Kommunikation aktiviert" />
+
+3. **Controllers › Add › Yaesu**: Wählen Sie das andere Ende des Paars (COM20), einen Rotornamen und jede Antenne mit ihrem Band. wtRotators hat keine Einstellung für die Geschwindigkeit.
+
+   <ProgramShot name="wtrotators-yaesu" alt="wtRotators Yaesu-Controller an COM20, Rotor HF Yagi, Antenne Yagi auf 20 m" />
+
+4. Wenn die Windows-Firewall fragt, lassen Sie Win-Test und wtRotators zu.
+5. In Win-Test dreht **Strg+F12** die Antenne zur Station im Rufzeichenfeld (kurzer Weg) und **Alt+F12** über den langen Weg. wtRotators liest die Position jede Sekunde und zeigt sie in seinem Rotorfenster.
+
+   <ProgramShot name="wtrotators-panel" alt="Rotorfenster von wtRotators mit der Richtung und darunter den Drehpfeilen" />
+
+Win-Test hat keinen Stopp-Befehl. Um die Antenne anzuhalten, klicken Sie auf einen Pfeil im Rotorfenster von wtRotators: Sie dreht, solange Sie ihn gedrückt halten, und hält beim Loslassen an.
 
 ### Andere Software
 

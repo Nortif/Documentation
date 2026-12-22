@@ -1,5 +1,5 @@
 ---
-title: "Serial controllers: Ham Radio Deluxe, SatPC32, Logger32"
+title: "Serial controllers: Ham Radio Deluxe, SatPC32, Logger32, Win-Test"
 description: "Software that drives a Yaesu GS-232 or Hy-Gain DCU-1 controller on a COM port, through a virtual COM port pair."
 ---
 
@@ -50,6 +50,29 @@ With **Hy-Gain DCU-1**, HRD only sends the bearing: it offers no Stop and shows 
 
 2. In **Setup › Bands & Modes**, the rotator is used for the bands whose **Rotator #** is 1.
 3. **Turn antenna to SP/LP** turns the antenna. Logger32 does not read the position back.
+
+### Win-Test
+
+Win-Test does not use a COM port itself: it sends headings over its local network messages to **wtRotators**, the rotator program installed with Win-Test, and wtRotators drives the controller. Set the bridge entry to **Yaesu GS-232B**.
+
+1. In Win-Test, **Options › Configure interfaces**: tick **Enable local network** and keep the broadcast address and port 9871. In the **Options** menu, **Disable log synchronization on network** must stay unticked.
+
+   <ProgramShot name="wintest-interfaces" alt="Win-Test Interfaces configuration: Enable local network ticked, port 9871" />
+
+2. Start **wtRotators**. **Options › Win-Test Network Properties**: untick **Disable Communication With Win-Test**.
+
+   <ProgramShot name="wtrotators-network" alt="wtRotators Win-Test Communication Network Properties: port 9871, application ID ROTATOR, communication enabled" />
+
+3. **Controllers › Add › Yaesu**: choose the other end of the pair (COM20), a rotator name, and each antenna with its band. wtRotators has no speed setting.
+
+   <ProgramShot name="wtrotators-yaesu" alt="wtRotators Yaesu controller on COM20, rotator HF Yagi, antenna Yagi on 20 m" />
+
+4. If Windows Firewall asks, allow Win-Test and wtRotators.
+5. In Win-Test, **Ctrl+F12** turns the antenna to the station in the callsign field (short path) and **Alt+F12** to the long path. wtRotators reads the position once a second and shows it in its rotator window.
+
+   <ProgramShot name="wtrotators-panel" alt="wtRotators rotator window showing the heading, with the turn arrows below" />
+
+Win-Test has no Stop command. To stop the antenna, click an arrow of the rotator window in wtRotators: it turns while you hold it and stops when you release it.
 
 ### Other software
 
