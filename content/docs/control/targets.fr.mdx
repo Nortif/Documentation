@@ -46,3 +46,17 @@ Le suivi demande que le Drive soit en ligne. Un préréglage mobile choisi sur l
 5. Pour terminer plus tôt, choisissez **Arrêter le suivi**.
 
 <Shot name="track.fr" alt="Le prochain passage de l’ISS sur la page d’une antenne" />
+
+### Quand une partie d’un passage est hors de portée
+
+Une antenne ne peut pas toujours suivre un passage entier : le rotor d’élévation peut s’arrêter sous le point le plus haut du passage, ou le rotor d’azimut peut avoir une butée sur le chemin. Avant le lever, Nortif Control envoie l’antenne du côté de sa course d’où elle peut suivre la plus grande partie du passage.
+
+Si elle ne peut toujours pas le suivre en entier, la fenêtre affiche **Une partie de ce passage est hors de portée**, avec la part du passage suivie, quand une partie est perdue et pourquoi. Le diagramme trace le passage avec l’azimut à l’horizontale et l’élévation à la verticale : la partie suivie en trait plein, la partie hors de portée en pointillés et les directions que le rotor ne peut pas atteindre hachurées.
+
+Exemple : une antenne qui tourne de 0° à 360° et un passage de l’ouest vers le nord-est, en passant par le nord. Le rotor ne peut pas dépasser le nord ; pendant le passage, il tourne donc jusqu’à l’autre bout de sa course. Cela prend environ une minute, et la fenêtre montre cette minute hors de portée.
+
+Pendant que l’antenne suit le passage, la fenêtre indique la prochaine partie hors de portée. L’antenne attend au bout de sa course, ou au maximum du rotor d’élévation, et reprend le suivi dès qu’elle le peut.
+
+<Shot name="pass-warning.fr" alt="Un passage par le nord sur une antenne de 0° à 360°, la minute où le rotor fait demi-tour marquée hors de portée" />
+
+Le Drive garde le côté choisi par Nortif Control seulement avec un firmware à jour. Avec un firmware plus ancien, le Drive choisit le côté lui-même et peut suivre une plus petite partie du passage : mettez-le à jour dans **Paramètres du Drive › Mises à jour**.

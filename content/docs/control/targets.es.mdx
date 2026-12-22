@@ -46,3 +46,17 @@ Seguir necesita el Drive en línea. Un preset móvil elegido en la pantalla del 
 5. Para terminar antes, elige **Dejar de seguir**.
 
 <Shot name="track.es" alt="El próximo paso de la ISS en la página de una antena" />
+
+### Cuando parte de un paso queda fuera de alcance
+
+Una antena no siempre puede seguir un paso entero: el rotor de elevación puede llegar a su tope por debajo de lo más alto del paso, o el rotor de acimut puede tener un tope en medio. Antes de que el paso empiece, Nortif Control lleva la antena al lado de su recorrido desde el que puede seguir la mayor parte del paso.
+
+Si aun así no puede seguirlo entero, la ventana muestra **Parte de este paso queda fuera de alcance**, con cuánto del paso sigue, cuándo se pierde una parte y por qué. El diagrama dibuja el paso con el acimut en horizontal y la elevación en vertical: la parte seguida con línea continua, la parte fuera de alcance discontinua y las direcciones a las que el rotor no llega rayadas.
+
+Ejemplo: una antena que gira de 0° a 360° y un paso del oeste al noreste, cruzando el norte. El rotor no puede pasar del norte, así que durante el paso gira hasta el otro extremo de su recorrido. Tarda alrededor de un minuto, y la ventana muestra ese minuto como fuera de alcance.
+
+Mientras la antena sigue el paso, la ventana indica la próxima parte fuera de alcance. La antena espera en el extremo de su recorrido, o en el tope del rotor de elevación, y vuelve a seguir en cuanto puede.
+
+<Shot name="pass-warning.es" alt="Un paso que cruza el norte en una antena de 0° a 360°, con el minuto en que el rotor da la vuelta marcado como fuera de alcance" />
+
+El Drive mantiene el lado que eligió Nortif Control solo con el firmware al día. Con un firmware anterior, el Drive elige el lado por su cuenta y puede seguir menos del paso: actualízalo en **Ajustes del Drive › Actualizaciones**.

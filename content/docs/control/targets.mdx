@@ -46,3 +46,17 @@ Following needs the Drive online. A moving preset chosen on the Drive's own scre
 5. To end early, choose **Stop tracking**.
 
 <Shot name="track.en" alt="The next pass of the ISS on an antenna's page" />
+
+### When part of a pass is out of reach
+
+An antenna cannot always follow a whole pass: the elevation rotator may stop below the top of the pass, or the azimuth rotator may have a stop in the way. Before the pass rises, Nortif Control sends the antenna to the side of its travel from which it can follow the most of the pass.
+
+If it still cannot follow all of it, the window shows **Part of this pass is out of reach**, with how much of the pass it follows, when it misses part of it and why. The diagram draws the pass with the azimuth across and the elevation up: the followed part as a solid line, the part out of reach dashed, and the directions the rotator cannot reach hatched.
+
+Example: an antenna that turns from 0° to 360° and a pass from the west to the north-east, across north. The rotator cannot turn past north, so during the pass it turns round to the other end of its travel. That takes about a minute, and the window shows that minute as out of reach.
+
+While the antenna follows the pass, the window names the next part out of reach. The antenna waits at the end of its travel, or at the top of the elevation rotator, and follows again as soon as it can.
+
+<Shot name="pass-warning.en" alt="A pass across north on a 0° to 360° antenna, with the minute the rotator turns round shown as out of reach" />
+
+The Drive keeps the side that Nortif Control chose only with up-to-date firmware. With older firmware the Drive picks the side itself and may follow less of the pass: update it in **Drive settings › Updates**.

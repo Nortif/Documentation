@@ -46,3 +46,17 @@ L'inseguimento richiede il Drive online. Un preset in movimento scelto sullo sch
 5. Per terminare prima, scegli **Interrompi l'inseguimento**.
 
 <Shot name="track.it" alt="Il prossimo passaggio della ISS nella pagina di un'antenna" />
+
+### Quando parte di un passaggio è fuori portata
+
+Un'antenna non può sempre seguire un passaggio intero: il rotore di elevazione può fermarsi sotto il punto più alto del passaggio, oppure il rotore di azimut può avere un finecorsa sulla strada. Prima che il passaggio sorga, Nortif Control porta l'antenna sul lato della sua corsa da cui può seguire la parte più grande del passaggio.
+
+Se non può comunque seguirlo tutto, la finestra mostra **Parte di questo passaggio è fuori portata**, con quanto del passaggio segue, quando ne perde una parte e perché. Il diagramma disegna il passaggio con l'azimut in orizzontale e l'elevazione in verticale: la parte seguita con una linea continua, la parte fuori portata tratteggiata e le direzioni che il rotore non raggiunge a righe.
+
+Esempio: un'antenna che gira da 0° a 360° e un passaggio da ovest a nord-est, attraverso il nord. Il rotore non può andare oltre il nord, quindi durante il passaggio gira fino all'altro estremo della sua corsa. Ci vuole circa un minuto, e la finestra mostra quel minuto come fuori portata.
+
+Mentre l'antenna segue il passaggio, la finestra indica la prossima parte fuori portata. L'antenna attende all'estremo della sua corsa, o al massimo del rotore di elevazione, e riprende l'inseguimento appena può.
+
+<Shot name="pass-warning.it" alt="Un passaggio attraverso il nord su un'antenna da 0° a 360°, con il minuto in cui il rotore torna indietro segnato come fuori portata" />
+
+Il Drive mantiene il lato scelto da Nortif Control solo con il firmware aggiornato. Con un firmware precedente il Drive sceglie il lato da solo e può seguire una parte minore del passaggio: aggiornalo in **Impostazioni del Drive › Aggiornamenti**.

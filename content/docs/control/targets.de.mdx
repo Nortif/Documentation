@@ -46,3 +46,17 @@ Die Verfolgung braucht den Drive online. Ein bewegliches Preset, das am Bildschi
 5. Um vorher aufzuhören, wählen Sie **Verfolgung beenden**.
 
 <Shot name="track.de" alt="Der nächste Überflug der ISS auf der Seite einer Antenne" />
+
+### Wenn ein Teil eines Überflugs außer Reichweite ist
+
+Eine Antenne kann nicht immer einem ganzen Überflug folgen: Der Elevationsrotor kann unterhalb des höchsten Punkts anschlagen, oder der Azimutrotor hat einen Anschlag im Weg. Bevor der Überflug beginnt, schickt Nortif Control die Antenne auf die Seite ihres Drehbereichs, von der aus sie dem größten Teil des Überflugs folgen kann.
+
+Kann sie trotzdem nicht dem ganzen folgen, zeigt das Fenster **Ein Teil dieses Überflugs ist außer Reichweite**, mit dem verfolgten Anteil, wann ein Teil fehlt und warum. Das Diagramm zeichnet den Überflug mit dem Azimut waagrecht und der Elevation senkrecht: den verfolgten Teil durchgezogen, den Teil außer Reichweite gestrichelt und die Richtungen, die der Rotor nicht erreicht, schraffiert.
+
+Beispiel: eine Antenne, die von 0° bis 360° dreht, und ein Überflug von Westen nach Nordosten über Norden. Der Rotor kann nicht über Norden hinaus drehen, also dreht er während des Überflugs ans andere Ende seines Drehbereichs. Das dauert etwa eine Minute, und das Fenster zeigt diese Minute als außer Reichweite.
+
+Während die Antenne dem Überflug folgt, nennt das Fenster den nächsten Teil außer Reichweite. Die Antenne wartet am Ende ihres Drehbereichs oder am Maximum des Elevationsrotors und folgt wieder, sobald sie kann.
+
+<Shot name="pass-warning.de" alt="Ein Überflug über Norden bei einer Antenne von 0° bis 360°, die Minute, in der der Rotor zurückdreht, als außer Reichweite markiert" />
+
+Der Drive behält die von Nortif Control gewählte Seite nur mit aktueller Firmware. Mit älterer Firmware wählt der Drive die Seite selbst und folgt eventuell weniger vom Überflug: Aktualisieren Sie ihn unter **Einstellungen des Drive › Updates**.

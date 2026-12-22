@@ -46,3 +46,17 @@ O seguimento precisa do Drive online. Uma predefinição em movimento escolhida 
 5. Para terminar antes, escolha **Parar o seguimento**.
 
 <Shot name="track.pt" alt="A próxima passagem da ISS na página de uma antena" />
+
+### Quando parte de uma passagem está fora de alcance
+
+Uma antena nem sempre consegue seguir uma passagem inteira: o rotor de elevação pode parar abaixo do ponto mais alto da passagem, ou o rotor de azimute pode ter um batente no caminho. Antes de a passagem nascer, o Nortif Control leva a antena para o lado do seu percurso a partir do qual consegue seguir a maior parte da passagem.
+
+Se mesmo assim não a consegue seguir toda, a janela mostra **Parte desta passagem está fora de alcance**, com quanto da passagem segue, quando perde uma parte e porquê. O diagrama desenha a passagem com o azimute na horizontal e a elevação na vertical: a parte seguida a cheio, a parte fora de alcance tracejada e as direções que o rotor não alcança às riscas.
+
+Exemplo: uma antena que roda de 0° a 360° e uma passagem de oeste para nordeste, a cruzar o norte. O rotor não consegue passar do norte, por isso durante a passagem roda até à outra ponta do seu percurso. Demora cerca de um minuto, e a janela mostra esse minuto como fora de alcance.
+
+Enquanto a antena segue a passagem, a janela indica a próxima parte fora de alcance. A antena espera na ponta do seu percurso, ou no máximo do rotor de elevação, e volta a seguir assim que pode.
+
+<Shot name="pass-warning.pt" alt="Uma passagem a cruzar o norte numa antena de 0° a 360°, com o minuto em que o rotor dá a volta marcado como fora de alcance" />
+
+O Drive mantém o lado escolhido pelo Nortif Control só com o firmware atualizado. Com um firmware anterior, o Drive escolhe o lado sozinho e pode seguir menos da passagem: atualize-o em **Definições do Drive › Atualizações**.
