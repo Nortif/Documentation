@@ -1,0 +1,62 @@
+---
+title: "Impostazioni"
+description: "Antenne, token, accesso di rete, invio dei movimenti, lingua e tema; pausa e risoluzione dei problemi."
+---
+
+Apri **Impostazioni** nella barra laterale. Ogni scheda ha il suo pulsante **Salva**, tranne **App**, che salva ogni modifica subito.
+
+## Antenne [#antennas]
+
+Le stesse schede del primo avvio: un nome, il rotore di azimut e, per un’antenna che si muove anche in elevazione, il rotore di elevazione. Un cambio di nome raggiunge subito il tuo software; in N1MM Logger+ cambia anche la Rotor Description.
+
+Non puoi rimuovere un’antenna che una voce di **Software** serve da sola: associa prima un’altra antenna a quella voce.
+
+## Nortif Control [#nortif-control]
+
+La stazione, l’indirizzo di Nortif Control e dove è conservato il token (Gestione credenziali di Windows). Il token stesso non viene mai mostrato.
+
+- **Sostituisci token**: incolla un nuovo token, per esempio prima che scada quello vecchio. Le impostazioni restano.
+- **Esci**: elimina il token da questo PC e ferma il bridge. Le impostazioni restano per il prossimo accesso.
+
+## Rete [#network]
+
+Per impostazione predefinita possono connettersi solo i software di questo PC. Attiva **Consenti altri computer della mia rete** per servire, per esempio, una seconda postazione operativa, e indicali in **Indirizzi consentiti**: indirizzi come `192.168.1.20` o intervalli come `192.168.1.0/24`, separati da virgole. L’impostazione vale per tutte le voci.
+
+<Callout type="warn">
+Questi protocolli non hanno password. Chiunque sia consentito qui può muovere le tue antenne: indica solo i tuoi computer.
+</Callout>
+
+Il software sull’altro computer si connette allora all’indirizzo di questo PC invece che a `127.0.0.1`.
+
+## Movimenti [#moves]
+
+| Impostazione | Predefinito | Intervallo | A cosa serve |
+|---|---|---|---|
+| Ignora variazioni inferiori a | 1° | 0,1–10° | Unisce i molti piccoli movimenti dei software di inseguimento. |
+| Al massimo un movimento ogni | 2 s per rotore | 1–60 s | Ti tiene sotto 60 comandi al minuto. Uno stop parte sempre subito. |
+| Abbandona un movimento dopo | 10 s | 1–60 s | Un movimento che non può partire in tempo viene abbandonato, mai inviato in ritardo. |
+
+Se più antenne inseguono satelliti allo stesso tempo, tieni un movimento ogni 2 s o più.
+
+## App [#app]
+
+- **Avvia con Windows**: il bridge parte nell’area di notifica quando accedi a Windows, solo per il tuo utente Windows.
+- **Lingua**: come Windows, oppure English, Español, Deutsch, Français, Italiano, Português o 日本語.
+- **Tema**: come Windows, chiaro o scuro.
+- **Versione** del bridge.
+
+## Pausa [#pause]
+
+**Metti in pausa il bridge**, nel menu dell’area di notifica, chiude tutte le porte e la connessione a Nortif Control: i tuoi software non raggiungono più i rotori e la barra laterale mostra **In pausa**. **Riprendi** (nella barra laterale o nel menu) le riapre. Una pausa non sopravvive a un riavvio del bridge.
+
+## Risoluzione dei problemi [#troubleshooting]
+
+| Vedi | Cosa fare |
+|---|---|
+| **Porta occupata** su una voce | Un altro programma usa quella porta, spesso quello che il bridge sostituisce (N1MM Rotor, PstRotator, un `rotctld`). Chiudilo, oppure dai un’altra porta alla voce e usa quella porta nel tuo software. |
+| **Porta COM mancante** su una voce | La coppia di porte COM virtuali è stata eliminata o rinominata. Ricrea la coppia o scegli un’altra porta nella voce. |
+| **Token rifiutato** | Il token è scaduto o revocato. Creane uno nuovo e usa **Sostituisci token**. |
+| **Control non raggiungibile** | Controlla la connessione internet di questo PC. I tuoi software ricevono errori finché non torna. |
+| **Drive offline** | Il Drive è spento o ha perso la connessione. I movimenti sono rifiutati finché non torna. |
+| **Token di sola lettura** | Il token può leggere ma non ruotare. Crea un token **Lettura e controllo** e usa **Sostituisci token**. |
+| Il tuo software non ruota nulla | Apri **Attività**: mostra se la richiesta è arrivata e cosa ne ha fatto il bridge. |

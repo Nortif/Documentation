@@ -1,0 +1,33 @@
+---
+title: "Gpredict e altri software Hamlib"
+description: "Insegui satelliti e ruota le antenne da Gpredict, CQRLOG, Look4Sat e qualsiasi software con una connessione rotctld di Hamlib."
+---
+
+Il bridge risponde come il `rotctld` di Hamlib, il server di rotore in rete che conoscono Gpredict, CQRLOG, Look4Sat e molti altri software. Una voce serve un’antenna, sulla sua porta TCP (4533 per impostazione predefinita).
+
+## Configurare il bridge
+
+In **Software**, controlla che una voce **Hamlib rotctld** (TCP 4533) serva l’antenna voluta e sia **In ascolto**. Per una seconda antenna, scegli **Aggiungi una voce**, protocollo **Hamlib rotctld**, quell’antenna e un’altra porta, per esempio 4534.
+
+Un’antenna con rotore di elevazione si muove in azimut ed elevazione; un’antenna senza rotore di elevazione ignora l’elevazione e indica 0°.
+
+## Gpredict
+
+1. **Edit › Preferences › Interfaces › Rotators › Add new**: un nome, host `127.0.0.1` e porta `4533`.
+2. In un modulo, apri il menu (la piccola freccia in alto a destra) › **Antenna Control**.
+3. Scegli il satellite e il rotore, poi **Engage** e **Track**.
+
+Gpredict ripete l’obiettivo ogni secondo finché l’antenna non è entro la sua soglia (5° per impostazione predefinita); il bridge unisce le ripetizioni e invia di nuovo il movimento se il rotore non è arrivato quando scade il tempo del movimento. **Disengage** ferma il rotore.
+
+## Altri software Hamlib
+
+Scegli il modello di rotore **Hamlib NET rotctl** (modello 2), o l’opzione di rete «rotctld», con indirizzo `127.0.0.1` e la porta della voce (4533). Il bridge supporta lettura della posizione, rotazione, stop e parcheggio:
+
+| Comando | Bridge |
+|---|---|
+| Leggi posizione (`p`) | La posizione dal flusso in tempo reale |
+| Imposta posizione (`P az el`) | Ruota l’antenna, unito come in [Impostazioni › Movimenti](/it/bridge/settings#moves) |
+| Stop (`S`) | Ferma subito |
+| Parcheggio (`K`) | Risponde «non disponibile» |
+
+Una posizione fuori dall’intervallo del rotore viene rifiutata con l’errore di limite e non si invia nulla. Finché Nortif Control o il Drive non è raggiungibile, il tuo software riceve un errore di I/O e lo mostra; si riprende da solo.

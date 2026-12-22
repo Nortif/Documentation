@@ -1,0 +1,26 @@
+---
+title: "N1MM Logger+"
+description: "Mueve tus rotores Nortif desde N1MM Logger+ a través del Station Bridge."
+---
+
+El puente ocupa el lugar del programa N1MM Rotor: N1MM Logger+ envía sus órdenes de rotor al puerto UDP 12040, y el puente gira la antena del mismo nombre y devuelve el rumbo. Una sola entrada atiende todas las antenas de la estación.
+
+## Configuración
+
+1. En el puente, comprueba que **Software** tiene una entrada **Rotor N1MM** (UDP 12040) en estado **Escuchando**. El primer inicio la crea si activaste N1MM Logger+.
+2. Cierra **N1MM Rotor** si está abierto: solo un programa puede usar el puerto 12040.
+3. En N1MM Logger+, **Config › Configure Ports, Mode Control, Winkey, etc. › Antennas**: en la **Rotor Description** de cada antena, escribe el nombre de su antena en el puente, tal cual (las mayúsculas cuentan), por ejemplo `HF Yagi`.
+4. Reinicia N1MM Logger+. La ventana del rotor (**Display Rotors Used By This Station**) muestra el rumbo de cada antena.
+
+## Uso
+
+- **Tools › Turn Rotor** (Alt+J) gira la antena de la banda actual hacia el rumbo de la estación de la ventana de entrada.
+- **Tools › Stop Rotor** (Ctrl+Alt+J) la para al instante.
+- Se aplica el **Offset** de la tabla de antenas: el rotor gira para que la antena apunte al rumbo, y el rumbo mostrado incluye el offset.
+- Las antenas **Bidirectional** giran hacia el rumbo o su opuesto, el que esté más cerca.
+- Una **Rotor Description** con varios nombres separados por comas (`Yagi 1,Yagi 2`) gira cada antena de un apilamiento.
+- Mientras ninguna antena de la banda tiene Rotor Description, N1MM envía `*`: el puente gira la única antena si la estación tiene exactamente una.
+
+## Conviene saber
+
+- N1MM Logger+ sigue el formato numérico de Windows: con coma decimal, escribe los rumbos sin decimales (`247`, no `247.5`). Un rumbo fuera de 0–360° se ignora.

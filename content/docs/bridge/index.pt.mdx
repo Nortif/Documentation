@@ -1,0 +1,31 @@
+---
+title: "Nortif Station Bridge"
+description: "Rode os seus rotores Nortif a partir do N1MM Logger+, Gpredict, Log4OM, Ham Radio Deluxe e outro software de radioamador."
+---
+
+O Nortif Station Bridge é uma aplicação Windows que permite ao seu software de registo, de concursos e de satélites rodar os seus rotores Nortif. O seu software fala com ele como com um controlador de rotor no PC; a ponte envia os movimentos para o [Nortif Control](/pt/control) com o seu token de API.
+
+## Software suportado
+
+| Software | O que a ponte emula | Guia |
+|---|---|---|
+| N1MM Logger+ | N1MM Rotor, porta UDP 12040 | [N1MM Logger+](/pt/bridge/n1mm) |
+| Gpredict, CQRLOG, Look4Sat e outro software Hamlib | `rotctld` do Hamlib, porta TCP 4533 | [Software Hamlib](/pt/bridge/hamlib) |
+| Log4OM e outro software que envia para o PstRotator | PstRotator, porta UDP 12000 | [Log4OM](/pt/bridge/log4om) |
+| Ham Radio Deluxe, SatPC32, Logger32 e outro software para um controlador série | Yaesu GS-232A, GS-232B ou Hy-Gain DCU-1 numa porta COM | [Controladores série](/pt/bridge/serial) |
+
+Pode servir vários programas ao mesmo tempo: cada um tem a sua entrada na ponte, na sua própria porta.
+
+## Como a ponte trata os seus rotores
+
+- **As posições vêm do fluxo em tempo real.** A ponte mantém a posição de cada rotor atualizada: um programa que a pede dez vezes por segundo não custa nada.
+- **Os movimentos são agrupados.** O software de seguimento envia muitos movimentos pequenos. A ponte ignora alterações inferiores a 1°, envia no máximo um movimento a cada 2 segundos por rotor e desiste de um movimento que não pôde sair em 10 segundos: fica dentro do limite de 60 comandos por minuto de um token. Estes valores mudam-se em [Definições › Movimentos](/pt/bridge/settings#moves).
+- **Parar vem primeiro.** Uma paragem a partir do seu software, da ponte ou do seu menu na área de notificação sai de imediato, antes de qualquer movimento em espera.
+- **Nada é enviado atrasado.** Se o Nortif Control ou um Drive estiver inacessível, o seu software recebe de imediato o erro habitual e nada fica em fila.
+- **Só este PC, a não ser que permita mais.** A ponte aceita ligações do software do mesmo PC. Outros computadores da sua rede podem ser permitidos um a um em [Definições › Rede](/pt/bridge/settings#network).
+
+## O que precisa
+
+- Um PC com Windows 11 (64 bits) ligado à internet.
+- Uma conta do Nortif Control com uma estação e pelo menos um Drive.
+- Um token de API com acesso **Leitura e controlo** (ver [Instalação](/pt/bridge/installation)).

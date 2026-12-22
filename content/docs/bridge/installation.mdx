@@ -1,0 +1,52 @@
+---
+title: "Installation and first start"
+description: "Create an API token, install the bridge, sign in and choose your antennas and software."
+---
+
+## 1. Create an API token
+
+The bridge acts for you with a personal API token. In Nortif Control, open your avatar menu › **Settings** › **API** and choose **Create token**:
+
+- **Name**: for example `Station Bridge`.
+- **Access**: **Read and control**. A read-only token can show positions but cannot turn the rotators.
+- **Stations**: **Only the stations I choose**, and choose the station this PC serves.
+- **Expires after**: at most one year. When it expires, the bridge asks for a new token.
+
+Copy the token: Nortif Control shows it only once. A token never does more than your own role on the station allows.
+
+## 2. Install
+
+Run the Nortif Station Bridge installer and follow its steps, then start **Nortif Station Bridge** from the Start menu.
+
+## 3. First start
+
+The first start takes three steps.
+
+1. **Sign in.** Paste the token and choose **Continue**. The bridge checks it with Nortif Control and keeps it in the Windows Credential Manager, never in a file; it is not shown again.
+2. **Station and antennas.** Choose the station. The bridge lists one antenna per Drive, named after the Drive and turned by its rotator 1. For each antenna, check:
+   - **Name**: the name your software will use (in N1MM Logger+ it must match the antenna's Rotor Description).
+   - **Azimuth rotator**: the Drive rotator that turns it.
+   - **Elevation rotator**: for an antenna that also turns in elevation (satellites), the rotator that raises it; otherwise **None**.
+
+   **Add antenna** uses another free rotator, and **Remove** frees its rotators. Each rotator belongs to one antenna only.
+3. **Software.** Switch on the software you use: N1MM Logger+, Hamlib software (Gpredict, CQRLOG, Look4Sat) and software that sends to PstRotator (Log4OM). Choose **Finish**.
+
+Then follow the guide of each program: [N1MM Logger+](/en/bridge/n1mm), [Hamlib software](/en/bridge/hamlib), [Log4OM](/en/bridge/log4om), [serial controllers](/en/bridge/serial).
+
+## The window
+
+- **Overview**: each antenna with its azimuth (and elevation), the last software that moved it and a **Stop** button; the commands sent to Nortif Control in the last minute.
+- **Software**: one entry per program and port, with its state (Listening, Off, Port in use) and the setup steps for that program. **Add an entry** serves another program or another antenna.
+- **Activity**: what your software asked for and what the bridge sent, kept for 7 days on this PC. **Export CSV** saves it for support.
+- **Settings**: see [Settings](/en/bridge/settings).
+
+## The tray icon
+
+Closing the window keeps the bridge running in the Windows notification area. Its menu shows the state, the position of each antenna, and:
+
+- **Stop all**: stops every rotator at once.
+- **Open Station Bridge**: shows the window.
+- **Pause the bridge** / **Resume the bridge**: see [Pause](/en/bridge/settings#pause).
+- **Quit**: closes the bridge; your software can no longer turn the rotators.
+
+To start the bridge with Windows, switch on **Start with Windows** in [Settings › App](/en/bridge/settings#app).

@@ -1,0 +1,62 @@
+---
+title: "Einstellungen"
+description: "Antennen, Token, Netzwerkzugriff, wie Bewegungen gesendet werden, Sprache und Design; Pause und Fehlerbehebung."
+---
+
+Öffnen Sie **Einstellungen** in der Seitenleiste. Jeder Reiter hat eine eigene Schaltfläche **Speichern**, außer **App**, wo jede Änderung sofort gespeichert wird.
+
+## Antennen [#antennas]
+
+Dieselben Karten wie beim ersten Start: ein Name, der Azimut-Rotor und, bei einer Antenne, die sich auch in der Elevation bewegt, der Elevations-Rotor. Eine Umbenennung erreicht Ihre Software sofort; ändern Sie in N1MM Logger+ auch die Rotor Description.
+
+Eine Antenne, die ein Eintrag unter **Software** als einzige bedient, können Sie nicht entfernen: Weisen Sie diesem Eintrag zuerst eine andere Antenne zu.
+
+## Nortif Control [#nortif-control]
+
+Die Station, die Adresse von Nortif Control und wo der Token liegt (die Windows-Anmeldeinformationsverwaltung). Der Token selbst wird nie angezeigt.
+
+- **Token ersetzen**: einen neuen Token einfügen, zum Beispiel bevor der alte abläuft. Ihre Einstellungen bleiben erhalten.
+- **Abmelden**: löscht den Token von diesem PC und stoppt die Bridge. Ihre Einstellungen bleiben für die nächste Anmeldung erhalten.
+
+## Netzwerk [#network]
+
+Standardmäßig kann sich nur Software auf diesem PC verbinden. Schalten Sie **Andere Computer in meinem Netzwerk zulassen** ein, um zum Beispiel einen zweiten Bedienplatz zu bedienen, und tragen Sie die Computer unter **Zugelassene Adressen** ein: einzelne Adressen wie `192.168.1.20` oder Bereiche wie `192.168.1.0/24`, durch Kommas getrennt. Die Einstellung gilt für alle Einträge.
+
+<Callout type="warn">
+Diese Protokolle haben kein Passwort. Wer hier zugelassen ist, kann Ihre Antennen bewegen: Tragen Sie nur Ihre eigenen Computer ein.
+</Callout>
+
+Ihre Software auf dem anderen Computer verbindet sich dann mit der Adresse dieses PCs statt mit `127.0.0.1`.
+
+## Bewegungen [#moves]
+
+| Einstellung | Standard | Bereich | Wirkung |
+|---|---|---|---|
+| Änderungen ignorieren unter | 1° | 0,1–10° | Fasst die vielen kleinen Bewegungen von Tracking-Software zusammen. |
+| Höchstens eine Bewegung alle | 2 s je Rotor | 1–60 s | Hält Sie unter 60 Befehlen pro Minute. Ein Stopp wird immer sofort gesendet. |
+| Bewegung verwerfen nach | 10 s | 1–60 s | Eine Bewegung, die nicht rechtzeitig abgehen kann, wird verworfen, nie verspätet gesendet. |
+
+Folgen mehrere Antennen gleichzeitig Satelliten, bleiben Sie bei einer Bewegung alle 2 s oder mehr.
+
+## App [#app]
+
+- **Mit Windows starten**: Die Bridge startet im Infobereich, wenn Sie sich bei Windows anmelden, nur für Ihren Windows-Benutzer.
+- **Sprache**: wie Windows, oder English, Español, Deutsch, Français, Italiano, Português oder 日本語.
+- **Design**: wie Windows, hell oder dunkel.
+- **Version** der Bridge.
+
+## Pause [#pause]
+
+**Bridge pausieren** im Infobereich-Menü schließt alle Ports und die Verbindung zu Nortif Control: Ihre Software erreicht die Rotoren nicht, und die Seitenleiste zeigt **Pausiert**. **Fortsetzen** (in der Seitenleiste oder im Infobereich-Menü) öffnet sie wieder. Eine Pause übersteht keinen Neustart der Bridge.
+
+## Fehlerbehebung [#troubleshooting]
+
+| Sie sehen | Was tun |
+|---|---|
+| **Port belegt** bei einem Eintrag | Ein anderes Programm nutzt den Port, oft das Programm, das die Bridge ersetzt (N1MM Rotor, PstRotator, ein `rotctld`). Schließen Sie es, oder geben Sie dem Eintrag einen anderen Port und verwenden Sie diesen in Ihrer Software. |
+| **COM-Port fehlt** bei einem Eintrag | Das virtuelle COM-Port-Paar wurde entfernt oder umbenannt. Legen Sie das Paar neu an oder wählen Sie im Eintrag einen anderen Port. |
+| **Token abgelehnt** | Der Token ist abgelaufen oder wurde widerrufen. Erstellen Sie einen neuen und verwenden Sie **Token ersetzen**. |
+| **Control nicht erreichbar** | Prüfen Sie die Internetverbindung dieses PCs. Ihre Software erhält Fehler, bis sie wieder besteht. |
+| **Drive offline** | Der Drive ist aus oder hat die Verbindung verloren. Bewegungen werden abgelehnt, bis er zurück ist. |
+| **Nur-Lese-Token** | Der Token kann lesen, aber nicht drehen. Erstellen Sie einen Token mit **Lesen und steuern** und verwenden Sie **Token ersetzen**. |
+| Ihre Software dreht nichts | Öffnen Sie **Aktivität**: Dort sehen Sie, ob die Anfrage ankam und was die Bridge damit gemacht hat. |

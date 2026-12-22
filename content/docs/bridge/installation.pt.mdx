@@ -1,0 +1,52 @@
+---
+title: "Instalação e primeiro arranque"
+description: "Criar um token de API, instalar a ponte, iniciar sessão e escolher as antenas e o software."
+---
+
+## 1. Criar um token de API
+
+A ponte age por si com um token de API pessoal. No Nortif Control, abra o menu do seu avatar › **Definições** › **API** e escolha **Criar token**:
+
+- **Nome**: por exemplo `Station Bridge`.
+- **Acesso**: **Leitura e controlo**. Um token só de leitura mostra as posições mas não pode rodar os rotores.
+- **Estações**: **Só as estações que escolher**, e escolha a estação que este PC serve.
+- **Expira após**: no máximo um ano. Quando expira, a ponte pede um token novo.
+
+Copie o token: o Nortif Control só o mostra uma vez. Um token nunca faz mais do que a sua própria função na estação permite.
+
+## 2. Instalar
+
+Execute o instalador do Nortif Station Bridge, siga os passos e depois abra o **Nortif Station Bridge** a partir do menu Iniciar.
+
+## 3. Primeiro arranque
+
+O primeiro arranque tem três passos.
+
+1. **Iniciar sessão.** Cole o token e escolha **Continuar**. A ponte verifica-o com o Nortif Control e guarda-o no Gestor de Credenciais do Windows, nunca num ficheiro; não volta a ser mostrado.
+2. **Estação e antenas.** Escolha a estação. A ponte propõe uma antena por Drive, com o nome do Drive e rodada pelo seu rotor 1. Para cada antena, verifique:
+   - **Nome**: o nome que o seu software vai usar (no N1MM Logger+ tem de coincidir com a Rotor Description da antena).
+   - **Rotor de azimute**: o rotor do Drive que a roda.
+   - **Rotor de elevação**: para uma antena que também se move em elevação (satélites), o rotor que a levanta; caso contrário, **Nenhum**.
+
+   **Adicionar antena** usa outro rotor livre, e **Remover** liberta os seus rotores. Cada rotor pertence a uma só antena.
+3. **Software.** Ligue o software que usa: N1MM Logger+, software Hamlib (Gpredict, CQRLOG, Look4Sat) e software que envia para o PstRotator (Log4OM). Escolha **Concluir**.
+
+Depois siga o guia de cada programa: [N1MM Logger+](/pt/bridge/n1mm), [software Hamlib](/pt/bridge/hamlib), [Log4OM](/pt/bridge/log4om), [controladores série](/pt/bridge/serial).
+
+## A janela
+
+- **Resumo**: cada antena com o seu azimute (e elevação), o último software que a moveu e um botão **Parar**; os comandos enviados ao Nortif Control no último minuto.
+- **Software**: uma entrada por programa e porta, com o seu estado (À escuta, Desligada, Porta ocupada) e os passos de configuração desse programa. **Adicionar uma entrada** serve outro programa ou outra antena.
+- **Atividade**: o que o seu software pediu e o que a ponte enviou, guardado 7 dias neste PC. **Exportar CSV** guarda-o para o suporte.
+- **Definições**: ver [Definições](/pt/bridge/settings).
+
+## O ícone na área de notificação
+
+Fechar a janela mantém a ponte a funcionar na área de notificação do Windows. O seu menu mostra o estado, a posição de cada antena e:
+
+- **Parar tudo**: para todos os rotores de uma vez.
+- **Abrir o Station Bridge**: mostra a janela.
+- **Pausar a ponte** / **Retomar a ponte**: ver [Pausa](/pt/bridge/settings#pause).
+- **Sair**: fecha a ponte; o seu software deixa de poder rodar os rotores.
+
+Para iniciar a ponte com o Windows, ligue **Iniciar com o Windows** em [Definições › Aplicação](/pt/bridge/settings#app).

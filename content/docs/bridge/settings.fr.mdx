@@ -1,0 +1,62 @@
+---
+title: "Paramètres"
+description: "Antennes, jeton, accès réseau, envoi des mouvements, langue et thème ; pause et dépannage."
+---
+
+Ouvrez **Paramètres** dans la barre latérale. Chaque onglet a son bouton **Enregistrer**, sauf **Application**, qui enregistre chaque changement aussitôt.
+
+## Antennes [#antennas]
+
+Les mêmes cartes qu’au premier démarrage : un nom, le rotor d’azimut et, pour une antenne qui bouge aussi en élévation, le rotor d’élévation. Un changement de nom atteint aussitôt votre logiciel ; dans N1MM Logger+, changez aussi la Rotor Description.
+
+Vous ne pouvez pas retirer une antenne qu’une entrée de **Logiciels** sert seule : associez d’abord une autre antenne à cette entrée.
+
+## Nortif Control [#nortif-control]
+
+La station, l’adresse de Nortif Control et l’endroit où le jeton est gardé (le Gestionnaire d’identification Windows). Le jeton lui-même n’est jamais affiché.
+
+- **Remplacer le jeton** : collez un nouveau jeton, par exemple avant l’expiration de l’ancien. Vos paramètres sont conservés.
+- **Se déconnecter** : supprime le jeton de ce PC et arrête le pont. Vos paramètres sont gardés pour la prochaine connexion.
+
+## Réseau [#network]
+
+Par défaut, seuls les logiciels de ce PC peuvent se connecter. Activez **Autoriser d’autres ordinateurs de mon réseau** pour servir, par exemple, un second poste d’opération, et indiquez-les dans **Adresses autorisées** : des adresses comme `192.168.1.20` ou des plages comme `192.168.1.0/24`, séparées par des virgules. Le réglage s’applique à toutes les entrées.
+
+<Callout type="warn">
+Ces protocoles n’ont pas de mot de passe. Toute personne autorisée ici peut déplacer vos antennes : n’indiquez que vos propres ordinateurs.
+</Callout>
+
+Votre logiciel sur l’autre ordinateur se connecte alors à l’adresse de ce PC au lieu de `127.0.0.1`.
+
+## Mouvements [#moves]
+
+| Réglage | Par défaut | Plage | Rôle |
+|---|---|---|---|
+| Ignorer les changements de moins de | 1° | 0,1–10° | Regroupe les nombreux petits mouvements des logiciels de poursuite. |
+| Au plus un mouvement toutes les | 2 s par rotor | 1–60 s | Vous garde sous 60 commandes par minute. Un arrêt part toujours aussitôt. |
+| Abandonner un mouvement après | 10 s | 1–60 s | Un mouvement qui ne peut pas partir à temps est abandonné, jamais envoyé en retard. |
+
+Si plusieurs antennes poursuivent des satellites en même temps, gardez un mouvement toutes les 2 s ou plus.
+
+## Application [#app]
+
+- **Démarrer avec Windows** : le pont démarre dans la zone de notification à l’ouverture de session Windows, pour votre utilisateur Windows seulement.
+- **Langue** : comme Windows, ou English, Español, Deutsch, Français, Italiano, Português ou 日本語.
+- **Thème** : comme Windows, clair ou sombre.
+- **Version** du pont.
+
+## Pause [#pause]
+
+**Mettre le pont en pause**, dans le menu de la zone de notification, ferme tous les ports et la connexion à Nortif Control : vos logiciels n’atteignent plus les rotors et la barre latérale indique **En pause**. **Reprendre** (dans la barre latérale ou le menu) les rouvre. Une pause ne survit pas à un redémarrage du pont.
+
+## Dépannage [#troubleshooting]
+
+| Vous voyez | Que faire |
+|---|---|
+| **Port occupé** sur une entrée | Un autre programme utilise ce port, souvent celui que le pont remplace (N1MM Rotor, PstRotator, un `rotctld`). Fermez-le, ou donnez un autre port à l’entrée et utilisez ce port dans votre logiciel. |
+| **Port COM absent** sur une entrée | La paire de ports COM virtuels a été supprimée ou renommée. Recréez la paire ou choisissez un autre port dans l’entrée. |
+| **Jeton refusé** | Le jeton a expiré ou a été révoqué. Créez-en un nouveau et utilisez **Remplacer le jeton**. |
+| **Control injoignable** | Vérifiez la connexion internet de ce PC. Vos logiciels reçoivent des erreurs jusqu’à son retour. |
+| **Drive hors ligne** | Le Drive est éteint ou a perdu sa connexion. Les mouvements sont refusés jusqu’à son retour. |
+| **Jeton en lecture seule** | Le jeton peut lire mais pas faire tourner. Créez un jeton **Lecture et commande** et utilisez **Remplacer le jeton**. |
+| Votre logiciel ne fait rien tourner | Ouvrez **Activité** : elle montre si la demande est arrivée et ce que le pont en a fait. |

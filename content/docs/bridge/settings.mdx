@@ -1,0 +1,62 @@
+---
+title: "Settings"
+description: "Antennas, token, network access, how moves are sent, language and theme; pause and troubleshooting."
+---
+
+Open **Settings** in the sidebar. Each tab has its own **Save** button, except **App**, which saves each change at once.
+
+## Antennas [#antennas]
+
+The same cards as in the first start: a name, the azimuth rotator and, for an antenna that also turns in elevation, the elevation rotator. A rename reaches your software at once; in N1MM Logger+, change the Rotor Description too.
+
+You cannot remove an antenna that an entry in **Software** serves alone: point that entry to another antenna first.
+
+## Nortif Control [#nortif-control]
+
+The station, the Nortif Control address and where the token is kept (the Windows Credential Manager). The token itself is never shown.
+
+- **Replace token**: paste a new token, for example before the old one expires. Your settings stay.
+- **Sign out**: deletes the token from this PC and stops the bridge. Your settings stay for the next sign-in.
+
+## Network [#network]
+
+By default only software on this PC can connect. Switch on **Allow other computers on my network** to serve, for example, a second operating position, and list them in **Allowed addresses**: single addresses such as `192.168.1.20` or ranges such as `192.168.1.0/24`, separated by commas. The setting applies to every entry.
+
+<Callout type="warn">
+These protocols have no password. Anyone allowed here can move your antennas: list only your own computers.
+</Callout>
+
+Your software on the other computer then connects to the address of this PC instead of `127.0.0.1`.
+
+## Moves [#moves]
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| Ignore changes smaller than | 1° | 0.1–10° | Merges the many small moves of tracking software. |
+| At most one move every | 2 s per rotator | 1–60 s | Keeps you within 60 commands a minute. A stop is always sent at once. |
+| Give up on a move after | 10 s | 1–60 s | A move that cannot leave in time is dropped, never sent late. |
+
+With several antennas tracking at once, keep one move every 2 s or more.
+
+## App [#app]
+
+- **Start with Windows**: the bridge starts in the notification area when you sign in to Windows, for your Windows user only.
+- **Language**: like Windows, or English, Español, Deutsch, Français, Italiano, Português or 日本語.
+- **Theme**: like Windows, light or dark.
+- **Version** of the bridge.
+
+## Pause [#pause]
+
+**Pause the bridge** in the tray menu closes every port and the connection to Nortif Control: your software cannot reach the rotators, and the sidebar shows **Paused**. **Resume** (in the sidebar or the tray menu) opens them again. A pause does not survive a restart of the bridge.
+
+## Troubleshooting [#troubleshooting]
+
+| You see | What to do |
+|---|---|
+| **Port in use** on an entry | Another program uses that port, often the program the bridge replaces (N1MM Rotor, PstRotator, a `rotctld`). Close it, or give the entry another port and use that port in your software. |
+| **COM port missing** on an entry | The virtual COM port pair was removed or renamed. Make the pair again, or choose another port in the entry. |
+| **Token refused** | The token expired or was revoked. Create a new one and use **Replace token**. |
+| **Control unreachable** | Check the internet connection of this PC. Your software gets errors until it is back. |
+| **Drive offline** | The Drive is off or has lost its connection. Moves are refused until it is back. |
+| **Read-only token** | The token can read but not turn. Create a token with **Read and control** and use **Replace token**. |
+| Your software turns nothing | Open **Activity**: it shows whether the request arrived and what the bridge did with it. |

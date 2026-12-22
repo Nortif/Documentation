@@ -1,0 +1,22 @@
+---
+title: "Log4OM e software per PstRotator"
+description: "Ruota i tuoi rotori Nortif da Log4OM e altri software che inviano a PstRotator."
+---
+
+Il bridge risponde come PstRotator ai software che lo pilotano via UDP, come Log4OM: i comandi arrivano sulla porta UDP 12000 e le risposte vanno alla porta 12001 di questo PC. Una voce serve un’antenna.
+
+## Configurare il bridge
+
+In **Software**, controlla che una voce **PstRotator UDP** (UDP 12000) serva l’antenna voluta e sia **In ascolto**. Chiudi PstRotator se è aperto: un solo programma può usare la porta 12000.
+
+## Log4OM
+
+1. **Settings › Program Configuration › Software integration**: imposta **Antenna rotator** su **PSTRotator**.
+2. Nella stessa pagina, aggiungi una connessione **UDP outbound** di tipo **PSTROTATOR** verso `127.0.0.1`, porta **12000**. Log4OM propone 12040: cambiala in 12000 (12040 è la porta di N1MM).
+3. Salva. Un clic sull’azimut short path o long path nella finestra principale ruota l’antenna; il pulsante di stop del rotore la ferma.
+
+Log4OM invia anche il nominativo a PstRotator; il bridge lo ignora.
+
+## Altri software
+
+I software che inviano i comandi UDP di PstRotator funzionano allo stesso modo: rotazione (`<AZIMUTH>`, `<ELEVATION>`), stop (`<STOP>`) e lettura (`AZ?`, `EL?`), con una risposta a un decimale, per esempio `AZ:143.5`. Mentre il rotore ruota, il bridge invia anche la sua posizione da solo, come PstRotator. L’inseguimento di satelliti e le altre funzioni di PstRotator non sono servite.

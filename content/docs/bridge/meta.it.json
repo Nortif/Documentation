@@ -1,0 +1,12 @@
+{
+  "title": "Nortif Station Bridge",
+  "pages": [
+    "index",
+    "installation",
+    "settings",
+    "n1mm",
+    "hamlib",
+    "log4om",
+    "serial"
+  ]
+}

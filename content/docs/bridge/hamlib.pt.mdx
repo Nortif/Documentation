@@ -1,0 +1,33 @@
+---
+title: "Gpredict e outro software Hamlib"
+description: "Siga satélites e rode as suas antenas a partir do Gpredict, CQRLOG, Look4Sat e qualquer software com uma ligação rotctld do Hamlib."
+---
+
+A ponte responde como o `rotctld` do Hamlib, o servidor de rotor em rede que o Gpredict, o CQRLOG, o Look4Sat e muitos outros programas conhecem. Uma entrada serve uma antena, na sua própria porta TCP (4533 por predefinição).
+
+## Configurar a ponte
+
+Em **Software**, verifique que uma entrada **Hamlib rotctld** (TCP 4533) serve a antena pretendida e está **À escuta**. Para uma segunda antena, escolha **Adicionar uma entrada**, protocolo **Hamlib rotctld**, essa antena e outra porta, por exemplo 4534.
+
+Uma antena com rotor de elevação move-se em azimute e elevação; uma antena sem rotor de elevação ignora a elevação e indica 0°.
+
+## Gpredict
+
+1. **Edit › Preferences › Interfaces › Rotators › Add new**: um nome, o anfitrião `127.0.0.1` e a porta `4533`.
+2. Num módulo, abra o menu (a pequena seta no canto superior direito) › **Antenna Control**.
+3. Escolha o satélite e o rotor, depois **Engage** e **Track**.
+
+O Gpredict repete o alvo a cada segundo até a antena estar dentro do seu limiar (5° por predefinição); a ponte agrupa as repetições e volta a enviar o movimento se o rotor não tiver chegado quando o prazo do movimento termina. **Disengage** para o rotor.
+
+## Outro software Hamlib
+
+Escolha o modelo de rotor **Hamlib NET rotctl** (modelo 2), ou a opção de rede «rotctld», com o endereço `127.0.0.1` e a porta da entrada (4533). A ponte suporta ler a posição, rodar, parar e estacionar:
+
+| Comando | Ponte |
+|---|---|
+| Ler posição (`p`) | A posição do fluxo em tempo real |
+| Definir posição (`P az el`) | Roda a antena, agrupado como em [Definições › Movimentos](/pt/bridge/settings#moves) |
+| Parar (`S`) | Para de imediato |
+| Estacionar (`K`) | Responde «não disponível» |
+
+Uma posição fora do intervalo do rotor é recusada com o erro de limite e nada é enviado. Enquanto o Nortif Control ou o Drive estiver inacessível, o seu software recebe um erro de E/S e mostra-o; recupera sozinho.

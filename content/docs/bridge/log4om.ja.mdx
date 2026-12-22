@@ -1,0 +1,22 @@
+---
+title: "Log4OM と PstRotator 用ソフトウェア"
+description: "Log4OM など PstRotator に送信するソフトウェアから Nortif のローテーターを回します。"
+---
+
+ブリッジは、Log4OM のように UDP で PstRotator を制御するソフトウェアに対して PstRotator として応答します。コマンドは UDP ポート 12000 に届き、応答はこの PC のポート 12001 に送られます。1 つのエントリが 1 本のアンテナに対応します。
+
+## ブリッジの設定
+
+**ソフトウェア** で、**PstRotator UDP** (UDP 12000) のエントリが目的のアンテナに対応し、**待ち受け中** であることを確認します。PstRotator が動いていれば閉じます。ポート 12000 を使えるのは 1 つのプログラムだけです。
+
+## Log4OM
+
+1. **Settings › Program Configuration › Software integration** で、**Antenna rotator** を **PSTRotator** にします。
+2. 同じページで、種類 **PSTROTATOR** の **UDP outbound** 接続を `127.0.0.1`、ポート **12000** 宛てに追加します。Log4OM は 12040 を提案するので、12000 に変更してください (12040 は N1MM のポートです)。
+3. 保存します。メイン画面でショートパスまたはロングパスの方位をクリックするとアンテナが回り、ローテーターの停止ボタンで止まります。
+
+Log4OM はコールサインも PstRotator に送りますが、ブリッジは無視します。
+
+## その他のソフトウェア
+
+PstRotator の UDP コマンドを送るソフトウェアも同じように動作します: 回転 (`<AZIMUTH>`、`<ELEVATION>`)、停止 (`<STOP>`)、読み取り (`AZ?`、`EL?`)。応答は小数 1 桁で、たとえば `AZ:143.5` です。ローテーターの回転中は、PstRotator と同じようにブリッジが自分から位置を送ります。衛星追尾など PstRotator のその他の機能には対応していません。

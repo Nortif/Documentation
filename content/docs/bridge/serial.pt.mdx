@@ -1,0 +1,52 @@
+---
+title: "Controladores série: Ham Radio Deluxe, SatPC32, Logger32"
+description: "Software que controla um controlador Yaesu GS-232 ou Hy-Gain DCU-1 numa porta COM, através de um par de portas COM virtuais."
+---
+
+Algum software só sabe controlar um controlador de rotor numa porta série (COM). A ponte emula um controlador **Yaesu GS-232A**, **GS-232B** ou **Hy-Gain DCU-1**. O seu software e a ponte encontram-se num **par de portas COM virtuais**: duas portas ligadas, por exemplo COM10 e COM11, em que o que uma ponta escreve é lido pela outra.
+
+## 1. Criar um par de portas COM virtuais
+
+A ponte não instala controladores série. Com uma ferramenta de portas série virtuais em que confie, crie um par ligado, por exemplo COM10 ⇄ COM11 (o SerialLoom é uma delas). Mantenha a ferramenta instalada: remover o par remove as portas.
+
+## 2. Adicionar a entrada na ponte
+
+Em **Software**, escolha **Adicionar uma entrada**:
+
+- **Protocolo**: Yaesu GS-232B (o mais comum), GS-232A ou Hy-Gain DCU-1, conforme o que o seu software oferece.
+- **Ligação**: **Porta COM**, e escolha **uma ponta** do par, por exemplo COM11.
+- **Velocidade**: 9600 baud para GS-232, 4800 para DCU-1, ou a do seu software. Num par virtual a velocidade não importa, mas use a mesma nas duas pontas.
+- A antena que serve.
+
+## 3. Configurar o software na outra ponta
+
+### Ham Radio Deluxe (HRD Rotator)
+
+No **HRD Rotator**, escolha o rotor **Yaesu GS-232A Az/El** ou **Yaesu GS-232B Az/El**, a outra ponta do par (COM10) e a velocidade, depois **Connect**. O HRD mostra a posição nos mostradores e no mapa; um duplo clique no mapa roda a antena mantendo a elevação.
+
+Com **Hy-Gain DCU-1**, o HRD só envia o azimute: sem Stop e sem posição mostrada. Prefira GS-232.
+
+### SatPC32
+
+1. **Setup › Rotor Setup**: escolha a interface **Yaesu_GS-232**, guarde com o botão **Store** no topo e reinicie o SatPC32.
+2. O SatPC32 abre o seu controlador de rotor **ServerSDX**. No **Setup** do ServerSDX, escolha a outra ponta do par (COM10), 9600 baud e **Az/El**.
+3. Siga um satélite como habitualmente (R+ durante a passagem). O ServerSDX lê a posição a cada meio segundo enquanto a antena roda.
+
+### Logger32
+
+1. **Setup › Rotator**: escolha **Yaesu GS232B**, a outra ponta do par (COM10), 9600 baud e **Open rotator port automatically**.
+2. Em **Setup › Bands & Modes**, o rotor serve as bandas cujo **Rotator #** é 1.
+3. **Turn antenna to SP/LP** roda a antena. O Logger32 não volta a ler a posição.
+
+### Outro software
+
+Qualquer software que controle um controlador GS-232A, GS-232B ou DCU-1 configura-se da mesma forma: escolha esse controlador na outra ponta do par, à mesma velocidade.
+
+## Sem par de portas COM
+
+Algumas ferramentas transformam uma porta COM numa ligação TCP. Defina então **Ligação** como **Porta TCP**: a entrada fica à escuta na porta TCP 4535 (GS-232) ou 4536 (DCU-1) deste PC, e a ferramenta liga a sua porta COM a essa porta.
+
+## A saber
+
+- Se o par desaparecer com a ponte a funcionar, a ponte volta a abrir a porta sozinha quando ele regressa. Uma entrada cuja porta não existe no arranque mostra **Porta COM em falta**.
+- Comandos GS-232 suportados: posições (`C`, `C2`, `B`), rotações (`M`, `W`, `R`, `L`, `U`, `D`) e paragens (`S`, `A`, `E`). Os comandos de velocidade e de modo 450° são aceites e ignorados.

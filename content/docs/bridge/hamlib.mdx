@@ -1,0 +1,33 @@
+---
+title: "Gpredict and other Hamlib software"
+description: "Track satellites and turn your antennas from Gpredict, CQRLOG, Look4Sat and any software with a Hamlib rotctld connection."
+---
+
+The bridge answers like Hamlib's `rotctld`, the network rotator server that Gpredict, CQRLOG, Look4Sat and many other programs know. One entry serves one antenna, on its own TCP port (4533 by default).
+
+## Set up the bridge
+
+In **Software**, check that a **Hamlib rotctld** entry (TCP 4533) serves the antenna you want and is **Listening**. For a second antenna, choose **Add an entry**, protocol **Hamlib rotctld**, that antenna and another port, for example 4534.
+
+An antenna with an elevation rotator moves in azimuth and elevation; an antenna without one ignores the elevation and reports 0°.
+
+## Gpredict
+
+1. **Edit › Preferences › Interfaces › Rotators › Add new**: a name, host `127.0.0.1` and port `4533`.
+2. In a module, open the menu (the small arrow at the top right) › **Antenna Control**.
+3. Choose the satellite and the rotator, then **Engage** and **Track**.
+
+Gpredict repeats the target every second until the antenna gets within its threshold (5° by default); the bridge merges the repeats and sends the move again if the rotator has not arrived when the move's time runs out. **Disengage** stops the rotator.
+
+## Other Hamlib software
+
+Choose the rotator model **Hamlib NET rotctl** (model 2), or the "rotctld" network option, with the address `127.0.0.1` and the port of the entry (4533). The bridge supports reading the position, turning, stop and park:
+
+| Command | Bridge |
+|---|---|
+| Get position (`p`) | The position from the live stream |
+| Set position (`P az el`) | Turns the antenna, shaped as in [Settings › Moves](/en/bridge/settings#moves) |
+| Stop (`S`) | Stops at once |
+| Park (`K`) | Answered "not available" |
+
+A position outside the rotator's range is refused with the limit error and nothing is sent. While Nortif Control or the Drive cannot be reached, your software gets an I/O error and shows it; it recovers by itself.

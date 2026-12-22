@@ -1,0 +1,33 @@
+---
+title: "Gpredict und andere Hamlib-Software"
+description: "Verfolgen Sie Satelliten und drehen Sie Ihre Antennen aus Gpredict, CQRLOG, Look4Sat und jeder Software mit einer Hamlib-rotctld-Verbindung."
+---
+
+Die Bridge antwortet wie Hamlibs `rotctld`, der Netzwerk-Rotorserver, den Gpredict, CQRLOG, Look4Sat und viele andere Programme kennen. Ein Eintrag bedient eine Antenne auf einem eigenen TCP-Port (standardmäßig 4533).
+
+## Die Bridge einrichten
+
+Prüfen Sie unter **Software**, dass ein Eintrag **Hamlib rotctld** (TCP 4533) die gewünschte Antenne bedient und **Empfangsbereit** ist. Für eine zweite Antenne wählen Sie **Eintrag hinzufügen**, Protokoll **Hamlib rotctld**, diese Antenne und einen anderen Port, zum Beispiel 4534.
+
+Eine Antenne mit Elevations-Rotor bewegt sich in Azimut und Elevation; eine Antenne ohne ignoriert die Elevation und meldet 0°.
+
+## Gpredict
+
+1. **Edit › Preferences › Interfaces › Rotators › Add new**: ein Name, Host `127.0.0.1` und Port `4533`.
+2. Öffnen Sie in einem Modul das Menü (der kleine Pfeil oben rechts) › **Antenna Control**.
+3. Wählen Sie Satellit und Rotor, dann **Engage** und **Track**.
+
+Gpredict wiederholt das Ziel jede Sekunde, bis die Antenne innerhalb seiner Schwelle liegt (standardmäßig 5°); die Bridge fasst die Wiederholungen zusammen und sendet die Bewegung erneut, wenn der Rotor nicht angekommen ist, wenn die Zeit der Bewegung abläuft. **Disengage** stoppt den Rotor.
+
+## Andere Hamlib-Software
+
+Wählen Sie das Rotormodell **Hamlib NET rotctl** (Modell 2) oder die Netzwerkoption „rotctld“ mit der Adresse `127.0.0.1` und dem Port des Eintrags (4533). Die Bridge unterstützt Position lesen, Drehen, Stopp und Parken:
+
+| Befehl | Bridge |
+|---|---|
+| Position lesen (`p`) | Die Position aus dem Live-Stream |
+| Position setzen (`P az el`) | Dreht die Antenne, zusammengefasst wie unter [Einstellungen › Bewegungen](/de/bridge/settings#moves) |
+| Stopp (`S`) | Stoppt sofort |
+| Parken (`K`) | Antwortet „nicht verfügbar“ |
+
+Eine Position außerhalb des Bereichs des Rotors wird mit dem Grenzwertfehler abgelehnt, und nichts wird gesendet. Solange Nortif Control oder der Drive nicht erreichbar ist, erhält Ihre Software einen E/A-Fehler und zeigt ihn an; sie erholt sich von selbst.

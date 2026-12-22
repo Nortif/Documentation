@@ -1,0 +1,52 @@
+---
+title: "Installation und erster Start"
+description: "Einen API-Token erstellen, die Bridge installieren, sich anmelden und Antennen und Software wählen."
+---
+
+## 1. Einen API-Token erstellen
+
+Die Bridge handelt für Sie mit einem persönlichen API-Token. Öffnen Sie in Nortif Control Ihr Avatar-Menü › **Einstellungen** › **API** und wählen Sie **Token erstellen**:
+
+- **Name**: zum Beispiel `Station Bridge`.
+- **Zugriff**: **Lesen und steuern**. Ein Nur-Lese-Token zeigt Positionen an, kann die Rotoren aber nicht drehen.
+- **Stationen**: **Nur ausgewählte Stationen**, und wählen Sie die Station, die dieser PC bedient.
+- **Läuft ab nach**: höchstens ein Jahr. Läuft er ab, fragt die Bridge nach einem neuen Token.
+
+Kopieren Sie den Token: Nortif Control zeigt ihn nur einmal an. Ein Token darf nie mehr, als Ihre eigene Rolle in der Station erlaubt.
+
+## 2. Installieren
+
+Führen Sie das Installationsprogramm von Nortif Station Bridge aus, folgen Sie den Schritten und starten Sie dann **Nortif Station Bridge** über das Startmenü.
+
+## 3. Erster Start
+
+Der erste Start hat drei Schritte.
+
+1. **Anmelden.** Fügen Sie den Token ein und wählen Sie **Weiter**. Die Bridge prüft ihn bei Nortif Control und speichert ihn in der Windows-Anmeldeinformationsverwaltung, nie in einer Datei; er wird nicht wieder angezeigt.
+2. **Station und Antennen.** Wählen Sie die Station. Die Bridge schlägt eine Antenne pro Drive vor, benannt nach dem Drive und gedreht von dessen Rotor 1. Prüfen Sie für jede Antenne:
+   - **Name**: der Name, den Ihre Software verwendet (in N1MM Logger+ muss er der Rotor Description der Antenne entsprechen).
+   - **Azimut-Rotor**: der Rotor des Drives, der sie dreht.
+   - **Elevations-Rotor**: bei einer Antenne, die sich auch in der Elevation bewegt (Satelliten), der Rotor, der sie hebt; sonst **Keiner**.
+
+   **Antenne hinzufügen** verwendet einen weiteren freien Rotor, **Entfernen** gibt ihre Rotoren frei. Jeder Rotor gehört nur zu einer Antenne.
+3. **Software.** Schalten Sie die Software ein, die Sie nutzen: N1MM Logger+, Hamlib-Software (Gpredict, CQRLOG, Look4Sat) und Software, die an PstRotator sendet (Log4OM). Wählen Sie **Fertig**.
+
+Folgen Sie dann der Anleitung für jedes Programm: [N1MM Logger+](/de/bridge/n1mm), [Hamlib-Software](/de/bridge/hamlib), [Log4OM](/de/bridge/log4om), [serielle Controller](/de/bridge/serial).
+
+## Das Fenster
+
+- **Übersicht**: jede Antenne mit Azimut (und Elevation), der Software, die sie zuletzt bewegt hat, und einer Schaltfläche **Stopp**; die in der letzten Minute an Nortif Control gesendeten Befehle.
+- **Software**: ein Eintrag pro Programm und Port, mit seinem Zustand (Empfangsbereit, Aus, Port belegt) und den Einrichtungsschritten für das Programm. **Eintrag hinzufügen** bedient ein weiteres Programm oder eine weitere Antenne.
+- **Aktivität**: was Ihre Software angefragt und was die Bridge gesendet hat, 7 Tage auf diesem PC gespeichert. **CSV exportieren** speichert es für den Support.
+- **Einstellungen**: siehe [Einstellungen](/de/bridge/settings).
+
+## Das Symbol im Infobereich
+
+Wenn Sie das Fenster schließen, läuft die Bridge im Infobereich von Windows weiter. Ihr Menü zeigt den Zustand, die Position jeder Antenne und:
+
+- **Alle stoppen**: stoppt alle Rotoren sofort.
+- **Station Bridge öffnen**: zeigt das Fenster.
+- **Bridge pausieren** / **Bridge fortsetzen**: siehe [Pause](/de/bridge/settings#pause).
+- **Beenden**: schließt die Bridge; Ihre Software kann die Rotoren nicht mehr drehen.
+
+Damit die Bridge mit Windows startet, schalten Sie **Mit Windows starten** unter [Einstellungen › App](/de/bridge/settings#app) ein.

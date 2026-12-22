@@ -1,0 +1,52 @@
+---
+title: "Serial controllers: Ham Radio Deluxe, SatPC32, Logger32"
+description: "Software that drives a Yaesu GS-232 or Hy-Gain DCU-1 controller on a COM port, through a virtual COM port pair."
+---
+
+Some programs can only drive a rotator controller on a serial (COM) port. The bridge plays a **Yaesu GS-232A**, **GS-232B** or **Hy-Gain DCU-1** controller. Your software and the bridge meet through a **pair of virtual COM ports**: two linked ports, for example COM10 and COM11, where what one end writes the other end reads.
+
+## 1. Make a virtual COM port pair
+
+The bridge does not install a serial driver. Use a virtual serial port tool you trust to create a linked pair, for example COM10 ⇄ COM11 (one such tool is SerialLoom). Keep the tool installed: removing the pair removes the ports.
+
+## 2. Add the entry in the bridge
+
+In **Software**, choose **Add an entry**:
+
+- **Protocol**: Yaesu GS-232B (the most common), GS-232A or Hy-Gain DCU-1, as your software offers.
+- **Connection**: **COM port**, and choose **one end** of the pair, for example COM11.
+- **Speed**: 9600 baud for GS-232, 4800 for DCU-1, or what your software uses. Over a virtual pair the speed does not matter, but keep it the same on both sides.
+- The antenna it serves.
+
+## 3. Set up your software on the other end
+
+### Ham Radio Deluxe (HRD Rotator)
+
+In **HRD Rotator**, choose the rotator **Yaesu GS-232A Az/El** or **Yaesu GS-232B Az/El**, the other end of the pair (COM10) and the speed, then **Connect**. HRD shows the position on its gauges and map; a double-click on the map turns the antenna and keeps the elevation.
+
+With **Hy-Gain DCU-1**, HRD only sends the bearing: it offers no Stop and shows no position. Prefer GS-232.
+
+### SatPC32
+
+1. **Setup › Rotor Setup**: choose the interface **Yaesu_GS-232**, save with the upper **Store** button and restart SatPC32.
+2. SatPC32 starts its rotor driver **ServerSDX**. In ServerSDX's **Setup**, choose the other end of the pair (COM10), 9600 baud and **Az/El**.
+3. Track a satellite as usual (R+ while it is up). ServerSDX reads the position every half second while the antenna turns.
+
+### Logger32
+
+1. **Setup › Rotator**: choose **Yaesu GS232B**, the other end of the pair (COM10), 9600 baud, and **Open rotator port automatically**.
+2. In **Setup › Bands & Modes**, the rotator is used for the bands whose **Rotator #** is 1.
+3. **Turn antenna to SP/LP** turns the antenna. Logger32 does not read the position back.
+
+### Other software
+
+Any software that drives a GS-232A, GS-232B or DCU-1 controller can be set up the same way: choose that controller on the other end of the pair at the same speed.
+
+## Without a COM port pair
+
+Some tools turn a COM port into a TCP connection. Set **Connection** to **TCP port** instead: the entry then listens on TCP port 4535 (GS-232) or 4536 (DCU-1) on this PC, and the tool connects its COM port to that port.
+
+## Good to know
+
+- If the pair disappears while the bridge runs, the bridge reopens the port by itself when it is back. An entry whose port does not exist at start shows **COM port missing**.
+- GS-232 commands supported: positions (`C`, `C2`, `B`), turns (`M`, `W`, `R`, `L`, `U`, `D`) and stops (`S`, `A`, `E`). Speed and 450° mode commands are accepted and ignored.

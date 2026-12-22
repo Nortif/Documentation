@@ -1,0 +1,26 @@
+---
+title: "N1MM Logger+"
+description: "Faites tourner vos rotors Nortif depuis N1MM Logger+ par le Station Bridge."
+---
+
+Le pont prend la place du programme N1MM Rotor : N1MM Logger+ envoie ses commandes de rotor au port UDP 12040, et le pont fait tourner l’antenne du même nom et renvoie son azimut. Une seule entrée sert toutes les antennes de la station.
+
+## Configuration
+
+1. Dans le pont, vérifiez que **Logiciels** a une entrée **Rotor N1MM** (UDP 12040) **En écoute**. Le premier démarrage la crée si vous avez activé N1MM Logger+.
+2. Fermez **N1MM Rotor** s’il tourne : un seul programme peut utiliser le port 12040.
+3. Dans N1MM Logger+, **Config › Configure Ports, Mode Control, Winkey, etc. › Antennas** : dans la **Rotor Description** de chaque antenne, tapez le nom de son antenne dans le pont, exactement (les majuscules comptent), par exemple `HF Yagi`.
+4. Redémarrez N1MM Logger+. La fenêtre du rotor (**Display Rotors Used By This Station**) affiche l’azimut de chaque antenne.
+
+## Utilisation
+
+- **Tools › Turn Rotor** (Alt+J) tourne l’antenne de la bande en cours vers l’azimut de la station de la fenêtre de saisie.
+- **Tools › Stop Rotor** (Ctrl+Alt+J) l’arrête aussitôt.
+- L’**Offset** de la table des antennes est appliqué : le rotor tourne pour que l’antenne vise l’azimut, et l’azimut affiché inclut l’offset.
+- Les antennes **Bidirectional** tournent vers l’azimut ou son opposé, le plus proche des deux.
+- Une **Rotor Description** avec plusieurs noms séparés par des virgules (`Yagi 1,Yagi 2`) fait tourner chaque antenne d’un groupement.
+- Tant qu’aucune antenne de la bande n’a de Rotor Description, N1MM envoie `*` : le pont tourne la seule antenne si la station en a exactement une.
+
+## Bon à savoir
+
+- N1MM Logger+ suit le format numérique de Windows : avec la virgule décimale, tapez les azimuts sans décimales (`247`, pas `247.5`). Un azimut hors de 0–360° est ignoré.

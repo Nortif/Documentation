@@ -1,0 +1,52 @@
+---
+title: "Installation et premier démarrage"
+description: "Créer un jeton d’API, installer le pont, se connecter et choisir ses antennes et ses logiciels."
+---
+
+## 1. Créer un jeton d’API
+
+Le pont agit pour vous avec un jeton d’API personnel. Dans Nortif Control, ouvrez le menu de votre avatar › **Paramètres** › **API** et choisissez **Créer un jeton** :
+
+- **Nom** : par exemple `Station Bridge`.
+- **Accès** : **Lecture et commande**. Un jeton en lecture seule affiche les positions mais ne peut pas faire tourner les rotors.
+- **Stations** : **Seulement les stations choisies**, et choisissez la station que sert ce PC.
+- **Expire après** : un an au maximum. À l’expiration, le pont demande un nouveau jeton.
+
+Copiez le jeton : Nortif Control ne l’affiche qu’une fois. Un jeton ne fait jamais plus que ce que permet votre propre rôle sur la station.
+
+## 2. Installer
+
+Lancez le programme d’installation de Nortif Station Bridge, suivez ses étapes, puis démarrez **Nortif Station Bridge** depuis le menu Démarrer.
+
+## 3. Premier démarrage
+
+Le premier démarrage compte trois étapes.
+
+1. **Connexion.** Collez le jeton et choisissez **Continuer**. Le pont le vérifie auprès de Nortif Control et le garde dans le Gestionnaire d’identification Windows, jamais dans un fichier ; il n’est plus affiché.
+2. **Station et antennes.** Choisissez la station. Le pont propose une antenne par Drive, au nom du Drive et tournée par son rotor 1. Pour chaque antenne, vérifiez :
+   - **Nom** : le nom qu’utilisera votre logiciel (dans N1MM Logger+, il doit correspondre à la Rotor Description de l’antenne).
+   - **Rotor d’azimut** : le rotor du Drive qui la fait tourner.
+   - **Rotor d’élévation** : pour une antenne qui bouge aussi en élévation (satellites), le rotor qui la lève ; sinon **Aucun**.
+
+   **Ajouter une antenne** utilise un autre rotor libre, **Retirer** libère ses rotors. Chaque rotor n’appartient qu’à une antenne.
+3. **Logiciels.** Activez les logiciels que vous utilisez : N1MM Logger+, logiciels Hamlib (Gpredict, CQRLOG, Look4Sat) et logiciels qui envoient à PstRotator (Log4OM). Choisissez **Terminer**.
+
+Suivez ensuite le guide de chaque logiciel : [N1MM Logger+](/fr/bridge/n1mm), [logiciels Hamlib](/fr/bridge/hamlib), [Log4OM](/fr/bridge/log4om), [contrôleurs série](/fr/bridge/serial).
+
+## La fenêtre
+
+- **Vue d’ensemble** : chaque antenne avec son azimut (et son élévation), le dernier logiciel qui l’a déplacée et un bouton **Arrêt** ; les commandes envoyées à Nortif Control dans la dernière minute.
+- **Logiciels** : une entrée par logiciel et par port, avec son état (En écoute, Désactivée, Port occupé) et les étapes de configuration de ce logiciel. **Ajouter une entrée** sert un autre logiciel ou une autre antenne.
+- **Activité** : ce que votre logiciel a demandé et ce que le pont a envoyé, gardé 7 jours sur ce PC. **Exporter en CSV** l’enregistre pour le support.
+- **Paramètres** : voir [Paramètres](/fr/bridge/settings).
+
+## L’icône de la zone de notification
+
+Fermer la fenêtre laisse le pont tourner dans la zone de notification de Windows. Son menu montre l’état, la position de chaque antenne et :
+
+- **Tout arrêter** : arrête tous les rotors à la fois.
+- **Ouvrir Station Bridge** : affiche la fenêtre.
+- **Mettre le pont en pause** / **Reprendre le pont** : voir [Pause](/fr/bridge/settings#pause).
+- **Quitter** : ferme le pont ; vos logiciels ne peuvent plus faire tourner les rotors.
+
+Pour démarrer le pont avec Windows, activez **Démarrer avec Windows** dans [Paramètres › Application](/fr/bridge/settings#app).

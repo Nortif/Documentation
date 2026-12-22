@@ -1,0 +1,26 @@
+---
+title: "N1MM Logger+"
+description: "Drehen Sie Ihre Nortif-Rotoren aus N1MM Logger+ über die Station Bridge."
+---
+
+Die Bridge ersetzt das Programm N1MM Rotor: N1MM Logger+ sendet seine Rotorbefehle an UDP-Port 12040, die Bridge dreht die gleichnamige Antenne und meldet die Richtung zurück. Ein Eintrag bedient alle Antennen der Station.
+
+## Einrichten
+
+1. Prüfen Sie in der Bridge, dass **Software** einen Eintrag **N1MM-Rotor** (UDP 12040) hat, der **Empfangsbereit** ist. Der erste Start legt ihn an, wenn Sie N1MM Logger+ eingeschaltet haben.
+2. Schließen Sie **N1MM Rotor**, falls es läuft: Nur ein Programm kann Port 12040 nutzen.
+3. In N1MM Logger+, **Config › Configure Ports, Mode Control, Winkey, etc. › Antennas**: Tragen Sie in die **Rotor Description** jeder Antenne den Namen ihrer Antenne in der Bridge ein, genau so geschrieben (Groß- und Kleinschreibung zählt), zum Beispiel `HF Yagi`.
+4. Starten Sie N1MM Logger+ neu. Das Rotorfenster (**Display Rotors Used By This Station**) zeigt die Richtung jeder Antenne.
+
+## Bedienung
+
+- **Tools › Turn Rotor** (Alt+J) dreht die Antenne des aktuellen Bands in die Richtung der Station im Eingabefenster.
+- **Tools › Stop Rotor** (Strg+Alt+J) stoppt sie sofort.
+- Der **Offset** der Antennentabelle wird angewendet: Der Rotor dreht so, dass die Antenne in die Richtung zeigt, und die angezeigte Richtung enthält den Offset.
+- **Bidirectional**-Antennen drehen in die Richtung oder ihre Gegenrichtung, je nachdem, was näher liegt.
+- Eine **Rotor Description** mit mehreren durch Kommas getrennten Namen (`Yagi 1,Yagi 2`) dreht jede Antenne eines Stacks.
+- Solange keine Antenne des Bands eine Rotor Description hat, sendet N1MM `*`: Die Bridge dreht die einzige Antenne, wenn die Station genau eine hat.
+
+## Gut zu wissen
+
+- N1MM Logger+ folgt dem Zahlenformat von Windows: Mit Dezimalkomma geben Sie Richtungen ohne Nachkommastellen ein (`247`, nicht `247.5`). Eine Richtung außerhalb 0–360° wird ignoriert.

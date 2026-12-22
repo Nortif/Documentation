@@ -1,0 +1,62 @@
+---
+title: "Definições"
+description: "Antenas, token, acesso de rede, envio dos movimentos, idioma e tema; pausa e resolução de problemas."
+---
+
+Abra **Definições** na barra lateral. Cada separador tem o seu botão **Guardar**, exceto **Aplicação**, que guarda cada alteração de imediato.
+
+## Antenas [#antennas]
+
+Os mesmos cartões do primeiro arranque: um nome, o rotor de azimute e, para uma antena que também se move em elevação, o rotor de elevação. Uma mudança de nome chega de imediato ao seu software; no N1MM Logger+, mude também a Rotor Description.
+
+Não pode remover uma antena que uma entrada de **Software** serve sozinha: associe primeiro outra antena a essa entrada.
+
+## Nortif Control [#nortif-control]
+
+A estação, o endereço do Nortif Control e onde o token está guardado (o Gestor de Credenciais do Windows). O próprio token nunca é mostrado.
+
+- **Substituir token**: cole um token novo, por exemplo antes de o antigo expirar. As definições mantêm-se.
+- **Terminar sessão**: apaga o token deste PC e para a ponte. As definições ficam para o próximo início de sessão.
+
+## Rede [#network]
+
+Por predefinição, só o software deste PC se pode ligar. Ligue **Permitir outros computadores da minha rede** para servir, por exemplo, uma segunda posição de operação, e indique-os em **Endereços permitidos**: endereços como `192.168.1.20` ou intervalos como `192.168.1.0/24`, separados por vírgulas. A definição aplica-se a todas as entradas.
+
+<Callout type="warn">
+Estes protocolos não têm palavra-passe. Quem for permitido aqui pode mover as suas antenas: indique só os seus próprios computadores.
+</Callout>
+
+O software no outro computador liga-se então ao endereço deste PC em vez de `127.0.0.1`.
+
+## Movimentos [#moves]
+
+| Definição | Predefinição | Intervalo | Para que serve |
+|---|---|---|---|
+| Ignorar alterações inferiores a | 1° | 0,1–10° | Agrupa os muitos movimentos pequenos do software de seguimento. |
+| No máximo um movimento a cada | 2 s por rotor | 1–60 s | Mantém-no dentro de 60 comandos por minuto. Uma paragem sai sempre de imediato. |
+| Desistir de um movimento após | 10 s | 1–60 s | Um movimento que não pode sair a tempo é descartado, nunca enviado atrasado. |
+
+Com várias antenas a seguir satélites ao mesmo tempo, mantenha um movimento a cada 2 s ou mais.
+
+## Aplicação [#app]
+
+- **Iniciar com o Windows**: a ponte arranca na área de notificação quando inicia sessão no Windows, só para o seu utilizador do Windows.
+- **Idioma**: como o Windows, ou English, Español, Deutsch, Français, Italiano, Português ou 日本語.
+- **Tema**: como o Windows, claro ou escuro.
+- **Versão** da ponte.
+
+## Pausa [#pause]
+
+**Pausar a ponte**, no menu da área de notificação, fecha todas as portas e a ligação ao Nortif Control: o seu software deixa de chegar aos rotores e a barra lateral mostra **Em pausa**. **Retomar** (na barra lateral ou no menu) volta a abri-las. Uma pausa não sobrevive a um reinício da ponte.
+
+## Resolução de problemas [#troubleshooting]
+
+| Vê | O que fazer |
+|---|---|
+| **Porta ocupada** numa entrada | Outro programa usa essa porta, muitas vezes o que a ponte substitui (N1MM Rotor, PstRotator, um `rotctld`). Feche-o, ou dê outra porta à entrada e use essa porta no seu software. |
+| **Porta COM em falta** numa entrada | O par de portas COM virtuais foi removido ou mudou de nome. Volte a criar o par ou escolha outra porta na entrada. |
+| **Token recusado** | O token expirou ou foi revogado. Crie um novo e use **Substituir token**. |
+| **Control inacessível** | Verifique a ligação à internet deste PC. O seu software recebe erros até ela voltar. |
+| **Drive offline** | O Drive está desligado ou perdeu a ligação. Os movimentos são recusados até ele voltar. |
+| **Token só de leitura** | O token pode ler mas não rodar. Crie um token com **Leitura e controlo** e use **Substituir token**. |
+| O seu software não roda nada | Abra **Atividade**: mostra se o pedido chegou e o que a ponte fez com ele. |

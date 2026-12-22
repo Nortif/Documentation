@@ -1,0 +1,33 @@
+---
+title: "Gpredict y otro software Hamlib"
+description: "Sigue satélites y mueve tus antenas desde Gpredict, CQRLOG, Look4Sat y cualquier software con conexión rotctld de Hamlib."
+---
+
+El puente responde como el `rotctld` de Hamlib, el servidor de rotor en red que conocen Gpredict, CQRLOG, Look4Sat y muchos otros programas. Una entrada atiende una antena, en su propio puerto TCP (4533 por defecto).
+
+## Configura el puente
+
+En **Software**, comprueba que una entrada **Hamlib rotctld** (TCP 4533) atiende la antena que quieres y está **Escuchando**. Para una segunda antena, elige **Añadir una entrada**, protocolo **Hamlib rotctld**, esa antena y otro puerto, por ejemplo 4534.
+
+Una antena con rotor de elevación se mueve en acimut y elevación; una antena sin él ignora la elevación e informa de 0°.
+
+## Gpredict
+
+1. **Edit › Preferences › Interfaces › Rotators › Add new**: un nombre, host `127.0.0.1` y puerto `4533`.
+2. En un módulo, abre el menú (la pequeña flecha arriba a la derecha) › **Antenna Control**.
+3. Elige el satélite y el rotor, y después **Engage** y **Track**.
+
+Gpredict repite el objetivo cada segundo hasta que la antena queda dentro de su umbral (5° por defecto); el puente agrupa las repeticiones y vuelve a enviar el movimiento si el rotor no ha llegado cuando se agota el tiempo del movimiento. **Disengage** para el rotor.
+
+## Otro software Hamlib
+
+Elige el modelo de rotor **Hamlib NET rotctl** (modelo 2), o la opción de red "rotctld", con la dirección `127.0.0.1` y el puerto de la entrada (4533). El puente admite leer la posición, girar, parar y aparcar:
+
+| Orden | Puente |
+|---|---|
+| Leer posición (`p`) | La posición de la transmisión en directo |
+| Fijar posición (`P az el`) | Gira la antena, agrupado como en [Ajustes › Movimientos](/es/bridge/settings#moves) |
+| Parar (`S`) | Para al instante |
+| Aparcar (`K`) | Responde "no disponible" |
+
+Una posición fuera del rango del rotor se rechaza con el error de límite y no se envía nada. Mientras Nortif Control o el Drive no responden, tu software recibe un error de E/S y lo muestra; se recupera solo.

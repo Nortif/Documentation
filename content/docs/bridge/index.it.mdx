@@ -1,0 +1,31 @@
+---
+title: "Nortif Station Bridge"
+description: "Ruota i tuoi rotori Nortif da N1MM Logger+, Gpredict, Log4OM, Ham Radio Deluxe e altri software per radioamatori."
+---
+
+Nortif Station Bridge è un’applicazione Windows che permette ai tuoi software di traffico, contest e satelliti di ruotare i rotori Nortif. Il tuo software gli parla come a un controller di rotore sul PC; il bridge invia i movimenti a [Nortif Control](/it/control) con il tuo token API.
+
+## Software supportati
+
+| Software | Cosa emula il bridge | Guida |
+|---|---|---|
+| N1MM Logger+ | N1MM Rotor, porta UDP 12040 | [N1MM Logger+](/it/bridge/n1mm) |
+| Gpredict, CQRLOG, Look4Sat e altri software Hamlib | `rotctld` di Hamlib, porta TCP 4533 | [Software Hamlib](/it/bridge/hamlib) |
+| Log4OM e altri software che inviano a PstRotator | PstRotator, porta UDP 12000 | [Log4OM](/it/bridge/log4om) |
+| Ham Radio Deluxe, SatPC32, Logger32 e altri software per un controller seriale | Yaesu GS-232A, GS-232B o Hy-Gain DCU-1 su una porta COM | [Controller seriali](/it/bridge/serial) |
+
+Puoi servire più software insieme: ognuno ha la sua voce nel bridge, sulla sua porta.
+
+## Come il bridge tratta i tuoi rotori
+
+- **Le posizioni arrivano dal flusso in tempo reale.** Il bridge tiene aggiornata la posizione di ogni rotore: un software che la chiede dieci volte al secondo non costa nulla.
+- **I movimenti vengono uniti.** I software di inseguimento inviano molti piccoli movimenti. Il bridge ignora le variazioni inferiori a 1°, invia al massimo un movimento ogni 2 secondi per rotore e abbandona un movimento che non è potuto partire entro 10 secondi: resti sotto il limite di 60 comandi al minuto di un token. Questi valori si cambiano in [Impostazioni › Movimenti](/it/bridge/settings#moves).
+- **Lo stop ha la precedenza.** Uno stop dal tuo software, dal bridge o dal suo menu nell’area di notifica parte subito, prima di qualsiasi movimento in attesa.
+- **Niente viene inviato in ritardo.** Se Nortif Control o un Drive non è raggiungibile, il tuo software riceve subito il suo errore abituale e nulla viene messo in coda.
+- **Solo questo PC, salvo che tu ne consenta altri.** Il bridge accetta connessioni dai software dello stesso PC. Altri computer della tua rete si possono consentire uno per uno in [Impostazioni › Rete](/it/bridge/settings#network).
+
+## Cosa ti serve
+
+- Un PC con Windows 11 (64 bit) connesso a internet.
+- Un account Nortif Control con una stazione e almeno un Drive.
+- Un token API con accesso **Lettura e controllo** (vedi [Installazione](/it/bridge/installation)).

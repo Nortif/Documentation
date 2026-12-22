@@ -1,0 +1,26 @@
+---
+title: "N1MM Logger+"
+description: "Turn your Nortif rotators from N1MM Logger+ through the Station Bridge."
+---
+
+The bridge takes the place of the N1MM Rotor program: N1MM Logger+ sends its rotor commands to UDP port 12040, and the bridge turns the antenna with the same name and sends the heading back. One entry serves every antenna of the station.
+
+## Set up
+
+1. In the bridge, check that **Software** has an **N1MM rotor** entry (UDP 12040) that is **Listening**. The first start creates it if you switched on N1MM Logger+.
+2. Close **N1MM Rotor** if it runs: only one program can use port 12040.
+3. In N1MM Logger+, **Config › Configure Ports, Mode Control, Winkey, etc. › Antennas**: in each antenna's **Rotor Description**, type the name of its antenna in the bridge, exactly as written (capitals count), for example `HF Yagi`.
+4. Restart N1MM Logger+. The rotor window (**Display Rotors Used By This Station**) shows the heading of each antenna.
+
+## Use
+
+- **Tools › Turn Rotor** (Alt+J) turns the antenna of the current band to the bearing of the station in the entry window.
+- **Tools › Stop Rotor** (Ctrl+Alt+J) stops it at once.
+- The **Offset** of the antenna table is applied: the rotator turns so that the antenna points to the bearing, and the heading shown includes the offset.
+- **Bidirectional** antennas turn to the bearing or its opposite, whichever is closer.
+- A **Rotor Description** with several names separated by commas (`Yagi 1,Yagi 2`) turns each antenna of a stack.
+- While no antenna of the band has a Rotor Description, N1MM sends `*`: the bridge turns the only antenna if the station has exactly one.
+
+## Good to know
+
+- N1MM Logger+ follows the Windows number format: with a decimal comma, type bearings without decimals (`247`, not `247.5`). A bearing outside 0–360° is ignored.

@@ -1,0 +1,33 @@
+---
+title: "Gpredict et autres logiciels Hamlib"
+description: "Poursuivez les satellites et tournez vos antennes depuis Gpredict, CQRLOG, Look4Sat et tout logiciel avec une connexion rotctld Hamlib."
+---
+
+Le pont répond comme le `rotctld` de Hamlib, le serveur de rotor en réseau que connaissent Gpredict, CQRLOG, Look4Sat et beaucoup d’autres logiciels. Une entrée sert une antenne, sur son propre port TCP (4533 par défaut).
+
+## Configurer le pont
+
+Dans **Logiciels**, vérifiez qu’une entrée **Hamlib rotctld** (TCP 4533) sert l’antenne voulue et est **En écoute**. Pour une deuxième antenne, choisissez **Ajouter une entrée**, protocole **Hamlib rotctld**, cette antenne et un autre port, par exemple 4534.
+
+Une antenne avec rotor d’élévation bouge en azimut et en élévation ; une antenne sans rotor d’élévation ignore l’élévation et indique 0°.
+
+## Gpredict
+
+1. **Edit › Preferences › Interfaces › Rotators › Add new** : un nom, l’hôte `127.0.0.1` et le port `4533`.
+2. Dans un module, ouvrez le menu (la petite flèche en haut à droite) › **Antenna Control**.
+3. Choisissez le satellite et le rotor, puis **Engage** et **Track**.
+
+Gpredict répète la cible chaque seconde jusqu’à ce que l’antenne soit dans son seuil (5° par défaut) ; le pont regroupe les répétitions et renvoie le mouvement si le rotor n’est pas arrivé quand le délai du mouvement expire. **Disengage** arrête le rotor.
+
+## Autres logiciels Hamlib
+
+Choisissez le modèle de rotor **Hamlib NET rotctl** (modèle 2), ou l’option réseau « rotctld », avec l’adresse `127.0.0.1` et le port de l’entrée (4533). Le pont prend en charge la lecture de la position, la rotation, l’arrêt et le parcage :
+
+| Commande | Pont |
+|---|---|
+| Lire la position (`p`) | La position du flux en direct |
+| Fixer la position (`P az el`) | Tourne l’antenne, regroupé comme dans [Paramètres › Mouvements](/fr/bridge/settings#moves) |
+| Arrêt (`S`) | Arrête aussitôt |
+| Parcage (`K`) | Répond « non disponible » |
+
+Une position hors de la plage du rotor est refusée avec l’erreur de limite et rien n’est envoyé. Tant que Nortif Control ou le Drive est injoignable, votre logiciel reçoit une erreur d’E/S et l’affiche ; il se rétablit tout seul.
