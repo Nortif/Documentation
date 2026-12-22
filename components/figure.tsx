@@ -1,6 +1,7 @@
 import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
 import type { ReactNode } from 'react';
 import shots from '@/public/images/control/sizes.json';
+import bridgeShots from '@/public/images/bridge/sizes.json';
 import sizes from '@/public/images/docs/sizes.json';
 
 /**
@@ -65,6 +66,23 @@ export function Shot({ name, alt, children }: { name: keyof typeof shots; alt: s
         </span>
       ))}
       {children ? <figcaption>{children}</figcaption> : null}
+    </figure>
+  );
+}
+
+/**
+ * A screenshot of Nortif Station Bridge (public/images/bridge/<name>.light.webp and .dark.webp, 1.5x, placeholder
+ * data from a test Nortif Control), where the name ends in the page's language: "bridge-overview.es".
+ */
+export function BridgeShot({ name, alt }: { name: keyof typeof bridgeShots; alt: string }) {
+  const [width, height] = bridgeShots[name];
+  return (
+    <figure className="nt-figure nt-shot" style={{ maxWidth: width }}>
+      {(['light', 'dark'] as const).map((theme) => (
+        <span key={theme} className={theme === 'light' ? 'nt-light-only' : 'nt-dark-only'}>
+          <ImageZoom src={`/images/bridge/${name}.${theme}.webp`} alt={alt} width={width} height={height} />
+        </span>
+      ))}
     </figure>
   );
 }
