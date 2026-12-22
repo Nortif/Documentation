@@ -3,18 +3,18 @@ title: "Controladores série: Ham Radio Deluxe, SatPC32, Logger32"
 description: "Software que controla um controlador Yaesu GS-232 ou Hy-Gain DCU-1 numa porta COM, através de um par de portas COM virtuais."
 ---
 
-Algum software só sabe controlar um controlador de rotor numa porta série (COM). A ponte emula um controlador **Yaesu GS-232A**, **GS-232B** ou **Hy-Gain DCU-1**. O seu software e a ponte encontram-se num **par de portas COM virtuais**: duas portas ligadas, por exemplo COM10 e COM11, em que o que uma ponta escreve é lido pela outra.
+Algum software só sabe controlar um controlador de rotor numa porta série (COM). A ponte emula um controlador **Yaesu GS-232A**, **GS-232B** ou **Hy-Gain DCU-1**. O seu software e a ponte encontram-se num **par de portas COM virtuais**: duas portas ligadas, por exemplo COM20 e COM21, em que o que uma ponta escreve é lido pela outra.
 
 ## 1. Criar um par de portas COM virtuais
 
-A ponte não instala controladores série. Com uma ferramenta de portas série virtuais em que confie, crie um par ligado, por exemplo COM10 ⇄ COM11 (o SerialLoom é uma delas). Mantenha a ferramenta instalada: remover o par remove as portas.
+A ponte não instala controladores série. Com uma ferramenta de portas série virtuais em que confie, crie um par ligado, por exemplo COM20 ⇄ COM21 (o SerialLoom é uma delas). Mantenha a ferramenta instalada: remover o par remove as portas.
 
 ## 2. Adicionar a entrada na ponte
 
 Em **Software**, escolha **Adicionar uma entrada**:
 
 - **Protocolo**: Yaesu GS-232B (o mais comum), GS-232A ou Hy-Gain DCU-1, conforme o que o seu software oferece.
-- **Ligação**: **Porta COM**, e escolha **uma ponta** do par, por exemplo COM11.
+- **Ligação**: **Porta COM**, e escolha **uma ponta** do par, por exemplo COM21.
 - **Velocidade**: 9600 baud para GS-232, 4800 para DCU-1, ou a do seu software. Num par virtual a velocidade não importa, mas use a mesma nas duas pontas.
 - A antena que serve.
 
@@ -22,19 +22,32 @@ Em **Software**, escolha **Adicionar uma entrada**:
 
 ### Ham Radio Deluxe (HRD Rotator)
 
-No **HRD Rotator**, escolha o rotor **Yaesu GS-232A Az/El** ou **Yaesu GS-232B Az/El**, a outra ponta do par (COM10) e a velocidade, depois **Connect**. O HRD mostra a posição nos mostradores e no mapa; um duplo clique no mapa roda a antena mantendo a elevação.
+No **HRD Rotator**, escolha o rotor **Yaesu GS-232A Az/El** ou **Yaesu GS-232B Az/El**, a outra ponta do par (COM20) e a velocidade, depois **Connect**. O HRD mostra a posição nos mostradores e no mapa; um duplo clique no mapa roda a antena mantendo a elevação.
+
+<ProgramShot name="hrd-setup" alt="HRD Rotator: Yaesu GS-232B Az/El na COM20 a 9600 baud" />
+
+<ProgramShot name="hrd-connected" alt="HRD Rotator ligado: o indicador mostra o rumo da antena" />
 
 Com **Hy-Gain DCU-1**, o HRD só envia o azimute: sem Stop e sem posição mostrada. Prefira GS-232.
 
 ### SatPC32
 
 1. **Setup › Rotor Setup**: escolha a interface **Yaesu_GS-232**, guarde com o botão **Store** no topo e reinicie o SatPC32.
-2. O SatPC32 abre o seu controlador de rotor **ServerSDX**. No **Setup** do ServerSDX, escolha a outra ponta do par (COM10), 9600 baud e **Az/El**.
+
+   <ProgramShot name="satpc32-rotor" alt="Rotor Setup do SatPC32 com a interface Yaesu_GS-232" />
+
+2. O SatPC32 abre o seu controlador de rotor **ServerSDX**. No **Setup** do ServerSDX, escolha a outra ponta do par (COM20), 9600 baud e **Az/El**.
+
+   <ProgramShot name="satpc32-serversdx" alt="Setup do ServerSDX: porta COM 20, 9600 baud, Az./El." />
+
 3. Siga um satélite como habitualmente (R+ durante a passagem). O ServerSDX lê a posição a cada meio segundo enquanto a antena roda.
 
 ### Logger32
 
-1. **Setup › Rotator**: escolha **Yaesu GS232B**, a outra ponta do par (COM10), 9600 baud e **Open rotator port automatically**.
+1. **Setup › Rotator**: escolha **Yaesu GS232B**, a outra ponta do par (COM20), 9600 baud e **Open rotator port automatically**.
+
+   <ProgramShot name="logger32-rotator" alt="Setup rotator #1 do Logger32: Yaesu GS232B na Com 20 a 9600 baud, porta aberta automaticamente" />
+
 2. Em **Setup › Bands & Modes**, o rotor serve as bandas cujo **Rotator #** é 1.
 3. **Turn antenna to SP/LP** roda a antena. O Logger32 não volta a ler a posição.
 

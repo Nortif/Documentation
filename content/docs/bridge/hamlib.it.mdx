@@ -14,8 +14,13 @@ Un’antenna con rotore di elevazione si muove in azimut ed elevazione; un’ant
 ## Gpredict
 
 1. **Edit › Preferences › Interfaces › Rotators › Add new**: un nome, host `127.0.0.1` e porta `4533`.
+
+   <ProgramShot name="gpredict-rotator" alt="Impostazioni del rotore in Gpredict: host 127.0.0.1, porta 4533" />
+
 2. In un modulo, apri il menu (la piccola freccia in alto a destra) › **Antenna Control**.
 3. Scegli il satellite e il rotore, poi **Engage** e **Track**.
+
+   <ProgramShot name="gpredict-antenna" alt="Antenna Control di Gpredict attivato: la direzione letta segue l’antenna" />
 
 Gpredict ripete l’obiettivo ogni secondo finché l’antenna non è entro la sua soglia (5° per impostazione predefinita); il bridge unisce le ripetizioni e invia di nuovo il movimento se il rotore non è arrivato quando scade il tempo del movimento. **Disengage** ferma il rotore.
 

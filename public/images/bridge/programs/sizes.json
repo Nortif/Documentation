@@ -1,0 +1,42 @@
+{
+  "n1mm-antennas": [
+    731,
+    593
+  ],
+  "gpredict-rotator": [
+    349,
+    352
+  ],
+  "gpredict-antenna": [
+    829,
+    361
+  ],
+  "log4om-rotator": [
+    1123,
+    569
+  ],
+  "log4om-connections": [
+    1123,
+    569
+  ],
+  "hrd-setup": [
+    844,
+    195
+  ],
+  "hrd-connected": [
+    844,
+    459
+  ],
+  "satpc32-rotor": [
+    375,
+    416
+  ],
+  "satpc32-serversdx": [
+    247,
+    113
+  ],
+  "logger32-rotator": [
+    519,
+    605
+  ]
+}

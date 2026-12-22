@@ -1,9 +1,9 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
-import { BridgeShot, Figure, Legend, Screen, Screens, Shot } from './figure';
+import { BridgeShot, Figure, Legend, ProgramShot, Screen, Screens, Shot } from './figure';
 
 export function getMDXComponents(components?: MDXComponents) {
-  return { ...defaultMdxComponents, BridgeShot, Figure, Legend, Screen, Screens, Shot, ...components } satisfies MDXComponents;
+  return { ...defaultMdxComponents, BridgeShot, Figure, Legend, ProgramShot, Screen, Screens, Shot, ...components } satisfies MDXComponents;
 }
 
 export const useMDXComponents = getMDXComponents;

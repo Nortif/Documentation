@@ -3,18 +3,18 @@ title: "シリアルコントローラー: Ham Radio Deluxe、SatPC32、Logger32
 description: "仮想 COM ポートのペアを使い、COM ポート上の Yaesu GS-232 や Hy-Gain DCU-1 コントローラーを制御するソフトウェアに対応します。"
 ---
 
-シリアル (COM) ポート経由でしかローテーターコントローラーを制御できないソフトウェアもあります。ブリッジは **Yaesu GS-232A**、**GS-232B**、**Hy-Gain DCU-1** のコントローラーとして動作します。ソフトウェアとブリッジは **仮想 COM ポートのペア** でつながります。これは COM10 と COM11 のように接続された 2 つのポートで、一方に書き込んだ内容をもう一方が読み取ります。
+シリアル (COM) ポート経由でしかローテーターコントローラーを制御できないソフトウェアもあります。ブリッジは **Yaesu GS-232A**、**GS-232B**、**Hy-Gain DCU-1** のコントローラーとして動作します。ソフトウェアとブリッジは **仮想 COM ポートのペア** でつながります。これは COM20 と COM21 のように接続された 2 つのポートで、一方に書き込んだ内容をもう一方が読み取ります。
 
 ## 1. 仮想 COM ポートのペアを作る
 
-ブリッジはシリアルドライバーをインストールしません。信頼できる仮想シリアルポートのツールで、COM10 ⇄ COM11 のような接続されたペアを作ります (SerialLoom はその一つです)。ツールはインストールしたままにしてください。ペアを削除するとポートも消えます。
+ブリッジはシリアルドライバーをインストールしません。信頼できる仮想シリアルポートのツールで、COM20 ⇄ COM21 のような接続されたペアを作ります (SerialLoom はその一つです)。ツールはインストールしたままにしてください。ペアを削除するとポートも消えます。
 
 ## 2. ブリッジにエントリを追加する
 
 **ソフトウェア** で **エントリを追加** を選びます。
 
 - **プロトコル**: ソフトウェアの選択肢に合わせて、Yaesu GS-232B (最も一般的)、GS-232A、Hy-Gain DCU-1。
-- **接続**: **COM ポート** を選び、ペアの **一方** (例: COM11) を選びます。
+- **接続**: **COM ポート** を選び、ペアの **一方** (例: COM21) を選びます。
 - **通信速度**: GS-232 は 9600 bps、DCU-1 は 4800 bps、またはソフトウェアの速度。仮想ペアでは速度は関係ありませんが、両側で同じにします。
 - 対応するアンテナ。
 
@@ -22,19 +22,32 @@ description: "仮想 COM ポートのペアを使い、COM ポート上の Yaesu
 
 ### Ham Radio Deluxe (HRD Rotator)
 
-**HRD Rotator** で、ローテーター **Yaesu GS-232A Az/El** または **Yaesu GS-232B Az/El**、ペアのもう一方 (COM10)、速度を選び、**Connect** を押します。HRD はダイヤルと地図に位置を表示します。地図をダブルクリックすると、仰角を保ったままアンテナが回ります。
+**HRD Rotator** で、ローテーター **Yaesu GS-232A Az/El** または **Yaesu GS-232B Az/El**、ペアのもう一方 (COM20)、速度を選び、**Connect** を押します。HRD はダイヤルと地図に位置を表示します。地図をダブルクリックすると、仰角を保ったままアンテナが回ります。
+
+<ProgramShot name="hrd-setup" alt="HRD Rotator：Yaesu GS-232B Az/El、COM20、9600 ボー" />
+
+<ProgramShot name="hrd-connected" alt="HRD Rotator 接続中：メーターにアンテナの方位を表示" />
 
 **Hy-Gain DCU-1** では、HRD は方位角しか送りません。Stop も位置の表示もありません。GS-232 を使ってください。
 
 ### SatPC32
 
 1. **Setup › Rotor Setup** で、インターフェース **Yaesu_GS-232** を選び、上部の **Store** ボタンで保存して SatPC32 を再起動します。
-2. SatPC32 はローテータードライバー **ServerSDX** を起動します。ServerSDX の **Setup** で、ペアのもう一方 (COM10)、9600 bps、**Az/El** を選びます。
+
+   <ProgramShot name="satpc32-rotor" alt="SatPC32 の Rotor Setup：インターフェース Yaesu_GS-232" />
+
+2. SatPC32 はローテータードライバー **ServerSDX** を起動します。ServerSDX の **Setup** で、ペアのもう一方 (COM20)、9600 bps、**Az/El** を選びます。
+
+   <ProgramShot name="satpc32-serversdx" alt="ServerSDX の Setup：COM ポート 20、9600 ボー、Az./El." />
+
 3. いつもどおり衛星を追尾します (パス中は R+)。アンテナの回転中、ServerSDX は 0.5 秒ごとに位置を読み取ります。
 
 ### Logger32
 
-1. **Setup › Rotator** で、**Yaesu GS232B**、ペアのもう一方 (COM10)、9600 bps、**Open rotator port automatically** を選びます。
+1. **Setup › Rotator** で、**Yaesu GS232B**、ペアのもう一方 (COM20)、9600 bps、**Open rotator port automatically** を選びます。
+
+   <ProgramShot name="logger32-rotator" alt="Logger32 の Setup rotator #1：Yaesu GS232B、Com 20、9600 ボー、ポートを自動で開く" />
+
 2. **Setup › Bands & Modes** で **Rotator #** が 1 のバンドにローテーターが使われます。
 3. **Turn antenna to SP/LP** でアンテナが回ります。Logger32 は位置を読み返しません。
 

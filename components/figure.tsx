@@ -1,6 +1,7 @@
 import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
 import type { ReactNode } from 'react';
 import shots from '@/public/images/control/sizes.json';
+import programShots from '@/public/images/bridge/programs/sizes.json';
 import bridgeShots from '@/public/images/bridge/sizes.json';
 import sizes from '@/public/images/docs/sizes.json';
 
@@ -83,6 +84,19 @@ export function BridgeShot({ name, alt }: { name: keyof typeof bridgeShots; alt:
           <ImageZoom src={`/images/bridge/${name}.${theme}.webp`} alt={alt} width={width} height={height} />
         </span>
       ))}
+    </figure>
+  );
+}
+
+/**
+ * A window of another program set up for the Station Bridge (public/images/bridge/programs/<name>.webp), as it looks:
+ * one image for every language, since those programs are in English, with placeholder data (N0CALL, a test station).
+ */
+export function ProgramShot({ name, alt }: { name: keyof typeof programShots; alt: string }) {
+  const [width, height] = programShots[name];
+  return (
+    <figure className="nt-figure nt-shot" style={{ maxWidth: width }}>
+      <ImageZoom src={`/images/bridge/programs/${name}.webp`} alt={alt} width={width} height={height} />
     </figure>
   );
 }

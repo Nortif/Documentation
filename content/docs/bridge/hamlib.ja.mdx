@@ -14,8 +14,13 @@ description: "Gpredict、CQRLOG、Look4Sat など、Hamlib の rotctld 接続を
 ## Gpredict
 
 1. **Edit › Preferences › Interfaces › Rotators › Add new**: 名前、ホスト `127.0.0.1`、ポート `4533`。
+
+   <ProgramShot name="gpredict-rotator" alt="Gpredict のローテーター設定：ホスト 127.0.0.1、ポート 4533" />
+
 2. モジュールのメニュー (右上の小さな矢印) › **Antenna Control** を開きます。
 3. 衛星とローテーターを選び、**Engage** と **Track** を押します。
+
+   <ProgramShot name="gpredict-antenna" alt="Gpredict の Antenna Control を Engage：読み返した方位がアンテナに追従" />
 
 Gpredict はアンテナがしきい値 (初期値 5°) に入るまで毎秒目標を送り直します。ブリッジは繰り返しをまとめ、動作の期限が切れてもローテーターが到着していなければ動作を再送します。**Disengage** でローテーターが停止します。
 

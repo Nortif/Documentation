@@ -12,7 +12,13 @@ description: "Log4OM など PstRotator に送信するソフトウェアから N
 ## Log4OM
 
 1. **Settings › Program Configuration › Software integration** で、**Antenna rotator** を **PSTRotator** にします。
+
+   <ProgramShot name="log4om-rotator" alt="Log4OM の Software integration：Antenna rotator を PSTRotator に設定" />
+
 2. 同じページで、種類 **PSTROTATOR** の **UDP outbound** 接続を `127.0.0.1`、ポート **12000** 宛てに追加します。Log4OM は 12040 を提案するので、12000 に変更してください (12040 は N1MM のポートです)。
+
+   <ProgramShot name="log4om-connections" alt="Log4OM の UDP outbound 接続：種類 PSTROTATOR、127.0.0.1、ポート 12000" />
+
 3. 保存します。メイン画面でショートパスまたはロングパスの方位をクリックするとアンテナが回り、ローテーターの停止ボタンで止まります。
 
 Log4OM はコールサインも PstRotator に送りますが、ブリッジは無視します。

@@ -14,8 +14,13 @@ Eine Antenne mit Elevations-Rotor bewegt sich in Azimut und Elevation; eine Ante
 ## Gpredict
 
 1. **Edit › Preferences › Interfaces › Rotators › Add new**: ein Name, Host `127.0.0.1` und Port `4533`.
+
+   <ProgramShot name="gpredict-rotator" alt="Rotor-Einstellungen in Gpredict: Host 127.0.0.1, Port 4533" />
+
 2. Öffnen Sie in einem Modul das Menü (der kleine Pfeil oben rechts) › **Antenna Control**.
 3. Wählen Sie Satellit und Rotor, dann **Engage** und **Track**.
+
+   <ProgramShot name="gpredict-antenna" alt="Gpredict Antenna Control aktiviert: Die zurückgelesene Richtung folgt der Antenne" />
 
 Gpredict wiederholt das Ziel jede Sekunde, bis die Antenne innerhalb seiner Schwelle liegt (standardmäßig 5°); die Bridge fasst die Wiederholungen zusammen und sendet die Bewegung erneut, wenn der Rotor nicht angekommen ist, wenn die Zeit der Bewegung abläuft. **Disengage** stoppt den Rotor.
 

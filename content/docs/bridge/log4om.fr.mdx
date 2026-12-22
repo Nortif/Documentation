@@ -12,7 +12,13 @@ Dans **Logiciels**, vérifiez qu’une entrée **PstRotator UDP** (UDP 12000) se
 ## Log4OM
 
 1. **Settings › Program Configuration › Software integration** : réglez **Antenna rotator** sur **PSTRotator**.
+
+   <ProgramShot name="log4om-rotator" alt="Software integration de Log4OM : Antenna rotator sur PSTRotator" />
+
 2. Sur la même page, ajoutez une connexion **UDP outbound** de type **PSTROTATOR** vers `127.0.0.1`, port **12000**. Log4OM propose 12040 : changez-le en 12000 (12040 est le port de N1MM).
+
+   <ProgramShot name="log4om-connections" alt="Connexion UDP outbound de Log4OM de type PSTROTATOR vers 127.0.0.1, port 12000" />
+
 3. Enregistrez. Un clic sur l’azimut court ou long chemin dans la fenêtre principale tourne l’antenne ; le bouton d’arrêt du rotor l’arrête.
 
 Log4OM envoie aussi l’indicatif à PstRotator ; le pont l’ignore.

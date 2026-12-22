@@ -14,8 +14,13 @@ Una antena con rotor de elevación se mueve en acimut y elevación; una antena s
 ## Gpredict
 
 1. **Edit › Preferences › Interfaces › Rotators › Add new**: un nombre, host `127.0.0.1` y puerto `4533`.
+
+   <ProgramShot name="gpredict-rotator" alt="Ajustes del rotor en Gpredict: host 127.0.0.1, puerto 4533" />
+
 2. En un módulo, abre el menú (la pequeña flecha arriba a la derecha) › **Antenna Control**.
 3. Elige el satélite y el rotor, y después **Engage** y **Track**.
+
+   <ProgramShot name="gpredict-antenna" alt="Antenna Control de Gpredict activado: el rumbo leído sigue a la antena" />
 
 Gpredict repite el objetivo cada segundo hasta que la antena queda dentro de su umbral (5° por defecto); el puente agrupa las repeticiones y vuelve a enviar el movimiento si el rotor no ha llegado cuando se agota el tiempo del movimiento. **Disengage** para el rotor.
 
