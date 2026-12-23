@@ -1,6 +1,6 @@
 ---
 title: "Rotores"
-description: "Configurar cada rotor no Nortif Drive: função, leitura da posição, limites, movimento e calibração do potenciómetro."
+description: "Configurar cada rotor no Nortif Drive: função, leitura da posição, movimento e os seus limites, encontrados em 3 passos."
 ---
 
 Abra **Menu › Rotores** e escolha um rotor. As alterações são guardadas no Drive e sincronizadas com o Nortif Control.
@@ -11,11 +11,10 @@ Abra **Menu › Rotores** e escolha um rotor. As alterações são guardadas no 
 | **Nome** | O nome mostrado nos ecrãs e no Nortif Control. |
 | **Função** | **Azimute** (roda) ou **Elevação** (inclina para cima e para baixo). |
 | **Leitura da posição** | De onde vem a posição: o **Potenciómetro** ou o **Nortif Sense**. |
-| **Limite anti-horário** / **Limite horário** | Os extremos que o rotor nunca deve ultrapassar. Para a elevação: **Limite inferior** / **Limite superior**. |
 | **Rampa de subida** / **Rampa de descida** | De parado a potência máxima e de volta, de 0,1 s a 5,0 s. |
 | **Potência máxima** | Limite da potência do motor, de 20 % a 100 %; a velocidade acompanha-a. |
 | **Banda morta** | O rotor para a esta distância do alvo. |
-| **Calibrar o potenciómetro** | Ensina ao Drive o potenciómetro do rotor, em 4 passos. |
+| **Limites** | Os limites anti-horário e horário, encontrados com o rotor em 3 passos: veja [Encontrar os limites](#find-the-limits). |
 
 <Screens>
   <Screen name="screen-s2" caption="Menu › Rotores" />
@@ -26,39 +25,43 @@ Abra **Menu › Rotores** e escolha um rotor. As alterações são guardadas no 
 ## Configurar por esta ordem
 
 1. **Função** e **Leitura da posição**.
-2. **Calibrar o potenciómetro**, se o rotor tiver um.
-3. **Limites**, a partir do manual do seu rotor.
-4. Com um Nortif Sense, a sua [configuração e calibração](/pt/sense/setup).
+2. Com um Nortif Sense, a sua [configuração e calibração](/pt/sense/setup).
+3. **Limites › Encontrar os limites**.
 
 ## Leitura da posição
 
 Cada rotor usa uma origem de posição:
 
-- **Potenciómetro**: o potenciómetro dentro do rotor, ligado a **POT 1** ou **POT 2**. Calibre-o uma vez.
+- **Potenciómetro**: o potenciómetro dentro do rotor, ligado a **POT 1** ou **POT 2**. Encontre os seus limites uma vez.
 - **Nortif Sense**: o rumo medido na antena (azimute), ou o ângulo de elevação num braço de elevação. O Sense tem de ser [configurado](/pt/sense/setup) primeiro.
 
 Se o Sense deixar de responder, um rotor que o usa fica sem posição e não se move. Se desligar o Sense, os seus rotores passam para o potenciómetro; voltar a ligar o Sense não os faz regressar.
 
-## Calibrar o potenciómetro
+## Encontrar os limites [#find-the-limits]
 
-Abra **Calibrar o potenciómetro**. Os quatro passos preenchem um rascunho; nada é guardado até premir **Guardar** no fim. **Cancelar** sai sem alterações.
+Abra **Limites** e prima **Encontrar os limites**. O Drive leva o rotor a cada batente e mede a amplitude entre eles. Nada é guardado até premir **Guardar** no fim; **Cancelar** sai sem alterações.
 
-1. **Extremo CCW**: **Leve o rotor até ao batente CCW.** Mantenha premido **< CCW** no ecrã ou o comutador CW/CCW. Continue até parar sozinho: o motor para após 2 s sem movimento. Prima **Seguinte** para guardar este extremo.
-2. **Extremo CW**: agora leve-o até ao batente CW da mesma forma e prima **Seguinte**.
-3. **Amplitude de rotação**: quanto roda o rotor de um extremo ao outro: 360° ou 450° para o azimute, 90° ou 180° para a elevação. O manual do seu rotor indica-a.
-4. **Rumo no extremo CCW**: para onde aponta a antena no batente CCW: 180° para rotores que param a sul, 0° para norte.
-
-Verifique os valores e prima **Guardar**. Se o Drive indicar **os dois extremos estão demasiado próximos**, o rotor não chegou aos batentes: repita os passos.
-
-Com um Nortif Sense na mesma antena, **Menu › Nortif Sense › Calibração › Verificar o potenciómetro** compara as duas posições e corrige um desvio constante. Consulte [Configuração do Sense](/pt/sense/setup#3-verificar-o-potenciómetro-com-o-sense).
+1. **Batente CCW**: prima **Ir ao batente CCW**. O rotor roda no sentido anti-horário até a leitura deixar de mudar: esse é o batente. O ecrã indica também se o fim de curso parou o motor. Num rotor sem fins de curso, leve-o ao extremo com **Manter < anti-horário** e **Manter horário >**. Prima **Seguinte**.
+2. **Batente CW**: prima **Ir ao batente CW** e espere da mesma forma. Com um Nortif Sense, o Drive conta os graus que roda, passando pelo norte: essa é a amplitude. Prima **Seguinte**.
+3. **Rumo no extremo CCW**: para onde aponta a antena no batente CCW. Com um Nortif Sense é medido: verifique-o. Com um potenciómetro, introduza-o a partir do manual do rotor (180° para rotores que param a sul, 0° a norte) e introduza também a **Amplitude** de batente a batente, por exemplo 450°.
+4. Verifique os valores e prima **Guardar**. O limite anti-horário é o rumo no extremo CCW; o limite horário soma-lhe a amplitude.
 
 <Screens>
-  <Screen name="screen-c2" caption="1 · Extremo CCW" />
-  <Screen name="screen-c3" caption="2 · Extremo CW" />
-  <Screen name="screen-c4" caption="3 · Amplitude de rotação" />
-  <Screen name="screen-c5" caption="4 · Rumo no extremo CCW" />
-  <Screen name="screen-c6" caption="Verificar os valores e Guardar" />
+  <Screen name="screen-g1" caption="Limites" />
+  <Screen name="screen-g2" caption="1 · Batente CCW" />
+  <Screen name="screen-g4" caption="1 · Batente CCW encontrado" />
+  <Screen name="screen-g6" caption="2 · Batente CW encontrado: a amplitude" />
+  <Screen name="screen-g7b" caption="3 · Rumo e amplitude (potenciómetro)" />
+  <Screen name="screen-g8" caption="Verifique os valores e depois Guardar" />
 </Screens>
+
+- No início de cada passo, o Drive espera até 10 s que a leitura mude: alguns potenciómetros não mudam nos primeiros graus depois de um batente.
+- **Amplitude abaixo de 10°: o rotor está no batente?** significa que os dois batentes estão no mesmo sítio: comece de novo.
+- **Sem batente em 60 s**: o Drive para. Leve o rotor ao extremo com os botões de manter e prima **Seguinte**.
+- A amplitude pode ir até 540° com um potenciómetro e até 720° com um Nortif Sense.
+- No Drive, os limites só mudam aqui.
+
+Com um Nortif Sense na mesma antena, **Menu › Nortif Sense › Calibração › Verificar o potenciómetro** compara as duas posições e corrige um desvio constante. Consulte [Configuração do Sense](/pt/sense/setup#3-verificar-o-potenciómetro-com-o-sense).
 
 ## A partir do Nortif Control
 
@@ -66,7 +69,7 @@ O Nortif Control pode iniciar à distância a calibração do potenciómetro, as
 
 ## Limites
 
-Os limites mantêm o rotor afastado dos batentes mecânicos. Escreva-os como no manual do rotor, em graus a partir do norte no sentido horário:
+Os limites mantêm o rotor entre os seus batentes. **Encontrar os limites** define-os. Leem-se em graus no sentido horário a partir do norte, como no manual do rotor:
 
 | Rotor | Limite anti-horário | Limite horário |
 |---|---|---|
@@ -75,8 +78,18 @@ Os limites mantêm o rotor afastado dos batentes mecânicos. Escreva-os como no 
 | Roda 450° a partir do norte (sobreposição) | 0° | 450° |
 | Batente a 110° a oeste do norte | −110° | 250° |
 
-- O limite anti-horário vai de −360° a 360°, o limite horário até 720°. A posição é sempre mostrada de 0° a 360°: um alvo de 300° num rotor com batente a sul é atingido como −60°.
-- Com o **Potenciómetro**, os limites têm de ficar dentro do seu intervalo calibrado, a pelo menos 1,5 % desse intervalo de cada extremo.
-- Com o **Nortif Sense**, os limites abrangem no máximo 360°, e os batentes do próprio rotor têm de o manter entre eles: o Sense conhece a direção, não quantas voltas o rotor deu. Para um rotor que se sobrepõe, use o potenciómetro.
+- O limite CCW vai de −360° a 360°, o limite CW até 720°. A posição é sempre mostrada de 0° a 360°: um alvo de 300° num rotor que para a sul é alcançado como −60°.
+- Com o **Potenciómetro**, os limites são os seus dois extremos.
+- Com o **Nortif Sense**, a amplitude pode passar de 360°: o Drive conta as voltas enquanto o rotor se move e guarda-as ao desligar.
 
-O Drive para num limite (**Batente atingido**) e recusa um alvo para além dele. Um Drive com firmware anterior só aceita limites de 0° a 360°: atualize-o primeiro.
+O Drive para num limite (**Fim de curso atingido**) e recusa um alvo para lá dele. Um Drive com firmware anterior só aceita limites de 0° a 360°: atualize-o primeiro.
+
+### Volta desconhecida [#turn-not-known]
+
+Com o Nortif Sense e uma amplitude acima de 360°, o rotor passa duas vezes por alguns rumos. Quando o Drive não sabe em que volta está, por exemplo porque o rotor foi rodado com o Sense desligado ou o Drive desligado, o ecrã do rotor mostra **Volta desconhecida** e **Encontrar o batente CCW** em vez de Ir. Até lá, os outros movimentos são recusados. Prima-o: o rotor roda até ao batente CCW e a volta volta a ser conhecida.
+
+Se esse batente ficar a mais de 30° do limite anti-horário, o Drive mostra **Batente longe do limite CCW** e **Limites não coincidem**: provavelmente o Sense rodou no mastro. Prima **Encontrar os limites** e repita os passos.
+
+<Screens>
+  <Screen name="screen-g10" caption="Volta desconhecida" />
+</Screens>

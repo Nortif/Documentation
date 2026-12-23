@@ -44,7 +44,7 @@ The position reading stopped and the Drive restarted to stay safe. Nothing moved
 
 ### The rotator turns the wrong way [#wrong-way]
 
-Switch the Drive off and swap the two motor wires, `A` and `B`. The potentiometer wires can stay as they are: calibrate it again and the Drive learns its direction.
+Switch the Drive off and swap the two motor wires, `A` and `B`. The potentiometer wires can stay as they are: [find the limits](/en/drive/rotators#find-the-limits) again and the Drive learns its direction.
 
 ### The rotator stops early or refuses a target [#limits]
 
@@ -54,14 +54,14 @@ Switch the Drive off and swap the two motor wires, `A` and `B`. The potentiomete
 
 | What you see | What to do |
 |---|---|
-| Always wrong by the same angle | Calibrate the potentiometer again and check the heading at the CCW end. With a Nortif Sense, **Verify the potentiometer** corrects it. |
-| The error grows as the antenna turns | The rotation range is wrong: [calibrate the potentiometer](/en/drive/rotators#calibrate-the-potentiometer) again. |
+| Always wrong by the same angle | [Find the limits](/en/drive/rotators#find-the-limits) again and check the heading at the CCW end. With a Nortif Sense, **Verify the potentiometer** corrects it. |
+| The error grows as the antenna turns | The travel is wrong: [find the limits](/en/drive/rotators#find-the-limits) again. |
 | It jumps, or stays fixed while the rotator turns | Check the wiper wire `W`. |
 | It comes from the Nortif Sense | See [The heading is wrong](#wrong-heading). |
 
 ### The two ends are too close [#ends-too-close]
 
-The calibration of the potentiometer did not reach both end-stops. Start again, and at each end keep moving until the motor stops by itself.
+The limits wizard did not reach both end-stops (**Travel under 10°**). [Find the limits](/en/drive/rotators#find-the-limits) again, and let each step run until the rotator stops by itself.
 
 ## Wi-Fi
 
