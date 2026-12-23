@@ -19,7 +19,7 @@ Pode servir vários programas ao mesmo tempo: cada um tem a sua entrada na ponte
 ## Como a ponte trata os seus rotores
 
 - **As posições vêm do fluxo em tempo real.** A ponte mantém a posição de cada rotor atualizada: um programa que a pede dez vezes por segundo não custa nada.
-- **Os movimentos são agrupados.** O software de seguimento envia muitos movimentos pequenos. A ponte ignora alterações inferiores a 1°, envia no máximo um movimento a cada 2 segundos por rotor e desiste de um movimento que não pôde sair em 10 segundos: fica dentro do limite de 60 comandos por minuto de um token. Estes valores mudam-se em [Definições › Movimentos](/pt/bridge/settings#moves).
+- **Os movimentos são agrupados.** O software de seguimento envia muitos movimentos pequenos. A ponte ignora alterações inferiores a 1°, envia no máximo um movimento a cada 2 segundos por rotor e desiste de um movimento que não pôde sair em 10 segundos: fica dentro do limite de 60 comandos por minuto de um token. Uma antena com azimute e elevação move os dois eixos com um só comando; com firmware do Drive anterior a 0.1.54, cada eixo é um comando à parte. Estes valores mudam-se em [Definições › Movimentos](/pt/bridge/settings#moves).
 - **Parar vem primeiro.** Uma paragem a partir do seu software, da ponte ou do seu menu na área de notificação sai de imediato, antes de qualquer movimento em espera.
 - **Nada é enviado atrasado.** Se o Nortif Control ou um Drive estiver inacessível, o seu software recebe de imediato o erro habitual e nada fica em fila.
 - **Só este PC, a não ser que permita mais.** A ponte aceita ligações do software do mesmo PC. Outros computadores da sua rede podem ser permitidos um a um em [Definições › Rede](/pt/bridge/settings#network).

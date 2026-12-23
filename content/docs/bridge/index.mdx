@@ -19,7 +19,7 @@ You can serve several programs at once: each one gets its own entry in the bridg
 ## How the bridge treats your rotators
 
 - **Positions come from the live stream.** The bridge keeps the position of every rotator up to date, so software that asks ten times a second costs nothing.
-- **Moves are shaped.** Tracking software sends many small moves. The bridge ignores changes under 1°, sends at most one move every 2 seconds per rotator and drops a move that could not leave within 10 seconds, so you stay within the limit of 60 commands a minute of a token. You can change these values in [Settings › Moves](/en/bridge/settings#moves).
+- **Moves are shaped.** Tracking software sends many small moves. The bridge ignores changes under 1°, sends at most one move every 2 seconds per rotator and drops a move that could not leave within 10 seconds, so you stay within the limit of 60 commands a minute of a token. An antenna with azimuth and elevation moves both axes in one command; with Drive firmware older than 0.1.54, each axis is a command of its own. You can change these values in [Settings › Moves](/en/bridge/settings#moves).
 - **Stop goes first.** A stop from your software, the bridge or its tray menu is sent at once, ahead of any waiting move.
 - **Nothing is sent late.** When Nortif Control or a Drive cannot be reached, your software gets its usual error at once and nothing is queued.
 - **Only this PC, unless you allow more.** The bridge accepts connections from software on the same PC. Other computers on your network can be allowed one by one in [Settings › Network](/en/bridge/settings#network).
