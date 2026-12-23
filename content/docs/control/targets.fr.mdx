@@ -29,6 +29,18 @@ Cela marche aussi dans la barre latérale étroite, où chaque cible est une ic�
 
 Nortif Control calcule l’azimut depuis la station. Une cible hors des limites du rotor n’est pas envoyée.
 
+### Chemin court ou chemin long [#long-path]
+
+Sur la page d’une antenne, un lieu, un locator ou une station dans la fenêtre de la cible a **Chemin** : **Chemin court**, son azimut et le choix par défaut, ou **Chemin long**. Le chemin long fait le tour de la Terre par l’autre côté : l’azimut tourne de 180° et la distance est le reste de la circonférence. La vue dessine le chemin choisi, et **Envoyer au Drive** tourne l’antenne vers cet azimut. En HF, le chemin long est parfois ouvert quand le court ne l’est pas. Les satellites et les corps célestes n’ont pas de chemin à choisir.
+
+<Shot name="long-path.fr" alt="Le Cap par le chemin long sur la page d’une antenne HF" />
+
+#### Exemple : Le Cap par le chemin long
+
+1. Sur la page de votre antenne HF, touchez Cape Town dans la barre latérale. Depuis le nord de l’Espagne, le chemin court est à 163,7°, environ 8 600 km.
+2. Choisissez **Chemin long**. L’azimut passe à 343,7°, la distance à environ 31 400 km, et la carte dessine le chemin par l’Arctique.
+3. Choisissez **Envoyer au Drive**. Comme pour toute cible, Nortif Control vérifie d’abord les limites du rotor.
+
 ## Suivre un satellite ou un corps céleste
 
 Touchez un satellite ou un corps céleste comme cible. Nortif Control le suit depuis le serveur : avant son lever, l’antenne attend à l’azimut où il apparaîtra ; pendant le passage, elle tourne avec lui, même navigateur fermé. La carte affiche **Suit** et son nom.

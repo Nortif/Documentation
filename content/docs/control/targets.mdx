@@ -29,6 +29,18 @@ This works in the narrow sidebar too, where each target is an icon with a short 
 
 Nortif Control works out the bearing from the station. A target outside the rotator's limits is not sent.
 
+### Short path or long path [#long-path]
+
+On an antenna's page, a place, a locator or a station in the target window has **Path**: **Short path**, its bearing and the default, or **Long path**. The long path goes the other way round the Earth: the bearing turns by 180° and the distance is the rest of the circumference. The view draws the chosen path, and **Send to Drive** turns the antenna to that bearing. On HF the long path is sometimes open when the short one is not. Satellites and celestial bodies have no path to choose.
+
+<Shot name="long-path.en" alt="Cape Town by the long path on the page of an HF antenna" />
+
+#### Example: Cape Town by the long path
+
+1. On the page of your HF antenna, tap Cape Town in the sidebar. From northern Spain the short path is at 163.7°, about 8,600 km.
+2. Choose **Long path**. The bearing becomes 343.7°, the distance about 31,400 km, and the map draws the path over the Arctic.
+3. Choose **Send to Drive**. As for any target, Nortif Control checks the rotator's limits first.
+
 ## Follow a satellite or a celestial body
 
 Tap a satellite or a celestial body as a target. Nortif Control follows it from the server: before it rises, the antenna waits at the azimuth where it will rise; during the pass it turns with it, also when your browser is closed. The card shows **Tracking** with its name.
