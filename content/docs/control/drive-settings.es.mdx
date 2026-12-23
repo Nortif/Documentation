@@ -24,15 +24,28 @@ Una página por cada una de las dos salidas. Activa **Activado** en las que teng
 
 | Ajuste | Qué hace |
 |---|---|
-| **Modelo de rotor** | Rellena los límites con el manual de tu rotor. Compruébalos con tu instalación. |
+| **Modelo de rotor** | Da el recorrido que **Buscar los límites** propone con potenciómetro. En los Drive con un firmware anterior rellena los límites: compruébalos con tu instalación. |
 | **Función** | Acimut o elevación. |
 | **Realimentación** | De dónde sale la posición: del **Potenciómetro** del rotor o del **Nortif Sense**. |
-| **Límite CCW**, **Límite CW** | El Drive nunca los pasa, envíe quien envíe la orden. Escríbelos como en el manual de tu rotor, por ejemplo de −180° a 180° para un rotor con tope al sur: [Límites](/es/drive/rotators#límites). Los rotores de elevación tienen **Límite ABAJO** y **Límite ARRIBA**. |
+| **Límite CCW**, **Límite CW** | El Drive nunca los pasa, envíe quien envíe la orden. **Buscar los límites** los fija desde los topes, así que aquí solo se leen. Se leen como en el manual de tu rotor, por ejemplo de −180° a 180° para un rotor con tope al sur: [Límites](/es/drive/rotators#límites). Los rotores de elevación tienen **Límite ABAJO** y **Límite ARRIBA**. En los Drive con un firmware anterior se escriben aquí. |
 | **Banda muerta** | A qué distancia del objetivo se da por bueno. Un movimiento más corto no empieza. |
 | **Potencia máxima** | La potencia máxima del motor, del 20 al 100 %. La velocidad depende de ella. |
 | **Rampa de subida**, **Rampa de bajada** | Cuánto tarda el rotor en alcanzar toda la velocidad y en frenar, de 0,1 a 5 s. |
 
-**Calibrar…** enseña al Drive los dos topes del potenciómetro. Los pasos son los mismos que en el Drive: consulta [Rotores](/es/drive/rotators).
+### Buscar los límites [#find-the-limits]
+
+**Buscar los límites…** lleva el rotor a sus dos topes y guarda los límites; con potenciómetro también lo calibra. En el Drive se abre la misma pantalla. Alguien debería vigilar la antena mientras gira. No se guarda nada hasta **Guardar**, y **Cancelar** sale sin cambios.
+
+<Shot name="limits.es" alt="Buscar los límites, paso 1: ir al tope antihorario" />
+
+1. **Ir al tope antihorario**: el rotor gira en sentido antihorario hasta que se detiene en su tope. **Parar** lo detiene en cualquier momento. Sin finales de carrera, llévalo hasta allí con **Mantener: antihorario** y **Mantener: horario**. Pulsa **Siguiente**.
+2. **Ir al tope horario**: lo mismo, en sentido horario. Con un Nortif Sense, **Girado** muestra los grados entre los dos topes. Pulsa **Siguiente**.
+3. **Rumbo en el tope antihorario**: con un Nortif Sense se mide; corrígelo solo si está mal. Con potenciómetro, escríbelo junto con el **Recorrido** del manual de tu rotor; el **Modelo de rotor** propone el recorrido. Pulsa **Siguiente**.
+4. **Comprueba los límites** y pulsa **Guardar**. El límite CCW es el rumbo en el tope antihorario; el límite CW le suma el recorrido.
+
+Ejemplo: un rotor con potenciómetro que gira 450° desde el norte. En el paso 3, escribe 0° como rumbo en el tope antihorario y 450° como recorrido. Tras **Guardar** los límites son CCW 0° y CW 450°, así que la antena llega al nordeste (45°) en cualquiera de las dos vueltas.
+
+Los pasos son los mismos que en el Drive: consulta [Buscar los límites](/es/drive/rotators#find-the-limits). Los Drive con un firmware anterior muestran en su lugar **Calibrar…**, que enseña al Drive los dos topes del potenciómetro.
 
 ## Presets
 

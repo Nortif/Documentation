@@ -100,6 +100,7 @@ curl https://api.nortif.com/v1/devices/$DRIVE_ID/state \
 | `telemetry.rotators[].state` | `idle`、`moving_cw`、`moving_ccw`、`stopping`、`fault` のいずれか。 |
 | `telemetry.rotators[].position_deg` | 方位 (度)。仰角ローテーターでは仰角。ローテーターの位置が不明なときは `null`。 |
 | `telemetry.rotators[].target_deg` | 移動中のターゲット。それ以外は `null`。 |
+| `telemetry.rotators[].turn_known` | 360° を超えて回れる Nortif Sense 付きのローテーター: Drive がローテーターの回転数を把握していないときは `false`。`find_end` を送ります ([下記](#turn-not-known))。 |
 | `telemetry.sense` | Nortif Sense がある場合: 方位、ピッチ、ロール。 |
 
 ローテーターの移動中、Drive は 1 秒に数回報告し、静止中はそれより少なくなります。何度も問い合わせずに追うには、[ライブストリーム](/ja/interfaces/control-api/scenarios#live-updates) を使ってください。
@@ -141,6 +142,7 @@ curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
 | `goto_preset` | `preset` (プリセットの `id`) | プリセットのすべてのローテーターを動かします。 |
 | `clear_fault` | `ch` (省略可) | 停動、過電流、凍結の故障を解除し、ローテーターが再び移動を受け付けるようにします。何も動きません。Drive で始めた移動の後の故障は、Drive でしか解除できません (`local_fault`)。 |
 | `identify` | — | Drive の画面が 10 秒間点滅し、複数の中から見つけられます。 |
+| `find_end` | `ch` | `turn_known` が `false` の Nortif Sense 付きローテーター: エンドストップまで反時計回りに回り、回転数が分かるようになります。それまでは、ほかの動きをすべて拒否します。 |
 
 ### コマンドの状態 [#command-status]
 
@@ -161,11 +163,27 @@ curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
 | `fault_active` | ローテーターが故障中、位置が不明、または Nortif Sense のアップデート中です。故障は `clear_fault` または Drive で解除してください。 |
 | `local_fault` | `clear_fault` のみ: 故障は Drive の画面やボタンで始めた移動によるものなので、Drive の **OK** でしか解除できません。自動パーク中の故障はこれに当たらず、`clear_fault` で解除できます。 |
 | `sense_missing` | ローテーターが Nortif Sense を使っていますが、Sense が応答しません。 |
+| `turn_unknown` | ローテーターが回転数を把握していません。先に `find_end` を送ってください。 |
+| `no_end`, `end_far` | `find_end` のみ (`failed`): エンドストップが見つからなかったか、エンドストップが CCW リミットから 30° 以上離れています。 |
 | `superseded` | 同じローテーターへの新しいコマンドに置き換えられました (`failed`)。 |
 | `local_override` | Drive で移動が止められました (`failed`)。 |
 | `stall`、`overcurrent`、`end_stop` | ローテーターが停動した、電流が流れすぎた、またはリミットに達しました (`failed`)。 |
 
 Drive は、ローテーターごとに一度に 1 つのコマンドを受け付けます。新しい `rotate` は実行中の移動を置き換え、置き換えられた移動は `superseded` で `failed` になります。
+
+### 回転数が不明 [#turn-not-known]
+
+Nortif Sense 付きのローテーターは 360° 以上回れるため、一部の方位には 2 通りの回転で届きます。Drive の電源が切れている間に回された場合、状態のそのローテーターに `"turn_known": false` が表示され、`rotate` は `turn_unknown` で `rejected` になります。`find_end` を送ります:
+
+```sh
+curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
+  -H "Authorization: Bearer $NORTIF_TOKEN" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"find_end","args":{"ch":1}}'
+```
+
+ローテーターはエンドストップまで反時計回りに回ります。動いている間コマンドは `accepted` のままで、エンドストップで `done` になり、`turn_known` は再び `true` になります。`end_far` で `failed` になった場合は、Nortif Sense がマストの上で回った可能性があります。[Drive の設定](/ja/control/drive-settings#find-the-limits) でリミットを探し直してください。
 
 ## 再試行と制限
 

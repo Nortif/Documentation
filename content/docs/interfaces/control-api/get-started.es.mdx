@@ -100,6 +100,7 @@ curl https://api.nortif.com/v1/devices/$DRIVE_ID/state \
 | `telemetry.rotators[].state` | `idle`, `moving_cw`, `moving_ccw`, `stopping` o `fault`. |
 | `telemetry.rotators[].position_deg` | El rumbo en grados (la elevación en un rotor de elevación); `null` cuando el rotor no tiene posición. |
 | `telemetry.rotators[].target_deg` | El objetivo mientras se mueve; si no, `null`. |
+| `telemetry.rotators[].turn_known` | Rotores con Nortif Sense que pueden girar más de 360°: `false` cuando el Drive no sabe en qué vuelta está el rotor. Envía `find_end` ([más abajo](#turn-not-known)). |
 | `telemetry.sense` | El Nortif Sense, si lo hay: rumbo, cabeceo y alabeo. |
 
 Un Drive informa varias veces por segundo mientras un rotor se mueve, y con menos frecuencia en reposo. Para seguirlo sin preguntar una y otra vez, usa la [transmisión en directo](/es/interfaces/control-api/scenarios#live-updates).
@@ -141,6 +142,7 @@ Pídela de nuevo con `GET /v1/devices/{id}/commands/{commandId}`: 0,1 s después
 | `goto_preset` | `preset` (el `id` del preset) | Mueve todos los rotores del preset. |
 | `clear_fault` | `ch` (opcional) | Borra un fallo de bloqueo, sobrecorriente o congelación para que el rotor vuelva a aceptar movimientos. No se mueve nada. Un fallo tras un giro iniciado en el Drive solo se borra en el Drive (`local_fault`). |
 | `identify` | — | La pantalla del Drive parpadea durante 10 s, para encontrarlo entre varios. |
+| `find_end` | `ch` | Un rotor con Nortif Sense cuyo `turn_known` es `false`: gira en sentido antihorario hasta su tope y se vuelve a conocer la vuelta. Hasta entonces el rotor rechaza cualquier otro movimiento. |
 
 ### Qué pasa con una orden [#command-status]
 
@@ -161,11 +163,27 @@ Pídela de nuevo con `GET /v1/devices/{id}/commands/{commandId}`: 0,1 s después
 | `fault_active` | El rotor está en fallo, no tiene posición o el Nortif Sense se está actualizando. Borra un fallo con `clear_fault` o en el Drive. |
 | `local_fault` | Solo `clear_fault`: el fallo viene de un giro iniciado en la pantalla o los botones del Drive, así que solo **OK** en el Drive lo borra. Un fallo durante el aparcado automático no es uno de ellos: `clear_fault` lo borra. |
 | `sense_missing` | El rotor usa el Nortif Sense y el Sense no responde. |
+| `turn_unknown` | El rotor no conoce su vuelta: envía antes `find_end`. |
+| `no_end`, `end_far` | Solo `find_end` (`failed`): no se encontró ningún tope, o el tope está a más de 30° del límite CCW. |
 | `superseded` | Una orden más reciente para el mismo rotor ha sustituido a esta (`failed`). |
 | `local_override` | El movimiento se ha parado en el Drive (`failed`). |
 | `stall`, `overcurrent`, `end_stop` | El rotor se bloqueó, consumió demasiada corriente o llegó a su límite (`failed`). |
 
 El Drive acepta una orden por rotor a la vez: un `rotate` nuevo sustituye al movimiento en curso, que termina como `failed` con `superseded`.
+
+### Vuelta desconocida [#turn-not-known]
+
+Un rotor con Nortif Sense puede girar más de 360°, así que llega a algunos rumbos en dos vueltas. Si giró con el Drive apagado, el estado muestra `"turn_known": false` en ese rotor, y un `rotate` termina `rejected` con `turn_unknown`. Envía `find_end`:
+
+```sh
+curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
+  -H "Authorization: Bearer $NORTIF_TOKEN" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"find_end","args":{"ch":1}}'
+```
+
+El rotor gira en sentido antihorario hasta su tope: la orden sigue `accepted` mientras se mueve y termina `done` allí, y `turn_known` vuelve a ser `true`. Si termina `failed` con `end_far`, probablemente el Nortif Sense ha girado en el mástil: vuelve a buscar los límites en [Ajustes del Drive](/es/control/drive-settings#find-the-limits).
 
 ## Reintentos y límites
 

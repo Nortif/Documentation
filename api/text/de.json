@@ -142,8 +142,8 @@
       "text": "Meine Stationen"
     },
     "op.sendCommand.description": {
-      "source": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while and needs current Drive firmware (409 otherwise). `rotate` with `targets` moves both rotators of an az/el antenna in one command and needs Drive firmware 0.1.54 or later (409 otherwise: send one `rotate` per rotator). A command that moves a rotator under satellite tracking, or stops it, ends that tracking first, so the new aim is not overridden. Commands for guided procedures (`proc_start`, `proc_input`, `proc_cancel`, `jog`) need a signed-in session.",
-      "text": "Rolle Operator oder höher in der Station des Drive. Antwortet mit 202, sobald der Befehl unterwegs ist; verfolgen Sie seinen Status mit GET oder über den Live-Stream der Station. Ein Drive, der offline ist, antwortet sofort mit 409 device_offline: Befehle werden nie in eine Warteschlange gestellt. `sense_raw` fügt der Telemetrie für eine Weile die Rohvektoren des Nortif Sense hinzu und braucht aktuelle Drive-Firmware (sonst 409). Ein Befehl, der einen Rotor während einer Satellitenverfolgung bewegt oder anhält, beendet zuerst die Verfolgung, damit sie das neue Ziel nicht überschreibt. Befehle für geführte Abläufe (`proc_start`, `proc_input`, `proc_cancel`, `jog`) brauchen eine angemeldete Sitzung. `rotate` mit `targets` bewegt beide Rotoren einer Azimut-Elevations-Antenne mit einem Befehl und braucht Drive-Firmware 0.1.54 oder neuer (sonst 409: senden Sie ein `rotate` pro Rotor)."
+      "source": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while and needs current Drive firmware (409 otherwise). `rotate` with `targets` moves both rotators of an az/el antenna in one command and needs Drive firmware 0.1.54 or later (409 otherwise: send one `rotate` per rotator). `find_end` turns a Nortif Sense rotator whose turn is not known (telemetry `turn_known: false`) to its CCW end-stop, which fixes the turn; until then every other move of that rotator is rejected with `turn_unknown`. A command that moves a rotator under satellite tracking, or stops it, ends that tracking first, so the new aim is not overridden. Commands for guided procedures (`proc_start`, `proc_input`, `proc_cancel`, `jog`) need a signed-in session.",
+      "text": "Rolle Operator oder höher in der Station des Drive. Antwortet mit 202, sobald der Befehl unterwegs ist; verfolgen Sie seinen Status mit GET oder über den Live-Stream der Station. Ein Drive, der offline ist, antwortet sofort mit 409 device_offline: Befehle werden nie in eine Warteschlange gestellt. `sense_raw` fügt der Telemetrie für eine Weile die Rohvektoren des Nortif Sense hinzu und braucht aktuelle Drive-Firmware (sonst 409). Ein Befehl, der einen Rotor während einer Satellitenverfolgung bewegt oder anhält, beendet zuerst die Verfolgung, damit sie das neue Ziel nicht überschreibt. Befehle für geführte Abläufe (`proc_start`, `proc_input`, `proc_cancel`, `jog`) brauchen eine angemeldete Sitzung. `rotate` mit `targets` bewegt beide Rotoren einer Azimut-Elevations-Antenne mit einem Befehl und braucht Drive-Firmware 0.1.54 oder neuer (sonst 409: senden Sie ein `rotate` pro Rotor). `find_end` dreht einen Rotor mit Nortif Sense, dessen Umdrehung unbekannt ist (Telemetrie `turn_known: false`), an seinen linken Anschlag, womit die Umdrehung wieder bekannt ist; bis dahin wird jede andere Bewegung dieses Rotors mit `turn_unknown` abgelehnt."
     },
     "op.sendCommand.param.Idempotency-Key": {
       "source": "Unique key per logical request (e.g. a UUID); retries reuse it",
@@ -744,6 +744,38 @@
     "schema.Me.callsign": {
       "source": "Null when the account has none",
       "text": "Null, wenn das Konto keines hat"
+    },
+    "schema.DeviceDetail.calibrations.limits_cal": {
+      "source": "Find the limits of each rotator",
+      "text": "Grenzen ermitteln für jeden Rotor"
+    },
+    "schema.DeviceDetail.calibrations.limits_cal._": {
+      "source": "Find the limits of each rotator",
+      "text": "Grenzen ermitteln für jeden Rotor"
+    },
+    "schema.DeviceDetail.calibrations.limits_cal.1": {
+      "source": "Rotator 1",
+      "text": "Rotor 1"
+    },
+    "schema.DeviceDetail.calibrations.limits_cal.2": {
+      "source": "Rotator 2",
+      "text": "Rotor 2"
+    },
+    "schema.CommandRequest.find_end.args": {
+      "source": "A Nortif Sense rotator whose turn is not known: it turns counter-clockwise to its end-stop, which tells the Drive the turn again. The only move such a rotator accepts. Needs Drive firmware that reports limits beyond 360° (409 otherwise).",
+      "text": "Ein Rotor mit Nortif Sense, dessen Umdrehung unbekannt ist: Er dreht nach links bis zu seinem Anschlag, dann kennt der Drive die Umdrehung wieder. Die einzige Bewegung, die ein solcher Rotor annimmt. Braucht Drive-Firmware, die Grenzen über 360° meldet (sonst 409)."
+    },
+    "schema.CommandRequest.find_end.args._": {
+      "source": "A Nortif Sense rotator whose turn is not known: it turns counter-clockwise to its end-stop, which tells the Drive the turn again. The only move such a rotator accepts. Needs Drive firmware that reports limits beyond 360° (409 otherwise).",
+      "text": "Ein Rotor mit Nortif Sense, dessen Umdrehung unbekannt ist: Er dreht nach links bis zu seinem Anschlag, dann kennt der Drive die Umdrehung wieder. Die einzige Bewegung, die ein solcher Rotor annimmt. Braucht Drive-Firmware, die Grenzen über 360° meldet (sonst 409)."
+    },
+    "schema.CommandRequest.find_end.args.ch": {
+      "source": "Rotator channel",
+      "text": "Rotorkanal"
+    },
+    "schema.CommandRequest.find_end.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Sekunden bis zur Frist; danach lehnt der Drive ihn als abgelaufen ab (Standard 10)"
     }
   }
 }

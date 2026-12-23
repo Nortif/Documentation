@@ -24,15 +24,28 @@ One page for each of the two outputs. Switch on **Enabled** for the ones you hav
 
 | Setting | What it does |
 |---|---|
-| **Rotator model** | Fills the limits from your rotator's manual. Check them against your installation. |
+| **Rotator model** | Gives the travel that **Find the limits** proposes for a potentiometer. On Drives with older firmware it fills the limits instead: check them against your installation. |
 | **Role** | Azimuth or elevation. |
 | **Feedback** | Where the position comes from: the rotator's **Potentiometer** or the **Nortif Sense**. |
-| **CCW limit**, **CW limit** | The Drive never turns past them, whoever sends the command. Write them as your rotator's manual does, for example −180° to 180° for a rotator that stops at south: [Limits](/en/drive/rotators#limits). Elevation rotators have **DOWN limit** and **UP limit**. |
+| **CCW limit**, **CW limit** | The Drive never turns past them, whoever sends the command. **Find the limits** sets them from the end-stops, so here you only read them. They read as in your rotator's manual, for example −180° to 180° for a rotator that stops at south: [Limits](/en/drive/rotators#limits). Elevation rotators have **DOWN limit** and **UP limit**. On Drives with older firmware you type them here. |
 | **Dead band** | How close to the target is close enough. A shorter move does not start. |
 | **Max power** | The highest motor power, 20 to 100 %. The speed follows it. |
 | **Ramp up**, **Ramp down** | How long the rotator takes to reach full speed and to slow down, 0.1 to 5 s. |
 
-**Calibrate…** teaches the Drive the two end-stops of the potentiometer. The steps are the same as on the Drive: see [Rotators](/en/drive/rotators).
+### Find the limits [#find-the-limits]
+
+**Find the limits…** turns the rotator to its two end-stops and stores the limits; with a potentiometer it also calibrates it. The same screen opens on the Drive. Somebody should watch the antenna while it turns. Nothing is stored until **Save**, and **Cancel** leaves without changes.
+
+<Shot name="limits.en" alt="Find the limits, step 1: go to the CCW end" />
+
+1. **Go to the CCW end**: the rotator turns counter-clockwise until it stops at its end-stop. **Stop** halts it at any time. Without end-stop switches, bring it there with **Hold: counter-clockwise** and **Hold: clockwise**. Press **Next**.
+2. **Go to the CW end**: the same, clockwise. With a Nortif Sense, **Turned** shows the degrees between the two ends. Press **Next**.
+3. **Heading at the CCW end**: with a Nortif Sense it is measured; correct it only if it is wrong. With a potentiometer, enter it and the **Travel** from your rotator's manual; the **Rotator model** proposes the travel. Press **Next**.
+4. **Check the limits** and press **Save**. The CCW limit is the heading at the CCW end; the CW limit adds the travel to it.
+
+Example: a rotator with a potentiometer that turns 450° from north. In step 3, enter 0° as the heading at the CCW end and 450° as the travel. After **Save** the limits are CCW 0° and CW 450°, so the antenna reaches north-east (45°) on either turn.
+
+The steps are the same as on the Drive: see [Find the limits](/en/drive/rotators#find-the-limits). Drives with older firmware show **Calibrate…** instead, which teaches the Drive the two end-stops of the potentiometer.
 
 ## Presets
 

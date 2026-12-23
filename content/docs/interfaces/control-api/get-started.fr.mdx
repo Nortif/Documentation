@@ -100,6 +100,7 @@ curl https://api.nortif.com/v1/devices/$DRIVE_ID/state \
 | `telemetry.rotators[].state` | `idle`, `moving_cw`, `moving_ccw`, `stopping` ou `fault`. |
 | `telemetry.rotators[].position_deg` | L’azimut en degrés (l’élévation pour un rotor d’élévation) ; `null` quand le rotor n’a pas de position. |
 | `telemetry.rotators[].target_deg` | La cible pendant le mouvement, sinon `null`. |
+| `telemetry.rotators[].turn_known` | Rotors à Nortif Sense qui peuvent tourner de plus de 360° : `false` quand le Drive ne sait pas sur quel tour se trouve le rotor. Envoyez `find_end` ([ci-dessous](#turn-not-known)). |
 | `telemetry.sense` | Le Nortif Sense, s’il y en a un : azimut, tangage et roulis. |
 
 Un Drive envoie ses données plusieurs fois par seconde pendant qu’un rotor bouge, et moins souvent au repos. Pour le suivre sans demander sans cesse, utilisez le [flux en direct](/fr/interfaces/control-api/scenarios#live-updates).
@@ -141,6 +142,7 @@ Demandez-la à nouveau avec `GET /v1/devices/{id}/commands/{commandId}` : 0,1 s 
 | `goto_preset` | `preset` (l’`id` du preset) | Déplace tous les rotors du preset. |
 | `clear_fault` | `ch` (facultatif) | Efface un défaut de blocage, de surintensité ou de gel pour que le rotor accepte à nouveau les mouvements. Rien ne bouge. Un défaut après un mouvement lancé sur le Drive ne s’efface que sur le Drive (`local_fault`). |
 | `identify` | — | L’écran du Drive clignote pendant 10 s, pour le trouver parmi plusieurs. |
+| `find_end` | `ch` | Un rotor à Nortif Sense dont `turn_known` vaut `false` : il tourne dans le sens antihoraire jusqu’à sa butée, et le tour est de nouveau connu. D’ici là, le rotor refuse tout autre mouvement. |
 
 ### Ce que devient une commande [#command-status]
 
@@ -161,11 +163,27 @@ Demandez-la à nouveau avec `GET /v1/devices/{id}/commands/{commandId}` : 0,1 s 
 | `fault_active` | Le rotor est en défaut, n’a pas de position, ou le Nortif Sense est en cours de mise à jour. Effacez un défaut avec `clear_fault` ou sur le Drive. |
 | `local_fault` | `clear_fault` seulement : le défaut vient d’un mouvement lancé depuis l’écran ou les boutons du Drive, seul **OK** sur le Drive l’efface. Un défaut pendant le parcage automatique n’en fait pas partie : `clear_fault` l’efface. |
 | `sense_missing` | Le rotor utilise le Nortif Sense, et le Sense ne répond pas. |
+| `turn_unknown` | Le rotor ne connaît pas son tour : envoyez d’abord `find_end`. |
+| `no_end`, `end_far` | `find_end` seulement (`failed`) : aucune butée trouvée, ou la butée est à plus de 30° de la limite CCW. |
 | `superseded` | Une commande plus récente pour le même rotor a remplacé celle-ci (`failed`). |
 | `local_override` | Le mouvement a été arrêté sur le Drive (`failed`). |
 | `stall`, `overcurrent`, `end_stop` | Le rotor s’est bloqué, a consommé trop de courant ou a atteint sa limite (`failed`). |
 
 Le Drive prend une commande par rotor à la fois : un nouveau `rotate` remplace le mouvement en cours, qui se termine en `failed` avec `superseded`.
+
+### Tour inconnu [#turn-not-known]
+
+Un rotor à Nortif Sense peut tourner de plus de 360° : il atteint donc certains caps sur deux tours. S’il a tourné pendant que le Drive était éteint, l’état indique `"turn_known": false` sur ce rotor, et un `rotate` se termine `rejected` avec `turn_unknown`. Envoyez `find_end` :
+
+```sh
+curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
+  -H "Authorization: Bearer $NORTIF_TOKEN" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"find_end","args":{"ch":1}}'
+```
+
+Le rotor tourne dans le sens antihoraire jusqu’à sa butée : la commande reste `accepted` pendant le mouvement et se termine `done` à la butée, et `turn_known` repasse à `true`. Si elle se termine `failed` avec `end_far`, le Nortif Sense a probablement tourné sur le mât : trouvez de nouveau les limites dans les [Réglages du Drive](/fr/control/drive-settings#find-the-limits).
 
 ## Nouvelles tentatives et limites
 

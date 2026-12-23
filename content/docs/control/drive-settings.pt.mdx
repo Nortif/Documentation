@@ -24,15 +24,28 @@ Uma página para cada uma das duas saídas. Ative **Ativado** nas que tem ligada
 
 | Definição | O que faz |
 |---|---|
-| **Modelo do rotor** | Preenche os limites a partir do manual do seu rotor. Confirme-os na sua instalação. |
+| **Modelo do rotor** | Dá a amplitude que **Encontrar os limites** propõe com um potenciómetro. Nos Drive com firmware anterior preenche antes os limites: confirme-os na sua instalação. |
 | **Função** | Azimute ou elevação. |
 | **Leitura da posição** | De onde vem a posição: o **Potenciómetro** do rotor ou o **Nortif Sense**. |
-| **Limite anti-horário**, **Limite horário** | O Drive nunca roda para além deles, seja quem for que envie o comando. Escreva-os como no manual do rotor, por exemplo de −180° a 180° para um rotor com batente a sul: [Limites](/pt/drive/rotators#limites). Os rotores de elevação têm **Limite inferior** e **Limite superior**. |
+| **Limite anti-horário**, **Limite horário** | O Drive nunca roda para além deles, seja quem for que envie o comando. **Encontrar os limites** define-os a partir dos batentes, por isso aqui apenas se leem. Leem-se como no manual do rotor, por exemplo de −180° a 180° para um rotor com batente a sul: [Limites](/pt/drive/rotators#limites). Os rotores de elevação têm **Limite inferior** e **Limite superior**. Nos Drive com firmware anterior escreve-os aqui. |
 | **Banda morta** | A que distância do alvo é suficientemente perto. Um movimento mais curto não começa. |
 | **Potência máxima** | A potência máxima do motor, de 20 a 100 %. A velocidade acompanha-a. |
 | **Rampa de subida**, **Rampa de descida** | Quanto tempo o rotor demora a atingir a velocidade máxima e a abrandar, de 0,1 a 5 s. |
 
-**Calibrar…** ensina ao Drive os dois batentes do potenciómetro. Os passos são os mesmos que no Drive: consulte [Rotores](/pt/drive/rotators).
+### Encontrar os limites [#find-the-limits]
+
+**Encontrar os limites…** leva o rotor aos seus dois batentes e guarda os limites; com um potenciómetro também o calibra. O mesmo ecrã abre-se no Drive. Alguém deve vigiar a antena enquanto roda. Nada é guardado antes de **Guardar**, e **Cancelar** sai sem alterações.
+
+<Shot name="limits.pt" alt="Encontrar os limites, passo 1: ir ao batente anti-horário" />
+
+1. **Ir ao batente anti-horário**: o rotor roda no sentido anti-horário até parar no seu batente. **Parar** detém-no a qualquer momento. Sem fins de curso, leve-o até lá com **Manter premido: anti-horário** e **Manter premido: horário**. Prima **Seguinte**.
+2. **Ir ao batente horário**: o mesmo, no sentido horário. Com um Nortif Sense, **Rodado** mostra os graus entre os dois batentes. Prima **Seguinte**.
+3. **Rumo no batente anti-horário**: com um Nortif Sense é medido; corrija-o só se estiver errado. Com um potenciómetro, escreva-o com a **Amplitude** do manual do rotor; o **Modelo do rotor** propõe a amplitude. Prima **Seguinte**.
+4. **Verifique os limites** e prima **Guardar**. O limite anti-horário é o rumo no batente anti-horário; o limite horário soma-lhe a amplitude.
+
+Exemplo: um rotor com potenciómetro que roda 450° a partir do norte. No passo 3, escreva 0° como rumo no batente anti-horário e 450° como amplitude. Depois de **Guardar**, os limites são 0° anti-horário e 450° horário, por isso a antena chega a nordeste (45°) em qualquer das duas voltas.
+
+Os passos são os mesmos que no Drive: consulte [Encontrar os limites](/pt/drive/rotators#find-the-limits). Os Drive com firmware anterior mostram em vez disso **Calibrar…**, que ensina ao Drive os dois batentes do potenciómetro.
 
 ## Predefinições
 

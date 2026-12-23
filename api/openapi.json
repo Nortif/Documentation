@@ -51,7 +51,8 @@
               "jog",
               "track_state",
               "stats_reset",
-              "clear_alarm"
+              "clear_alarm",
+              "find_end"
             ],
             "description": "The command"
           },
@@ -358,6 +359,50 @@
             "properties": {
               "name": {
                 "type": "string",
+                "const": "find_end"
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "ch": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "const": 1
+                      },
+                      {
+                        "type": "number",
+                        "const": 2
+                      }
+                    ],
+                    "description": "Rotator channel"
+                  }
+                },
+                "required": [
+                  "ch"
+                ],
+                "additionalProperties": false,
+                "description": "A Nortif Sense rotator whose turn is not known: it turns counter-clockwise to its end-stop, which tells the Drive the turn again. The only move such a rotator accepts. Needs Drive firmware that reports limits beyond 360° (409 otherwise)."
+              },
+              "expires_in_s": {
+                "default": 10,
+                "description": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 60
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
                 "const": "sense_raw"
               },
               "args": {
@@ -403,6 +448,7 @@
                     "type": "string",
                     "enum": [
                       "pot_cal",
+                      "limits_cal",
                       "sense_cal_rotor",
                       "sense_cal_3d",
                       "sense_mounting",
@@ -416,7 +462,7 @@
                     "type": "object",
                     "properties": {
                       "ch": {
-                        "description": "Rotator channel (pot_cal only)",
+                        "description": "Rotator channel (pot_cal and limits_cal only)",
                         "anyOf": [
                           {
                             "type": "number",
@@ -510,6 +556,22 @@
                         "required": [
                           "offset_deg"
                         ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "ccw_deg": {
+                            "type": "number",
+                            "minimum": -360,
+                            "maximum": 360
+                          },
+                          "travel_deg": {
+                            "type": "number",
+                            "minimum": 10,
+                            "maximum": 540
+                          }
+                        },
                         "additionalProperties": false
                       }
                     ]
@@ -915,6 +977,10 @@
             "type": "boolean",
             "description": "The Drive firmware takes the display decimals and easy reading (configuration v12): it reported them in display"
           },
+          "settings_v13_supported": {
+            "type": "boolean",
+            "description": "The Drive firmware finds the limits and keeps the turn of a Nortif Sense rotator (configuration v13): up to 720° of travel with the Sense, the find_end command and the limits_cal procedure; it reported limits.turns on its rotators"
+          },
           "settings_v5_supported": {
             "type": "boolean",
             "description": "The Drive firmware takes the temperature calibration coldstart.temp_cal (configuration v5): it reported it"
@@ -1118,6 +1184,43 @@
                 "additionalProperties": false,
                 "description": "Potentiometer calibration of each rotator"
               },
+              "limits_cal": {
+                "type": "object",
+                "properties": {
+                  "1": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Rotator 1"
+                  },
+                  "2": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Rotator 2"
+                  }
+                },
+                "required": [
+                  "1",
+                  "2"
+                ],
+                "additionalProperties": false,
+                "description": "Find the limits of each rotator"
+              },
               "temp_cal": {
                 "anyOf": [
                   {
@@ -1156,6 +1259,7 @@
               "sense_cal_3d",
               "sense_cal_rotor",
               "pot_cal",
+              "limits_cal",
               "temp_cal"
             ],
             "additionalProperties": false,
@@ -1191,6 +1295,7 @@
           "settings_v10_supported",
           "settings_v11_supported",
           "settings_v12_supported",
+          "settings_v13_supported",
           "settings_v5_supported",
           "settings_v4_supported",
           "sense_info",
@@ -1905,7 +2010,7 @@
       "post": {
         "operationId": "sendCommand",
         "summary": "Send a command to a Drive",
-        "description": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while and needs current Drive firmware (409 otherwise). `rotate` with `targets` moves both rotators of an az/el antenna in one command and needs Drive firmware 0.1.54 or later (409 otherwise: send one `rotate` per rotator). A command that moves a rotator under satellite tracking, or stops it, ends that tracking first, so the new aim is not overridden. Commands for guided procedures (`proc_start`, `proc_input`, `proc_cancel`, `jog`) need a signed-in session.",
+        "description": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while and needs current Drive firmware (409 otherwise). `rotate` with `targets` moves both rotators of an az/el antenna in one command and needs Drive firmware 0.1.54 or later (409 otherwise: send one `rotate` per rotator). `find_end` turns a Nortif Sense rotator whose turn is not known (telemetry `turn_known: false`) to its CCW end-stop, which fixes the turn; until then every other move of that rotator is rejected with `turn_unknown`. A command that moves a rotator under satellite tracking, or stops it, ends that tracking first, so the new aim is not overridden. Commands for guided procedures (`proc_start`, `proc_input`, `proc_cancel`, `jog`) need a signed-in session.",
         "tags": [
           "Devices"
         ],

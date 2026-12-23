@@ -24,15 +24,28 @@ Une page pour chacune des deux sorties. Activez **Activé** pour celles que vous
 
 | Réglage | Ce qu’il fait |
 |---|---|
-| **Modèle de rotor** | Remplit les limites d’après le manuel de votre rotor. Vérifiez-les sur votre installation. |
+| **Modèle de rotor** | Donne la course que **Trouver les limites** propose avec un potentiomètre. Sur les Drive au firmware plus ancien, il remplit les limites à la place : vérifiez-les sur votre installation. |
 | **Fonction** | Azimut ou élévation. |
 | **Retour de position** | D’où vient la position : du **Potentiomètre** du rotor ou du **Nortif Sense**. |
-| **Limite CCW**, **Limite CW** | Le Drive ne les dépasse jamais, quelle que soit l’origine de la commande. Saisissez-les comme dans le manuel de votre rotor, par exemple −180° à 180° pour un rotor en butée au sud : [Limites](/fr/drive/rotators#limites). Les rotors d’élévation ont **Limite BAS** et **Limite HAUT**. |
+| **Limite CCW**, **Limite CW** | Le Drive ne les dépasse jamais, quelle que soit l’origine de la commande. **Trouver les limites** les fixe à partir des butées : ici, vous les lisez seulement. Elles s’expriment comme dans le manuel de votre rotor, par exemple −180° à 180° pour un rotor en butée au sud : [Limites](/fr/drive/rotators#limites). Les rotors d’élévation ont **Limite BAS** et **Limite HAUT**. Sur les Drive au firmware plus ancien, vous les saisissez ici. |
 | **Bande morte** | L’écart avec la cible jugé suffisant. Un mouvement plus court ne démarre pas. |
 | **Puissance maximale** | La puissance maximale du moteur, de 20 à 100 %. La vitesse en dépend. |
 | **Rampe d’accélération**, **Rampe de décélération** | Le temps que met le rotor pour atteindre sa pleine vitesse et pour ralentir, de 0,1 à 5 s. |
 
-**Calibrer…** apprend au Drive les deux butées du potentiomètre. Les étapes sont les mêmes que sur le Drive : voir [Rotors](/fr/drive/rotators).
+### Trouver les limites [#find-the-limits]
+
+**Trouver les limites…** amène le rotor à ses deux butées et enregistre les limites ; avec un potentiomètre, il l’étalonne aussi. Le même écran s’ouvre sur le Drive. Quelqu’un devrait surveiller l’antenne pendant qu’elle tourne. Rien n’est enregistré avant **Enregistrer**, et **Annuler** quitte sans modification.
+
+<Shot name="limits.fr" alt="Trouver les limites, étape 1 : aller en butée antihoraire" />
+
+1. **Aller en butée antihoraire** : le rotor tourne dans le sens antihoraire jusqu’à s’arrêter sur sa butée. **Arrêt** l’arrête à tout moment. Sans fins de course, amenez-le à la butée avec **Maintenir : antihoraire** et **Maintenir : horaire**. Appuyez sur **Suivant**.
+2. **Aller en butée horaire** : de même, dans le sens horaire. Avec un Nortif Sense, **Rotation** indique les degrés entre les deux butées. Appuyez sur **Suivant**.
+3. **Cap en butée antihoraire** : avec un Nortif Sense, il est mesuré ; corrigez-le seulement s’il est faux. Avec un potentiomètre, saisissez-le avec la **Course** indiquée dans le manuel de votre rotor ; le **Modèle de rotor** propose la course. Appuyez sur **Suivant**.
+4. **Vérifiez les limites** et appuyez sur **Enregistrer**. La limite CCW est le cap en butée antihoraire ; la limite CW y ajoute la course.
+
+Exemple : un rotor à potentiomètre qui tourne de 450° à partir du nord. À l’étape 3, saisissez 0° comme cap en butée antihoraire et 450° comme course. Après **Enregistrer**, les limites sont CCW 0° et CW 450° : l’antenne atteint le nord-est (45°) sur l’un ou l’autre tour.
+
+Les étapes sont les mêmes que sur le Drive : voir [Trouver les limites](/fr/drive/rotators#find-the-limits). Les Drive au firmware plus ancien affichent à la place **Calibrer…**, qui apprend au Drive les deux butées du potentiomètre.
 
 ## Préréglages
 
