@@ -20,6 +20,9 @@
     "request": "Richiesta",
     "field": "Campo",
     "eventStream": "Un `text/event-stream`: ogni evento ha un tipo (`event:`) e dati JSON (`data:`). Esempio:",
+    "accountTitle": "Account",
+    "accountDescription": "Leggere a quale account appartiene un token.",
+    "accountIntro": "Un token appartiene a un account Nortif Control. Un programma collegato con un token può mostrare il nome e il nominativo dell’account, così vedi quale account usa. Un token non riceve altri dati dell’account, come l’indirizzo e-mail.",
     "stationsTitle": "Stazioni",
     "stationsDescription": "Elenca le tue stazioni e leggine una.",
     "stationsIntro": "Una stazione è il luogo in cui si trovano le tue antenne. Un token vede le stazioni per cui è stato creato, al massimo con il ruolo di osservatore (read) o di operatore (control).",
@@ -721,6 +724,26 @@
     "schema.RotateTarget.signed": {
       "source": "The target is an exact place in the travel of a rotator with limits beyond 0-360 (for example -60 or 420), never a turn away. Default false",
       "text": "L'obiettivo è un punto esatto della corsa di un rotore con limiti oltre 0-360 (per esempio -60 o 420), mai un giro in più. Predefinito false"
+    },
+    "op.getMe.summary": {
+      "source": "Who I am",
+      "text": "Chi sono"
+    },
+    "op.getMe.description": {
+      "source": "The name and callsign of the account behind the session or API token. A program signed in with a token shows them so the user sees whose account it uses; it gets no other account data.",
+      "text": "Il nome e il nominativo dell’account dietro la sessione o il token API. Un programma collegato con un token li mostra perché l’utente veda quale account usa; non riceve altri dati dell’account."
+    },
+    "op.getMe.param.If-None-Match": {
+      "source": "ETag from a previous response",
+      "text": "ETag di una risposta precedente"
+    },
+    "op.getMe.response": {
+      "source": "The caller",
+      "text": "Chi chiama"
+    },
+    "schema.Me.callsign": {
+      "source": "Null when the account has none",
+      "text": "Null quando l’account non ne ha uno"
     }
   }
 }

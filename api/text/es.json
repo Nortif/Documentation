@@ -20,6 +20,9 @@
     "request": "Petición",
     "field": "Campo",
     "eventStream": "Un `text/event-stream`: cada evento tiene un tipo (`event:`) y datos JSON (`data:`). Ejemplo:",
+    "accountTitle": "Cuenta",
+    "accountDescription": "Consulta a qué cuenta pertenece un token.",
+    "accountIntro": "Un token pertenece a una cuenta de Nortif Control. Un programa conectado con un token puede mostrar el nombre y el indicativo de la cuenta, para que veas qué cuenta usa. Un token no recibe ningún otro dato de la cuenta, como la dirección de correo electrónico.",
     "stationsTitle": "Estaciones",
     "stationsDescription": "Lista tus estaciones y consulta una.",
     "stationsIntro": "Una estación es el lugar donde están tus antenas. Un token ve las estaciones para las que se creó, como máximo con el rol de observador (read) o de operador (control).",
@@ -721,6 +724,26 @@
     "schema.RotateTarget.signed": {
       "source": "The target is an exact place in the travel of a rotator with limits beyond 0-360 (for example -60 or 420), never a turn away. Default false",
       "text": "El objetivo es un punto exacto del recorrido de un rotor con límites más allá de 0-360 (por ejemplo -60 o 420), nunca una vuelta de más. Por defecto, false"
+    },
+    "op.getMe.summary": {
+      "source": "Who I am",
+      "text": "Quién soy"
+    },
+    "op.getMe.description": {
+      "source": "The name and callsign of the account behind the session or API token. A program signed in with a token shows them so the user sees whose account it uses; it gets no other account data.",
+      "text": "El nombre y el indicativo de la cuenta de la sesión o del token de API. Un programa conectado con un token los muestra para que el usuario vea qué cuenta usa; no recibe ningún otro dato de la cuenta."
+    },
+    "op.getMe.param.If-None-Match": {
+      "source": "ETag from a previous response",
+      "text": "ETag de una respuesta anterior"
+    },
+    "op.getMe.response": {
+      "source": "The caller",
+      "text": "Quien llama"
+    },
+    "schema.Me.callsign": {
+      "source": "Null when the account has none",
+      "text": "Null cuando la cuenta no tiene"
     }
   }
 }

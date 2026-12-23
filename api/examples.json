@@ -1,4 +1,8 @@
 {
+  "Me": {
+    "name": "Alex Smith",
+    "callsign": "N0CALL"
+  },
   "Station": {
     "id": "019a8b00-0000-7000-8000-000000000001",
     "name": "Home station",

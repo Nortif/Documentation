@@ -20,6 +20,9 @@
     "request": "Pedido",
     "field": "Campo",
     "eventStream": "Um `text/event-stream`: cada evento tem um tipo (`event:`) e dados JSON (`data:`). Exemplo:",
+    "accountTitle": "Conta",
+    "accountDescription": "Saber a que conta pertence um token.",
+    "accountIntro": "Um token pertence a uma conta do Nortif Control. Um programa ligado com um token pode mostrar o nome e o indicativo de chamada da conta, para que veja que conta utiliza. Um token não recebe mais nenhum dado da conta, como o endereço de e-mail.",
     "stationsTitle": "Estações",
     "stationsDescription": "Listar as suas estações e ler uma.",
     "stationsIntro": "Uma estação é o local onde estão as suas antenas. Um token vê as estações para as quais foi criado, no máximo com a função de observador (read) ou de operador (control).",
@@ -721,6 +724,26 @@
     "schema.RotateTarget.signed": {
       "source": "The target is an exact place in the travel of a rotator with limits beyond 0-360 (for example -60 or 420), never a turn away. Default false",
       "text": "O alvo é um ponto exato do percurso de um rotor com limites para além de 0-360 (por exemplo -60 ou 420), nunca uma volta a mais. Predefinição false"
+    },
+    "op.getMe.summary": {
+      "source": "Who I am",
+      "text": "Quem sou"
+    },
+    "op.getMe.description": {
+      "source": "The name and callsign of the account behind the session or API token. A program signed in with a token shows them so the user sees whose account it uses; it gets no other account data.",
+      "text": "O nome e o indicativo de chamada da conta por trás da sessão ou do token de API. Um programa ligado com um token mostra-os para que o utilizador veja que conta utiliza; não recebe mais nenhum dado da conta."
+    },
+    "op.getMe.param.If-None-Match": {
+      "source": "ETag from a previous response",
+      "text": "ETag de uma resposta anterior"
+    },
+    "op.getMe.response": {
+      "source": "The caller",
+      "text": "Quem chama"
+    },
+    "schema.Me.callsign": {
+      "source": "Null when the account has none",
+      "text": "Null quando a conta não tem"
     }
   }
 }

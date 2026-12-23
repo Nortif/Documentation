@@ -20,6 +20,9 @@
     "request": "リクエスト",
     "field": "フィールド",
     "eventStream": "`text/event-stream` です。各イベントには種類 (`event:`) と JSON データ (`data:`) があります。例:",
+    "accountTitle": "アカウント",
+    "accountDescription": "トークンがどのアカウントのものかを読み取ります。",
+    "accountIntro": "トークンは 1 つの Nortif Control アカウントに属します。トークンでサインインしたプログラムは、アカウントの名前とコールサインを表示でき、どのアカウントを使っているかがわかります。メールアドレスなど、それ以外のアカウント情報はトークンでは取得できません。",
     "stationsTitle": "ステーション",
     "stationsDescription": "ステーションの一覧を取得し、1 つを読み取ります。",
     "stationsIntro": "ステーションは、アンテナがある場所です。トークンには、作成時に指定したステーションが見え、役割は最大で閲覧者 (read) またはオペレーター (control) です。",
@@ -721,6 +724,26 @@
     "schema.RotateTarget.signed": {
       "source": "The target is an exact place in the travel of a rotator with limits beyond 0-360 (for example -60 or 420), never a turn away. Default false",
       "text": "ターゲットは、0-360 を超えるリミットを持つローテーターの回転範囲での正確な位置です (例: -60 や 420)。1 回転先と解釈されることはありません。既定値は false"
+    },
+    "op.getMe.summary": {
+      "source": "Who I am",
+      "text": "自分の情報"
+    },
+    "op.getMe.description": {
+      "source": "The name and callsign of the account behind the session or API token. A program signed in with a token shows them so the user sees whose account it uses; it gets no other account data.",
+      "text": "セッションまたは API トークンのアカウントの名前とコールサイン。トークンでサインインしたプログラムはこれを表示し、どのアカウントを使っているかを利用者に示します。それ以外のアカウント情報は取得できません。"
+    },
+    "op.getMe.param.If-None-Match": {
+      "source": "ETag from a previous response",
+      "text": "以前のレスポンスの ETag"
+    },
+    "op.getMe.response": {
+      "source": "The caller",
+      "text": "呼び出し元"
+    },
+    "schema.Me.callsign": {
+      "source": "Null when the account has none",
+      "text": "アカウントにコールサインがない場合は null"
     }
   }
 }

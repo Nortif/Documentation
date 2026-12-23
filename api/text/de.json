@@ -20,6 +20,9 @@
     "request": "Anfrage",
     "field": "Feld",
     "eventStream": "Ein `text/event-stream`: Jedes Ereignis hat einen Typ (`event:`) und JSON-Daten (`data:`). Beispiel:",
+    "accountTitle": "Konto",
+    "accountDescription": "Lesen, zu welchem Konto ein Token gehört.",
+    "accountIntro": "Ein Token gehört zu einem Nortif Control-Konto. Ein mit einem Token angemeldetes Programm kann den Namen und das Rufzeichen des Kontos anzeigen, damit Sie sehen, welches Konto es nutzt. Ein Token erhält keine anderen Kontodaten, etwa die E-Mail-Adresse.",
     "stationsTitle": "Stationen",
     "stationsDescription": "Ihre Stationen auflisten und eine abrufen.",
     "stationsIntro": "Eine Station ist der Ort, an dem Ihre Antennen stehen. Ein Token sieht die Stationen, für die er erstellt wurde, höchstens mit der Rolle Beobachter (read) oder Operator (control).",
@@ -721,6 +724,26 @@
     "schema.RotateTarget.signed": {
       "source": "The target is an exact place in the travel of a rotator with limits beyond 0-360 (for example -60 or 420), never a turn away. Default false",
       "text": "Das Ziel ist eine genaue Stelle im Drehbereich eines Rotors mit Grenzen über 0-360 hinaus (zum Beispiel -60 oder 420), nie eine Umdrehung weiter. Standard false"
+    },
+    "op.getMe.summary": {
+      "source": "Who I am",
+      "text": "Wer bin ich"
+    },
+    "op.getMe.description": {
+      "source": "The name and callsign of the account behind the session or API token. A program signed in with a token shows them so the user sees whose account it uses; it gets no other account data.",
+      "text": "Name und Rufzeichen des Kontos hinter der Sitzung oder dem API-Token. Ein mit einem Token angemeldetes Programm zeigt sie an, damit der Benutzer sieht, welches Konto es nutzt; andere Kontodaten erhält es nicht."
+    },
+    "op.getMe.param.If-None-Match": {
+      "source": "ETag from a previous response",
+      "text": "ETag einer früheren Antwort"
+    },
+    "op.getMe.response": {
+      "source": "The caller",
+      "text": "Der Aufrufer"
+    },
+    "schema.Me.callsign": {
+      "source": "Null when the account has none",
+      "text": "Null, wenn das Konto keines hat"
     }
   }
 }

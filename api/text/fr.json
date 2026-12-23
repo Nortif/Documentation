@@ -20,6 +20,9 @@
     "request": "Requête",
     "field": "Champ",
     "eventStream": "Un `text/event-stream` : chaque événement a un type (`event:`) et des données JSON (`data:`). Exemple :",
+    "accountTitle": "Compte",
+    "accountDescription": "Savoir à quel compte appartient un jeton.",
+    "accountIntro": "Un jeton appartient à un compte Nortif Control. Un programme connecté avec un jeton peut afficher le nom et l’indicatif du compte, pour que vous voyiez quel compte il utilise. Un jeton ne reçoit aucune autre donnée du compte, comme l’adresse e-mail.",
     "stationsTitle": "Stations",
     "stationsDescription": "Lister vos stations et en lire une.",
     "stationsIntro": "Une station est le lieu où se trouvent vos antennes. Un jeton voit les stations pour lesquelles il a été créé, avec au plus le rôle d’observateur (read) ou d’opérateur (control).",
@@ -721,6 +724,26 @@
     "schema.RotateTarget.signed": {
       "source": "The target is an exact place in the travel of a rotator with limits beyond 0-360 (for example -60 or 420), never a turn away. Default false",
       "text": "La cible est un point exact de la course d’un rotor dont les limites dépassent 0-360 (par exemple -60 ou 420), jamais un tour plus loin. Par défaut false"
+    },
+    "op.getMe.summary": {
+      "source": "Who I am",
+      "text": "Qui suis-je"
+    },
+    "op.getMe.description": {
+      "source": "The name and callsign of the account behind the session or API token. A program signed in with a token shows them so the user sees whose account it uses; it gets no other account data.",
+      "text": "Le nom et l’indicatif du compte derrière la session ou le jeton d’API. Un programme connecté avec un jeton les affiche pour que l’utilisateur voie quel compte il utilise ; il ne reçoit aucune autre donnée du compte."
+    },
+    "op.getMe.param.If-None-Match": {
+      "source": "ETag from a previous response",
+      "text": "ETag d’une réponse précédente"
+    },
+    "op.getMe.response": {
+      "source": "The caller",
+      "text": "L’appelant"
+    },
+    "schema.Me.callsign": {
+      "source": "Null when the account has none",
+      "text": "Null lorsque le compte n’en a pas"
     }
   }
 }
