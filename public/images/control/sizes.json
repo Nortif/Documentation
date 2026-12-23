@@ -113,19 +113,19 @@
   ],
   "antenna.de": [
     952,
-    888
+    1012
   ],
   "antenna.en": [
     952,
-    888
+    1012
   ],
   "antenna.es": [
     952,
-    888
+    1012
   ],
   "antenna.fr": [
     952,
-    888
+    1012
   ],
   "antenna.it": [
     952,
@@ -307,6 +307,34 @@
     952,
     1084
   ],
+  "ds-mast.de": [
+    852,
+    316
+  ],
+  "ds-mast.en": [
+    852,
+    316
+  ],
+  "ds-mast.es": [
+    852,
+    296
+  ],
+  "ds-mast.fr": [
+    852,
+    316
+  ],
+  "ds-mast.it": [
+    852,
+    316
+  ],
+  "ds-mast.ja": [
+    852,
+    316
+  ],
+  "ds-mast.pt": [
+    852,
+    316
+  ],
   "ds-presets.de": [
     952,
     678
@@ -337,31 +365,31 @@
   ],
   "ds-rotators.de": [
     952,
-    978
+    1136
   ],
   "ds-rotators.en": [
     952,
-    958
+    1136
   ],
   "ds-rotators.es": [
     952,
-    978
+    1136
   ],
   "ds-rotators.fr": [
     952,
-    978
+    1136
   ],
   "ds-rotators.it": [
     952,
-    978
+    1136
   ],
   "ds-rotators.ja": [
     952,
-    958
+    1136
   ],
   "ds-rotators.pt": [
     952,
-    978
+    1136
   ],
   "ds-sense.de": [
     952,
@@ -558,6 +586,62 @@
   "long-path.pt": [
     952,
     1012
+  ],
+  "mast-card.de": [
+    484,
+    621
+  ],
+  "mast-card.en": [
+    484,
+    621
+  ],
+  "mast-card.es": [
+    484,
+    621
+  ],
+  "mast-card.fr": [
+    484,
+    621
+  ],
+  "mast-card.it": [
+    484,
+    621
+  ],
+  "mast-card.ja": [
+    484,
+    621
+  ],
+  "mast-card.pt": [
+    484,
+    621
+  ],
+  "mast-dialog.de": [
+    960,
+    546
+  ],
+  "mast-dialog.en": [
+    960,
+    530
+  ],
+  "mast-dialog.es": [
+    960,
+    546
+  ],
+  "mast-dialog.fr": [
+    960,
+    546
+  ],
+  "mast-dialog.it": [
+    960,
+    546
+  ],
+  "mast-dialog.ja": [
+    960,
+    530
+  ],
+  "mast-dialog.pt": [
+    960,
+    546
   ],
   "members.de": [
     952,
@@ -841,19 +925,19 @@
   ],
   "track.de": [
     952,
-    888
+    1012
   ],
   "track.en": [
     952,
-    888
+    1012
   ],
   "track.es": [
     952,
-    888
+    1012
   ],
   "track.fr": [
     952,
-    888
+    1012
   ],
   "track.it": [
     952,

@@ -776,6 +776,34 @@
     "schema.CommandRequest.find_end.expires_in_s": {
       "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
       "text": "Secondes jusqu’à l’échéance ; ensuite le Drive la rejette comme expirée (10 par défaut)"
+    },
+    "schema.DeviceDetail.antennas": {
+      "source": "The antennas each azimuth rotator turns, kept in Nortif Control only; each points at the rotator's bearing plus its offset. Empty: none set up, the rotator is one antenna.",
+      "text": "Les antennes que fait tourner chaque rotor d’azimut, gardées uniquement dans Nortif Control ; chacune pointe dans la direction du rotor plus son décalage. Vide : aucune configurée, le rotor est une seule antenne."
+    },
+    "schema.DeviceDetail.antennas._": {
+      "source": "The antennas each azimuth rotator turns, kept in Nortif Control only; each points at the rotator's bearing plus its offset. Empty: none set up, the rotator is one antenna.",
+      "text": "Les antennes que fait tourner chaque rotor d’azimut, gardées uniquement dans Nortif Control ; chacune pointe dans la direction du rotor plus son décalage. Vide : aucune configurée, le rotor est une seule antenne."
+    },
+    "schema.DeviceDetail.antennas.1": {
+      "source": "The antennas on the mast of rotator 1",
+      "text": "Les antennes du mât du rotor 1"
+    },
+    "schema.MastAntenna.name": {
+      "source": "Name of the antenna",
+      "text": "Nom de l’antenne"
+    },
+    "schema.MastAntenna.bands": {
+      "source": "Its bands",
+      "text": "Ses bandes"
+    },
+    "schema.MastAntenna.offset_deg": {
+      "source": "Where it points relative to the reference antenna, degrees clockwise (-180 to 180); the first antenna has 0",
+      "text": "Où elle pointe par rapport à l’antenne de référence, en degrés dans le sens horaire (de -180 à 180) ; la première antenne a 0"
+    },
+    "schema.DeviceDetail.antennas.2": {
+      "source": "The antennas on the mast of rotator 2",
+      "text": "Les antennes du mât du rotor 2"
     }
   }
 }

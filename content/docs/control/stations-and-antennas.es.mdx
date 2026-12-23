@@ -45,6 +45,31 @@ Cuando alguien usa el mando o los botones del propio Drive, el Drive vuelve a ac
 
 Para apuntar a lugares, satélites y cuerpos celestes en vez de a grados, consulta [Objetivos, presets y satélites](/es/control/targets).
 
+## Varias antenas en un rotor [#mast]
+
+Un rotor puede girar más de una antena, por ejemplo una yagi cruzada de 2 m y 70 cm con una hélice de 23 cm al lado. Cuando los ajustes del Drive las indican (consulta [Antenas de este mástil](/es/control/drive-settings#mast)), la tarjeta de la antena te deja elegir a cuál apuntas.
+
+<Shot name="mast-card.es" alt="Una tarjeta de antena con la hélice de 23 cm elegida" />
+
+<Legend>
+1. **Antena**: la antena a la que apuntas, con sus bandas.
+2. La línea de puntos: adonde apunta la otra antena del mástil.
+</Legend>
+
+- La rosa de los vientos, la dirección, el campo del objetivo e **Ir** son los de la antena elegida: Nortif Control gira el rotor para que esta antena apunte adonde la envías.
+- La página de la antena tiene la misma elección en **Antena**. Si eliges otra antena que no sea la primera, **Estado** indica también adónde apunta el rotor.
+- Los objetivos y los satélites también se apuntan con la antena elegida. La elevación es la misma para todas las antenas.
+- Un preset es una posición del rotor, así que gira todas las antenas a la vez. Muestra adónde apunta entonces la antena elegida.
+- Nortif Control recuerda tu elección en este navegador.
+
+### Ejemplo: apuntar la hélice de 23 cm a una baliza
+
+La hélice está montada en ángulo recto a la derecha de la yagi cruzada, así que apunta 90° en sentido horario respecto a ella.
+
+1. En la tarjeta, elige `23 cm helix` en **Antena**.
+2. Escribe `120` en el campo del objetivo y elige **Ir**.
+3. El rotor gira a 30°: la yagi cruzada apunta a 30° y la hélice a 120°.
+
 ## Vuelta desconocida [#turn-not-known]
 
 Un rotor con un Nortif Sense puede girar más de 360°, así que llega a algunas direcciones en dos vueltas. Cuando el Drive no sabe en qué vuelta está, por ejemplo porque el rotor giró con el Drive apagado, la tarjeta y la página de la antena muestran **Vuelta desconocida**. **Ir** y los presets esperan hasta que se vuelve a conocer la vuelta.

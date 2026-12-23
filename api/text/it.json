@@ -776,6 +776,34 @@
     "schema.CommandRequest.find_end.expires_in_s": {
       "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
       "text": "Secondi fino alla scadenza; dopo, il Drive lo rifiuta come scaduto (default 10)"
+    },
+    "schema.DeviceDetail.antennas": {
+      "source": "The antennas each azimuth rotator turns, kept in Nortif Control only; each points at the rotator's bearing plus its offset. Empty: none set up, the rotator is one antenna.",
+      "text": "Le antenne che ogni rotore di azimut gira, conservate solo in Nortif Control; ognuna punta nella direzione del rotore più il suo offset. Vuoto: nessuna configurata, il rotore è un'unica antenna."
+    },
+    "schema.DeviceDetail.antennas._": {
+      "source": "The antennas each azimuth rotator turns, kept in Nortif Control only; each points at the rotator's bearing plus its offset. Empty: none set up, the rotator is one antenna.",
+      "text": "Le antenne che ogni rotore di azimut gira, conservate solo in Nortif Control; ognuna punta nella direzione del rotore più il suo offset. Vuoto: nessuna configurata, il rotore è un'unica antenna."
+    },
+    "schema.DeviceDetail.antennas.1": {
+      "source": "The antennas on the mast of rotator 1",
+      "text": "Le antenne sul palo del rotore 1"
+    },
+    "schema.MastAntenna.name": {
+      "source": "Name of the antenna",
+      "text": "Nome dell'antenna"
+    },
+    "schema.MastAntenna.bands": {
+      "source": "Its bands",
+      "text": "Le sue bande"
+    },
+    "schema.MastAntenna.offset_deg": {
+      "source": "Where it points relative to the reference antenna, degrees clockwise (-180 to 180); the first antenna has 0",
+      "text": "Dove punta rispetto all'antenna di riferimento, in gradi in senso orario (da -180 a 180); la prima antenna ha 0"
+    },
+    "schema.DeviceDetail.antennas.2": {
+      "source": "The antennas on the mast of rotator 2",
+      "text": "Le antenne sul palo del rotore 2"
     }
   }
 }

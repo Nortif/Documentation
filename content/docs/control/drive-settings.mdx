@@ -47,6 +47,20 @@ Example: a rotator with a potentiometer that turns 450° from north. In step 3, 
 
 The steps are the same as on the Drive: see [Find the limits](/en/drive/rotators#find-the-limits). Drives with older firmware show **Calibrate…** instead, which teaches the Drive the two end-stops of the potentiometer.
 
+### Antennas on this mast [#mast]
+
+<Shot name="ds-mast.en" alt="Antennas on this mast: a cross-Yagi and a 23 cm helix" />
+
+Under an azimuth rotator, **Antennas on this mast** lists the antennas it turns, up to six. The list stays in Nortif Control: the Drive turns and shows only the rotator.
+
+- The first antenna is the reference: it points where the rotator points. Until you add another, it has the rotator's name.
+- **Add antenna** opens a window with the **Name**, the **Bands** (optional) and the **Offset**: where the antenna points when the reference points north, clockwise positive, from −180° to 180°. The drawing shows the mast from above.
+- The pencil changes an antenna, and **Delete** in its window removes it. The reference cannot be deleted.
+
+<Shot name="mast-dialog.en" alt="The window of the 23 cm helix with its band and an offset of +90°" />
+
+Example: a 23 cm helix mounted at right angles to the right of a 2 m and 70 cm cross-Yagi. Choose **Add antenna**, enter `23 cm helix`, choose the band `23 cm`, enter `90` in **Offset** and choose **Save changes**. The antenna's card then offers both antennas: see [Several antennas on one rotator](/en/control/stations-and-antennas#mast).
+
 ## Presets
 
 <Shot name="ds-presets.en" alt="The Presets tab with two presets and auto park" />

@@ -776,6 +776,34 @@
     "schema.CommandRequest.find_end.expires_in_s": {
       "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
       "text": "期限までの秒数。それを過ぎると Drive は期限切れとして拒否します (初期値 10)"
+    },
+    "schema.DeviceDetail.antennas": {
+      "source": "The antennas each azimuth rotator turns, kept in Nortif Control only; each points at the rotator's bearing plus its offset. Empty: none set up, the rotator is one antenna.",
+      "text": "各方位角ローテーターが回すアンテナで、Nortif Control にのみ保存されます。それぞれローテーターの方位にオフセットを加えた方向を向きます。空の場合は設定がなく、ローテーターが 1 本のアンテナです。"
+    },
+    "schema.DeviceDetail.antennas._": {
+      "source": "The antennas each azimuth rotator turns, kept in Nortif Control only; each points at the rotator's bearing plus its offset. Empty: none set up, the rotator is one antenna.",
+      "text": "各方位角ローテーターが回すアンテナで、Nortif Control にのみ保存されます。それぞれローテーターの方位にオフセットを加えた方向を向きます。空の場合は設定がなく、ローテーターが 1 本のアンテナです。"
+    },
+    "schema.DeviceDetail.antennas.1": {
+      "source": "The antennas on the mast of rotator 1",
+      "text": "ローテーター 1 のマストのアンテナ"
+    },
+    "schema.MastAntenna.name": {
+      "source": "Name of the antenna",
+      "text": "アンテナの名前"
+    },
+    "schema.MastAntenna.bands": {
+      "source": "Its bands",
+      "text": "そのバンド"
+    },
+    "schema.MastAntenna.offset_deg": {
+      "source": "Where it points relative to the reference antenna, degrees clockwise (-180 to 180); the first antenna has 0",
+      "text": "基準アンテナに対して向く方向（時計回りの度数、-180〜180）。最初のアンテナは 0"
+    },
+    "schema.DeviceDetail.antennas.2": {
+      "source": "The antennas on the mast of rotator 2",
+      "text": "ローテーター 2 のマストのアンテナ"
     }
   }
 }

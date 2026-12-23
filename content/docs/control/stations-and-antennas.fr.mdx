@@ -45,6 +45,31 @@ Quand quelqu’un utilise le bouton ou les touches du Drive lui-même, le Drive 
 
 Pour viser des lieux, des satellites et des corps célestes plutôt que des degrés, voir [Cibles, préréglages et satellites](/fr/control/targets).
 
+## Plusieurs antennes sur un rotor [#mast]
+
+Un rotor peut faire tourner plus d’une antenne, par exemple une yagi croisée 2 m et 70 cm avec une hélice 23 cm à côté. Quand les paramètres du Drive les indiquent (voir [Antennes de ce mât](/fr/control/drive-settings#mast)), la carte de l’antenne vous laisse choisir celle que vous pointez.
+
+<Shot name="mast-card.fr" alt="Une carte d’antenne avec l’hélice 23 cm choisie" />
+
+<Legend>
+1. **Antenne** : l’antenne que vous pointez, avec ses bandes.
+2. La ligne pointillée : là où pointe l’autre antenne du mât.
+</Legend>
+
+- La rose des vents, la direction, le champ de la cible et **Aller** sont ceux de l’antenne choisie : Nortif Control tourne le rotor pour que cette antenne pointe là où vous l’envoyez.
+- La page de l’antenne propose le même choix sous **Antenne**. Quand une autre antenne que la première est choisie, **État** indique aussi où pointe le rotor.
+- Les cibles et les satellites sont aussi visés avec l’antenne choisie. L’élévation est la même pour toutes les antennes.
+- Un préréglage est une position du rotor : il tourne donc toutes les antennes ensemble. Il montre où pointe alors l’antenne choisie.
+- Nortif Control retient votre choix dans ce navigateur.
+
+### Exemple : pointer l’hélice 23 cm vers une balise
+
+L’hélice est montée à angle droit à droite de la yagi croisée : elle pointe donc 90° plus loin dans le sens horaire.
+
+1. Sur la carte, choisissez `23 cm helix` sous **Antenne**.
+2. Tapez `120` dans le champ de la cible et choisissez **Aller**.
+3. Le rotor tourne à 30° : la yagi croisée pointe à 30° et l’hélice à 120°.
+
 ## Tour inconnu [#turn-not-known]
 
 Un rotor avec un Nortif Sense peut tourner de plus de 360° : il atteint donc certaines directions sur deux tours. Quand le Drive ne sait pas sur quel tour il se trouve, par exemple parce que le rotor a tourné pendant que le Drive était éteint, la carte et la page de l’antenne affichent **Tour inconnu**. **Aller** et les préréglages attendent que le tour soit de nouveau connu.

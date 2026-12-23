@@ -20,6 +20,35 @@
       }
     },
     "schemas": {
+      "AmateurBand": {
+        "type": "string",
+        "enum": [
+          "2200 m",
+          "630 m",
+          "160 m",
+          "80 m",
+          "60 m",
+          "40 m",
+          "30 m",
+          "20 m",
+          "17 m",
+          "15 m",
+          "12 m",
+          "10 m",
+          "6 m",
+          "4 m",
+          "2 m",
+          "1.25 m",
+          "70 cm",
+          "33 cm",
+          "23 cm",
+          "13 cm",
+          "9 cm",
+          "6 cm",
+          "3 cm"
+        ],
+        "description": "An amateur radio band"
+      },
       "Command": {
         "type": "object",
         "properties": {
@@ -941,6 +970,31 @@
             "additionalProperties": false,
             "description": "The rotator model chosen per channel, kept in Nortif Control only; null: none chosen"
           },
+          "antennas": {
+            "type": "object",
+            "properties": {
+              "1": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/MastAntenna"
+                },
+                "description": "The antennas on the mast of rotator 1"
+              },
+              "2": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/MastAntenna"
+                },
+                "description": "The antennas on the mast of rotator 2"
+              }
+            },
+            "required": [
+              "1",
+              "2"
+            ],
+            "additionalProperties": false,
+            "description": "The antennas each azimuth rotator turns, kept in Nortif Control only; each points at the rotator's bearing plus its offset. Empty: none set up, the rotator is one antenna."
+          },
           "settings_supported": {
             "type": "boolean",
             "description": "The Drive firmware supports display, language, time and cold-start in the configuration, the raw Sense vectors and the procedures"
@@ -1286,6 +1340,7 @@
           "callsign",
           "description",
           "rotator_models",
+          "antennas",
           "settings_supported",
           "alarm_clear_supported",
           "settings_v6_supported",
@@ -1549,6 +1604,39 @@
           "config_reported_rev",
           "invalid_messages",
           "rate_faults"
+        ],
+        "additionalProperties": false
+      },
+      "MastAntenna": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Name of the antenna",
+            "example": "70 cm yagi"
+          },
+          "bands": {
+            "maxItems": 23,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AmateurBand"
+            },
+            "description": "Its bands"
+          },
+          "offset_deg": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Where it points relative to the reference antenna, degrees clockwise (-180 to 180); the first antenna has 0",
+            "example": 90
+          }
+        },
+        "required": [
+          "name",
+          "bands",
+          "offset_deg"
         ],
         "additionalProperties": false
       },

@@ -45,6 +45,31 @@ Quando qualcuno usa la manopola o i pulsanti del Drive, il Drive accetta di nuov
 
 Per puntare verso luoghi, satelliti e corpi celesti invece che in gradi, vedi [Obiettivi, preset e satelliti](/it/control/targets).
 
+## Più antenne su un rotore [#mast]
+
+Un rotore può girare più di un'antenna, per esempio una yagi incrociata per 2 m e 70 cm con un'elica da 23 cm accanto. Quando le impostazioni del Drive le elencano (vedi [Antenne su questo palo](/it/control/drive-settings#mast)), la scheda dell'antenna ti fa scegliere quale puntare.
+
+<Shot name="mast-card.it" alt="La scheda di un'antenna con l'elica da 23 cm scelta" />
+
+<Legend>
+1. **Antenna**: l'antenna che punti, con le sue bande.
+2. La linea tratteggiata: dove punta l'altra antenna del palo.
+</Legend>
+
+- La rosa dei venti, la direzione, il campo dell'obiettivo e **Vai** sono quelli dell'antenna scelta: Nortif Control gira il rotore in modo che questa antenna punti dove la mandi.
+- La pagina dell'antenna ha la stessa scelta in **Antenna**. Quando è scelta un'antenna diversa dalla prima, **Stato** dice anche dove punta il rotore.
+- Anche obiettivi e satelliti si puntano con l'antenna scelta. L'elevazione è la stessa per tutte le antenne.
+- Un preset è una posizione del rotore, quindi gira tutte le antenne insieme. Mostra dove punta allora l'antenna scelta.
+- Nortif Control ricorda la tua scelta in questo browser.
+
+### Esempio: puntare l'elica da 23 cm su un beacon
+
+L'elica è montata ad angolo retto a destra della yagi incrociata, quindi punta 90° più in là in senso orario.
+
+1. Sulla scheda, scegli `23 cm helix` in **Antenna**.
+2. Scrivi `120` nel campo dell'obiettivo e scegli **Vai**.
+3. Il rotore gira a 30°: la yagi incrociata punta a 30° e l'elica a 120°.
+
 ## Giro sconosciuto [#turn-not-known]
 
 Un rotore con un Nortif Sense può ruotare più di 360°, quindi raggiunge alcune direzioni su due giri. Quando il Drive non sa su quale giro si trova, per esempio perché il rotore è stato girato a Drive spento, la scheda e la pagina dell'antenna mostrano **Giro sconosciuto**. **Vai** e i preset attendono finché il giro torna noto.

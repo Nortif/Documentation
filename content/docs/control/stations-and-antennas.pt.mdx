@@ -45,6 +45,31 @@ Quando alguém usa o botão rotativo ou os botões do Drive, o Drive volta a ace
 
 Para apontar para locais, satélites e corpos celestes em vez de graus, consulte [Alvos, predefinições e satélites](/pt/control/targets).
 
+## Várias antenas num rotor [#mast]
+
+Um rotor pode rodar mais de uma antena, por exemplo uma yagi cruzada de 2 m e 70 cm com uma hélice de 23 cm ao lado. Quando as definições do Drive as indicam (ver [Antenas deste mastro](/pt/control/drive-settings#mast)), o cartão da antena deixa-o escolher a que aponta.
+
+<Shot name="mast-card.pt" alt="Um cartão de antena com a hélice de 23 cm escolhida" />
+
+<Legend>
+1. **Antena**: a antena que aponta, com as suas bandas.
+2. A linha pontilhada: para onde aponta a outra antena do mastro.
+</Legend>
+
+- A rosa dos ventos, a direção, o campo do alvo e **Ir** são os da antena escolhida: o Nortif Control roda o rotor para que esta antena aponte para onde a envia.
+- A página da antena tem a mesma escolha em **Antena**. Quando está escolhida outra antena que não a primeira, **Estado** indica também para onde aponta o rotor.
+- Os alvos e os satélites também são apontados com a antena escolhida. A elevação é a mesma para todas as antenas.
+- Uma predefinição é uma posição do rotor, por isso roda todas as antenas em conjunto. Mostra para onde aponta então a antena escolhida.
+- O Nortif Control lembra a sua escolha neste navegador.
+
+### Exemplo: apontar a hélice de 23 cm para um farol
+
+A hélice está montada em ângulo reto à direita da yagi cruzada, por isso aponta 90° mais adiante no sentido dos ponteiros do relógio.
+
+1. No cartão, escolha `23 cm helix` em **Antena**.
+2. Escreva `120` no campo do alvo e escolha **Ir**.
+3. O rotor roda para 30°: a yagi cruzada aponta para 30° e a hélice para 120°.
+
 ## Volta desconhecida [#turn-not-known]
 
 Um rotor com um Nortif Sense pode rodar mais de 360°, por isso chega a algumas direções em duas voltas. Quando o Drive não sabe em que volta está, por exemplo porque o rotor rodou com o Drive desligado, o cartão e a página da antena mostram **Volta desconhecida**. **Ir** e as predefinições esperam até a volta ser de novo conhecida.

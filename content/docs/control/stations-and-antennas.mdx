@@ -45,6 +45,31 @@ When someone uses the Drive's own knob or buttons, the Drive takes commands from
 
 To aim at places, satellites and celestial bodies instead of degrees, see [Targets, presets and satellites](/en/control/targets).
 
+## Several antennas on one rotator [#mast]
+
+A rotator can turn more than one antenna, for example a cross-Yagi for 2 m and 70 cm with a 23 cm helix beside it. When the Drive's settings list them (see [Antennas on this mast](/en/control/drive-settings#mast)), the antenna's card lets you choose the one you aim.
+
+<Shot name="mast-card.en" alt="An antenna card with the 23 cm helix chosen" />
+
+<Legend>
+1. **Antenna**: the antenna you aim, with its bands.
+2. The dotted line: where the other antenna of the mast points.
+</Legend>
+
+- The compass rose, the direction, the target field and **Go** are those of the chosen antenna: Nortif Control turns the rotator so that this antenna points where you send it.
+- The antenna's page has the same choice under **Antenna**. When another antenna than the first is chosen, **Status** also says where the rotator points.
+- Targets and satellites are aimed with the chosen antenna too. The elevation is the same for all the antennas.
+- A preset is a position of the rotator, so it turns all the antennas together. It shows where the chosen antenna then points.
+- Nortif Control remembers your choice in this browser.
+
+### Example: aim the 23 cm helix at a beacon
+
+The helix is mounted at right angles to the right of the cross-Yagi, so it points 90° clockwise of it.
+
+1. On the card, choose `23 cm helix` under **Antenna**.
+2. Type `120` in the target field and choose **Go**.
+3. The rotator turns to 30°: the cross-Yagi points at 30° and the helix at 120°.
+
 ## Turn not known [#turn-not-known]
 
 A rotator with a Nortif Sense can turn more than 360°, so it reaches some directions on two turns. When the Drive does not know which turn it is on, for example because the rotator was turned while the Drive was off, the card and the antenna's page show **Turn not known**. **Go** and the presets wait until the turn is known again.

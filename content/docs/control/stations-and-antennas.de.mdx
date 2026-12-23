@@ -45,6 +45,31 @@ Wenn jemand den Drehknopf oder die Tasten am Drive selbst benutzt, nimmt der Dri
 
 Wie Sie statt auf Gradzahlen auf Orte, Satelliten und Himmelskörper zielen, steht unter [Ziele, Presets und Satelliten](/de/control/targets).
 
+## Mehrere Antennen an einem Rotor [#mast]
+
+Ein Rotor kann mehr als eine Antenne drehen, zum Beispiel eine Kreuzyagi für 2 m und 70 cm mit einer 23-cm-Helix daneben. Wenn die Einstellungen des Drive sie aufführen (siehe [Antennen an diesem Mast](/de/control/drive-settings#mast)), wählen Sie auf der Karte der Antenne, welche Sie ausrichten.
+
+<Shot name="mast-card.de" alt="Eine Antennenkarte mit gewählter 23-cm-Helix" />
+
+<Legend>
+1. **Antenne**: die Antenne, die Sie ausrichten, mit ihren Bändern.
+2. Die gepunktete Linie: wohin die andere Antenne des Masts zeigt.
+</Legend>
+
+- Kompassrose, Richtung, Zielfeld und **Los** gelten für die gewählte Antenne: Nortif Control dreht den Rotor so, dass diese Antenne dorthin zeigt, wohin Sie sie schicken.
+- Die Seite der Antenne hat dieselbe Wahl unter **Antenne**. Ist eine andere als die erste Antenne gewählt, zeigt **Status** auch, wohin der Rotor zeigt.
+- Auch Ziele und Satelliten werden mit der gewählten Antenne angepeilt. Die Elevation ist für alle Antennen dieselbe.
+- Ein Preset ist eine Position des Rotors, es dreht also alle Antennen gemeinsam. Es zeigt, wohin die gewählte Antenne dann zeigt.
+- Nortif Control merkt sich Ihre Wahl in diesem Browser.
+
+### Beispiel: die 23-cm-Helix auf eine Bake richten
+
+Die Helix ist rechtwinklig rechts neben der Kreuzyagi montiert und zeigt daher 90° im Uhrzeigersinn neben ihr.
+
+1. Wählen Sie auf der Karte unter **Antenne** `23 cm helix`.
+2. Geben Sie `120` in das Zielfeld ein und wählen Sie **Los**.
+3. Der Rotor dreht auf 30°: Die Kreuzyagi zeigt auf 30°, die Helix auf 120°.
+
 ## Umdrehung unbekannt [#turn-not-known]
 
 Ein Rotor mit Nortif Sense kann mehr als 360° drehen und erreicht manche Richtungen auf zwei Umdrehungen. Weiß der Drive nicht, auf welcher Umdrehung er steht, etwa weil der Rotor bei ausgeschaltetem Drive gedreht wurde, zeigen die Karte und die Seite der Antenne **Umdrehung unbekannt**. **Los** und die Presets warten, bis die Umdrehung wieder bekannt ist.
