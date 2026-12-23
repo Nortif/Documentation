@@ -113,6 +113,28 @@ $ python follow.py
 
 Ogni nuovo `rotate` sostituisce il movimento in corso, che termina `failed` con `superseded`: qui è previsto.
 
+## Seguire un obiettivo in azimut ed elevazione
+
+Un'antenna con un rotore di azimut e un rotore di elevazione muove entrambi con un solo comando `rotate`: `args` contiene `targets`, un `{ch, deg}` per rotore, al posto di `ch` e `deg`. I due rotori partono insieme, e ogni passo conta una sola volta nel limite di 60 comandi al minuto. Se un obiettivo non si può raggiungere (per esempio un'elevazione oltre il limite del rotore), il comando viene rifiutato (`rejected`) e nessun rotore si muove.
+
+Questo programma segue un obiettivo come il precedente, con il rotore 1 per l'azimut e il rotore 2 per l'elevazione. Richiede il firmware del Drive 0.1.54 o successivo: un Drive più vecchio risponde `409` con `conflict`, e il programma invia allora un `rotate` per rotore, come prima. Sostituisci l'obiettivo dimostrativo, che sale di 0,5° al secondo da 10° mentre gira, con l'azimut e l'elevazione calcolati dal tuo programma di inseguimento.
+
+Scarica: [follow_azel.py](/examples/api/follow_azel.py)
+
+<include>../../../../public/examples/api/follow_azel.py</include>
+
+```text
+$ python follow_azel.py
+200.0 10.0
+205.1 12.5
+210.1 15.0
+215.1 17.5
+220.1 20.0
+225.1 22.6
+```
+
+Il comando è `done` quando entrambi i rotori sono sull'obiettivo. Se uno fallisce, per esempio con `stall`, il comando termina `failed` con quel codice, e l'altro rotore completa il suo movimento.
+
 ## Aggiornamenti in tempo reale [#live-updates]
 
 Invece di chiedere lo stato di continuo, apri il flusso in tempo reale della stazione: un `text/event-stream` che invia subito ogni cambiamento. Inizia con lo stato di ogni Drive e poi invia:

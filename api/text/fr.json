@@ -139,8 +139,8 @@
       "text": "Mes stations"
     },
     "op.sendCommand.description": {
-      "source": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while and needs current Drive firmware (409 otherwise). A command that moves a rotator under satellite tracking, or stops it, ends that tracking first, so the new aim is not overridden. Commands for guided procedures (`proc_start`, `proc_input`, `proc_cancel`, `jog`) need a signed-in session.",
-      "text": "Rôle opérateur ou supérieur dans la station du Drive. Répond 202 dès que la commande est en route ; suivez son statut avec GET ou le flux en direct de la station. Un Drive hors ligne répond aussitôt 409 device_offline : les commandes ne sont jamais mises en file d’attente. `sense_raw` ajoute pendant un moment les vecteurs bruts du Nortif Sense à la télémétrie et demande un firmware du Drive à jour (sinon 409). Une commande qui déplace ou arrête un rotor en cours de suivi de satellite met d’abord fin à ce suivi, pour qu’il n’écrase pas la nouvelle direction. Les commandes des procédures guidées (`proc_start`, `proc_input`, `proc_cancel`, `jog`) demandent une session ouverte."
+      "source": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while and needs current Drive firmware (409 otherwise). `rotate` with `targets` moves both rotators of an az/el antenna in one command and needs Drive firmware 0.1.54 or later (409 otherwise: send one `rotate` per rotator). A command that moves a rotator under satellite tracking, or stops it, ends that tracking first, so the new aim is not overridden. Commands for guided procedures (`proc_start`, `proc_input`, `proc_cancel`, `jog`) need a signed-in session.",
+      "text": "Rôle opérateur ou supérieur dans la station du Drive. Répond 202 dès que la commande est en route ; suivez son statut avec GET ou le flux en direct de la station. Un Drive hors ligne répond aussitôt 409 device_offline : les commandes ne sont jamais mises en file d’attente. `sense_raw` ajoute pendant un moment les vecteurs bruts du Nortif Sense à la télémétrie et demande un firmware du Drive à jour (sinon 409). Une commande qui déplace ou arrête un rotor en cours de suivi de satellite met d’abord fin à ce suivi, pour qu’il n’écrase pas la nouvelle direction. Les commandes des procédures guidées (`proc_start`, `proc_input`, `proc_cancel`, `jog`) demandent une session ouverte. `rotate` avec `targets` déplace les deux rotors d’une antenne azimut-élévation en une seule commande et demande le firmware 0.1.54 ou ultérieur du Drive (sinon 409 : envoyez un `rotate` par rotor)."
     },
     "op.sendCommand.param.Idempotency-Key": {
       "source": "Unique key per logical request (e.g. a UUID); retries reuse it",
@@ -705,6 +705,22 @@
     "schema.StationDevice.revoked": {
       "source": "The Drive was blocked; only Nortif support can allow it again",
       "text": "Le Drive a été bloqué ; seule l’assistance Nortif peut le rétablir"
+    },
+    "schema.CommandRequest.rotate.args.targets": {
+      "source": "One target per rotator, both started together as one command (Drive firmware 0.1.54 or later): done when every rotator is on target, failed as soon as one fails. Instead of ch and deg",
+      "text": "Une cible par rotor ; les deux démarrent ensemble, en une seule commande (firmware du Drive 0.1.54 ou ultérieur) : terminée (done) quand chaque rotor est sur sa cible, en échec dès que l’un échoue. À la place de ch et deg"
+    },
+    "schema.RotateTarget.ch": {
+      "source": "Rotator channel",
+      "text": "Canal du rotor"
+    },
+    "schema.RotateTarget.deg": {
+      "source": "Target in the rotator's own axis: azimuth (0-360), or elevation for an elevation rotator; with signed, an exact place in the rotator's signed travel (-360 to 720)",
+      "text": "Cible dans l’axe propre du rotor : azimut (0-360), ou élévation pour un rotor d’élévation ; avec signed, un point exact de la course signée du rotor (de -360 à 720)"
+    },
+    "schema.RotateTarget.signed": {
+      "source": "The target is an exact place in the travel of a rotator with limits beyond 0-360 (for example -60 or 420), never a turn away. Default false",
+      "text": "La cible est un point exact de la course d’un rotor dont les limites dépassent 0-360 (par exemple -60 ou 420), jamais un tour plus loin. Par défaut false"
     }
   }
 }

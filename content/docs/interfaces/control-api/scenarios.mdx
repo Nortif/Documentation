@@ -113,6 +113,28 @@ $ python follow.py
 
 Each new `rotate` replaces the move in progress, which ends `failed` with `superseded`: that is expected here.
 
+## Follow a target in azimuth and elevation
+
+An antenna with an azimuth rotator and an elevation rotator moves both with one `rotate` command: `args` holds `targets`, one `{ch, deg}` per rotator, instead of `ch` and `deg`. Both rotators start together, and a step counts once against the limit of 60 commands per minute. If one target cannot be reached (for example an elevation above the rotator's limit), the command is `rejected` and neither rotator moves.
+
+This program follows a target the same way as the previous one, with rotator 1 for azimuth and rotator 2 for elevation. It needs Drive firmware 0.1.54 or later: an older Drive answers `409` with `conflict`, and the program then sends one `rotate` per rotator, as before. Replace the demonstration target, which climbs 0.5° per second from 10° while it turns, with the azimuth and elevation that your tracking program computes.
+
+Download: [follow_azel.py](/examples/api/follow_azel.py)
+
+<include>../../../../public/examples/api/follow_azel.py</include>
+
+```text
+$ python follow_azel.py
+200.0 10.0
+205.1 12.5
+210.1 15.0
+215.1 17.5
+220.1 20.0
+225.1 22.6
+```
+
+The command is `done` when both rotators are on target. If one of them fails, for example with a `stall`, the command ends `failed` with that code, and the other rotator finishes its move.
+
 ## Live updates [#live-updates]
 
 Instead of asking for the state again and again, open the station's live stream: a `text/event-stream` that sends every change at once. It starts with the state of every Drive and then sends:

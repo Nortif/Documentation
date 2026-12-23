@@ -113,6 +113,28 @@ $ python follow.py
 
 Jedes neue `rotate` ersetzt die laufende Bewegung, die als `failed` mit `superseded` endet: Das ist hier so gewollt.
 
+## Einem Ziel in Azimut und Elevation folgen
+
+Eine Antenne mit einem Azimut- und einem Elevationsrotor bewegt beide mit einem einzigen `rotate`-Befehl: `args` enthält `targets`, ein `{ch, deg}` pro Rotor, statt `ch` und `deg`. Beide Rotoren starten gemeinsam, und jeder Schritt zählt nur einmal für das Limit von 60 Befehlen pro Minute. Ist ein Ziel nicht erreichbar (zum Beispiel eine Elevation über der Grenze des Rotors), wird der Befehl abgelehnt (`rejected`) und keiner der Rotoren bewegt sich.
+
+Dieses Programm folgt einem Ziel wie das vorige, mit Rotor 1 für den Azimut und Rotor 2 für die Elevation. Es braucht Drive-Firmware 0.1.54 oder neuer: Ein älterer Drive antwortet mit `409` und `conflict`, und das Programm sendet dann wie bisher ein `rotate` pro Rotor. Ersetzen Sie das Demo-Ziel, das beim Drehen ab 10° um 0,5° pro Sekunde steigt, durch Azimut und Elevation aus Ihrem Tracking-Programm.
+
+Herunterladen: [follow_azel.py](/examples/api/follow_azel.py)
+
+<include>../../../../public/examples/api/follow_azel.py</include>
+
+```text
+$ python follow_azel.py
+200.0 10.0
+205.1 12.5
+210.1 15.0
+215.1 17.5
+220.1 20.0
+225.1 22.6
+```
+
+Der Befehl ist `done`, wenn beide Rotoren ihr Ziel erreicht haben. Schlägt einer fehl, zum Beispiel mit `stall`, endet der Befehl `failed` mit diesem Code, und der andere Rotor beendet seine Bewegung.
+
 ## Live-Updates [#live-updates]
 
 Statt den Zustand immer wieder abzufragen, öffnen Sie den Live-Stream der Station: einen `text/event-stream`, der jede Änderung sofort sendet. Er beginnt mit dem Zustand jedes Drive und sendet dann:

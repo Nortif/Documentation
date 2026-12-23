@@ -146,33 +146,55 @@
                 "const": "rotate"
               },
               "args": {
-                "type": "object",
-                "properties": {
-                  "ch": {
-                    "anyOf": [
-                      {
-                        "type": "number",
-                        "const": 1
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "ch": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "const": 1
+                          },
+                          {
+                            "type": "number",
+                            "const": 2
+                          }
+                        ],
+                        "description": "Rotator channel"
                       },
-                      {
+                      "deg": {
                         "type": "number",
-                        "const": 2
+                        "minimum": 0,
+                        "maximum": 360,
+                        "description": "Target in the rotator's own axis: azimuth, or elevation for an elevation rotator"
                       }
+                    },
+                    "required": [
+                      "ch",
+                      "deg"
                     ],
-                    "description": "Rotator channel"
+                    "additionalProperties": false
                   },
-                  "deg": {
-                    "type": "number",
-                    "minimum": 0,
-                    "maximum": 360,
-                    "description": "Target in the rotator's own axis: azimuth, or elevation for an elevation rotator"
+                  {
+                    "type": "object",
+                    "properties": {
+                      "targets": {
+                        "minItems": 1,
+                        "maxItems": 2,
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/RotateTarget"
+                        },
+                        "description": "One target per rotator, both started together as one command (Drive firmware 0.1.54 or later): done when every rotator is on target, failed as soon as one fails. Instead of ch and deg"
+                      }
+                    },
+                    "required": [
+                      "targets"
+                    ],
+                    "additionalProperties": false
                   }
-                },
-                "required": [
-                  "ch",
-                  "deg"
-                ],
-                "additionalProperties": false
+                ]
               },
               "expires_in_s": {
                 "default": 10,
@@ -1533,6 +1555,39 @@
         "additionalProperties": false,
         "description": "RFC 9457 problem details"
       },
+      "RotateTarget": {
+        "type": "object",
+        "properties": {
+          "ch": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 1
+              },
+              {
+                "type": "number",
+                "const": 2
+              }
+            ],
+            "description": "Rotator channel"
+          },
+          "deg": {
+            "type": "number",
+            "minimum": -360,
+            "maximum": 720,
+            "description": "Target in the rotator's own axis: azimuth (0-360), or elevation for an elevation rotator; with signed, an exact place in the rotator's signed travel (-360 to 720)"
+          },
+          "signed": {
+            "description": "The target is an exact place in the travel of a rotator with limits beyond 0-360 (for example -60 or 420), never a turn away. Default false",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ch",
+          "deg"
+        ],
+        "additionalProperties": false
+      },
       "Station": {
         "type": "object",
         "properties": {
@@ -1828,7 +1883,7 @@
       "post": {
         "operationId": "sendCommand",
         "summary": "Send a command to a Drive",
-        "description": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while and needs current Drive firmware (409 otherwise). A command that moves a rotator under satellite tracking, or stops it, ends that tracking first, so the new aim is not overridden. Commands for guided procedures (`proc_start`, `proc_input`, `proc_cancel`, `jog`) need a signed-in session.",
+        "description": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while and needs current Drive firmware (409 otherwise). `rotate` with `targets` moves both rotators of an az/el antenna in one command and needs Drive firmware 0.1.54 or later (409 otherwise: send one `rotate` per rotator). A command that moves a rotator under satellite tracking, or stops it, ends that tracking first, so the new aim is not overridden. Commands for guided procedures (`proc_start`, `proc_input`, `proc_cancel`, `jog`) need a signed-in session.",
         "tags": [
           "Devices"
         ],

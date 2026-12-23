@@ -63,6 +63,21 @@ const add = (key, value) => {
 };
 const refName = (s) => (s?.$ref ? s.$ref.split('/').pop() : undefined);
 const deref = (s) => (s?.$ref ? schemas[refName(s)] : s);
+/**
+ * An object schema; a choice between object forms (`anyOf`, or `oneOf` without a command name) reads as one object
+ * with the fields of every form, required only when every form requires it (e.g. `rotate` with `ch` and `deg` or with
+ * `targets`). The descriptions say which fields go together.
+ */
+function view(s) {
+  const o = deref(s);
+  const alts = o?.anyOf ?? (o?.oneOf && !variantOf(o.oneOf[0]) ? o.oneOf : undefined);
+  if (!alts || o.properties) return o;
+  const forms = alts.map(deref);
+  if (!forms.length || forms.some((f) => !f?.properties)) return o;
+  const properties = Object.assign({}, ...forms.map((f) => f.properties));
+  const required = (forms[0].required ?? []).filter((p) => forms.every((f) => (f.required ?? []).includes(p)));
+  return { ...o, properties, required };
+}
 
 function collectSchema(s, key, seen = new Set()) {
   const name = refName(s);
@@ -78,12 +93,12 @@ function collectSchema(s, key, seen = new Set()) {
     for (const v of s.oneOf) collectSchema(v, `${key}.${variantOf(v)}`, seen);
     return;
   }
-  for (const [p, ps] of Object.entries(s.properties ?? {})) {
+  for (const [p, ps] of Object.entries(view(s)?.properties ?? {})) {
     if (isWebOnly(key, p)) continue;
     add(`${key}.${p}`, ps.description ?? deref(ps)?.description);
     const inner = nonNull(ps);
     const target = inner.type === 'array' ? inner.items : inner;
-    const t = deref(target);
+    const t = view(target);
     if (t?.properties || t?.oneOf) collectSchema(target, `${key}.${p}`, seen);
   }
 }
@@ -174,7 +189,7 @@ function typeOf(s) {
   else if (inner.enum) t = inner.enum.map((v) => `\`${JSON.stringify(v)}\``).join(' \\| ');
   else if (inner.anyOf || inner.oneOf) {
     const alts = (inner.anyOf ?? inner.oneOf).map((a) => (a.const !== undefined ? `\`${JSON.stringify(a.const)}\`` : a.type));
-    t = alts.join(' \\| ');
+    t = [...new Set(alts)].join(' \\| ');
   } else if (inner.type === 'array') t = `${typeOf(inner.items)}[]`;
   else if (inner.type === 'string') t = inner.format ? `string (${inner.format})` : 'string';
   else if (inner.type === 'number' || inner.type === 'integer') {
@@ -194,7 +209,7 @@ const commandText = (lang, key, p) =>
 
 /** Table rows for an object schema: nested objects become `parent.child`, arrays of objects `parent[].child`. */
 function rows(lang, s, key, prefix = '') {
-  const obj = deref(s);
+  const obj = view(s);
   const out = [];
   for (const [p, ps] of Object.entries(obj?.properties ?? {})) {
     if (isWebOnly(key, p)) continue;
@@ -203,7 +218,7 @@ function rows(lang, s, key, prefix = '') {
     out.push(`| \`${name}\` | ${typeOf(ps)} | ${required ? L(lang, 'yes') : L(lang, 'no')} | ${md(tr(lang, `${key}.${p}`) ?? commandText(lang, key, p), true)} |`);
     const inner = nonNull(ps);
     const target = inner.type === 'array' ? inner.items : inner;
-    const t = deref(target);
+    const t = view(target);
     const childKey = refName(target) ? `schema.${refName(target)}` : `${key}.${p}`;
     if (t?.properties) out.push(...rows(lang, target, childKey, `${name}${inner.type === 'array' ? '[]' : ''}.`));
   }
@@ -214,9 +229,9 @@ function rows(lang, s, key, prefix = '') {
 function webOnlyNote(lang, obj, key, prefix = '') {
   const names = [];
   const visit = (o, k, pre) => {
-    for (const [p, ps] of Object.entries(deref(o)?.properties ?? {})) {
+    for (const [p, ps] of Object.entries(view(o)?.properties ?? {})) {
       if (isWebOnly(k, p)) names.push(`\`${pre}${p}\``);
-      else if (deref(nonNull(ps))?.properties) visit(nonNull(ps), `${k}.${p}`, `${pre}${p}.`);
+      else if (view(nonNull(ps))?.properties) visit(nonNull(ps), `${k}.${p}`, `${pre}${p}.`);
     }
   };
   visit(obj, key, prefix);
@@ -246,7 +261,7 @@ const DEVICE_ID = examples.StationDevice.id;
 
 /** The example must have every field the reference shows and no other, so it cannot drift from the API. */
 function checkExample(name, value, s, key, path = name) {
-  const obj = deref(nonNull(s));
+  const obj = view(nonNull(s));
   if (value === null) {
     if (!isNullable(s) && !(Array.isArray(s.type) && s.type.includes('null'))) throw new Error(`examples.json: ${path} cannot be null`);
     return;

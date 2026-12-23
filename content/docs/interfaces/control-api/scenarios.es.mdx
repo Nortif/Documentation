@@ -113,6 +113,28 @@ $ python follow.py
 
 Cada `rotate` nuevo sustituye al movimiento en curso, que termina `failed` con `superseded`: aquí es lo esperado.
 
+## Seguir un objetivo en acimut y elevación
+
+Una antena con un rotor de acimut y un rotor de elevación mueve los dos con una sola orden `rotate`: `args` lleva `targets`, un `{ch, deg}` por rotor, en lugar de `ch` y `deg`. Los dos rotores arrancan juntos, y cada paso cuenta una sola vez en el límite de 60 órdenes por minuto. Si un objetivo no se puede alcanzar (por ejemplo, una elevación por encima del límite del rotor), la orden se rechaza (`rejected`) y ningún rotor se mueve.
+
+Este programa sigue un objetivo igual que el anterior, con el rotor 1 para el acimut y el rotor 2 para la elevación. Necesita el firmware 0.1.54 o posterior del Drive: un Drive más antiguo responde `409` con `conflict`, y entonces el programa envía un `rotate` por rotor, como antes. Sustituye el objetivo de demostración, que sube 0,5° por segundo desde 10° mientras gira, por el acimut y la elevación que calcula tu programa de seguimiento.
+
+Descarga: [follow_azel.py](/examples/api/follow_azel.py)
+
+<include>../../../../public/examples/api/follow_azel.py</include>
+
+```text
+$ python follow_azel.py
+200.0 10.0
+205.1 12.5
+210.1 15.0
+215.1 17.5
+220.1 20.0
+225.1 22.6
+```
+
+La orden termina en `done` cuando los dos rotores están en su objetivo. Si uno falla, por ejemplo con `stall`, la orden termina en `failed` con ese código, y el otro rotor completa su movimiento.
+
 ## Actualizaciones en directo [#live-updates]
 
 En lugar de pedir el estado una y otra vez, abre la transmisión en directo de la estación: un `text/event-stream` que envía cada cambio al momento. Empieza con el estado de cada Drive y después envía:
