@@ -71,6 +71,7 @@ The bridge never installs an update on its own, so a running contest or satellit
 | **Token refused** | The token expired or was revoked. Create a new one and use **Replace token**. |
 | **Control unreachable** | Check the internet connection of this PC. Your software gets errors until it is back. |
 | **Drive offline** | The Drive is off or has lost its connection. Moves are refused until it is back. |
+| **Fault** on a rotator | The Drive stopped the rotator, for example because it stalled. Check the rotator and its cable, then clear the fault: close the alert in Nortif Control, or press **OK** on the Drive. If it always stops at the same heading, it reaches an end-stop before its limits: run [Find the limits](/en/control/drive-settings#find-the-limits). |
 | **Read-only token** | The token can read but not turn. Create a token with **Read and control** and use **Replace token**. |
 | **Your settings could not be read** | The settings file was damaged, for example by editing it by hand. The bridge keeps it as `settings.json.unreadable` in `%APPDATA%\com.nortif.stationbridge` and starts the setup again. Go through the setup; the old file shows the values you had. |
 | Your software turns nothing | Open **Activity**: it shows whether the request arrived and what the bridge did with it. |
