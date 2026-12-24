@@ -40,11 +40,20 @@ The weather service receives the position of the station rounded to about 1 km.
 
 The arrow on the station's weather card shows the details: the solar flux, the K index, the X-rays, the sunspot number and the bands. The band states come from the estimated MUF at the station, or from the reports of the last 30 minutes when a WSPRnet login is saved in **Settings › API**.
 
-## Wind alert
+## Wind alert [#wind-alert]
 
 **Warn the members** shows a banner on the station's page when the wind or the gusts reach the limits you set, and sends a notification. The alert ends when both have stayed below their limits for 30 minutes.
 
 **Park the antennas by themselves** goes one step further: when the alert starts, satellite tracking stops and each online Drive goes to its **Parking** preset. The list below shows which Drives have one. Without it, members can choose **Park the antennas** in the banner.
+
+**How** chooses what parking does, by itself and with **Park the antennas** in the banner:
+
+- **Parking preset**: each online Drive goes to its Parking preset.
+- **With the wind**: each antenna turns so that the wind loads it least, the way set for its rotator in [Drive settings › Rotators](/en/control/drive-settings#wind). When the wind turns by 30° or more, the antennas turn again, at most every 30 minutes, until the alert ends. An antenna that someone moves stops following the wind until the next alert. An elevation rotator goes to the elevation of its Parking preset, or stays where it is.
+
+<Shot name="weather-wind.en" alt="How set to With the wind, with how each antenna faces the wind" />
+
+While the antennas follow the wind, the banner says how many do instead of offering **Park the antennas**.
 
 <Callout type="warn">
 The values come from a weather service for the area, not from a sensor at your mast. Local gusts can be stronger. Do not rely on the alert alone to protect your antennas.
@@ -57,3 +66,13 @@ The values come from a weather service for the area, not from a sensor at your m
 3. Switch on **Park the antennas by themselves** and check that every Drive in the list shows its Parking preset.
 
 Each change is saved as you make it; there is nothing else to press.
+
+### Example: let the antennas turn with the wind
+
+A club has a tribander and a 40 m beam on one tower. Their booms take the least wind across it.
+
+1. In [Drive settings › Rotators](/en/control/drive-settings#wind), keep **Boom across the wind** under **In a wind alert** for both rotators.
+2. In **Station settings › Weather**, switch on **Warn the members**, enter `50` in **Gusts above** and switch on **Park the antennas by themselves**.
+3. Under **How**, choose **With the wind** and check the list: each antenna shows how it will face the wind.
+
+When the gusts reach 50 km/h with the wind from 300°, each boom turns to 30° or 210°, whichever is nearer and inside the rotator's limits.

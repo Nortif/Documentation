@@ -804,6 +804,22 @@
     "schema.DeviceDetail.antennas.2": {
       "source": "The antennas on the mast of rotator 2",
       "text": "ローテーター 2 のマストのアンテナ"
+    },
+    "schema.DeviceDetail.wind_face": {
+      "source": "How each azimuth rotator faces the wind when its station parks the antennas with the wind; kept in Nortif Control only",
+      "text": "ステーションがアンテナを風に合わせてパークするとき、各方位ローテーターがどの向きで風を受けるか。Nortif Control にだけ保存されます"
+    },
+    "schema.DeviceDetail.wind_face._": {
+      "source": "How each azimuth rotator faces the wind when its station parks the antennas with the wind; kept in Nortif Control only",
+      "text": "ステーションがアンテナを風に合わせてパークするとき、各方位ローテーターがどの向きで風を受けるか。Nortif Control にだけ保存されます"
+    },
+    "schema.DeviceDetail.wind_face.1": {
+      "source": "`across`: the boom across the wind, its elements edge-on (the default); `along`: the boom into the wind",
+      "text": "`across`: ブームを風に直角にし、エレメントの薄い側を風に向けます(既定)。`along`: ブームを風上に向けます"
+    },
+    "schema.DeviceDetail.wind_face.2": {
+      "source": "`across`: the boom across the wind, its elements edge-on (the default); `along`: the boom into the wind",
+      "text": "`across`: ブームを風に直角にし、エレメントの薄い側を風に向けます(既定)。`along`: ブームを風上に向けます"
     }
   }
 }

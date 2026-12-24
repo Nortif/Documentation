@@ -40,11 +40,20 @@ Der Wetterdienst erhält die Position der Station auf etwa 1 km gerundet.
 
 Der Pfeil auf der Wetterkarte der Station zeigt die Einzelheiten: den solaren Flux, den K-Index, die Röntgenstrahlung, die Sonnenfleckenzahl und die Bänder. Der Zustand der Bänder ergibt sich aus der geschätzten MUF an der Station oder aus den Meldungen der letzten 30 Minuten, wenn unter **Einstellungen › API** eine Anmeldung bei WSPRnet gespeichert ist.
 
-## Windwarnung
+## Windwarnung [#wind-alert]
 
 **Mitglieder warnen** zeigt einen Hinweis auf der Seite der Station, wenn der Wind oder die Böen die gesetzten Grenzen erreichen, und sendet eine Benachrichtigung. Die Warnung endet, wenn beide 30 Minuten lang unter ihren Grenzen geblieben sind.
 
 **Antennen selbst parken** geht einen Schritt weiter: Wenn die Warnung beginnt, endet die Satellitenverfolgung, und jeder Drive, der online ist, fährt zu seinem **Parken**-Preset. Die Liste darunter zeigt, welche Drives eines haben. Ohne diese Option können die Mitglieder im Hinweis **Antennen parken** wählen.
+
+**Wie** legt fest, was das Parken tut, selbsttätig und mit **Antennen parken** im Hinweis:
+
+- **Preset Parken**: Jeder Drive, der online ist, fährt zu seinem Preset Parken.
+- **Mit dem Wind**: Jede Antenne dreht so, dass der Wind sie am wenigsten belastet, wie für ihren Rotor unter [Einstellungen des Drive › Rotoren](/de/control/drive-settings#wind) gewählt. Dreht der Wind um 30° oder mehr, drehen die Antennen nach, höchstens alle 30 Minuten, bis die Warnung endet. Eine Antenne, die jemand bewegt, folgt dem Wind erst bei der nächsten Warnung wieder. Ein Elevationsrotor fährt auf die Elevation seines Presets Parken oder bleibt, wo er ist.
+
+<Shot name="weather-wind.de" alt="Wie auf Mit dem Wind, mit der Ausrichtung jeder Antenne zum Wind" />
+
+Solange die Antennen dem Wind folgen, nennt der Hinweis ihre Zahl statt **Antennen parken** anzubieten.
 
 <Callout type="warn">
 Die Werte stammen von einem Wetterdienst für die Gegend, nicht von einem Sensor an Ihrem Mast. Örtliche Böen können stärker sein. Verlassen Sie sich zum Schutz Ihrer Antennen nicht allein auf die Warnung.
@@ -57,3 +66,13 @@ Die Werte stammen von einem Wetterdienst für die Gegend, nicht von einem Sensor
 3. Schalten Sie **Antennen selbst parken** ein und prüfen Sie, dass jeder Drive in der Liste sein Parken-Preset zeigt.
 
 Jede Änderung wird sofort gespeichert; Sie müssen nichts weiter drücken.
+
+### Beispiel: die Antennen mit dem Wind drehen lassen
+
+Ein Club hat einen Tribander und einen 40-m-Beam am selben Mast. Ihre Booms nehmen quer zum Wind am wenigsten Wind auf.
+
+1. Lassen Sie unter [Einstellungen des Drive › Rotoren](/de/control/drive-settings#wind) bei beiden Rotoren **Boom quer zum Wind** unter **Bei einer Windwarnung**.
+2. Schalten Sie unter **Stationseinstellungen › Wetter** **Mitglieder warnen** ein, geben Sie `50` bei **Böen über** ein und schalten Sie **Antennen selbst parken** ein.
+3. Wählen Sie bei **Wie** **Mit dem Wind** und prüfen Sie die Liste: Jede Antenne zeigt, wie sie zum Wind stehen wird.
+
+Erreichen die Böen 50 km/h bei Wind aus 300°, dreht jeder Boom auf 30° oder 210°, je nachdem, was näher und innerhalb der Grenzen des Rotors liegt.

@@ -40,11 +40,20 @@ El servicio meteorológico recibe la posición de la estación redondeada a 1 km
 
 La flecha de la tarjeta del tiempo de la estación muestra los detalles: el flujo solar, el índice K, los rayos X, el número de manchas solares y las bandas. El estado de las bandas sale de la MUF estimada en la estación, o de los informes de los últimos 30 minutos cuando hay un acceso de WSPRnet guardado en **Ajustes › API**.
 
-## Alerta de viento
+## Alerta de viento [#wind-alert]
 
 **Avisar a los miembros** muestra un aviso en la página de la estación cuando el viento o las rachas llegan a los límites que fijas, y envía una notificación. La alerta termina cuando ambos llevan 30 minutos por debajo de sus límites.
 
 **Aparcar las antenas automáticamente** va un paso más allá: cuando empieza la alerta, se detiene el seguimiento de satélites y cada Drive en línea va a su preset de **Parking**. La lista de abajo muestra qué Drives tienen uno. Sin esta opción, los miembros pueden elegir **Aparcar las antenas** en el aviso.
+
+**Cómo** elige qué hace el aparcamiento, automático y con **Aparcar las antenas** en el aviso:
+
+- **Preset Parking**: cada Drive en línea va a su preset Parking.
+- **Con el viento**: cada antena gira para que el viento la cargue lo menos posible, como se haya elegido para su rotor en [Ajustes del Drive › Rotores](/es/control/drive-settings#wind). Si el viento cambia 30° o más, las antenas vuelven a girar, como mucho cada 30 minutos, hasta que acaba la alerta. Una antena que alguien mueve deja de seguir el viento hasta la próxima alerta. Un rotor de elevación va a la elevación de su preset Parking, o se queda donde está.
+
+<Shot name="weather-wind.es" alt="Cómo en Con el viento, con la forma en que cada antena encara el viento" />
+
+Mientras las antenas siguen el viento, el aviso dice cuántas lo hacen en lugar de ofrecer **Aparcar las antenas**.
 
 <Callout type="warn">
 Los valores vienen de un servicio meteorológico para la zona, no de un sensor en tu mástil. Las rachas locales pueden ser más fuertes. No confíes solo en la alerta para proteger tus antenas.
@@ -57,3 +66,13 @@ Los valores vienen de un servicio meteorológico para la zona, no de un sensor e
 3. Activa **Aparcar las antenas automáticamente** y comprueba que cada Drive de la lista muestra su preset de Parking.
 
 Cada cambio se guarda según lo haces; no hay que pulsar nada más.
+
+### Ejemplo: dejar que las antenas giren con el viento
+
+Un club tiene una tribanda y una antena de 40 m en la misma torre. Sus booms reciben menos viento de través.
+
+1. En [Ajustes del Drive › Rotores](/es/control/drive-settings#wind), deja **Boom de través al viento** en **En una alerta de viento** para los dos rotores.
+2. En **Ajustes de la estación › Tiempo**, activa **Avisar a los miembros**, escribe `50` en **Rachas por encima de** y activa **Aparcar las antenas automáticamente**.
+3. En **Cómo**, elige **Con el viento** y revisa la lista: cada antena muestra cómo encarará el viento.
+
+Cuando las rachas llegan a 50 km/h con viento del 300°, cada boom gira a 30° o a 210°, el más cercano dentro de los límites del rotor.

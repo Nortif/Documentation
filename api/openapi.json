@@ -995,6 +995,23 @@
             "additionalProperties": false,
             "description": "The antennas each azimuth rotator turns, kept in Nortif Control only; each points at the rotator's bearing plus its offset. Empty: none set up, the rotator is one antenna."
           },
+          "wind_face": {
+            "type": "object",
+            "properties": {
+              "1": {
+                "$ref": "#/components/schemas/WindFace"
+              },
+              "2": {
+                "$ref": "#/components/schemas/WindFace"
+              }
+            },
+            "required": [
+              "1",
+              "2"
+            ],
+            "additionalProperties": false,
+            "description": "How each azimuth rotator faces the wind when its station parks the antennas with the wind; kept in Nortif Control only"
+          },
           "settings_supported": {
             "type": "boolean",
             "description": "The Drive firmware supports display, language, time and cold-start in the configuration, the raw Sense vectors and the procedures"
@@ -1341,6 +1358,7 @@
           "description",
           "rotator_models",
           "antennas",
+          "wind_face",
           "settings_supported",
           "alarm_clear_supported",
           "settings_v6_supported",
@@ -1982,6 +2000,14 @@
           "operator",
           "viewer"
         ]
+      },
+      "WindFace": {
+        "type": "string",
+        "enum": [
+          "across",
+          "along"
+        ],
+        "description": "`across`: the boom across the wind, its elements edge-on (the default); `along`: the boom into the wind"
       }
     }
   },

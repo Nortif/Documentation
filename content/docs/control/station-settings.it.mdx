@@ -40,11 +40,20 @@ Il servizio meteo riceve la posizione della stazione arrotondata a circa 1 km.
 
 La freccia sulla scheda meteo della stazione mostra i dettagli: il flusso solare, l'indice K, i raggi X, il numero di macchie solari e le bande. Lo stato delle bande deriva dalla MUF stimata alla stazione, oppure dai report degli ultimi 30 minuti quando in **Impostazioni › API** è salvato un accesso a WSPRnet.
 
-## Allerta vento
+## Allerta vento [#wind-alert]
 
 **Avvisa i membri** mostra un banner nella pagina della stazione quando il vento o le raffiche raggiungono i limiti che imposti, e invia una notifica. L'allerta finisce quando entrambi sono rimasti sotto i loro limiti per 30 minuti.
 
 **Parcheggia le antenne da sole** fa un passo in più: quando l'allerta inizia, l'inseguimento dei satelliti si ferma e ogni Drive online va al suo preset di **Parcheggio**. L'elenco sotto mostra quali Drive ne hanno uno. Senza questa opzione, i membri possono scegliere **Parcheggia le antenne** nel banner.
+
+**Come** sceglie cosa fa il parcheggio, da solo e con **Parcheggia le antenne** nel banner:
+
+- **Preset Parcheggio**: ogni Drive online va al suo preset Parcheggio.
+- **Con il vento**: ogni antenna ruota in modo che il vento la carichi il meno possibile, come scelto per il suo rotore in [Impostazioni del Drive › Rotori](/it/control/drive-settings#wind). Quando il vento gira di 30° o più, le antenne ruotano di nuovo, al massimo ogni 30 minuti, finché l'allerta finisce. Un'antenna che qualcuno muove smette di seguire il vento fino all'allerta successiva. Un rotore di elevazione va all'elevazione del suo preset Parcheggio, o resta dov'è.
+
+<Shot name="weather-wind.it" alt="Come impostato su Con il vento, con il modo in cui ogni antenna affronta il vento" />
+
+Mentre le antenne seguono il vento, il banner dice quante lo fanno invece di offrire **Parcheggia le antenne**.
 
 <Callout type="warn">
 I valori provengono da un servizio meteo per la zona, non da un sensore sul tuo palo. Le raffiche locali possono essere più forti. Non affidarti solo all'allerta per proteggere le tue antenne.
@@ -57,3 +66,13 @@ I valori provengono da un servizio meteo per la zona, non da un sensore sul tuo 
 3. Attiva **Parcheggia le antenne da sole** e controlla che ogni Drive dell'elenco mostri il suo preset di Parcheggio.
 
 Ogni modifica viene salvata man mano; non c'è altro da premere.
+
+### Esempio: lasciare che le antenne ruotino con il vento
+
+Un club ha una tribanda e una direttiva per i 40 m sullo stesso traliccio. I loro boom prendono meno vento di traverso.
+
+1. In [Impostazioni del Drive › Rotori](/it/control/drive-settings#wind), lascia **Boom di traverso al vento** in **Durante un'allerta vento** per entrambi i rotori.
+2. In **Impostazioni della stazione › Meteo**, attiva **Avvisa i membri**, scrivi `50` in **Raffiche oltre** e attiva **Parcheggia le antenne da sole**.
+3. In **Come**, scegli **Con il vento** e controlla l'elenco: ogni antenna mostra come affronterà il vento.
+
+Quando le raffiche arrivano a 50 km/h con il vento da 300°, ogni boom ruota a 30° o a 210°, il più vicino entro i limiti del rotore.

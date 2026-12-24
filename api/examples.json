@@ -61,6 +61,7 @@
       ],
       "2": []
     },
+    "wind_face": { "1": "across", "2": "across" },
     "sense_info": { "fw": "1.0.0", "hw": "0.1", "axis": "+X", "elevation_axle": null },
     "clock": { "source": "gnss", "utc_offset_min": 60 },
     "procedure": null,

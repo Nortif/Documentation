@@ -40,11 +40,20 @@ Le service météo reçoit la position de la station arrondie à environ 1 km.
 
 La flèche de la carte météo de la station affiche les détails : le flux solaire, l’indice K, les rayons X, le nombre de taches solaires et les bandes. L’état des bandes vient de la MUF estimée à la station, ou des rapports des 30 dernières minutes quand un accès WSPRnet est enregistré dans **Paramètres › API**.
 
-## Alerte de vent
+## Alerte de vent [#wind-alert]
 
 **Prévenir les membres** affiche un bandeau sur la page de la station quand le vent ou les rafales atteignent les limites que vous fixez, et envoie une notification. L’alerte se termine quand les deux sont restés 30 minutes sous leurs limites.
 
 **Garer les antennes automatiquement** va plus loin : quand l’alerte commence, le suivi de satellite s’arrête et chaque Drive en ligne va à son préréglage de **Parking**. La liste en dessous montre quels Drives en ont un. Sans cette option, les membres peuvent choisir **Garer les antennes** dans le bandeau.
+
+**Comment** choisit ce que fait le garage, automatique ou avec **Garer les antennes** dans le bandeau :
+
+- **Preset Parking** : chaque Drive en ligne va à son preset Parking.
+- **Avec le vent** : chaque antenne tourne pour que le vent la charge le moins possible, comme choisi pour son rotor dans [Paramètres du Drive › Rotors](/fr/control/drive-settings#wind). Quand le vent tourne de 30° ou plus, les antennes tournent à nouveau, au plus toutes les 30 minutes, jusqu’à la fin de l’alerte. Une antenne que quelqu’un déplace ne suit plus le vent jusqu’à la prochaine alerte. Un rotor d’élévation va à l’élévation de son preset Parking, ou reste où il est.
+
+<Shot name="weather-wind.fr" alt="Comment réglé sur Avec le vent, avec l’orientation de chaque antenne face au vent" />
+
+Tant que les antennes suivent le vent, le bandeau indique combien le font au lieu de proposer **Garer les antennes**.
 
 <Callout type="warn">
 Les valeurs viennent d’un service météo pour la région, pas d’un capteur sur votre mât. Les rafales locales peuvent être plus fortes. Ne comptez pas sur la seule alerte pour protéger vos antennes.
@@ -57,3 +66,13 @@ Les valeurs viennent d’un service météo pour la région, pas d’un capteur 
 3. Activez **Garer les antennes automatiquement** et vérifiez que chaque Drive de la liste affiche son préréglage de Parking.
 
 Chaque modification est enregistrée au fur et à mesure ; il n’y a rien d’autre à appuyer.
+
+### Exemple : laisser les antennes tourner avec le vent
+
+Un club a une tribande et une antenne 40 m sur le même pylône. Leurs booms prennent le moins de vent en travers.
+
+1. Dans [Paramètres du Drive › Rotors](/fr/control/drive-settings#wind), gardez **Boom en travers du vent** sous **Pendant une alerte vent** pour les deux rotors.
+2. Dans **Paramètres de la station › Météo**, activez **Prévenir les membres**, saisissez `50` dans **Rafales au-dessus de** et activez **Garer les antennes automatiquement**.
+3. Sous **Comment**, choisissez **Avec le vent** et vérifiez la liste : chaque antenne indique comment elle fera face au vent.
+
+Quand les rafales atteignent 50 km/h avec un vent du 300°, chaque boom tourne à 30° ou à 210°, le plus proche dans les limites du rotor.

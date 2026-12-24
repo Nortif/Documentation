@@ -503,6 +503,34 @@
     952,
     519
   ],
+  "ds-wind.de": [
+    852,
+    216
+  ],
+  "ds-wind.en": [
+    852,
+    216
+  ],
+  "ds-wind.es": [
+    852,
+    216
+  ],
+  "ds-wind.fr": [
+    852,
+    216
+  ],
+  "ds-wind.it": [
+    852,
+    216
+  ],
+  "ds-wind.ja": [
+    852,
+    216
+  ],
+  "ds-wind.pt": [
+    852,
+    216
+  ],
   "limits.de": [
     480,
     602
@@ -979,32 +1007,60 @@
     444,
     721
   ],
+  "weather-wind.de": [
+    952,
+    631
+  ],
+  "weather-wind.en": [
+    952,
+    631
+  ],
+  "weather-wind.es": [
+    952,
+    631
+  ],
+  "weather-wind.fr": [
+    952,
+    631
+  ],
+  "weather-wind.it": [
+    952,
+    631
+  ],
+  "weather-wind.ja": [
+    952,
+    611
+  ],
+  "weather-wind.pt": [
+    952,
+    631
+  ],
   "weather.de": [
     952,
-    962
+    1019
   ],
   "weather.en": [
     952,
-    962
+    1019
   ],
   "weather.es": [
     952,
-    962
+    1019
   ],
   "weather.fr": [
     952,
-    962
+    1019
   ],
   "weather.it": [
     952,
-    962
+    1019
   ],
   "weather.ja": [
     952,
-    942
+    999
   ],
   "weather.pt": [
     952,
-    962
+    1019
   ]
 }

@@ -804,6 +804,22 @@
     "schema.DeviceDetail.antennas.2": {
       "source": "The antennas on the mast of rotator 2",
       "text": "Le antenne sul palo del rotore 2"
+    },
+    "schema.DeviceDetail.wind_face": {
+      "source": "How each azimuth rotator faces the wind when its station parks the antennas with the wind; kept in Nortif Control only",
+      "text": "Come ogni rotore di azimut affronta il vento quando la sua stazione parcheggia le antenne con il vento; conservato solo in Nortif Control"
+    },
+    "schema.DeviceDetail.wind_face._": {
+      "source": "How each azimuth rotator faces the wind when its station parks the antennas with the wind; kept in Nortif Control only",
+      "text": "Come ogni rotore di azimut affronta il vento quando la sua stazione parcheggia le antenne con il vento; conservato solo in Nortif Control"
+    },
+    "schema.DeviceDetail.wind_face.1": {
+      "source": "`across`: the boom across the wind, its elements edge-on (the default); `along`: the boom into the wind",
+      "text": "`across`: il boom di traverso al vento, con gli elementi di taglio (predefinito); `along`: il boom verso il vento"
+    },
+    "schema.DeviceDetail.wind_face.2": {
+      "source": "`across`: the boom across the wind, its elements edge-on (the default); `along`: the boom into the wind",
+      "text": "`across`: il boom di traverso al vento, con gli elementi di taglio (predefinito); `along`: il boom verso il vento"
     }
   }
 }
