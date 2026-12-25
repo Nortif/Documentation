@@ -120,6 +120,16 @@ If that end is more than 30° from the CCW limit, the Drive shows **End away fro
   <Screen name="screen-g10" caption="Turn not known" />
 </Screens>
 
+### Presets outside the new limits [#presets-moved]
+
+**Save** always stores the limits. A preset outside them moves to the nearest new limit, and the last screen names each one before you save, for example **Presets moved into the new limits: PARKING from 0.0° to 2.5°, USA from 0.0° to 2.5°.** With more than three it ends with "and 2 more". After **Save** the Drive confirms **Presets were moved into the new limits.** [Set the limits](#set-the-limits) works the same way.
+
+<Screens>
+  <Screen name="screen-g8p" caption="Check the values: two presets move to the lower limit" />
+</Screens>
+
+On an azimuth rotator this happens only when the travel is shorter than 360°: a preset then moves to the heading of the nearer end. To put a moved preset somewhere else, edit the preset.
+
 ## No end-stops [#set-the-limits]
 
 Some rotators, such as the Prosistel D series, have nothing that stops them at their ends. Tell the Drive with the switch **End-stops at both ends**, off, in the first step of the limits: on the Drive, or in Nortif Control ([Set the limits by hand](/en/control/drive-settings#set-the-limits)). From then on the Drive never drives that rotator to an end, and **Limits** shows **Set the limits** with the **CCW limit**, **Total rotation** and **CW limit**.

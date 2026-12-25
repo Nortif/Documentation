@@ -73,6 +73,16 @@ I limiti di un rotore di elevazione restano tra 0° e 180°. Un fine corsa infer
 
 Esempio: un rotore di elevazione con potenziometro il cui fine corsa inferiore si trova 2° sotto l'orizzonte. Al passo 3, inserisci −2° come elevazione al fine corsa inferiore e 180° come escursione. **Controlla i limiti** mostra un limite inferiore di 0° e un limite superiore di 178°: l'antenna non punta mai sotto l'orizzonte.
 
+### Preset fuori dai nuovi limiti [#presets-moved]
+
+**Salva** memorizza sempre i limiti trovati o impostati. Un preset che resta fuori viene spostato al nuovo limite più vicino, così ogni preset resta dentro i limiti. Prima di salvare, **Controlla i limiti** nomina ogni preset spostato, con la posizione vecchia e quella nuova. Vale sia per la ricerca dei limiti sia per l’[impostazione a mano](#set-the-limits).
+
+<Shot name="limits-moved.it" alt="Controlla i limiti: 2 preset vengono spostati dentro i nuovi limiti, Park da 0,0° e Moonrise da 5,0° a 10,0°" />
+
+Esempio: un rotore di elevazione con i preset Park a 0° e Moonrise a 5°. Al passo 3 inserisci 10° come elevazione al fine corsa inferiore e 80° come escursione. **Controlla i limiti** mostra «2 preset vengono spostati dentro i nuovi limiti»: Park 0,0° → 10,0° e Moonrise 5,0° → 10,0°. Dopo **Salva** i limiti sono 10° e 90°, ed entrambi i preset puntano a 10°. Per portare un preset altrove, modificalo nella scheda **Preset**.
+
+Su un rotore di azimut succede solo quando la nuova escursione è inferiore a 360°: un preset che resta fuori viene spostato all’orientamento dell’estremo più vicino. I Drive con un firmware precedente non salvano i limiti finché un preset resta fuori: aggiorna il Drive oppure modifica prima il preset.
+
 ### Impostare i limiti a mano [#set-the-limits]
 
 Alcuni rotori, come la serie D di Prosistel, non hanno fine corsa: solo la loro centralina ferma il motore, in base al potenziometro. Il Drive non porta mai un rotore così a un estremo. La sua pagina mostra **Limiti · impostati a mano** e **Imposta i limiti…** al posto di **Trova i limiti…**, e non ha limiti operativi separati. **Imposta i limiti…** apre lo stesso interruttore, **Fine corsa a entrambi gli estremi**.

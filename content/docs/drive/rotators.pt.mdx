@@ -120,6 +120,16 @@ Se esse batente ficar a mais de 30° do limite anti-horário, o Drive mostra **B
   <Screen name="screen-g10" caption="Volta desconhecida" />
 </Screens>
 
+### Predefinições fora dos novos limites [#presets-moved]
+
+**Guardar** armazena sempre os limites. Uma predefinição que fique fora é movida para o novo limite mais próximo, e o último ecrã indica cada uma antes de guardar, por exemplo **Predefinições movidas para dentro dos novos limites: PARKING de 0.0° para 2.5°, USA de 0.0° para 2.5°.** Se forem mais de três, termina com «e mais 2». Depois de **Guardar**, o Drive confirma: **As predefinições foram movidas para dentro dos novos limites.** [Definir os limites](#set-the-limits) funciona da mesma forma.
+
+<Screens>
+  <Screen name="screen-g8p" caption="Verifique os valores: duas predefinições são movidas para o limite inferior" />
+</Screens>
+
+Num rotor de azimute isto só acontece quando a amplitude é inferior a 360°: a predefinição é então movida para o rumo do extremo mais próximo. Para pôr noutro sítio uma predefinição movida, edite essa predefinição.
+
 ## Sem batentes [#set-the-limits]
 
 Alguns rotores, como a série D da Prosistel, não têm nada que os pare nos seus extremos. Indique-o ao Drive com o interruptor **Batentes nos dois extremos** desligado, no primeiro passo dos limites: no Drive ou no Nortif Control ([Definir os limites à mão](/pt/control/drive-settings#set-the-limits)). A partir daí, o Drive nunca leva esse rotor a um extremo, e **Limites** mostra **Definir os limites** com o **Limite anti-horário**, a **Rotação total** e o **Limite horário**.

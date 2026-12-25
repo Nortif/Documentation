@@ -73,6 +73,16 @@ Os limites de um rotor de elevação ficam entre 0° e 180°. Um batente inferio
 
 Exemplo: um rotor de elevação com potenciómetro cujo batente inferior fica 2° abaixo do horizonte. No passo 3, introduza −2° como elevação no batente inferior e 180° como amplitude. **Verifique os limites** mostra um limite inferior de 0° e um limite superior de 178°: a antena nunca aponta abaixo do horizonte.
 
+### Predefinições fora dos novos limites [#presets-moved]
+
+**Guardar** armazena sempre os limites encontrados ou definidos. Uma predefinição que fique fora deles é movida para o novo limite mais próximo, por isso todas as predefinições ficam dentro dos limites. Antes de guardar, **Verifique os limites** indica cada predefinição movida, com a posição antiga e a nova. Funciona da mesma forma ao procurar os limites e ao [defini-los à mão](#set-the-limits).
+
+<Shot name="limits-moved.pt" alt="Verifique os limites: 2 predefinições são movidas para dentro dos novos limites, Park de 0,0° e Moonrise de 5,0° para 10,0°" />
+
+Exemplo: um rotor de elevação com as predefinições Park a 0° e Moonrise a 5°. No passo 3 introduz 10° como elevação no batente inferior e 80° como amplitude. **Verifique os limites** mostra «2 predefinições são movidas para dentro dos novos limites»: Park 0,0° → 10,0° e Moonrise 5,0° → 10,0°. Depois de **Guardar**, os limites são 10° e 90°, e as duas predefinições apontam para 10°. Para pôr uma predefinição noutro sítio, altere-a no separador **Predefinições**.
+
+Num rotor de azimute isto só acontece quando a nova amplitude é inferior a 360°: uma predefinição que fique fora é movida para o rumo do extremo mais próximo. Os Drive com firmware anterior não guardam os limites enquanto uma predefinição estiver fora deles: atualize o Drive ou altere primeiro a predefinição.
+
 ### Definir os limites à mão [#set-the-limits]
 
 Alguns rotores, como a série D da Prosistel, não têm batentes: só a sua caixa de controlo para o motor, a partir do potenciómetro. O Drive nunca leva um rotor assim a um extremo. A sua página mostra **Limites · definidos à mão** e **Definir os limites…** em vez de **Encontrar os limites…**, e não tem limites operacionais à parte. **Definir os limites…** abre o mesmo interruptor, **Batentes nos dois extremos**.

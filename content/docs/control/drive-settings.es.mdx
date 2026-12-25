@@ -73,6 +73,16 @@ Los límites de un rotor de elevación quedan entre 0° y 180°. Un tope inferio
 
 Ejemplo: un rotor de elevación con potenciómetro cuyo tope inferior queda 2° por debajo del horizonte. En el paso 3, escribe −2° como elevación en el tope inferior y 180° como recorrido. **Comprueba los límites** muestra un límite inferior de 0° y un límite superior de 178°, así que la antena nunca apunta por debajo del horizonte.
 
+### Presets fuera de los nuevos límites [#presets-moved]
+
+**Guardar** siempre almacena los límites que has encontrado o fijado. Un preset que queda fuera de ellos se mueve al nuevo límite más cercano, así que todos los presets quedan dentro de los límites. Antes de guardar, **Comprueba los límites** nombra cada preset que se mueve, con su posición anterior y la nueva. Funciona igual al buscar los límites y al [fijar los límites a mano](#set-the-limits).
+
+<Shot name="limits-moved.es" alt="Comprueba los límites: 2 presets se mueven dentro de los nuevos límites, Park desde 0,0° y Moonrise desde 5,0° a 10,0°" />
+
+Ejemplo: un rotor de elevación con los presets Park a 0° y Moonrise a 5°. En el paso 3 introduces 10° como elevación en el tope inferior y 80° como recorrido. **Comprueba los límites** muestra «2 presets se mueven dentro de los nuevos límites»: Park 0,0° → 10,0° y Moonrise 5,0° → 10,0°. Tras **Guardar**, los límites son 10° y 90°, y los dos presets apuntan a 10°. Para llevar un preset a otro sitio, cámbialo en la pestaña **Presets**.
+
+En un rotor de azimut solo ocurre cuando el nuevo recorrido es menor de 360°: un preset que queda fuera se mueve al rumbo del extremo más cercano. Los Drive con un firmware anterior no guardan los límites mientras un preset queda fuera de ellos: actualiza el Drive o cambia antes el preset.
+
 ### Fijar los límites a mano [#set-the-limits]
 
 Algunos rotores, como la serie D de Prosistel, no tienen topes: solo su caja de control para el motor, a partir del potenciómetro. El Drive nunca lleva un rotor así a un extremo. Su página muestra **Límites · fijados a mano** y **Fijar los límites…** en lugar de **Buscar los límites…**, y no tiene límites operativos aparte. **Fijar los límites…** abre el mismo interruptor, **Topes en ambos extremos**.

@@ -73,6 +73,16 @@ An elevation rotator's limits stay between 0° and 180°. A lower end below 0° 
 
 Example: an elevation rotator with a potentiometer whose lower end-stop sits 2° below the horizon. In step 3, enter −2° as the elevation at the lower end and 180° as the travel. **Check the limits** shows a lower limit of 0° and an upper limit of 178°, so the antenna never points below the horizon.
 
+### Presets outside the new limits [#presets-moved]
+
+**Save** always stores the limits you found or set. A preset that falls outside them moves to the nearest new limit, so every preset stays inside the limits. **Check the limits** names each preset that moves, with its old and new place, before you save. Find the limits and [Set the limits by hand](#set-the-limits) both work this way.
+
+<Shot name="limits-moved.en" alt="Check the limits: 2 presets move into the new limits, Park from 0.0° and Moonrise from 5.0° to 10.0°" />
+
+Example: an elevation rotator with the presets Park at 0° and Moonrise at 5°. In step 3 you enter 10° as the elevation at the lower end and 80° as the travel. **Check the limits** shows "2 presets move into the new limits": Park 0.0° → 10.0° and Moonrise 5.0° → 10.0°. After **Save** the limits are 10° and 90°, and both presets point at 10°. To put a preset somewhere else, change it on the **Presets** tab.
+
+On an azimuth rotator this happens only when the new travel is shorter than 360°: a preset outside it moves to the heading of the nearer end. Drives with older firmware do not save the limits while a preset lies outside them: update the Drive, or change the preset first.
+
 ### Set the limits by hand [#set-the-limits]
 
 Some rotators, such as the Prosistel D series, have no end-stops: only their control box stops the motor, from the potentiometer. The Drive never drives such a rotator to an end. Its page shows **Limits · set by hand** and **Set the limits…** in place of **Find the limits…**, and it has no separate operational limits. **Set the limits…** opens the same switch, **End-stops at both ends**.

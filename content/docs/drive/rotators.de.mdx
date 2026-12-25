@@ -122,6 +122,16 @@ Liegt dieser Anschlag mehr als 30° von der linken Grenze entfernt, zeigt der Dr
   <Screen name="screen-g10" caption="Umdrehung unbekannt" />
 </Screens>
 
+### Presets außerhalb der neuen Grenzen [#presets-moved]
+
+**Speichern** speichert die Grenzen immer. Ein Preset außerhalb wird an die nächstgelegene neue Grenze verschoben, und der letzte Bildschirm nennt jedes vor dem Speichern, zum Beispiel **Presets in die neuen Grenzen verschoben: PARKING von 0.0° auf 2.5°, USA von 0.0° auf 2.5°.** Bei mehr als drei endet er mit „und 2 weitere“. Nach **Speichern** bestätigt der Drive: **Presets wurden in die neuen Grenzen verschoben.** [Grenzen festlegen](#set-the-limits) funktioniert genauso.
+
+<Screens>
+  <Screen name="screen-g8p" caption="Werte prüfen: zwei Presets werden an die untere Grenze verschoben" />
+</Screens>
+
+Bei einem Azimutrotor geschieht das nur, wenn der Drehbereich kürzer als 360° ist: Das Preset wird dann auf die Richtung des näheren Endes verschoben. Um ein verschobenes Preset an eine andere Stelle zu legen, bearbeiten Sie das Preset.
+
 ## Keine Anschläge [#set-the-limits]
 
 Manche Rotoren, etwa die D-Serie von Prosistel, haben nichts, was sie an ihren Enden anhält. Teilen Sie das dem Drive mit dem Schalter **Anschläge an beiden Enden** mit, ausgeschaltet, im ersten Schritt der Grenzen: am Drive oder in Nortif Control ([Grenzen von Hand festlegen](/de/control/drive-settings#set-the-limits)). Von da an fährt der Drive diesen Rotor nie an ein Ende, und **Grenzen** zeigt **Grenzen festlegen** mit **Grenze links**, **Gesamtdrehung** und **Grenze rechts**.

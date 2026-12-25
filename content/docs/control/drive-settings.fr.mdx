@@ -73,6 +73,16 @@ Les limites d’un rotor d’élévation restent entre 0° et 180°. Une butée 
 
 Exemple : un rotor d’élévation à potentiomètre dont la butée basse se trouve 2° sous l’horizon. À l’étape 3, saisissez −2° comme élévation en butée basse et 180° comme course. **Vérifiez les limites** affiche une limite basse de 0° et une limite haute de 178° : l’antenne ne pointe jamais sous l’horizon.
 
+### Préréglages hors des nouvelles limites [#presets-moved]
+
+**Enregistrer** stocke toujours les limites trouvées ou définies. Un préréglage qui se trouve en dehors est ramené à la nouvelle limite la plus proche : chaque préréglage reste ainsi dans les limites. Avant l’enregistrement, **Vérifiez les limites** nomme chaque préréglage ramené, avec son ancienne et sa nouvelle position. Cela vaut pour la recherche des limites comme pour leur [définition à la main](#set-the-limits).
+
+<Shot name="limits-moved.fr" alt="Vérifiez les limites : 2 préréglages sont ramenés dans les nouvelles limites, Park de 0,0° et Moonrise de 5,0° à 10,0°" />
+
+Exemple : un rotor d’élévation avec les préréglages Park à 0° et Moonrise à 5°. À l’étape 3, vous saisissez 10° comme élévation en butée basse et 80° comme course. **Vérifiez les limites** affiche « 2 préréglages sont ramenés dans les nouvelles limites » : Park 0,0° → 10,0° et Moonrise 5,0° → 10,0°. Après **Enregistrer**, les limites sont 10° et 90°, et les deux préréglages pointent à 10°. Pour placer un préréglage ailleurs, modifiez-le dans l’onglet **Préréglages**.
+
+Sur un rotor d’azimut, cela n’arrive que si la nouvelle course est inférieure à 360° : un préréglage en dehors est ramené au cap de l’extrémité la plus proche. Les Drive dotés d’un firmware plus ancien n’enregistrent pas les limites tant qu’un préréglage se trouve en dehors : mettez le Drive à jour, ou modifiez d’abord le préréglage.
+
 ### Définir les limites à la main [#set-the-limits]
 
 Certains rotors, comme la série D de Prosistel, n’ont pas de butées : seul leur boîtier de commande arrête le moteur, d’après le potentiomètre. Le Drive ne mène jamais un tel rotor en bout de course. Sa page affiche **Limites · définies à la main** et **Définir les limites…** au lieu de **Trouver les limites…**, et il n’a pas de limites utiles distinctes. **Définir les limites…** ouvre le même interrupteur, **Butées aux deux extrémités**.

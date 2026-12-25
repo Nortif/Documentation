@@ -73,6 +73,16 @@ Die Grenzen eines Elevationsrotors liegen zwischen 0° und 180°. Ein unterer An
 
 Beispiel: ein Elevationsrotor mit Potentiometer, dessen unterer Anschlag 2° unter dem Horizont liegt. Geben Sie in Schritt 3 −2° als Elevation am unteren Anschlag und 180° als Drehbereich ein. **Grenzen prüfen** zeigt eine untere Grenze von 0° und eine obere Grenze von 178°: Die Antenne zeigt nie unter den Horizont.
 
+### Presets außerhalb der neuen Grenzen [#presets-moved]
+
+**Speichern** speichert immer die gefundenen oder festgelegten Grenzen. Ein Preset, das außerhalb liegt, wird an die nächstgelegene neue Grenze verschoben, sodass jedes Preset innerhalb der Grenzen bleibt. Vor dem Speichern nennt **Grenzen prüfen** jedes verschobene Preset mit seiner alten und neuen Position. Das gilt beim Suchen der Grenzen ebenso wie beim [Festlegen von Hand](#set-the-limits).
+
+<Shot name="limits-moved.de" alt="Grenzen prüfen: 2 Presets werden in die neuen Grenzen verschoben, Park von 0,0° und Moonrise von 5,0° auf 10,0°" />
+
+Beispiel: ein Elevationsrotor mit den Presets Park bei 0° und Moonrise bei 5°. In Schritt 3 geben Sie 10° als Elevation am unteren Anschlag und 80° als Drehbereich ein. **Grenzen prüfen** zeigt „2 Presets werden in die neuen Grenzen verschoben“: Park 0,0° → 10,0° und Moonrise 5,0° → 10,0°. Nach **Speichern** liegen die Grenzen bei 10° und 90°, und beide Presets zeigen auf 10°. Um ein Preset an eine andere Stelle zu legen, ändern Sie es im Reiter **Presets**.
+
+Bei einem Azimutrotor geschieht das nur, wenn der neue Drehbereich kürzer als 360° ist: Ein Preset außerhalb wird auf die Richtung des näheren Endes verschoben. Drives mit älterer Firmware speichern die Grenzen nicht, solange ein Preset außerhalb liegt: Aktualisieren Sie den Drive oder ändern Sie zuerst das Preset.
+
 ### Grenzen von Hand festlegen [#set-the-limits]
 
 Manche Rotoren, etwa die D-Serie von Prosistel, haben keine Anschläge: Nur ihr Steuergerät hält den Motor an, nach dem Potentiometer. Der Drive fährt einen solchen Rotor nie an ein Ende. Seine Seite zeigt **Grenzen · von Hand festgelegt** und **Grenzen festlegen…** statt **Grenzen ermitteln…**, und er hat keine eigenen Betriebsgrenzen. **Grenzen festlegen…** öffnet denselben Schalter, **Anschläge an beiden Enden**.

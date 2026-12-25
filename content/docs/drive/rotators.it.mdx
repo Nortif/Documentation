@@ -120,6 +120,16 @@ Se quel fine corsa è a più di 30° dal limite antiorario, il Drive mostra **Fi
   <Screen name="screen-g10" caption="Giro sconosciuto" />
 </Screens>
 
+### Preset fuori dai nuovi limiti [#presets-moved]
+
+**Salva** memorizza sempre i limiti. Un preset che resta fuori viene spostato al nuovo limite più vicino, e l’ultima schermata li nomina prima di salvare, per esempio **Preset spostati dentro i nuovi limiti: PARKING da 0.0° a 2.5°, USA da 0.0° a 2.5°.** Se sono più di tre, termina con «e altri 2». Dopo **Salva** il Drive lo conferma: **I preset sono stati spostati dentro i nuovi limiti.** [Imposta i limiti](#set-the-limits) funziona allo stesso modo.
+
+<Screens>
+  <Screen name="screen-g8p" caption="Controlla i valori: due preset vengono spostati al limite inferiore" />
+</Screens>
+
+Su un rotore di azimut succede solo quando l’escursione è inferiore a 360°: il preset viene allora spostato all’orientamento dell’estremo più vicino. Per portare altrove un preset spostato, modifica il preset.
+
 ## Senza fine corsa [#set-the-limits]
 
 Alcuni rotori, come la serie D di Prosistel, non hanno nulla che li fermi ai loro estremi. Indicalo al Drive con l'interruttore **Fine corsa a entrambi gli estremi** disattivo, al primo passo dei limiti: sul Drive o in Nortif Control ([Impostare i limiti a mano](/it/control/drive-settings#set-the-limits)). Da allora il Drive non porta mai quel rotore a un estremo, e **Limiti** mostra **Imposta i limiti** con **Limite antiorario**, **Rotazione totale** e **Limite orario**.

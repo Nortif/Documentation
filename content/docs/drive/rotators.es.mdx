@@ -122,6 +122,16 @@ Si ese tope queda a más de 30° del límite antihorario, el Drive muestra **Top
   <Screen name="screen-g10" caption="Vuelta desconocida" />
 </Screens>
 
+### Presets fuera de los nuevos límites [#presets-moved]
+
+**Guardar** siempre almacena los límites. Un preset que queda fuera se mueve al nuevo límite más cercano, y la última pantalla nombra cada uno antes de guardar, por ejemplo **Presets movidos dentro de los nuevos límites: PARKING de 0.0° a 2.5°, USA de 0.0° a 2.5°.** Si son más de tres, termina con «y 2 más». Tras **Guardar**, el Drive lo confirma: **Los presets se movieron dentro de los nuevos límites.** [Fijar los límites](#set-the-limits) funciona igual.
+
+<Screens>
+  <Screen name="screen-g8p" caption="Comprueba los valores: dos presets se mueven al límite inferior" />
+</Screens>
+
+En un rotor de azimut solo ocurre cuando el recorrido es menor de 360°: el preset se mueve entonces al rumbo del extremo más cercano. Para llevar un preset movido a otro sitio, edita el preset.
+
 ## Sin topes [#set-the-limits]
 
 Algunos rotores, como la serie D de Prosistel, no tienen nada que los pare en sus extremos. Indícalo al Drive con el interruptor **Topes en ambos extremos** desactivado, en el primer paso de los límites: en el Drive o en Nortif Control ([Fijar los límites a mano](/es/control/drive-settings#set-the-limits)). Desde entonces el Drive nunca lleva ese rotor a un extremo, y **Límites** muestra **Fijar los límites** con el **Límite antihorario**, el **Giro total** y el **Límite horario**.

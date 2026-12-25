@@ -122,6 +122,16 @@ Si cette butée est à plus de 30° de la limite antihoraire, le Drive affiche *
   <Screen name="screen-g10" caption="Tour inconnu" />
 </Screens>
 
+### Préréglages hors des nouvelles limites [#presets-moved]
+
+**Enregistrer** stocke toujours les limites. Un préréglage en dehors est ramené à la nouvelle limite la plus proche, et le dernier écran les nomme avant l’enregistrement, par exemple **Presets ramenés dans les nouvelles limites : PARKING de 0.0° à 2.5°, USA de 0.0° à 2.5°.** Au-delà de trois, il se termine par « et 2 autres ». Après **Enregistrer**, le Drive le confirme : **Des presets ont été ramenés dans les nouvelles limites.** [Définir les limites](#set-the-limits) fonctionne de la même façon.
+
+<Screens>
+  <Screen name="screen-g8p" caption="Vérifiez les valeurs : deux préréglages sont ramenés à la limite basse" />
+</Screens>
+
+Sur un rotor d’azimut, cela n’arrive que si la course est inférieure à 360° : le préréglage est alors ramené au cap de l’extrémité la plus proche. Pour placer ailleurs un préréglage ramené, modifiez ce préréglage.
+
 ## Sans butées [#set-the-limits]
 
 Certains rotors, comme la série D de Prosistel, n’ont rien qui les arrête à leurs extrémités. Indiquez-le au Drive avec l’interrupteur **Butées aux deux extrémités** désactivé, à la première étape des limites : sur le Drive ou dans Nortif Control ([Définir les limites à la main](/fr/control/drive-settings#set-the-limits)). Dès lors, le Drive ne mène jamais ce rotor en bout de course, et **Limites** affiche **Définir les limites** avec la **Limite antihoraire**, la **Rotation totale** et la **Limite horaire**.
