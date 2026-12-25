@@ -27,25 +27,63 @@ Una página por cada una de las dos salidas. Activa **Activado** en las que teng
 | **Modelo de rotor** | Da el recorrido que **Buscar los límites** propone con potenciómetro. En los Drive con un firmware anterior rellena los límites: compruébalos con tu instalación. |
 | **Función** | Acimut o elevación. |
 | **Realimentación** | De dónde sale la posición: del **Potenciómetro** del rotor o del **Nortif Sense**. |
-| **Límite CCW**, **Límite CW** | El Drive nunca los pasa, envíe quien envíe la orden. **Buscar los límites** los fija desde los topes, así que aquí solo se leen. Se leen como en el manual de tu rotor, por ejemplo de −180° a 180° para un rotor con tope al sur: [Límites](/es/drive/rotators#límites). Los rotores de elevación tienen **Límite ABAJO** y **Límite ARRIBA**. En los Drive con un firmware anterior se escriben aquí. |
+| **Límites mecánicos · encontrados** | Dónde se para el rotor por sí solo: el rumbo en el **Tope CCW**, el **Giro total** y el **Tope CW**. **Buscar los límites** los encuentra, así que aquí solo se leen. Se leen como en el manual de tu rotor, por ejemplo de −180° a 180° para un rotor que se para en el sur: [Límites](/es/drive/rotators#limits). Los rotores de elevación tienen **Límite ABAJO** y **Límite ARRIBA**. En los Drive con un firmware anterior los límites se escriben aquí. |
+| **Límites operativos** | El margen en el que trabaja el rotor, dentro de los límites mecánicos: su **Límite CCW** y su **Límite CW**. Cada uno se guarda al salir de su campo. El Drive nunca gira más allá, envíe quien envíe la orden. Un rotor sin topes tiene un solo par de límites: [Fijar los límites a mano](#set-the-limits). |
 | **Banda muerta** | A qué distancia del objetivo se da por bueno. Un movimiento más corto no empieza. |
 | **Potencia máxima** | La potencia máxima del motor, del 20 al 100 %. La velocidad depende de ella. |
 | **Rampa de subida**, **Rampa de bajada** | Cuánto tarda el rotor en alcanzar toda la velocidad y en frenar, de 0,1 a 5 s. |
 
+La espiral de al lado dibuja los límites: un anillo por cada vuelta desde el límite antihorario, el margen operativo con una línea más gruesa y la antena como un punto. Cuando el recorrido supera los 360°, los 360° centrales aparecen sombreados: **Ir**, los presets y el aparcamiento los usan, así el rotor conserva margen a los dos lados. El seguimiento de satélites puede usar el resto, para que un pase que cruza el borde no deshaga la vuelta a mitad.
+
+Ejemplo: un viento (cable tensor) cruza al noroeste de la torre. Los límites mecánicos del tribanda son 0° y 360°. Escribe 10° como **Límite CCW** operativo y 290° como **Límite CW**: el Drive ya nunca gira hacia el cable, venga la orden de Nortif Control, de la API o del propio mando del Drive.
+
 ### Buscar los límites [#find-the-limits]
 
-**Buscar los límites…** lleva el rotor a sus dos topes y guarda los límites; con potenciómetro también lo calibra. En el Drive se abre la misma pantalla. Alguien debería vigilar la antena mientras gira. No se guarda nada hasta **Guardar**, y **Cancelar** sale sin cambios.
+**Buscar los límites…** pregunta primero **¿Cómo se para este rotor en sus extremos?** El **Modelo de rotor** propone la respuesta.
+
+<Shot name="limits-path.es" alt="¿Cómo se para este rotor en sus extremos? Propuesto según el modelo de rotor" />
+
+- **Se para solo en los dos extremos**: finales de carrera o un tope mecánico. El Drive lleva el rotor a cada extremo y mide el recorrido (los pasos de abajo).
+- **No tiene topes**: nada lo para. Los límites se fijan a mano: consulta [Fijar los límites a mano](#set-the-limits).
+
+¿No estás seguro? Elige **No tiene topes**: así el Drive nunca cuenta con un tope.
+
+Para un rotor que se para solo, se abren los mismos pasos en el Drive. Alguien debería vigilar la antena mientras gira. No se guarda nada hasta **Guardar**, y **Cancelar** sale sin cambios.
 
 <Shot name="limits.es" alt="Buscar los límites, paso 1: ir al tope antihorario" />
 
-1. **Ir al tope antihorario**: el rotor gira en sentido antihorario hasta que se detiene en su tope. **Parar** lo detiene en cualquier momento. Sin finales de carrera, llévalo hasta allí con **Mantener: antihorario** y **Mantener: horario**. Pulsa **Siguiente**.
+1. **Ir al tope antihorario**: el rotor gira en sentido antihorario hasta que se para en su tope. **Parar** lo detiene en cualquier momento. Pulsa **Siguiente**.
 2. **Ir al tope horario**: lo mismo, en sentido horario. Con un Nortif Sense, **Girado** muestra los grados entre los dos topes. Pulsa **Siguiente**.
-3. **Rumbo en el tope antihorario**: con un Nortif Sense se mide; corrígelo solo si está mal. Con potenciómetro, escríbelo junto con el **Recorrido** del manual de tu rotor; el **Modelo de rotor** propone el recorrido. Pulsa **Siguiente**.
-4. **Comprueba los límites** y pulsa **Guardar**. El límite CCW es el rumbo en el tope antihorario; el límite CW le suma el recorrido.
+3. **Rumbo en el tope antihorario**: con un Nortif Sense se mide; corrígelo solo si está mal. Con un potenciómetro, escríbelo junto con el **Recorrido** del manual de tu rotor; el **Modelo de rotor** propone el recorrido. Pulsa **Siguiente**.
+4. **Comprueba los límites** y pulsa **Guardar**. El límite antihorario es el rumbo en el tope antihorario; el límite horario le suma el recorrido. Un límite operativo que quede fuera de los nuevos límites se mueve al nuevo extremo.
 
-Ejemplo: un rotor con potenciómetro que gira 450° desde el norte. En el paso 3, escribe 0° como rumbo en el tope antihorario y 450° como recorrido. Tras **Guardar** los límites son CCW 0° y CW 450°, así que la antena llega al nordeste (45°) en cualquiera de las dos vueltas.
+Ejemplo: un rotor con potenciómetro que gira 450° desde el norte. En el paso 3, escribe 0° como rumbo en el tope antihorario y 450° como recorrido. Tras **Guardar**, los límites son CCW 0° y CW 450°, así que la antena llega al noreste (45°) en cualquiera de las dos vueltas.
 
-Los pasos son los mismos que en el Drive: consulta [Buscar los límites](/es/drive/rotators#find-the-limits). Los Drive con un firmware anterior muestran en su lugar **Calibrar…**, que enseña al Drive los dos topes del potenciómetro.
+Para llevar el rotor a algún sitio durante estos pasos, elige un tiempo en **Girar durante** (5, 10, 30 o 60 s) y pulsa **CCW** o **CW**. Gira durante ese tiempo mientras corre una cuenta atrás; **Parar** termina la marcha al instante, y **Siguiente** espera a que el rotor se haya parado. Una pulsación es una marcha, así que una conexión lenta no puede dejar el motor en marcha. Los Drive con un firmware anterior muestran en su lugar **Mantener: antihorario** y **Mantener: horario**: el rotor gira mientras los mantienes pulsados.
+
+En el Drive: consulta [Buscar los límites](/es/drive/rotators#find-the-limits). Los Drive con un firmware anterior muestran en su lugar **Calibrar…**, que enseña al Drive los dos topes del potenciómetro.
+
+### Fijar los límites a mano [#set-the-limits]
+
+Algunos rotores, como la serie D de Prosistel, no tienen topes: solo su caja de control para el motor, a partir del potenciómetro. El Drive nunca lleva un rotor así a un extremo. Su página muestra **Límites · fijados a mano** y **Fijar los límites…** en lugar de **Buscar los límites…**, y no tiene límites operativos aparte.
+
+<Shot name="ds-nostops.es" alt="Un rotor sin topes: límites fijados a mano, con la espiral" />
+
+Alguien debería vigilar la antena y el cable. No se guarda nada antes de **Guardar**.
+
+1. **Límite CCW**: gira el rotor con marchas temporizadas hasta donde debe estar su límite antihorario, con holgura suficiente en el cable de la antena. Pulsa **Siguiente**.
+2. **Límite CW**, con un potenciómetro: lo mismo, hasta el límite horario. Un potenciómetro no da grados por sí solo, así que el Drive lo lee en los dos límites. Con un Nortif Sense este paso no aparece.
+3. **Rumbo**: hacia dónde apunta la antena en el límite antihorario, de 0 a 359,9°. Con un Nortif Sense se mide: compruébalo.
+4. **Giro total**: los grados del límite antihorario al horario, hasta 540° con un potenciómetro y 720° con un Nortif Sense. El **Modelo de rotor** lo propone.
+5. **Guardar**: comprueba los valores y la espiral, y guarda.
+
+<Shot name="limits-set.es" alt="Fijar los límites, paso 1, durante una marcha temporizada de 10 s" />
+
+Ejemplo: un Prosistel PST-71D con su potenciómetro y un cable que permite 500° de recorrido empezando al oeste-noroeste. Gira hasta el inicio y pulsa **Siguiente**, gira hasta el otro extremo y pulsa **Siguiente**, y escribe 290° como rumbo y 500° como giro total. El límite horario queda en 70°, una vuelta y 140° más allá. **Ir** y los presets usan los 360° centrales, así quedan 70° libres en cada extremo.
+
+<Callout type="warn">
+Solo el potenciómetro, o el Nortif Sense, mantiene un rotor así dentro de sus límites. Si un movimiento deja de cambiar la lectura, si la lectura salta o si un movimiento dura mucho más de lo normal, el Drive para el rotor y rechaza movimientos hasta que alguien lo revise: consulta [los mensajes del Drive](/es/drive/operation#messages).
+</Callout>
 
 ### Antenas de este mástil [#mast]
 
@@ -77,6 +115,12 @@ Nortif Control gira al más cercano de los dos rumbos que encaran el viento así
 <Shot name="ds-presets.es" alt="La pestaña Presets con dos presets y el aparcado automático" />
 
 Los presets guardados en el Drive: hasta cinco, compartidos por sus dos rotores. Elige uno para cambiarlo, o un hueco libre para añadir otro. Arrástralos para cambiar su orden.
+
+### Presets fuera de los límites operativos [#outside]
+
+<Shot name="ds-outside.es" alt="Un preset marcado Fuera, con los límites operativos bajo la tarjeta" />
+
+Un preset fuera de los límites operativos se conserva, pero muestra **Fuera**, y una línea bajo la tarjeta lo nombra junto con los límites. En la página de la antena su casilla está desactivada. Para volver a usarlo, cambia el preset o amplía los límites operativos en **Rotores**. En el ejemplo de arriba, el preset 1 del tribanda apunta a 300°, más allá del límite operativo de 290°.
 
 ### Ejemplo: crear un preset de aparcado [#parking]
 

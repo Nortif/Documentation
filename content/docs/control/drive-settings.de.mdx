@@ -27,25 +27,63 @@ Eine Seite für jeden der beiden Ausgänge. Schalten Sie **Aktiv** bei denen ein
 | **Rotormodell** | Gibt den Drehbereich, den **Grenzen ermitteln** bei einem Potentiometer vorschlägt. Bei Drives mit älterer Firmware füllt es stattdessen die Grenzen aus: Prüfen Sie sie an Ihrer Anlage. |
 | **Funktion** | Azimut oder Elevation. |
 | **Rückmeldung** | Woher die Position kommt: vom **Potentiometer** des Rotors oder vom **Nortif Sense**. |
-| **CCW-Grenze**, **CW-Grenze** | Der Drive dreht nie darüber hinaus, egal wer den Befehl sendet. **Grenzen ermitteln** setzt sie anhand der Anschläge, hier werden sie nur angezeigt. Sie lauten wie in der Anleitung Ihres Rotors, zum Beispiel −180° bis 180° für einen Rotor mit Anschlag im Süden: [Grenzen](/de/drive/rotators#grenzen). Elevationsrotoren haben **UNTEN-Grenze** und **OBEN-Grenze**. Bei Drives mit älterer Firmware geben Sie sie hier ein. |
+| **Mechanische Grenzen · ermittelt** | Wo der Rotor von selbst anhält: die Richtung am **Linkes Ende**, die **Gesamtdrehung** und das **Rechtes Ende**. **Grenzen ermitteln** findet sie, hier lesen Sie sie nur ab. Sie lauten wie im Handbuch Ihres Rotors, zum Beispiel −180° bis 180° für einen Rotor, der im Süden anhält: [Grenzen](/de/drive/rotators#limits). Elevationsrotoren haben **UNTEN-Grenze** und **OBEN-Grenze**. Bei Drives mit älterer Firmware geben Sie die Grenzen hier ein. |
+| **Betriebsgrenzen** | Der Bereich, in dem der Rotor arbeitet, innerhalb der mechanischen Grenzen: seine **CCW-Grenze** und **CW-Grenze**. Jede wird gespeichert, wenn Sie ihr Feld verlassen. Der Drive dreht nie darüber hinaus, egal wer den Befehl sendet. Ein Rotor ohne Anschläge hat stattdessen ein einziges Paar Grenzen: [Grenzen von Hand festlegen](#set-the-limits). |
 | **Totzone** | Wie nah am Ziel nah genug ist. Eine kürzere Bewegung beginnt nicht. |
 | **Maximale Leistung** | Die höchste Motorleistung, 20 bis 100 %. Die Geschwindigkeit folgt ihr. |
 | **Anlauframpe**, **Bremsrampe** | Wie lange der Rotor bis zur vollen Geschwindigkeit und zum Abbremsen braucht, 0,1 bis 5 s. |
 
+Die Spirale daneben zeichnet die Grenzen: ein Ring pro Umdrehung ab der linken Grenze, der Betriebsbereich als dickere Linie und die Antenne als Punkt. Ist der Drehbereich größer als 360°, sind die mittleren 360° schattiert: **Los**, die Presets und das Parken nutzen sie, so behält der Rotor auf beiden Seiten Platz. Die Satellitenverfolgung darf den Rest nutzen, damit ein Überflug über den Rand nicht mitten im Überflug zurückdreht.
+
+Beispiel: Nordwestlich des Turms verläuft ein Abspannseil. Die mechanischen Grenzen des Tribanders sind 0° und 360°. Geben Sie 10° als **CCW-Grenze** und 290° als **CW-Grenze** des Betriebsbereichs ein: Der Drive dreht nie mehr in das Seil, ob der Befehl von Nortif Control, der API oder dem Drehknopf des Drive kommt.
+
 ### Grenzen ermitteln [#find-the-limits]
 
-**Grenzen ermitteln…** dreht den Rotor an seine beiden Anschläge und speichert die Grenzen; bei einem Potentiometer kalibriert es dieses auch. Am Drive öffnet sich derselbe Bildschirm. Jemand sollte die Antenne beobachten, während sie dreht. Gespeichert wird erst mit **Speichern**; **Abbrechen** verlässt den Ablauf ohne Änderungen.
+**Grenzen ermitteln…** fragt zuerst **Wie hält dieser Rotor an seinen Enden an?** Das **Rotormodell** schlägt die Antwort vor.
 
-<Shot name="limits.de" alt="Grenzen ermitteln, Schritt 1: zum linken Anschlag" />
+<Shot name="limits-path.de" alt="Wie hält dieser Rotor an seinen Enden an? Vom Rotormodell vorgeschlagen" />
 
-1. **Zum linken Anschlag**: Der Rotor dreht nach links, bis er an seinem Anschlag stehen bleibt. **Stopp** hält ihn jederzeit an. Ohne Endschalter bringen Sie ihn mit **Halten: links** und **Halten: rechts** dorthin. Drücken Sie **Weiter**.
-2. **Zum rechten Anschlag**: dasselbe nach rechts. Mit einem Nortif Sense zeigt **Gedreht** die Grad zwischen den beiden Anschlägen. Drücken Sie **Weiter**.
-3. **Richtung am linken Anschlag**: Mit einem Nortif Sense wird sie gemessen; korrigieren Sie sie nur, wenn sie falsch ist. Bei einem Potentiometer geben Sie sie und den **Drehbereich** aus der Anleitung Ihres Rotors ein; das **Rotormodell** schlägt den Drehbereich vor. Drücken Sie **Weiter**.
-4. **Grenzen prüfen** und **Speichern** drücken. Die CCW-Grenze ist die Richtung am linken Anschlag; die CW-Grenze addiert den Drehbereich.
+- **Er hält an beiden Enden von selbst an**: Endschalter oder ein mechanischer Anschlag. Der Drive dreht den Rotor an jedes Ende und misst den Drehbereich (die Schritte unten).
+- **Er hat keine Anschläge**: Nichts hält ihn an. Sie legen die Grenzen von Hand fest: siehe [Grenzen von Hand festlegen](#set-the-limits).
 
-Beispiel: ein Rotor mit Potentiometer, der 450° ab Norden dreht. Geben Sie in Schritt 3 0° als Richtung am linken Anschlag und 450° als Drehbereich ein. Nach **Speichern** sind die Grenzen CCW 0° und CW 450°, die Antenne erreicht Nordost (45°) also auf beiden Umdrehungen.
+Nicht sicher? Wählen Sie **Er hat keine Anschläge**: Dann verlässt sich der Drive nie auf einen Anschlag.
 
-Die Schritte sind dieselben wie am Drive: siehe [Grenzen ermitteln](/de/drive/rotators#find-the-limits). Drives mit älterer Firmware zeigen stattdessen **Kalibrieren…**, das dem Drive die beiden Anschläge des Potentiometers beibringt.
+Bei einem Rotor, der von selbst anhält, öffnen sich dieselben Schritte am Drive. Jemand sollte die Antenne beobachten, während sie dreht. Nichts wird gespeichert, bevor Sie **Speichern** drücken; **Abbrechen** verlässt ohne Änderungen.
+
+<Shot name="limits.de" alt="Grenzen ermitteln, Schritt 1: zum linken Ende fahren" />
+
+1. **Zum linken Anschlag**: Der Rotor dreht nach links, bis er an seinem Anschlag stehen bleibt. **Stopp** hält ihn jederzeit an. Drücken Sie **Weiter**.
+2. **Zum rechten Anschlag**: dasselbe nach rechts. Mit einem Nortif Sense zeigt **Gedreht** die Grad zwischen den beiden Enden. Drücken Sie **Weiter**.
+3. **Richtung am linken Anschlag**: Mit einem Nortif Sense wird sie gemessen; korrigieren Sie sie nur, wenn sie falsch ist. Mit einem Potentiometer geben Sie sie und den **Drehbereich** aus dem Handbuch Ihres Rotors ein; das **Rotormodell** schlägt den Drehbereich vor. Drücken Sie **Weiter**.
+4. **Grenzen prüfen** und **Speichern** drücken. Die linke Grenze ist die Richtung am linken Anschlag; die rechte Grenze addiert den Drehbereich. Eine Betriebsgrenze, die außerhalb der neuen Grenzen liegt, rückt an das neue Ende.
+
+Beispiel: ein Rotor mit Potentiometer, der 450° ab Norden dreht. Geben Sie in Schritt 3 0° als Richtung am linken Anschlag und 450° als Drehbereich ein. Nach **Speichern** sind die Grenzen links 0° und rechts 450°, die Antenne erreicht Nordost (45°) also auf beiden Umdrehungen.
+
+Um den Rotor während dieser Schritte irgendwohin zu bringen, wählen Sie eine Zeit bei **Drehen für** (5, 10, 30 oder 60 s) und drücken **CCW** oder **CW**. Er dreht für diese Zeit, während ein Countdown läuft; **Stopp** beendet den Lauf sofort, und **Weiter** wartet, bis der Rotor steht. Ein Druck ist ein Lauf, eine langsame Verbindung kann den Motor also nicht laufen lassen. Drives mit älterer Firmware zeigen stattdessen **Halten: links** und **Halten: rechts**: Der Rotor dreht, solange Sie sie halten.
+
+Am Drive: siehe [Grenzen ermitteln](/de/drive/rotators#find-the-limits). Drives mit älterer Firmware zeigen stattdessen **Kalibrieren…**, womit der Drive die beiden Anschläge des Potentiometers lernt.
+
+### Grenzen von Hand festlegen [#set-the-limits]
+
+Manche Rotoren, etwa die D-Serie von Prosistel, haben keine Anschläge: Nur ihr Steuergerät hält den Motor an, nach dem Potentiometer. Der Drive fährt einen solchen Rotor nie an ein Ende. Seine Seite zeigt **Grenzen · von Hand festgelegt** und **Grenzen festlegen…** statt **Grenzen ermitteln…**, und er hat keine eigenen Betriebsgrenzen.
+
+<Shot name="ds-nostops.de" alt="Ein Rotor ohne Anschläge: Grenzen von Hand festgelegt, mit der Spirale" />
+
+Jemand sollte die Antenne und das Antennenkabel beobachten. Vor **Speichern** wird nichts gespeichert.
+
+1. **CCW-Grenze**: Drehen Sie den Rotor mit zeitgesteuerten Läufen dorthin, wo seine linke Grenze liegen soll, mit genug Spiel im Antennenkabel. Drücken Sie **Weiter**.
+2. **CW-Grenze**, mit einem Potentiometer: dasselbe bis zur rechten Grenze. Ein Potentiometer liefert von sich aus keine Grad, daher liest der Drive es an beiden Grenzen. Mit einem Nortif Sense entfällt dieser Schritt.
+3. **Richtung**: wohin die Antenne an der linken Grenze zeigt, von 0 bis 359,9°. Mit einem Nortif Sense wird sie gemessen: Prüfen Sie sie.
+4. **Gesamtdrehung**: die Grad von der linken zur rechten Grenze, bis 540° mit einem Potentiometer und 720° mit einem Nortif Sense. Das **Rotormodell** schlägt sie vor.
+5. **Speichern**: Prüfen Sie die Werte und die Spirale, dann speichern Sie.
+
+<Shot name="limits-set.de" alt="Grenzen festlegen, Schritt 1, während eines Laufs von 10 s" />
+
+Beispiel: ein Prosistel PST-71D mit seinem Potentiometer und einem Antennenkabel, das 500° Drehbereich ab West-Nordwest erlaubt. Drehen Sie zum Anfang und drücken Sie **Weiter**, drehen Sie zum anderen Ende und drücken Sie **Weiter**, dann geben Sie 290° als Richtung und 500° als Gesamtdrehung ein. Die rechte Grenze liegt dann bei 70°, eine Umdrehung und 140° weiter. **Los** und die Presets nutzen die mittleren 360°, so bleiben an jedem Ende 70° frei.
+
+<Callout type="warn">
+Nur das Potentiometer oder der Nortif Sense hält einen solchen Rotor innerhalb seiner Grenzen. Ändert eine Bewegung die Messung nicht mehr, springt die Messung oder dauert eine Bewegung viel länger als üblich, hält der Drive den Rotor an und lehnt Bewegungen ab, bis jemand ihn prüft: siehe [die Meldungen des Drive](/de/drive/operation#messages).
+</Callout>
 
 ### Antennen an diesem Mast [#mast]
 
@@ -77,6 +115,12 @@ Nortif Control dreht auf die nähere der beiden Richtungen, die so zum Wind steh
 <Shot name="ds-presets.de" alt="Der Reiter Presets mit zwei Presets und dem automatischen Parken" />
 
 Die im Drive gespeicherten Presets: bis zu fünf, gemeinsam für seine beiden Rotoren. Wählen Sie eines, um es zu ändern, oder einen freien Platz, um eines hinzuzufügen. Ziehen Sie sie, um ihre Reihenfolge zu ändern.
+
+### Presets außerhalb der Betriebsgrenzen [#outside]
+
+<Shot name="ds-outside.de" alt="Ein Preset mit Außerhalb, mit den Betriebsgrenzen unter der Karte" />
+
+Ein Preset außerhalb der Betriebsgrenzen bleibt erhalten, zeigt aber **Außerhalb**, und eine Zeile unter der Karte nennt es mit den Grenzen. Auf der Seite der Antenne ist sein Feld deaktiviert. Um es wieder zu nutzen, ändern Sie das Preset oder erweitern Sie die Betriebsgrenzen unter **Rotoren**. Im Beispiel oben zeigt Preset 1 des Tribanders auf 300°, jenseits der Betriebsgrenze von 290°.
 
 ### Beispiel: ein Parken-Preset anlegen [#parking]
 

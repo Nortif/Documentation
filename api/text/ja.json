@@ -142,8 +142,8 @@
       "text": "自分のステーション"
     },
     "op.sendCommand.description": {
-      "source": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while and needs current Drive firmware (409 otherwise). `rotate` with `targets` moves both rotators of an az/el antenna in one command and needs Drive firmware 0.1.54 or later (409 otherwise: send one `rotate` per rotator). `find_end` turns a Nortif Sense rotator whose turn is not known (telemetry `turn_known: false`) to its CCW end-stop, which fixes the turn; until then every other move of that rotator is rejected with `turn_unknown`. A command that moves a rotator under satellite tracking, or stops it, ends that tracking first, so the new aim is not overridden. Commands for guided procedures (`proc_start`, `proc_input`, `proc_cancel`, `jog`) need a signed-in session.",
-      "text": "Drive のステーションでオペレーター以上。コマンドが送信されるとすぐに 202 を返します。状態は GET またはステーションのライブストリームで追ってください。オフラインの Drive はすぐに 409 device_offline を返し、コマンドがキューに入ることはありません。`sense_raw` は一定時間、テレメトリーに Nortif Sense の生のベクトルを追加します。最新の Drive ファームウェアが必要です (ない場合は 409)。衛星を追尾中のローテーターを動かす、または止めるコマンドは、まずその追尾を終了させるので、新しい向きが上書きされることはありません。ガイド付き手順のコマンド (`proc_start`、`proc_input`、`proc_cancel`、`jog`) には、ログインしたセッションが必要です。`targets` を指定した `rotate` は、方位・仰角アンテナの 2 台のローテーターを 1 つのコマンドで動かします。Drive ファームウェア 0.1.54 以降が必要です (ない場合は 409。ローテーターごとに `rotate` を 1 つずつ送ってください)。 `find_end` は、回転数が分からなくなった Nortif Sense 付きのローテーター (テレメトリーの `turn_known: false`) を CCW 側のエンドストップまで回し、回転数を確定させます。それまでは、そのローテーターへのほかの動きはすべて `turn_unknown` で拒否されます。"
+      "source": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while and needs current Drive firmware (409 otherwise). `rotate` with `targets` moves both rotators of an az/el antenna in one command and needs Drive firmware 0.1.54 or later (409 otherwise: send one `rotate` per rotator). `find_end` turns a Nortif Sense rotator whose turn is not known (telemetry `turn_known: false`) to its CCW end-stop, which fixes the turn; until then every other move of that rotator is rejected with `turn_unknown`. `set_turn` answers which turn a Nortif Sense rotator without end-stops is on, when its turn is not known: send one of its telemetry `turn_choices`; nothing moves, and it needs current Drive firmware (409 otherwise). A command that moves a rotator under satellite tracking, or stops it, ends that tracking first, so the new aim is not overridden. Commands for guided procedures (`proc_start`, `proc_input`, `proc_cancel`, `jog`) need a signed-in session. A `jog` of more than 1000 ms (one timed run of up to 60 s) needs current Drive firmware (409 otherwise).",
+      "text": "Drive のステーションでオペレーター以上。コマンドが送信されるとすぐに 202 を返します。状態は GET またはステーションのライブストリームで追ってください。オフラインの Drive はすぐに 409 device_offline を返し、コマンドがキューに入ることはありません。`sense_raw` は一定時間、テレメトリーに Nortif Sense の生のベクトルを追加します。最新の Drive ファームウェアが必要です (ない場合は 409)。衛星を追尾中のローテーターを動かす、または止めるコマンドは、まずその追尾を終了させるので、新しい向きが上書きされることはありません。ガイド付き手順のコマンド (`proc_start`、`proc_input`、`proc_cancel`、`jog`) には、ログインしたセッションが必要です。`targets` を指定した `rotate` は、方位・仰角アンテナの 2 台のローテーターを 1 つのコマンドで動かします。Drive ファームウェア 0.1.54 以降が必要です (ない場合は 409。ローテーターごとに `rotate` を 1 つずつ送ってください)。 `find_end` は、回転数が分からなくなった Nortif Sense 付きのローテーター (テレメトリーの `turn_known: false`) を CCW 側のエンドストップまで回し、回転数を確定させます。それまでは、そのローテーターへのほかの動きはすべて `turn_unknown` で拒否されます。 `set_turn` は、回転数が分からなくなったエンドストップのない Nortif Sense 付きのローテーターが、どの回転にあるかを答えます。テレメトリーの `turn_choices` のいずれかを送ってください。何も動きません。最新の Drive ファームウェアが必要です (ない場合は 409)。1000 ms を超える `jog` (最長 60 s の 1 回の時間指定の動き) には、最新の Drive ファームウェアが必要です (ない場合は 409)。"
     },
     "op.sendCommand.param.Idempotency-Key": {
       "source": "Unique key per logical request (e.g. a UUID); retries reuse it",
@@ -746,12 +746,12 @@
       "text": "アカウントにコールサインがない場合は null"
     },
     "schema.DeviceDetail.calibrations.limits_cal": {
-      "source": "Find the limits of each rotator",
-      "text": "各ローテーターのリミット探索"
+      "source": "Find the limits, or Set the limits on a rotator without end-stops, of each rotator",
+      "text": "各ローテーターの「リミットを探す」、またはエンドストップのないローテーターでの「リミットを設定」"
     },
     "schema.DeviceDetail.calibrations.limits_cal._": {
-      "source": "Find the limits of each rotator",
-      "text": "各ローテーターのリミット探索"
+      "source": "Find the limits, or Set the limits on a rotator without end-stops, of each rotator",
+      "text": "各ローテーターの「リミットを探す」、またはエンドストップのないローテーターでの「リミットを設定」"
     },
     "schema.DeviceDetail.calibrations.limits_cal.1": {
       "source": "Rotator 1",
@@ -820,6 +820,26 @@
     "schema.DeviceDetail.wind_face.2": {
       "source": "`across`: the boom across the wind, its elements edge-on (the default); `along`: the boom into the wind",
       "text": "`across`: ブームを風に直角にし、エレメントの薄い側を風に向けます(既定)。`along`: ブームを風上に向けます"
+    },
+    "schema.CommandRequest.set_turn.args": {
+      "source": "A Nortif Sense rotator without end-stops whose turn is not known (telemetry turn_choices): tells the Drive which turn the antenna is on; nothing moves. Needs Drive firmware that reports end-stops (409 otherwise).",
+      "text": "回転数が分からなくなった、エンドストップのない Nortif Sense 付きのローテーター (テレメトリーの turn_choices): アンテナがどの回転にあるかを Drive に伝えます。何も動きません。エンドストップに対応した Drive ファームウェアが必要です (そうでない場合は 409)。"
+    },
+    "schema.CommandRequest.set_turn.args._": {
+      "source": "A Nortif Sense rotator without end-stops whose turn is not known (telemetry turn_choices): tells the Drive which turn the antenna is on; nothing moves. Needs Drive firmware that reports end-stops (409 otherwise).",
+      "text": "回転数が分からなくなった、エンドストップのない Nortif Sense 付きのローテーター (テレメトリーの turn_choices): アンテナがどの回転にあるかを Drive に伝えます。何も動きません。エンドストップに対応した Drive ファームウェアが必要です (そうでない場合は 409)。"
+    },
+    "schema.CommandRequest.set_turn.args.ch": {
+      "source": "Rotator channel",
+      "text": "ローテーターのチャンネル"
+    },
+    "schema.CommandRequest.set_turn.args.deg": {
+      "source": "The place the antenna is at, as one of the rotator's telemetry turn_choices (within 1°): the answer to which turn it is on",
+      "text": "アンテナのある位置。ローテーターのテレメトリーの turn_choices のいずれか (1° 以内): どの回転にあるかの答え"
+    },
+    "schema.CommandRequest.set_turn.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "期限までの秒数。それを過ぎると Drive は期限切れとして拒否します (初期値 10)"
     }
   }
 }

@@ -14,7 +14,7 @@ Abre **Menú › Rotores** y elige un rotor. Los cambios se guardan en el Drive 
 | **Rampa de aceleración** / **Rampa de deceleración** | De parado a plena potencia y al revés, de 0,1 s a 5,0 s. |
 | **Potencia máxima** | Límite de potencia del motor, del 20 % al 100 %; la velocidad la sigue. |
 | **Banda muerta** | El rotor se para a esta distancia del objetivo. |
-| **Límites** | Los límites antihorario y horario, encontrados con el rotor en 3 pasos: consulta [Buscar los límites](#find-the-limits). |
+| **Límites** | Los límites mecánicos, que se buscan con el rotor en 3 pasos ([Buscar los límites](#find-the-limits)), y los límites operativos dentro de ellos. Un rotor sin topes tiene en su lugar límites fijados a mano: [Sin topes](#set-the-limits). |
 
 *Las pantallas se muestran en inglés; el Drive usa el idioma que elijas.*
 
@@ -49,7 +49,6 @@ Abre **Límites** y pulsa **Buscar los límites**. El Drive lleva el rotor a cad
 4. Comprueba los valores y pulsa **Guardar**. El límite antihorario es el rumbo en el tope antihorario; el límite horario le suma el recorrido.
 
 <Screens>
-  <Screen name="screen-g1" caption="Límites" />
   <Screen name="screen-g2" caption="1 · Tope antihorario" />
   <Screen name="screen-g4" caption="1 · Tope antihorario encontrado" />
   <Screen name="screen-g6" caption="2 · Tope horario encontrado: el recorrido" />
@@ -61,9 +60,17 @@ Abre **Límites** y pulsa **Buscar los límites**. El Drive lleva el rotor a cad
 - **Recorrido de menos de 10°: ¿está el rotor en su tope?** indica que los dos topes son el mismo sitio: empieza de nuevo.
 - **Sin tope en 60 s**: el Drive se para. Lleva el rotor a su tope con los botones de mantener y pulsa **Siguiente**.
 - El recorrido puede ser de hasta 540° con un potenciómetro y de hasta 720° con un Nortif Sense.
-- En el Drive, los límites solo cambian aquí.
+- En el Drive, los límites mecánicos solo cambian aquí; los operativos se fijan más abajo.
 
 Con un Nortif Sense en la misma antena, **Menú › Nortif Sense › Calibración › Verificar el potenciómetro** compara ambas posiciones y corrige un desfase constante. Consulta el [ajuste del Sense](/es/sense/setup#3-comparar-el-potenciómetro-con-el-sense).
+
+### Límites operativos [#operational-limits]
+
+**Mecánicos** muestra los límites encontrados: el rumbo en el tope antihorario y el giro total. **Operativo antihorario** y **Operativo horario** son el margen en el que trabaja el rotor, dentro de ellos: elige uno y escribe los grados. Todos los movimientos se quedan dentro de los límites operativos, vengan del Drive, de Nortif Control o de la API. Deben estar separados al menos 1°. Los rotores de elevación tienen **Operativo inferior** y **Operativo superior**. Cuando **Buscar los límites** encuentra límites nuevos que dejan fuera un límite operativo, **Guardar** lo mueve al nuevo extremo.
+
+<Screens>
+  <Screen name="screen-g1" caption="Límites: la espiral, los límites mecánicos y los operativos" />
+</Screens>
 
 ## Desde Nortif Control
 
@@ -86,6 +93,8 @@ Los límites mantienen el rotor dentro de sus topes. **Buscar los límites** los
 
 El Drive se para en un límite (**Fin de recorrido**) y rechaza un objetivo más allá. Un Drive con un firmware anterior solo admite límites de 0° a 360°: actualízalo antes.
 
+Cuando el recorrido operativo supera los 360°, un objetivo y los presets van al lugar de sus 360° centrales, así el rotor conserva margen a los dos lados; con 450° desde el norte, eso va de 45° a 405°. El seguimiento de satélites desde Nortif Control puede usar el resto del recorrido.
+
 ### Vuelta desconocida [#turn-not-known]
 
 Con el Nortif Sense y un recorrido de más de 360°, el rotor pasa dos veces por algunos rumbos. Cuando el Drive no sabe en qué vuelta está, por ejemplo porque el rotor se giró con el Sense desconectado o el Drive apagado, la pantalla del rotor muestra **Vuelta desconocida** y **Buscar el tope antihorario** en lugar de Ir. Hasta entonces se rechazan los demás movimientos. Púlsalo: el rotor gira hasta su tope antihorario y la vuelta vuelve a ser conocida.
@@ -94,4 +103,32 @@ Si ese tope queda a más de 30° del límite antihorario, el Drive muestra **Top
 
 <Screens>
   <Screen name="screen-g10" caption="Vuelta desconocida" />
+</Screens>
+
+## Sin topes [#set-the-limits]
+
+Algunos rotores, como la serie D de Prosistel, no tienen nada que los pare en sus extremos. Indícalo al Drive en Nortif Control, en el primer paso de los límites ([Fijar los límites a mano](/es/control/drive-settings#set-the-limits)). Desde entonces el Drive nunca lleva ese rotor a un extremo, y **Límites** muestra **Fijar los límites** con el **Límite antihorario**, el **Giro total** y el **Límite horario**.
+
+**Fijar los límites** toma los límites mientras giras el rotor con los botones de mantener pulsado. Vigila la antena y el cable:
+
+1. Gíralo hasta el límite antihorario que quieras y pulsa **Siguiente**.
+2. Con un potenciómetro, gíralo hasta el límite horario y pulsa **Siguiente**: el Drive lee el potenciómetro en los dos límites. Con un Nortif Sense no hay este paso.
+3. Escribe el rumbo en el límite antihorario (medido con un Nortif Sense) y el **Giro total**.
+4. Comprueba los valores y pulsa **Guardar**.
+
+<Screens>
+  <Screen name="screen-g1m" caption="Límites de un rotor sin topes" />
+  <Screen name="screen-gm1" caption="1 · Límite antihorario" />
+  <Screen name="screen-gm2" caption="2 · Límite horario (potenciómetro)" />
+  <Screen name="screen-gm3" caption="Giro total" />
+</Screens>
+
+Solo el potenciómetro o el Nortif Sense mantiene un rotor así dentro de sus límites, por eso el Drive vigila cada movimiento. Para el rotor con **Rotor bloqueado** cuando la lectura no cambia, con **Lectura de posición no creíble** cuando la lectura sale de su rango o salta más rápido de lo que el rotor puede girar, y con **El movimiento duró demasiado** cuando un movimiento dura mucho más de lo normal. Revisa el rotor y su cableado, y pulsa **OK**.
+
+### En qué vuelta [#which-turn]
+
+Con un Nortif Sense y un recorrido de más de 360°, un rotor sin topes no tiene un extremo donde el Drive pueda volver a conocer su vuelta. Cuando no conoce la vuelta, la pantalla del rotor muestra **¿Qué vuelta?** en lugar de Ir. Púlsalo: **¿En qué vuelta está la antena?** ofrece **Primera vuelta (interior)** y **Segunda vuelta (exterior)**. Comprueba el cable en el mástil: en la vuelta exterior está enrollado una vuelta más. Elige y pulsa el mando; no se mueve nada. Nortif Control puede responder la misma pregunta: [En qué vuelta](/es/control/stations-and-antennas#which-turn).
+
+<Screens>
+  <Screen name="screen-g12" caption="¿En qué vuelta está la antena?" />
 </Screens>

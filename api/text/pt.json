@@ -142,8 +142,8 @@
       "text": "As minhas estações"
     },
     "op.sendCommand.description": {
-      "source": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while and needs current Drive firmware (409 otherwise). `rotate` with `targets` moves both rotators of an az/el antenna in one command and needs Drive firmware 0.1.54 or later (409 otherwise: send one `rotate` per rotator). `find_end` turns a Nortif Sense rotator whose turn is not known (telemetry `turn_known: false`) to its CCW end-stop, which fixes the turn; until then every other move of that rotator is rejected with `turn_unknown`. A command that moves a rotator under satellite tracking, or stops it, ends that tracking first, so the new aim is not overridden. Commands for guided procedures (`proc_start`, `proc_input`, `proc_cancel`, `jog`) need a signed-in session.",
-      "text": "Operador ou superior na estação do Drive. Responde 202 logo que o comando está a caminho; acompanhe o seu estado com GET ou com o fluxo em tempo real da estação. Um Drive offline responde de imediato 409 device_offline: os comandos nunca ficam em fila. `sense_raw` acrescenta durante algum tempo os vetores em bruto do Nortif Sense à telemetria e precisa de firmware atual no Drive (caso contrário, 409). Um comando que move ou para um rotor em seguimento de satélite termina primeiro esse seguimento, para que o novo apontamento não seja substituído. Os comandos dos procedimentos guiados (`proc_start`, `proc_input`, `proc_cancel`, `jog`) precisam de uma sessão iniciada. `rotate` com `targets` move os dois rotores de uma antena de azimute e elevação com um só comando e precisa do firmware 0.1.54 ou posterior no Drive (caso contrário, 409: envie um `rotate` por rotor). `find_end` leva um rotor com Nortif Sense que não conhece a sua volta (telemetria `turn_known: false`) ao batente anti-horário, e assim a volta volta a ser conhecida; até lá, qualquer outro movimento desse rotor é recusado com `turn_unknown`."
+      "source": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while and needs current Drive firmware (409 otherwise). `rotate` with `targets` moves both rotators of an az/el antenna in one command and needs Drive firmware 0.1.54 or later (409 otherwise: send one `rotate` per rotator). `find_end` turns a Nortif Sense rotator whose turn is not known (telemetry `turn_known: false`) to its CCW end-stop, which fixes the turn; until then every other move of that rotator is rejected with `turn_unknown`. `set_turn` answers which turn a Nortif Sense rotator without end-stops is on, when its turn is not known: send one of its telemetry `turn_choices`; nothing moves, and it needs current Drive firmware (409 otherwise). A command that moves a rotator under satellite tracking, or stops it, ends that tracking first, so the new aim is not overridden. Commands for guided procedures (`proc_start`, `proc_input`, `proc_cancel`, `jog`) need a signed-in session. A `jog` of more than 1000 ms (one timed run of up to 60 s) needs current Drive firmware (409 otherwise).",
+      "text": "Operador ou superior na estação do Drive. Responde 202 logo que o comando está a caminho; acompanhe o seu estado com GET ou com o fluxo em tempo real da estação. Um Drive offline responde de imediato 409 device_offline: os comandos nunca ficam em fila. `sense_raw` acrescenta durante algum tempo os vetores em bruto do Nortif Sense à telemetria e precisa de firmware atual no Drive (caso contrário, 409). Um comando que move ou para um rotor em seguimento de satélite termina primeiro esse seguimento, para que o novo apontamento não seja substituído. Os comandos dos procedimentos guiados (`proc_start`, `proc_input`, `proc_cancel`, `jog`) precisam de uma sessão iniciada. `rotate` com `targets` move os dois rotores de uma antena de azimute e elevação com um só comando e precisa do firmware 0.1.54 ou posterior no Drive (caso contrário, 409: envie um `rotate` por rotor). `find_end` leva um rotor com Nortif Sense que não conhece a sua volta (telemetria `turn_known: false`) ao batente anti-horário, e assim a volta volta a ser conhecida; até lá, qualquer outro movimento desse rotor é recusado com `turn_unknown`. `set_turn` indica em que volta está um rotor com Nortif Sense sem batentes quando não conhece a sua volta: envie um dos seus `turn_choices` da telemetria; nada se move, e requer um firmware atual do Drive (caso contrário, 409). Um `jog` de mais de 1000 ms (uma única marcha temporizada de até 60 s) requer um firmware atual do Drive (caso contrário, 409)."
     },
     "op.sendCommand.param.Idempotency-Key": {
       "source": "Unique key per logical request (e.g. a UUID); retries reuse it",
@@ -746,12 +746,12 @@
       "text": "Null quando a conta não tem"
     },
     "schema.DeviceDetail.calibrations.limits_cal": {
-      "source": "Find the limits of each rotator",
-      "text": "Encontrar os limites de cada rotor"
+      "source": "Find the limits, or Set the limits on a rotator without end-stops, of each rotator",
+      "text": "Encontrar os limites, ou Definir os limites num rotor sem batentes, de cada rotor"
     },
     "schema.DeviceDetail.calibrations.limits_cal._": {
-      "source": "Find the limits of each rotator",
-      "text": "Encontrar os limites de cada rotor"
+      "source": "Find the limits, or Set the limits on a rotator without end-stops, of each rotator",
+      "text": "Encontrar os limites, ou Definir os limites num rotor sem batentes, de cada rotor"
     },
     "schema.DeviceDetail.calibrations.limits_cal.1": {
       "source": "Rotator 1",
@@ -820,6 +820,26 @@
     "schema.DeviceDetail.wind_face.2": {
       "source": "`across`: the boom across the wind, its elements edge-on (the default); `along`: the boom into the wind",
       "text": "`across`: o boom atravessado ao vento, com os elementos de lado (predefinido); `along`: o boom apontado ao vento"
+    },
+    "schema.CommandRequest.set_turn.args": {
+      "source": "A Nortif Sense rotator without end-stops whose turn is not known (telemetry turn_choices): tells the Drive which turn the antenna is on; nothing moves. Needs Drive firmware that reports end-stops (409 otherwise).",
+      "text": "Um rotor com Nortif Sense sem batentes que não conhece a sua volta (telemetria turn_choices): diz ao Drive em que volta está a antena; nada se move. Requer um firmware do Drive que suporte batentes (caso contrário, 409)."
+    },
+    "schema.CommandRequest.set_turn.args._": {
+      "source": "A Nortif Sense rotator without end-stops whose turn is not known (telemetry turn_choices): tells the Drive which turn the antenna is on; nothing moves. Needs Drive firmware that reports end-stops (409 otherwise).",
+      "text": "Um rotor com Nortif Sense sem batentes que não conhece a sua volta (telemetria turn_choices): diz ao Drive em que volta está a antena; nada se move. Requer um firmware do Drive que suporte batentes (caso contrário, 409)."
+    },
+    "schema.CommandRequest.set_turn.args.ch": {
+      "source": "Rotator channel",
+      "text": "Canal do rotor"
+    },
+    "schema.CommandRequest.set_turn.args.deg": {
+      "source": "The place the antenna is at, as one of the rotator's telemetry turn_choices (within 1°): the answer to which turn it is on",
+      "text": "O sítio onde está a antena, como um dos turn_choices da telemetria do rotor (com 1° de margem): a resposta à pergunta da volta"
+    },
+    "schema.CommandRequest.set_turn.expires_in_s": {
+      "source": "Seconds until the deadline; the Drive rejects it as expired afterwards (default 10)",
+      "text": "Segundos até ao prazo; depois, o Drive recusa-o como expirado (por omissão 10)"
     }
   }
 }

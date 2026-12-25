@@ -27,25 +27,63 @@ Uma página para cada uma das duas saídas. Ative **Ativado** nas que tem ligada
 | **Modelo do rotor** | Dá a amplitude que **Encontrar os limites** propõe com um potenciómetro. Nos Drive com firmware anterior preenche antes os limites: confirme-os na sua instalação. |
 | **Função** | Azimute ou elevação. |
 | **Leitura da posição** | De onde vem a posição: o **Potenciómetro** do rotor ou o **Nortif Sense**. |
-| **Limite anti-horário**, **Limite horário** | O Drive nunca roda para além deles, seja quem for que envie o comando. **Encontrar os limites** define-os a partir dos batentes, por isso aqui apenas se leem. Leem-se como no manual do rotor, por exemplo de −180° a 180° para um rotor com batente a sul: [Limites](/pt/drive/rotators#limites). Os rotores de elevação têm **Limite inferior** e **Limite superior**. Nos Drive com firmware anterior escreve-os aqui. |
+| **Limites mecânicos · encontrados** | Onde o rotor para sozinho: o rumo no **Batente anti-horário**, a **Rotação total** e o **Batente horário**. **Encontrar os limites** encontra-os, por isso aqui apenas os lê. Leem-se como no manual do seu rotor, por exemplo de −180° a 180° para um rotor que para a sul: [Limites](/pt/drive/rotators#limits). Os rotores de elevação têm **Limite inferior** e **Limite superior**. Nos Drive com firmware anterior, os limites escrevem-se aqui. |
+| **Limites operacionais** | O intervalo em que o rotor trabalha, dentro dos limites mecânicos: o seu **Limite anti-horário** e o seu **Limite horário**. Cada um é guardado quando sai do seu campo. O Drive nunca os ultrapassa, seja quem for que envie o comando. Um rotor sem batentes tem um único par de limites: [Definir os limites à mão](#set-the-limits). |
 | **Banda morta** | A que distância do alvo é suficientemente perto. Um movimento mais curto não começa. |
 | **Potência máxima** | A potência máxima do motor, de 20 a 100 %. A velocidade acompanha-a. |
 | **Rampa de subida**, **Rampa de descida** | Quanto tempo o rotor demora a atingir a velocidade máxima e a abrandar, de 0,1 a 5 s. |
 
+A espiral ao lado desenha os limites: um anel por cada volta a partir do limite anti-horário, o intervalo operacional com uma linha mais grossa e a antena como um ponto. Quando o percurso ultrapassa 360°, os 360° centrais ficam sombreados: **Ir**, as predefinições e o estacionamento usam-nos, para que o rotor mantenha margem dos dois lados. O seguimento de satélites pode usar o resto, para que uma passagem que atravessa a borda não desfaça a volta a meio.
+
+Exemplo: um espia passa a noroeste da torre. Os limites mecânicos da tribanda são 0° e 360°. Escreva 10° como **Limite anti-horário** operacional e 290° como **Limite horário**: o Drive nunca mais roda contra o espia, venha o comando do Nortif Control, da API ou do botão do próprio Drive.
+
 ### Encontrar os limites [#find-the-limits]
 
-**Encontrar os limites…** leva o rotor aos seus dois batentes e guarda os limites; com um potenciómetro também o calibra. O mesmo ecrã abre-se no Drive. Alguém deve vigiar a antena enquanto roda. Nada é guardado antes de **Guardar**, e **Cancelar** sai sem alterações.
+**Encontrar os limites…** pergunta primeiro **Como para este rotor nos seus extremos?** O **Modelo do rotor** propõe a resposta.
+
+<Shot name="limits-path.pt" alt="Como para este rotor nos seus extremos? Proposto a partir do modelo do rotor" />
+
+- **Para sozinho nos dois extremos**: fins de curso ou um batente mecânico. O Drive leva o rotor a cada extremo e mede o percurso (os passos abaixo).
+- **Não tem batentes**: nada o para. Os limites definem-se à mão: veja [Definir os limites à mão](#set-the-limits).
+
+Não tem a certeza? Escolha **Não tem batentes**: assim o Drive nunca conta com um batente.
+
+Para um rotor que para sozinho, abrem-se os mesmos passos no Drive. Alguém deve vigiar a antena enquanto roda. Nada é guardado antes de **Guardar**, e **Cancelar** sai sem alterações.
 
 <Shot name="limits.pt" alt="Encontrar os limites, passo 1: ir ao batente anti-horário" />
 
-1. **Ir ao batente anti-horário**: o rotor roda no sentido anti-horário até parar no seu batente. **Parar** detém-no a qualquer momento. Sem fins de curso, leve-o até lá com **Manter premido: anti-horário** e **Manter premido: horário**. Prima **Seguinte**.
+1. **Ir ao batente anti-horário**: o rotor roda no sentido anti-horário até parar no seu batente. **Parar** detém-no a qualquer momento. Prima **Seguinte**.
 2. **Ir ao batente horário**: o mesmo, no sentido horário. Com um Nortif Sense, **Rodado** mostra os graus entre os dois batentes. Prima **Seguinte**.
-3. **Rumo no batente anti-horário**: com um Nortif Sense é medido; corrija-o só se estiver errado. Com um potenciómetro, escreva-o com a **Amplitude** do manual do rotor; o **Modelo do rotor** propõe a amplitude. Prima **Seguinte**.
-4. **Verifique os limites** e prima **Guardar**. O limite anti-horário é o rumo no batente anti-horário; o limite horário soma-lhe a amplitude.
+3. **Rumo no batente anti-horário**: com um Nortif Sense é medido; corrija-o só se estiver errado. Com um potenciómetro, escreva-o juntamente com o **Amplitude** do manual do seu rotor; o **Modelo do rotor** propõe a amplitude. Prima **Seguinte**.
+4. **Verifique os limites** e prima **Guardar**. O limite anti-horário é o rumo no batente anti-horário; o limite horário soma-lhe a amplitude. Um limite operacional que fique fora dos novos limites passa para o novo extremo.
 
-Exemplo: um rotor com potenciómetro que roda 450° a partir do norte. No passo 3, escreva 0° como rumo no batente anti-horário e 450° como amplitude. Depois de **Guardar**, os limites são 0° anti-horário e 450° horário, por isso a antena chega a nordeste (45°) em qualquer das duas voltas.
+Exemplo: um rotor com potenciómetro que roda 450° a partir do norte. No passo 3, escreva 0° como rumo no batente anti-horário e 450° como amplitude. Depois de **Guardar**, os limites são anti-horário 0° e horário 450°, e a antena chega a nordeste (45°) em qualquer das duas voltas.
 
-Os passos são os mesmos que no Drive: consulte [Encontrar os limites](/pt/drive/rotators#find-the-limits). Os Drive com firmware anterior mostram em vez disso **Calibrar…**, que ensina ao Drive os dois batentes do potenciómetro.
+Para levar o rotor a algum sítio durante estes passos, escolha um tempo em **Rodar durante** (5, 10, 30 ou 60 s) e prima **CCW** ou **CW**. Roda durante esse tempo enquanto corre uma contagem decrescente; **Parar** termina a marcha de imediato, e **Seguinte** espera até o rotor ter parado. Um toque é uma marcha, por isso uma ligação lenta não pode deixar o motor a trabalhar. Os Drive com firmware anterior mostram em vez disso **Manter premido: anti-horário** e **Manter premido: horário**: o rotor roda enquanto os mantém premidos.
+
+No Drive: veja [Encontrar os limites](/pt/drive/rotators#find-the-limits). Os Drive com firmware anterior mostram em vez disso **Calibrar…**, que ensina ao Drive os dois batentes do potenciómetro.
+
+### Definir os limites à mão [#set-the-limits]
+
+Alguns rotores, como a série D da Prosistel, não têm batentes: só a sua caixa de controlo para o motor, a partir do potenciómetro. O Drive nunca leva um rotor assim a um extremo. A sua página mostra **Limites · definidos à mão** e **Definir os limites…** em vez de **Encontrar os limites…**, e não tem limites operacionais à parte.
+
+<Shot name="ds-nostops.pt" alt="Um rotor sem batentes: limites definidos à mão, com a espiral" />
+
+Alguém deve vigiar a antena e o cabo. Nada é guardado antes de **Guardar**.
+
+1. **Limite anti-horário**: rode o rotor com marchas temporizadas até onde deve ficar o seu limite anti-horário, com folga suficiente no cabo da antena. Prima **Seguinte**.
+2. **Limite horário**, com um potenciómetro: o mesmo, até ao limite horário. Um potenciómetro não dá graus por si só, por isso o Drive lê-o nos dois limites. Com um Nortif Sense este passo não existe.
+3. **Rumo**: para onde aponta a antena no limite anti-horário, de 0 a 359,9°. Com um Nortif Sense é medido: verifique-o.
+4. **Rotação total**: os graus do limite anti-horário ao horário, até 540° com um potenciómetro e 720° com um Nortif Sense. O **Modelo do rotor** propõe-na.
+5. **Guardar**: verifique os valores e a espiral, e guarde.
+
+<Shot name="limits-set.pt" alt="Definir os limites, passo 1, durante uma marcha temporizada de 10 s" />
+
+Exemplo: um Prosistel PST-71D com o seu potenciómetro e um cabo que permite 500° de percurso a começar a oés-noroeste. Rode até ao início e prima **Seguinte**, rode até ao outro extremo e prima **Seguinte**, e escreva 290° como rumo e 500° como rotação total. O limite horário fica em 70°, uma volta e 140° mais à frente. **Ir** e as predefinições usam os 360° centrais, por isso ficam 70° livres em cada extremo.
+
+<Callout type="warn">
+Só o potenciómetro, ou o Nortif Sense, mantém um rotor assim dentro dos seus limites. Se um movimento deixar de mudar a leitura, se a leitura saltar ou se um movimento demorar muito mais do que devia, o Drive para o rotor e recusa movimentos até alguém o verificar: veja [as mensagens do Drive](/pt/drive/operation#messages).
+</Callout>
 
 ### Antenas deste mastro [#mast]
 
@@ -77,6 +115,12 @@ O Nortif Control roda para a mais próxima das duas direções que enfrentam o v
 <Shot name="ds-presets.pt" alt="O separador Predefinições com duas predefinições e o estacionamento automático" />
 
 As predefinições guardadas no Drive: até cinco, partilhadas pelos seus dois rotores. Escolha uma para a alterar, ou um lugar vazio para adicionar uma. Arraste-as para mudar a ordem.
+
+### Predefinições fora dos limites operacionais [#outside]
+
+<Shot name="ds-outside.pt" alt="Uma predefinição marcada Fora, com os limites operacionais por baixo do cartão" />
+
+Uma predefinição fora dos limites operacionais é mantida, mas mostra **Fora**, e uma linha por baixo do cartão nomeia-a com os limites. Na página da antena, a sua caixa fica desativada. Para voltar a usá-la, altere a predefinição ou alargue os limites operacionais em **Rotores**. No exemplo acima, a predefinição 1 da tribanda aponta para 300°, para lá do limite operacional de 290°.
 
 ### Exemplo: definir uma predefinição de estacionamento [#parking]
 

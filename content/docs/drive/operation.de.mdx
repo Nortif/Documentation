@@ -54,6 +54,12 @@ Ein Preset speichert eine Richtung, für einen Rotor oder beide. Der Drive hat f
   <Screen name="screen-p1" caption="Die Liste Presets, über den Stern geöffnet" />
 </Screens>
 
+Ein Preset außerhalb der Betriebsgrenzen des Rotors zeigt **außerhalb** in der Leiste. Ein Druck darauf bewegt die Antenne nicht: Der Drive zeigt ***Preset* liegt außerhalb der Betriebsgrenzen** mit den Grenzen. Ändern Sie das Preset oder die Betriebsgrenzen unter [Rotoren](/de/drive/rotators#operational-limits).
+
+<Screens>
+  <Screen name="screen-o1d" caption="Ein Preset außerhalb der Betriebsgrenzen" />
+</Screens>
+
 ### Ein Preset bearbeiten
 
 | Zeile | Was sie einstellt |
@@ -117,6 +123,8 @@ Hinweise und Warnungen schließen sich nach einigen Sekunden selbst. Fehler halt
 |---|---|---|
 | **Endlage erreicht** | Der Rotor hat an seiner Grenze angehalten. | In die andere Richtung drehen, um weiterzumachen. |
 | **Rotor blockiert** | Der Rotor hat sich trotz Ansteuerung nicht bewegt, und der Drive hat ihn gestoppt. | Rotor, Kabel und Bremsverdrahtung prüfen. |
+| **Positionsmessung nicht plausibel** | Die Positionsmessung verließ ihren Bereich oder sprang schneller, als der Rotor drehen kann. | Prüfen Sie Potentiometer oder Nortif Sense und die Verkabelung. |
+| **Bewegung dauerte zu lange** | Eine Bewegung dauerte viel länger als üblich, bei einem Rotor ohne Anschläge. | Prüfen Sie den Rotor und seine Positionsmessung. |
 | **Motor nicht angeschlossen** | Der Drive hat den Motor angesteuert, aber es floss kein Strom und der Rotor drehte sich nicht. | Motorkabel an **MOTOR** prüfen. Siehe [Motor nicht angeschlossen](/de/support/troubleshooting#no-motor). |
 | **Überstrom** | Der Motor hat zu viel Strom gezogen. | Rotor und Kabel auf Kurzschluss oder Klemmen prüfen. |
 | **Position verloren** | Kein Messwert vom Potentiometer oder vom Nortif Sense. | Rotorkabel oder M8-Kabel des Sense prüfen. |

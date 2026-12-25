@@ -101,6 +101,7 @@ curl https://api.nortif.com/v1/devices/$DRIVE_ID/state \
 | `telemetry.rotators[].position_deg` | El rumbo en grados (la elevación en un rotor de elevación); `null` cuando el rotor no tiene posición. |
 | `telemetry.rotators[].target_deg` | El objetivo mientras se mueve; si no, `null`. |
 | `telemetry.rotators[].turn_known` | Rotores con Nortif Sense que pueden girar más de 360°: `false` cuando el Drive no sabe en qué vuelta está el rotor. Envía `find_end` ([más abajo](#turn-not-known)). |
+| `telemetry.rotators[].turn_choices` | Un rotor con Nortif Sense sin topes que no conoce su vuelta: los dos lugares donde puede estar la antena, en grados desde el norte contados a lo largo del recorrido del rotor, primero la vuelta interior. Responde con `set_turn` ([más abajo](#which-turn)). |
 | `telemetry.sense` | El Nortif Sense, si lo hay: rumbo, cabeceo y alabeo. |
 
 Un Drive informa varias veces por segundo mientras un rotor se mueve, y con menos frecuencia en reposo. Para seguirlo sin preguntar una y otra vez, usa la [transmisión en directo](/es/interfaces/control-api/scenarios#live-updates).
@@ -143,6 +144,7 @@ Pídela de nuevo con `GET /v1/devices/{id}/commands/{commandId}`: 0,1 s después
 | `clear_fault` | `ch` (opcional) | Borra un fallo de bloqueo, sobrecorriente o congelación para que el rotor vuelva a aceptar movimientos. No se mueve nada. Un fallo tras un giro iniciado en el Drive solo se borra en el Drive (`local_fault`). |
 | `identify` | — | La pantalla del Drive parpadea durante 10 s, para encontrarlo entre varios. |
 | `find_end` | `ch` | Un rotor con Nortif Sense cuyo `turn_known` es `false`: gira en sentido antihorario hasta su tope y se vuelve a conocer la vuelta. Hasta entonces el rotor rechaza cualquier otro movimiento. |
+| `set_turn` | `ch`, `deg` | Un rotor con Nortif Sense sin topes que no conoce su vuelta: indica en cuál de sus `turn_choices` está la antena. No se mueve nada; termina `done` al instante. |
 
 ### Qué pasa con una orden [#command-status]
 
@@ -158,7 +160,7 @@ Pídela de nuevo con `GET /v1/devices/{id}/commands/{commandId}`: 0,1 s después
 | `code` | Significado |
 |---|---|
 | `invalid_args` | Argumentos incorrectos, por ejemplo un preset desconocido. |
-| `out_of_limits` | El objetivo está fuera de los límites del rotor. |
+| `out_of_limits` | El objetivo está fuera de los límites del rotor, o fuera de sus límites operativos cuando son más estrechos. |
 | `local_control_active` | Alguien usa el mando, el conmutador o la pantalla del Drive: el Drive tiene prioridad y rechaza las órdenes remotas durante 30 s después de la última acción local. |
 | `fault_active` | El rotor está en fallo, no tiene posición o el Nortif Sense se está actualizando. Borra un fallo con `clear_fault` o en el Drive. |
 | `local_fault` | Solo `clear_fault`: el fallo viene de un giro iniciado en la pantalla o los botones del Drive, así que solo **OK** en el Drive lo borra. Un fallo durante el aparcado automático no es uno de ellos: `clear_fault` lo borra. |
@@ -184,6 +186,26 @@ curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
 ```
 
 El rotor gira en sentido antihorario hasta su tope: la orden sigue `accepted` mientras se mueve y termina `done` allí, y `turn_known` vuelve a ser `true`. Si termina `failed` con `end_far`, probablemente el Nortif Sense ha girado en el mástil: vuelve a buscar los límites en [Ajustes del Drive](/es/control/drive-settings#find-the-limits).
+
+### En qué vuelta [#which-turn]
+
+Un rotor sin topes no tiene un final que buscar, así que `find_end` no le sirve. Cuando un rotor así con Nortif Sense no conoce su vuelta, su estado muestra los dos lugares donde puede estar la antena. Por ejemplo, un rotor con 500° de recorrido desde un límite antihorario en 290° (−70°), con el Sense leyendo 30°:
+
+```json
+{ "ch": 1, "state": "idle", "turn_known": false, "turn_choices": [30.0, 390.0] }
+```
+
+Comprueba en el mástil en qué vuelta está: en la vuelta exterior el cable de la antena da una vuelta más. Después envía ese lugar:
+
+```sh
+curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
+  -H "Authorization: Bearer $NORTIF_TOKEN" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"set_turn","args":{"ch":1,"deg":390}}'
+```
+
+La orden termina `done` al instante, `turn_known` vuelve a ser `true` y `turn_choices` desaparece. Un `deg` que no sea uno de los `turn_choices` (con 1° de margen) termina `rejected` con `invalid_args`. Necesita un firmware actual del Drive: un firmware anterior responde `409`.
 
 ## Reintentos y límites
 

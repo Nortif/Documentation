@@ -335,6 +335,62 @@
     852,
     316
   ],
+  "ds-nostops.de": [
+    886,
+    1011
+  ],
+  "ds-nostops.en": [
+    886,
+    973
+  ],
+  "ds-nostops.es": [
+    886,
+    993
+  ],
+  "ds-nostops.fr": [
+    886,
+    993
+  ],
+  "ds-nostops.it": [
+    886,
+    993
+  ],
+  "ds-nostops.ja": [
+    886,
+    953
+  ],
+  "ds-nostops.pt": [
+    886,
+    993
+  ],
+  "ds-outside.de": [
+    476,
+    372
+  ],
+  "ds-outside.en": [
+    476,
+    354
+  ],
+  "ds-outside.es": [
+    476,
+    372
+  ],
+  "ds-outside.fr": [
+    476,
+    390
+  ],
+  "ds-outside.it": [
+    476,
+    390
+  ],
+  "ds-outside.ja": [
+    476,
+    354
+  ],
+  "ds-outside.pt": [
+    476,
+    390
+  ],
   "ds-presets.de": [
     952,
     678
@@ -365,31 +421,31 @@
   ],
   "ds-rotators.de": [
     952,
-    1136
+    1636
   ],
   "ds-rotators.en": [
     952,
-    1136
+    1636
   ],
   "ds-rotators.es": [
     952,
-    1136
+    1636
   ],
   "ds-rotators.fr": [
     952,
-    1136
+    1636
   ],
   "ds-rotators.it": [
     952,
-    1136
+    1636
   ],
   "ds-rotators.ja": [
     952,
-    1136
+    1636
   ],
   "ds-rotators.pt": [
     952,
-    1136
+    1636
   ],
   "ds-sense.de": [
     952,
@@ -559,33 +615,89 @@
     960,
     991
   ],
+  "limits-path.de": [
+    480,
+    562
+  ],
+  "limits-path.en": [
+    480,
+    542
+  ],
+  "limits-path.es": [
+    480,
+    542
+  ],
+  "limits-path.fr": [
+    480,
+    566
+  ],
+  "limits-path.it": [
+    480,
+    542
+  ],
+  "limits-path.ja": [
+    480,
+    542
+  ],
+  "limits-path.pt": [
+    480,
+    542
+  ],
+  "limits-set.de": [
+    480,
+    492
+  ],
+  "limits-set.en": [
+    480,
+    468
+  ],
+  "limits-set.es": [
+    480,
+    492
+  ],
+  "limits-set.fr": [
+    480,
+    492
+  ],
+  "limits-set.it": [
+    480,
+    484
+  ],
+  "limits-set.ja": [
+    480,
+    468
+  ],
+  "limits-set.pt": [
+    480,
+    508
+  ],
   "limits.de": [
     480,
-    602
+    606
   ],
   "limits.en": [
     480,
-    602
+    606
   ],
   "limits.es": [
     480,
-    602
+    606
   ],
   "limits.fr": [
     480,
-    602
+    606
   ],
   "limits.it": [
     480,
-    618
+    622
   ],
   "limits.ja": [
     480,
-    602
+    606
   ],
   "limits.pt": [
     480,
-    618
+    622
   ],
   "log.de": [
     952,
@@ -1006,6 +1118,34 @@
   "track.pt": [
     952,
     1012
+  ],
+  "turn-which.de": [
+    484,
+    881
+  ],
+  "turn-which.en": [
+    484,
+    845
+  ],
+  "turn-which.es": [
+    484,
+    845
+  ],
+  "turn-which.fr": [
+    484,
+    845
+  ],
+  "turn-which.it": [
+    484,
+    845
+  ],
+  "turn-which.ja": [
+    484,
+    845
+  ],
+  "turn-which.pt": [
+    484,
+    845
   ],
   "turn.de": [
     444,

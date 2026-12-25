@@ -27,25 +27,63 @@ One page for each of the two outputs. Switch on **Enabled** for the ones you hav
 | **Rotator model** | Gives the travel that **Find the limits** proposes for a potentiometer. On Drives with older firmware it fills the limits instead: check them against your installation. |
 | **Role** | Azimuth or elevation. |
 | **Feedback** | Where the position comes from: the rotator's **Potentiometer** or the **Nortif Sense**. |
-| **CCW limit**, **CW limit** | The Drive never turns past them, whoever sends the command. **Find the limits** sets them from the end-stops, so here you only read them. They read as in your rotator's manual, for example −180° to 180° for a rotator that stops at south: [Limits](/en/drive/rotators#limits). Elevation rotators have **DOWN limit** and **UP limit**. On Drives with older firmware you type them here. |
+| **Mechanical limits · found** | Where the rotator stops by itself: the heading at the **CCW end**, the **Total rotation** and the **CW end**. **Find the limits** finds them, so here you only read them. They read as in your rotator's manual, for example −180° to 180° for a rotator that stops at south: [Limits](/en/drive/rotators#limits). Elevation rotators have **DOWN limit** and **UP limit**. On Drives with older firmware you type the limits here. |
+| **Operational limits** | The range the rotator works in, inside the mechanical limits: its **CCW limit** and **CW limit**. Each is saved when you leave its field. The Drive never turns past them, whoever sends the command. A rotator without end-stops has one pair of limits instead: [Set the limits by hand](#set-the-limits). |
 | **Dead band** | How close to the target is close enough. A shorter move does not start. |
 | **Max power** | The highest motor power, 20 to 100 %. The speed follows it. |
 | **Ramp up**, **Ramp down** | How long the rotator takes to reach full speed and to slow down, 0.1 to 5 s. |
 
+The spiral beside them draws the limits: one ring for each turn from the CCW limit, the operational range as a thicker line, and the antenna as a dot. When the travel is longer than 360°, the central 360° is shaded: **Go**, the presets and parking use it, so the rotator keeps room on both sides. Satellite tracking may use the rest, so a pass across the edge does not unwind halfway.
+
+Example: a guy wire runs north-west of the tower. The tribander's mechanical limits are 0° and 360°. Enter 10° as the operational **CCW limit** and 290° as the **CW limit**: the Drive now never turns into the wire, whether the command comes from Nortif Control, the API or the Drive's own knob.
+
 ### Find the limits [#find-the-limits]
 
-**Find the limits…** turns the rotator to its two end-stops and stores the limits; with a potentiometer it also calibrates it. The same screen opens on the Drive. Somebody should watch the antenna while it turns. Nothing is stored until **Save**, and **Cancel** leaves without changes.
+**Find the limits…** first asks **How does this rotator stop at its ends?** The **Rotator model** proposes the answer.
+
+<Shot name="limits-path.en" alt="How does this rotator stop at its ends? Proposed from the rotator model" />
+
+- **It stops by itself at both ends**: limit switches or a mechanical stop. The Drive turns the rotator to each end and measures the travel (the steps below).
+- **It has no end-stops**: nothing stops it. You set the limits by hand: see [Set the limits by hand](#set-the-limits).
+
+Not sure? Choose **It has no end-stops**: the Drive then never relies on an end-stop.
+
+For a rotator that stops by itself, the same steps open on the Drive. Somebody should watch the antenna while it turns. Nothing is stored until **Save**, and **Cancel** leaves without changes.
 
 <Shot name="limits.en" alt="Find the limits, step 1: go to the CCW end" />
 
-1. **Go to the CCW end**: the rotator turns counter-clockwise until it stops at its end-stop. **Stop** halts it at any time. Without end-stop switches, bring it there with **Hold: counter-clockwise** and **Hold: clockwise**. Press **Next**.
+1. **Go to the CCW end**: the rotator turns counter-clockwise until it stops at its end-stop. **Stop** halts it at any time. Press **Next**.
 2. **Go to the CW end**: the same, clockwise. With a Nortif Sense, **Turned** shows the degrees between the two ends. Press **Next**.
 3. **Heading at the CCW end**: with a Nortif Sense it is measured; correct it only if it is wrong. With a potentiometer, enter it and the **Travel** from your rotator's manual; the **Rotator model** proposes the travel. Press **Next**.
-4. **Check the limits** and press **Save**. The CCW limit is the heading at the CCW end; the CW limit adds the travel to it.
+4. **Check the limits** and press **Save**. The CCW limit is the heading at the CCW end; the CW limit adds the travel to it. An operational limit that falls outside the new limits moves to the new end.
 
 Example: a rotator with a potentiometer that turns 450° from north. In step 3, enter 0° as the heading at the CCW end and 450° as the travel. After **Save** the limits are CCW 0° and CW 450°, so the antenna reaches north-east (45°) on either turn.
 
-The steps are the same as on the Drive: see [Find the limits](/en/drive/rotators#find-the-limits). Drives with older firmware show **Calibrate…** instead, which teaches the Drive the two end-stops of the potentiometer.
+To bring the rotator somewhere during these steps, pick a time in **Turn for** (5, 10, 30 or 60 s) and press **CCW** or **CW**. It turns for that time while a countdown runs; **Stop** ends the run at once, and **Next** waits until the rotator has stopped. One press is one run, so a slow connection cannot keep the motor running. Drives with older firmware show **Hold: counter-clockwise** and **Hold: clockwise** instead: the rotator turns while you hold them.
+
+On the Drive: see [Find the limits](/en/drive/rotators#find-the-limits). Drives with older firmware show **Calibrate…** instead, which teaches the Drive the two end-stops of the potentiometer.
+
+### Set the limits by hand [#set-the-limits]
+
+Some rotators, such as the Prosistel D series, have no end-stops: only their control box stops the motor, from the potentiometer. The Drive never drives such a rotator to an end. Its page shows **Limits · set by hand** and **Set the limits…** in place of **Find the limits…**, and it has no separate operational limits.
+
+<Shot name="ds-nostops.en" alt="A rotator without end-stops: limits set by hand, with the spiral" />
+
+Somebody should watch the antenna and the feed line. Nothing is stored before **Save**.
+
+1. **CCW limit**: turn the rotator with timed runs to where its counter-clockwise limit should be, with enough slack in the feed line. Press **Next**.
+2. **CW limit**, with a potentiometer: the same, to the clockwise limit. A potentiometer gives no degrees by itself, so the Drive reads it at both limits. With a Nortif Sense this step is left out.
+3. **Heading**: where the antenna points at the CCW limit, from 0 to 359.9°. With a Nortif Sense it is measured: check it.
+4. **Total rotation**: the degrees from the CCW limit to the CW limit, up to 540° with a potentiometer and 720° with a Nortif Sense. The **Rotator model** proposes it.
+5. **Save**: check the values and the spiral, then save.
+
+<Shot name="limits-set.en" alt="Set the limits, step 1, during a timed run of 10 s" />
+
+Example: a Prosistel PST-71D with its potentiometer, and a feed line that allows 500° of travel starting at west-north-west. Turn to the start and press **Next**, turn to the other end and press **Next**, then enter 290° as the heading and 500° as the total rotation. The CW limit is then 70°, one turn and 140° further on. **Go** and the presets use the central 360°, so 70° stay free at each end.
+
+<Callout type="warn">
+Only the potentiometer, or the Nortif Sense, keeps such a rotator inside its limits. If a move stops changing the reading, if the reading jumps, or if a move takes much longer than it should, the Drive stops the rotator and refuses moves until someone checks it: see [the Drive's messages](/en/drive/operation#messages).
+</Callout>
 
 ### Antennas on this mast [#mast]
 
@@ -77,6 +115,12 @@ Nortif Control turns to the nearer of the two headings that face the wind this w
 <Shot name="ds-presets.en" alt="The Presets tab with two presets and auto park" />
 
 The presets stored on the Drive: up to five, shared by its two rotators. Choose one to change it, or an empty place to add one. Drag them to change their order.
+
+### Presets outside the operational limits [#outside]
+
+<Shot name="ds-outside.en" alt="A preset marked Outside, with the operational limits under the card" />
+
+A preset outside the operational limits is kept, but it shows **Outside**, and a line under the card names it with the limits. On the antenna's page its box is off. To use it again, change the preset or widen the operational limits in **Rotators**. In the example above, the tribander's preset 1 points at 300°, past the operational limit of 290°.
 
 ### Example: set a parking preset [#parking]
 

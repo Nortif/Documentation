@@ -101,6 +101,7 @@ curl https://api.nortif.com/v1/devices/$DRIVE_ID/state \
 | `telemetry.rotators[].position_deg` | The heading in degrees (elevation for an elevation rotator); `null` when the rotator has no position. |
 | `telemetry.rotators[].target_deg` | The target while it moves, otherwise `null`. |
 | `telemetry.rotators[].turn_known` | Nortif Sense rotators that can turn more than 360°: `false` when the Drive does not know which turn the rotator is on. Send `find_end` ([below](#turn-not-known)). |
+| `telemetry.rotators[].turn_choices` | A Nortif Sense rotator without end-stops whose turn is not known: the two places the antenna can be, in degrees from north counted along the rotator's travel, inner turn first. Answer with `set_turn` ([below](#which-turn)). |
 | `telemetry.sense` | The Nortif Sense, when there is one: heading, pitch and roll. |
 
 A Drive reports several times per second while a rotator moves, and less often at rest. To follow it without asking again and again, use the [live stream](/en/interfaces/control-api/scenarios#live-updates).
@@ -143,6 +144,7 @@ Ask for it again with `GET /v1/devices/{id}/commands/{commandId}`: 0.1 s later i
 | `clear_fault` | `ch` (optional) | Clears a stall, over-current or frozen fault so the rotator accepts moves again. Nothing moves. A fault after a move started on the Drive is cleared only on the Drive (`local_fault`). |
 | `identify` | — | The Drive's screen blinks for 10 s, to find it among several. |
 | `find_end` | `ch` | A Nortif Sense rotator whose `turn_known` is `false`: turns counter-clockwise to its end-stop, and the turn is known again. Until then the rotator refuses every other move. |
+| `set_turn` | `ch`, `deg` | A Nortif Sense rotator without end-stops whose turn is not known: says which of its `turn_choices` the antenna is at. Nothing moves; it ends `done` at once. |
 
 ### What happens to a command [#command-status]
 
@@ -158,7 +160,7 @@ Ask for it again with `GET /v1/devices/{id}/commands/{commandId}`: 0.1 s later i
 | `code` | Meaning |
 |---|---|
 | `invalid_args` | Wrong arguments, for example an unknown preset. |
-| `out_of_limits` | The target is outside the rotator's limits. |
+| `out_of_limits` | The target is outside the rotator's limits, or outside its operational limits when they are narrower. |
 | `local_control_active` | Someone uses the Drive's knob, switch or screen: the Drive has priority and refuses remote commands for 30 s after the last local action. |
 | `fault_active` | The rotator is in fault, has no position, or the Nortif Sense is being updated. Clear a fault with `clear_fault` or on the Drive. |
 | `local_fault` | `clear_fault` only: the fault came from a move started on the Drive's screen or buttons, so only **OK** on the Drive clears it. A fault during auto park is not one of them: `clear_fault` clears it. |
@@ -184,6 +186,26 @@ curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
 ```
 
 The rotator turns counter-clockwise to its end-stop: the command stays `accepted` while it moves and ends `done` there, and `turn_known` is `true` again. If it ends `failed` with `end_far`, the Nortif Sense has probably turned on the mast: find the limits again in [Drive settings](/en/control/drive-settings#find-the-limits).
+
+### Which turn [#which-turn]
+
+A rotator without end-stops has no end to find, so `find_end` cannot help it. When such a rotator with a Nortif Sense does not know its turn, its state shows the two places the antenna can be. For example, a rotator with 500° of travel from a CCW limit at 290° (−70°), with the Sense reading 30°:
+
+```json
+{ "ch": 1, "state": "idle", "turn_known": false, "turn_choices": [30.0, 390.0] }
+```
+
+Check on the mast which turn it is on: on the outer turn the feed line is wound one turn more. Then send that place:
+
+```sh
+curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
+  -H "Authorization: Bearer $NORTIF_TOKEN" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"set_turn","args":{"ch":1,"deg":390}}'
+```
+
+The command ends `done` at once, `turn_known` is `true` again and `turn_choices` disappears. A `deg` that is not one of the `turn_choices` (within 1°) ends `rejected` with `invalid_args`. It needs current Drive firmware: older firmware answers `409`.
 
 ## Retries and limits
 

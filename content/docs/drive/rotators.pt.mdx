@@ -14,7 +14,7 @@ Abra **Menu › Rotores** e escolha um rotor. As alterações são guardadas no 
 | **Rampa de subida** / **Rampa de descida** | De parado a potência máxima e de volta, de 0,1 s a 5,0 s. |
 | **Potência máxima** | Limite da potência do motor, de 20 % a 100 %; a velocidade acompanha-a. |
 | **Banda morta** | O rotor para a esta distância do alvo. |
-| **Limites** | Os limites anti-horário e horário, encontrados com o rotor em 3 passos: veja [Encontrar os limites](#find-the-limits). |
+| **Limites** | Os limites mecânicos, encontrados com o rotor em 3 passos ([Encontrar os limites](#find-the-limits)), e os limites operacionais dentro deles. Um rotor sem batentes tem em vez disso limites definidos à mão: [Sem batentes](#set-the-limits). |
 
 <Screens>
   <Screen name="screen-s2" caption="Menu › Rotores" />
@@ -47,7 +47,6 @@ Abra **Limites** e prima **Encontrar os limites**. O Drive leva o rotor a cada b
 4. Verifique os valores e prima **Guardar**. O limite anti-horário é o rumo no extremo CCW; o limite horário soma-lhe a amplitude.
 
 <Screens>
-  <Screen name="screen-g1" caption="Limites" />
   <Screen name="screen-g2" caption="1 · Batente CCW" />
   <Screen name="screen-g4" caption="1 · Batente CCW encontrado" />
   <Screen name="screen-g6" caption="2 · Batente CW encontrado: a amplitude" />
@@ -59,9 +58,17 @@ Abra **Limites** e prima **Encontrar os limites**. O Drive leva o rotor a cada b
 - **Amplitude abaixo de 10°: o rotor está no batente?** significa que os dois batentes estão no mesmo sítio: comece de novo.
 - **Sem batente em 60 s**: o Drive para. Leve o rotor ao extremo com os botões de manter e prima **Seguinte**.
 - A amplitude pode ir até 540° com um potenciómetro e até 720° com um Nortif Sense.
-- No Drive, os limites só mudam aqui.
+- No Drive, os limites mecânicos só mudam aqui; os operacionais definem-se mais abaixo.
 
 Com um Nortif Sense na mesma antena, **Menu › Nortif Sense › Calibração › Verificar o potenciómetro** compara as duas posições e corrige um desvio constante. Consulte [Configuração do Sense](/pt/sense/setup#3-verificar-o-potenciómetro-com-o-sense).
+
+### Limites operacionais [#operational-limits]
+
+**Mecânicos** mostra os limites encontrados: o rumo no batente anti-horário e a rotação total. **Operacional anti-horário** e **Operacional horário** são o intervalo em que o rotor trabalha, dentro deles: escolha um e escreva os graus. Todos os movimentos ficam dentro dos limites operacionais, venham do Drive, do Nortif Control ou da API. Têm de estar pelo menos 1° afastados. Os rotores de elevação têm **Operacional inferior** e **Operacional superior**. Quando **Encontrar os limites** encontra limites novos que deixam de fora um limite operacional, **Guardar** passa-o para o novo extremo.
+
+<Screens>
+  <Screen name="screen-g1" caption="Limites: a espiral, os limites mecânicos e os operacionais" />
+</Screens>
 
 ## A partir do Nortif Control
 
@@ -84,6 +91,8 @@ Os limites mantêm o rotor entre os seus batentes. **Encontrar os limites** defi
 
 O Drive para num limite (**Fim de curso atingido**) e recusa um alvo para lá dele. Um Drive com firmware anterior só aceita limites de 0° a 360°: atualize-o primeiro.
 
+Quando o percurso operacional ultrapassa 360°, um alvo e as predefinições vão para o sítio nos seus 360° centrais, para que o rotor mantenha margem dos dois lados; com 450° a partir do norte, isso vai de 45° a 405°. O seguimento de satélites a partir do Nortif Control pode usar o resto do percurso.
+
 ### Volta desconhecida [#turn-not-known]
 
 Com o Nortif Sense e uma amplitude acima de 360°, o rotor passa duas vezes por alguns rumos. Quando o Drive não sabe em que volta está, por exemplo porque o rotor foi rodado com o Sense desligado ou o Drive desligado, o ecrã do rotor mostra **Volta desconhecida** e **Encontrar o batente CCW** em vez de Ir. Até lá, os outros movimentos são recusados. Prima-o: o rotor roda até ao batente CCW e a volta volta a ser conhecida.
@@ -92,4 +101,32 @@ Se esse batente ficar a mais de 30° do limite anti-horário, o Drive mostra **B
 
 <Screens>
   <Screen name="screen-g10" caption="Volta desconhecida" />
+</Screens>
+
+## Sem batentes [#set-the-limits]
+
+Alguns rotores, como a série D da Prosistel, não têm nada que os pare nos seus extremos. Indique-o ao Drive no Nortif Control, no primeiro passo dos limites ([Definir os limites à mão](/pt/control/drive-settings#set-the-limits)). A partir daí, o Drive nunca leva esse rotor a um extremo, e **Limites** mostra **Definir os limites** com o **Limite anti-horário**, a **Rotação total** e o **Limite horário**.
+
+**Definir os limites** regista os limites enquanto roda o rotor com os botões de manter premido. Vigie a antena e o cabo:
+
+1. Rode-o até ao limite anti-horário que quer e prima **Seguinte**.
+2. Com um potenciómetro, rode-o até ao limite horário e prima **Seguinte**: o Drive lê o potenciómetro nos dois limites. Com um Nortif Sense este passo não existe.
+3. Escreva o rumo no limite anti-horário (medido com um Nortif Sense) e a **Rotação total**.
+4. Verifique os valores e prima **Guardar**.
+
+<Screens>
+  <Screen name="screen-g1m" caption="Limites de um rotor sem batentes" />
+  <Screen name="screen-gm1" caption="1 · Limite anti-horário" />
+  <Screen name="screen-gm2" caption="2 · Limite horário (potenciómetro)" />
+  <Screen name="screen-gm3" caption="Rotação total" />
+</Screens>
+
+Só o potenciómetro ou o Nortif Sense mantém um rotor assim dentro dos seus limites, por isso o Drive vigia cada movimento. Para o rotor com **Rotor bloqueado** quando a leitura não muda, com **Leitura de posição não credível** quando a leitura sai do seu intervalo ou salta mais depressa do que o rotor consegue rodar, e com **O movimento demorou demasiado** quando um movimento demora muito mais do que devia. Verifique o rotor e a cablagem, e prima **OK**.
+
+### Em que volta [#which-turn]
+
+Com um Nortif Sense e um percurso de mais de 360°, um rotor sem batentes não tem um extremo onde o Drive possa voltar a encontrar a sua volta. Quando a volta não é conhecida, o ecrã do rotor mostra **Que volta?** em vez de Ir. Prima-o: **Em que volta está a antena?** oferece **Primeira volta (interior)** e **Segunda volta (exterior)**. Verifique o cabo no mastro: na volta exterior está enrolado mais uma volta. Escolha e prima o botão rotativo; nada se move. O Nortif Control pode responder à mesma pergunta: [Em que volta](/pt/control/stations-and-antennas#which-turn).
+
+<Screens>
+  <Screen name="screen-g12" caption="Em que volta está a antena?" />
 </Screens>

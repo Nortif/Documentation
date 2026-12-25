@@ -27,25 +27,63 @@ Una pagina per ciascuna delle due uscite. Attiva **Attivo** per quelle che hai c
 | **Modello di rotore** | Dà l'escursione che **Trova i limiti** propone con un potenziometro. Sui Drive con un firmware precedente compila invece i limiti: verificali sulla tua installazione. |
 | **Ruolo** | Azimut o elevazione. |
 | **Rilevamento** | Da dove arriva la posizione: il **Potenziometro** del rotore o il **Nortif Sense**. |
-| **Limite antiorario**, **Limite orario** | Il Drive non ruota mai oltre, chiunque invii il comando. **Trova i limiti** li imposta dai fine corsa, quindi qui si leggono soltanto. Si leggono come nel manuale del tuo rotore, per esempio da −180° a 180° per un rotore con fine corsa a sud: [Limiti](/it/drive/rotators#limiti). I rotori di elevazione hanno **Limite inferiore** e **Limite superiore**. Sui Drive con un firmware precedente li scrivi qui. |
+| **Limiti meccanici · trovati** | Dove il rotore si ferma da solo: l’orientamento al **Fine corsa antiorario**, la **Rotazione totale** e il **Fine corsa orario**. **Trova i limiti** li trova, quindi qui li leggi soltanto. Si leggono come nel manuale del tuo rotore, per esempio da −180° a 180° per un rotore che si ferma a sud: [Limiti](/it/drive/rotators#limits). I rotori di elevazione hanno **Limite inferiore** e **Limite superiore**. Sui Drive con un firmware precedente i limiti si inseriscono qui. |
+| **Limiti operativi** | L’intervallo in cui lavora il rotore, dentro i limiti meccanici: il suo **Limite antiorario** e il suo **Limite orario**. Ciascuno viene salvato quando lasci il suo campo. Il Drive non li supera mai, chiunque invii il comando. Un rotore senza fine corsa ha invece una sola coppia di limiti: [Impostare i limiti a mano](#set-the-limits). |
 | **Banda morta** | Quanto vicino all'obiettivo basta. Un movimento più breve non parte. |
 | **Potenza massima** | La potenza massima del motore, dal 20 al 100 %. La velocità la segue. |
 | **Rampa di salita**, **Rampa di discesa** | Quanto impiega il rotore a raggiungere la velocità massima e a rallentare, da 0,1 a 5 s. |
 
+La spirale accanto disegna i limiti: un anello per ogni giro dal limite antiorario, l’intervallo operativo con una linea più spessa e l’antenna come un punto. Quando la corsa supera i 360°, i 360° centrali sono ombreggiati: **Vai**, i preset e il parcheggio li usano, così il rotore conserva margine da entrambi i lati. L’inseguimento dei satelliti può usare il resto, perché un passaggio che attraversa il bordo non si riavvolga a metà.
+
+Esempio: un tirante passa a nord-ovest del traliccio. I limiti meccanici della tribanda sono 0° e 360°. Inserisci 10° come **Limite antiorario** operativo e 290° come **Limite orario**: il Drive non ruota mai più verso il tirante, che il comando arrivi da Nortif Control, dall’API o dalla manopola del Drive.
+
 ### Trova i limiti [#find-the-limits]
 
-**Trova i limiti…** porta il rotore ai suoi due fine corsa e salva i limiti; con un potenziometro lo calibra anche. Sul Drive si apre la stessa schermata. Qualcuno dovrebbe osservare l'antenna mentre ruota. Nulla viene salvato prima di **Salva**, e **Annulla** esce senza modifiche.
+**Trova i limiti…** chiede prima **Come si ferma questo rotore ai suoi estremi?** Il **Modello di rotore** propone la risposta.
 
-<Shot name="limits.it" alt="Trova i limiti, passaggio 1: vai al fine corsa antiorario" />
+<Shot name="limits-path.it" alt="Come si ferma questo rotore ai suoi estremi? Proposto dal modello di rotore" />
 
-1. **Vai al fine corsa antiorario**: il rotore ruota in senso antiorario finché si ferma sul fine corsa. **Ferma** lo arresta in qualsiasi momento. Senza finecorsa elettrici, portalo lì con **Tieni premuto: antiorario** e **Tieni premuto: orario**. Premi **Avanti**.
+- **Si ferma da solo a entrambi gli estremi**: finecorsa elettrici o un arresto meccanico. Il Drive porta il rotore a ogni estremo e misura la corsa (i passi qui sotto).
+- **Non ha fine corsa**: niente lo ferma. I limiti si impostano a mano: vedi [Impostare i limiti a mano](#set-the-limits).
+
+Non sei sicuro? Scegli **Non ha fine corsa**: così il Drive non conta mai su un fine corsa.
+
+Per un rotore che si ferma da solo, sul Drive si aprono gli stessi passi. Qualcuno dovrebbe sorvegliare l’antenna mentre ruota. Nulla viene salvato prima di **Salva**, e **Annulla** esce senza modifiche.
+
+<Shot name="limits.it" alt="Trova i limiti, passo 1: vai al fine corsa antiorario" />
+
+1. **Vai al fine corsa antiorario**: il rotore ruota in senso antiorario finché si ferma al suo fine corsa. **Ferma** lo arresta in qualsiasi momento. Premi **Avanti**.
 2. **Vai al fine corsa orario**: lo stesso, in senso orario. Con un Nortif Sense, **Ruotato** mostra i gradi tra i due fine corsa. Premi **Avanti**.
-3. **Orientamento al fine corsa antiorario**: con un Nortif Sense viene misurato; correggilo solo se è sbagliato. Con un potenziometro, inseriscilo insieme all'**Escursione** del manuale del tuo rotore; il **Modello di rotore** propone l'escursione. Premi **Avanti**.
-4. **Controlla i limiti** e premi **Salva**. Il limite antiorario è l'orientamento al fine corsa antiorario; il limite orario vi aggiunge l'escursione.
+3. **Orientamento al fine corsa antiorario**: con un Nortif Sense viene misurato; correggilo solo se è sbagliato. Con un potenziometro, inseriscilo insieme alla **Escursione** del manuale del tuo rotore; il **Modello di rotore** propone l'escursione. Premi **Avanti**.
+4. **Controlla i limiti** e premi **Salva**. Il limite antiorario è l’orientamento al fine corsa antiorario; il limite orario vi aggiunge l'escursione. Un limite operativo che cade fuori dai nuovi limiti si sposta al nuovo estremo.
 
-Esempio: un rotore con potenziometro che ruota di 450° a partire dal nord. Al passaggio 3 inserisci 0° come orientamento al fine corsa antiorario e 450° come escursione. Dopo **Salva** i limiti sono 0° antiorario e 450° orario, quindi l'antenna raggiunge il nord-est (45°) su entrambi i giri.
+Esempio: un rotore con potenziometro che ruota di 450° dal nord. Al passo 3, inserisci 0° come orientamento al fine corsa antiorario e 450° come escursione. Dopo **Salva** i limiti sono antiorario 0° e orario 450°, quindi l’antenna raggiunge il nord-est (45°) su entrambi i giri.
 
-I passaggi sono gli stessi che sul Drive: vedi [Trova i limiti](/it/drive/rotators#find-the-limits). I Drive con un firmware precedente mostrano invece **Calibra…**, che insegna al Drive i due fine corsa del potenziometro.
+Per portare il rotore da qualche parte durante questi passi, scegli un tempo in **Ruota per** (5, 10, 30 o 60 s) e premi **CCW** o **CW**. Ruota per quel tempo mentre scorre un conto alla rovescia; **Ferma** termina la corsa subito, e **Avanti** aspetta che il rotore si sia fermato. Una pressione è una corsa, quindi una connessione lenta non può lasciare il motore acceso. I Drive con un firmware precedente mostrano invece **Tieni premuto: antiorario** e **Tieni premuto: orario**: il rotore ruota finché li tieni premuti.
+
+Sul Drive: vedi [Trova i limiti](/it/drive/rotators#find-the-limits). I Drive con un firmware precedente mostrano invece **Calibra…**, che insegna al Drive i due fine corsa del potenziometro.
+
+### Impostare i limiti a mano [#set-the-limits]
+
+Alcuni rotori, come la serie D di Prosistel, non hanno fine corsa: solo la loro centralina ferma il motore, in base al potenziometro. Il Drive non porta mai un rotore così a un estremo. La sua pagina mostra **Limiti · impostati a mano** e **Imposta i limiti…** al posto di **Trova i limiti…**, e non ha limiti operativi separati.
+
+<Shot name="ds-nostops.it" alt="Un rotore senza fine corsa: limiti impostati a mano, con la spirale" />
+
+Qualcuno dovrebbe sorvegliare l’antenna e il cavo. Nulla viene salvato prima di **Salva**.
+
+1. **Limite antiorario**: ruota il rotore con corse a tempo fino a dove deve stare il suo limite antiorario, con abbastanza gioco nel cavo dell’antenna. Premi **Avanti**.
+2. **Limite orario**, con un potenziometro: lo stesso, fino al limite orario. Un potenziometro da solo non dà gradi, quindi il Drive lo legge a entrambi i limiti. Con un Nortif Sense questo passo non c’è.
+3. **Orientamento**: dove punta l’antenna al limite antiorario, da 0 a 359,9°. Con un Nortif Sense viene misurato: controllalo.
+4. **Rotazione totale**: i gradi dal limite antiorario a quello orario, fino a 540° con un potenziometro e 720° con un Nortif Sense. Il **Modello di rotore** la propone.
+5. **Salva**: controlla i valori e la spirale, poi salva.
+
+<Shot name="limits-set.it" alt="Imposta i limiti, passo 1, durante una corsa a tempo di 10 s" />
+
+Esempio: un Prosistel PST-71D con il suo potenziometro e un cavo che consente 500° di corsa a partire da ovest-nord-ovest. Ruota fino all’inizio e premi **Avanti**, ruota fino all’altro estremo e premi **Avanti**, poi inserisci 290° come orientamento e 500° come rotazione totale. Il limite orario risulta 70°, un giro e 140° più in là. **Vai** e i preset usano i 360° centrali, così restano liberi 70° a ogni estremo.
+
+<Callout type="warn">
+Solo il potenziometro, o il Nortif Sense, tiene un rotore così dentro i suoi limiti. Se un movimento smette di cambiare la lettura, se la lettura salta o se un movimento dura molto più del normale, il Drive ferma il rotore e rifiuta i movimenti finché qualcuno non lo controlla: vedi [i messaggi del Drive](/it/drive/operation#messages).
+</Callout>
 
 ### Antenne su questo palo [#mast]
 
@@ -77,6 +115,12 @@ Nortif Control ruota verso la più vicina delle due direzioni che affrontano il 
 <Shot name="ds-presets.it" alt="La scheda Preset con due preset e il parcheggio automatico" />
 
 I preset salvati nel Drive: fino a cinque, condivisi dai suoi due rotori. Scegline uno per modificarlo, o un posto vuoto per aggiungerne uno. Trascinali per cambiarne l'ordine.
+
+### Preset fuori dai limiti operativi [#outside]
+
+<Shot name="ds-outside.it" alt="Un preset segnato Fuori, con i limiti operativi sotto la scheda" />
+
+Un preset fuori dai limiti operativi viene conservato, ma mostra **Fuori**, e una riga sotto la scheda lo nomina insieme ai limiti. Nella pagina dell’antenna la sua casella è disattivata. Per usarlo di nuovo, cambia il preset o allarga i limiti operativi in **Rotori**. Nell’esempio qui sopra, il preset 1 della tribanda punta a 300°, oltre il limite operativo di 290°.
 
 ### Esempio: impostare un preset di parcheggio [#parking]
 

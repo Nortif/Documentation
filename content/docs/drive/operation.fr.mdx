@@ -54,6 +54,12 @@ Un preset enregistre une direction, pour un rotor ou les deux. Le Drive a cinq e
   <Screen name="screen-p1" caption="La liste Presets, ouverte depuis l’étoile" />
 </Screens>
 
+Un préréglage hors des limites utiles du rotor affiche **hors limites** dans la barre. Un appui ne déplace pas l’antenne : le Drive affiche ***Préréglage* est hors des limites utiles** avec les limites. Modifiez le préréglage, ou les limites utiles dans [Rotors](/fr/drive/rotators#operational-limits).
+
+<Screens>
+  <Screen name="screen-o1d" caption="Un préréglage hors des limites utiles" />
+</Screens>
+
 ### Modifier un preset
 
 | Ligne | Ce qu’elle règle |
@@ -117,6 +123,8 @@ Les notes et avertissements se ferment seuls après quelques secondes. Les défa
 |---|---|---|
 | **Butée atteinte** | Le rotor s’est arrêté à sa limite. | Repartez dans l’autre sens pour continuer. |
 | **Rotor bloqué** | Le rotor n’a pas bougé alors qu’il était commandé, et le Drive l’a arrêté. | Vérifiez le rotor, son câble et le câblage du frein. |
+| **Mesure de position incohérente** | La mesure de position est sortie de sa plage ou a sauté plus vite que le rotor ne peut tourner. | Vérifiez le potentiomètre ou le Nortif Sense et le câblage. |
+| **Mouvement trop long** | Un mouvement a duré bien plus que prévu, sur un rotor sans butées. | Vérifiez le rotor et sa mesure de position. |
 | **Moteur non branché** | Le Drive a alimenté le moteur, mais aucun courant n’a circulé et le rotor n’a pas tourné. | Vérifiez les fils du moteur sur **MOTOR**. Voir [Moteur non branché](/fr/support/troubleshooting#no-motor). |
 | **Surintensité** | Le moteur a consommé trop de courant. | Vérifiez le rotor et son câble (court-circuit ou blocage). |
 | **Position perdue** | Aucune mesure du potentiomètre ou du Nortif Sense. | Vérifiez le câble du rotor, ou le câble M8 du Sense. |

@@ -14,7 +14,7 @@ Apri **Menu › Rotori** e scegli un rotore. Le modifiche vengono salvate sul Dr
 | **Rampa di salita** / **Rampa di discesa** | Da fermo a piena potenza e ritorno, da 0,1 s a 5,0 s. |
 | **Potenza massima** | Limite della potenza del motore, dal 20 % al 100 %; la velocità la segue. |
 | **Banda morta** | Il rotore si ferma a questa distanza dall'obiettivo. |
-| **Limiti** | I limiti antiorario e orario, trovati con il rotore in 3 passi: vedi [Trova i limiti](#find-the-limits). |
+| **Limiti** | I limiti meccanici, trovati con il rotore in 3 passi ([Trova i limiti](#find-the-limits)), e i limiti operativi al loro interno. Un rotore senza fine corsa ha invece limiti impostati a mano: [Senza fine corsa](#set-the-limits). |
 
 <Screens>
   <Screen name="screen-s2" caption="Menu › Rotori" />
@@ -47,7 +47,6 @@ Apri **Limiti** e premi **Trova i limiti**. Il Drive porta il rotore a ogni fine
 4. Controlla i valori e premi **Salva**. Il limite antiorario è l'orientamento all'estremo CCW; il limite orario vi aggiunge l'escursione.
 
 <Screens>
-  <Screen name="screen-g1" caption="Limiti" />
   <Screen name="screen-g2" caption="1 · Fine corsa CCW" />
   <Screen name="screen-g4" caption="1 · Fine corsa CCW trovato" />
   <Screen name="screen-g6" caption="2 · Fine corsa CW trovato: l'escursione" />
@@ -59,9 +58,17 @@ Apri **Limiti** e premi **Trova i limiti**. Il Drive porta il rotore a ogni fine
 - **Escursione sotto 10°: il rotore è al fine corsa?** significa che i due estremi sono nello stesso punto: ricomincia.
 - **Nessun fine corsa entro 60 s**: il Drive si ferma. Porta il rotore all'estremo con i pulsanti da tenere premuti e premi **Avanti**.
 - L'escursione può arrivare a 540° con un potenziometro e a 720° con un Nortif Sense.
-- Sul Drive i limiti cambiano solo qui.
+- Sul Drive i limiti meccanici cambiano solo qui; quelli operativi si impostano più sotto.
 
 Con un Nortif Sense sulla stessa antenna, **Menu › Nortif Sense › Calibrazione › Verifica il potenziometro** confronta le due posizioni e corregge uno scostamento costante. Vedi [Configurazione del Sense](/it/sense/setup#3-verificare-il-potenziometro-con-il-sense).
+
+### Limiti operativi [#operational-limits]
+
+**Meccanici** mostra i limiti trovati: l’orientamento al fine corsa antiorario e la rotazione totale. **Operativo antiorario** e **Operativo orario** sono l’intervallo in cui lavora il rotore, al loro interno: scegline uno e inserisci i gradi. Ogni movimento resta dentro i limiti operativi, che arrivi dal Drive, da Nortif Control o dall’API. Devono distare almeno 1°. I rotori di elevazione hanno **Operativo inferiore** e **Operativo superiore**. Quando **Trova i limiti** trova nuovi limiti che lasciano fuori un limite operativo, **Salva** lo sposta al nuovo estremo.
+
+<Screens>
+  <Screen name="screen-g1" caption="Limiti: la spirale, i limiti meccanici e quelli operativi" />
+</Screens>
 
 ## Da Nortif Control
 
@@ -84,6 +91,8 @@ I limiti tengono il rotore entro i suoi fine corsa. **Trova i limiti** li impost
 
 Il Drive si ferma a un limite (**Fine corsa raggiunto**) e rifiuta un obiettivo oltre. Un Drive con un firmware precedente accetta solo limiti da 0° a 360°: aggiornalo prima.
 
+Quando la corsa operativa supera i 360°, un obiettivo e i preset vanno al punto nei suoi 360° centrali, così il rotore conserva margine da entrambi i lati; con 450° dal nord, va da 45° a 405°. L’inseguimento dei satelliti da Nortif Control può usare il resto della corsa.
+
 ### Giro sconosciuto [#turn-not-known]
 
 Con il Nortif Sense e un'escursione oltre 360°, il rotore raggiunge alcuni orientamenti due volte. Quando il Drive non sa su quale giro si trova, per esempio perché il rotore è stato girato con il Sense scollegato o il Drive spento, la schermata del rotore mostra **Giro sconosciuto** e **Trova il fine corsa CCW** al posto di Vai. Fino ad allora gli altri movimenti sono rifiutati. Premilo: il rotore gira fino al suo fine corsa CCW e il giro torna noto.
@@ -92,4 +101,32 @@ Se quel fine corsa è a più di 30° dal limite antiorario, il Drive mostra **Fi
 
 <Screens>
   <Screen name="screen-g10" caption="Giro sconosciuto" />
+</Screens>
+
+## Senza fine corsa [#set-the-limits]
+
+Alcuni rotori, come la serie D di Prosistel, non hanno nulla che li fermi ai loro estremi. Indicalo al Drive in Nortif Control, al primo passo dei limiti ([Impostare i limiti a mano](/it/control/drive-settings#set-the-limits)). Da allora il Drive non porta mai quel rotore a un estremo, e **Limiti** mostra **Imposta i limiti** con **Limite antiorario**, **Rotazione totale** e **Limite orario**.
+
+**Imposta i limiti** rileva i limiti mentre ruoti il rotore con i pulsanti da tenere premuti. Sorveglia l’antenna e il cavo:
+
+1. Ruotalo fino al limite antiorario che vuoi e premi **Avanti**.
+2. Con un potenziometro, ruotalo fino al limite orario e premi **Avanti**: il Drive legge il potenziometro a entrambi i limiti. Con un Nortif Sense questo passo non c’è.
+3. Inserisci l’orientamento al limite antiorario (misurato con un Nortif Sense) e la **Rotazione totale**.
+4. Controlla i valori e premi **Salva**.
+
+<Screens>
+  <Screen name="screen-g1m" caption="Limiti di un rotore senza fine corsa" />
+  <Screen name="screen-gm1" caption="1 · Limite antiorario" />
+  <Screen name="screen-gm2" caption="2 · Limite orario (potenziometro)" />
+  <Screen name="screen-gm3" caption="Rotazione totale" />
+</Screens>
+
+Solo il potenziometro o il Nortif Sense tiene un rotore così dentro i suoi limiti, perciò il Drive sorveglia ogni movimento. Ferma il rotore con **Rotore bloccato** quando la lettura non cambia, con **Lettura di posizione non credibile** quando la lettura esce dal suo intervallo o salta più in fretta di quanto il rotore possa ruotare, e con **Movimento troppo lungo** quando un movimento dura molto più del normale. Controlla il rotore e i suoi cavi, poi premi **OK**.
+
+### Quale giro [#which-turn]
+
+Con un Nortif Sense e una corsa oltre 360°, un rotore senza fine corsa non ha un estremo dove il Drive possa ritrovare il suo giro. Quando il giro non è noto, la schermata del rotore mostra **Quale giro?** al posto di Vai. Premilo: **Su quale giro è l'antenna?** offre **Primo giro (interno)** e **Secondo giro (esterno)**. Controlla il cavo sul traliccio: sul giro esterno è avvolto di un giro in più. Scegli e premi la manopola; non si muove nulla. Nortif Control può rispondere alla stessa domanda: [Quale giro](/it/control/stations-and-antennas#which-turn).
+
+<Screens>
+  <Screen name="screen-g12" caption="Su quale giro è l'antenna?" />
 </Screens>

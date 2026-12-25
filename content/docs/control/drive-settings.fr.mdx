@@ -27,25 +27,63 @@ Une page pour chacune des deux sorties. Activez **Activé** pour celles que vous
 | **Modèle de rotor** | Donne la course que **Trouver les limites** propose avec un potentiomètre. Sur les Drive au firmware plus ancien, il remplit les limites à la place : vérifiez-les sur votre installation. |
 | **Fonction** | Azimut ou élévation. |
 | **Retour de position** | D’où vient la position : du **Potentiomètre** du rotor ou du **Nortif Sense**. |
-| **Limite CCW**, **Limite CW** | Le Drive ne les dépasse jamais, quelle que soit l’origine de la commande. **Trouver les limites** les fixe à partir des butées : ici, vous les lisez seulement. Elles s’expriment comme dans le manuel de votre rotor, par exemple −180° à 180° pour un rotor en butée au sud : [Limites](/fr/drive/rotators#limites). Les rotors d’élévation ont **Limite BAS** et **Limite HAUT**. Sur les Drive au firmware plus ancien, vous les saisissez ici. |
+| **Limites mécaniques · trouvées** | Là où le rotor s’arrête de lui-même : l’azimut à la **Butée CCW**, la **Rotation totale** et la **Butée CW**. **Trouver les limites** les trouve ; ici, vous les lisez seulement. Elles se lisent comme dans le manuel de votre rotor, par exemple de −180° à 180° pour un rotor qui s’arrête au sud : [Limites](/fr/drive/rotators#limits). Les rotors d’élévation ont **Limite BAS** et **Limite HAUT**. Sur les Drive au firmware plus ancien, vous saisissez les limites ici. |
+| **Limites utiles** | La plage dans laquelle le rotor travaille, à l’intérieur des limites mécaniques : sa **Limite CCW** et sa **Limite CW**. Chacune est enregistrée quand vous quittez son champ. Le Drive ne les dépasse jamais, quel que soit l’auteur de la commande. Un rotor sans butées a une seule paire de limites : [Définir les limites à la main](#set-the-limits). |
 | **Bande morte** | L’écart avec la cible jugé suffisant. Un mouvement plus court ne démarre pas. |
 | **Puissance maximale** | La puissance maximale du moteur, de 20 à 100 %. La vitesse en dépend. |
 | **Rampe d’accélération**, **Rampe de décélération** | Le temps que met le rotor pour atteindre sa pleine vitesse et pour ralentir, de 0,1 à 5 s. |
 
+La spirale à côté dessine les limites : un anneau par tour depuis la limite antihoraire, la plage utile en trait plus épais et l’antenne comme un point. Quand la course dépasse 360°, les 360° centraux sont ombrés : **Aller**, les préréglages et le parcage les utilisent, si bien que le rotor garde de la marge des deux côtés. Le suivi de satellites peut utiliser le reste, pour qu’un passage qui franchit le bord ne se déroule pas à mi-chemin.
+
+Exemple : un hauban passe au nord-ouest du pylône. Les limites mécaniques de la tribande sont 0° et 360°. Saisissez 10° comme **Limite CCW** utile et 290° comme **Limite CW** : le Drive ne tourne plus jamais vers le hauban, que la commande vienne de Nortif Control, de l’API ou du bouton du Drive.
+
 ### Trouver les limites [#find-the-limits]
 
-**Trouver les limites…** amène le rotor à ses deux butées et enregistre les limites ; avec un potentiomètre, il l’étalonne aussi. Le même écran s’ouvre sur le Drive. Quelqu’un devrait surveiller l’antenne pendant qu’elle tourne. Rien n’est enregistré avant **Enregistrer**, et **Annuler** quitte sans modification.
+**Trouver les limites…** demande d’abord **Comment ce rotor s’arrête-t-il à ses extrémités ?** Le **Modèle de rotor** propose la réponse.
+
+<Shot name="limits-path.fr" alt="Comment ce rotor s’arrête-t-il à ses extrémités ? Proposé d’après le modèle de rotor" />
+
+- **Il s’arrête seul aux deux extrémités** : fins de course ou butée mécanique. Le Drive mène le rotor à chaque extrémité et mesure la course (les étapes ci-dessous).
+- **Il n’a pas de butées** : rien ne l’arrête. Vous définissez les limites à la main : voir [Définir les limites à la main](#set-the-limits).
+
+Pas sûr ? Choisissez **Il n’a pas de butées** : le Drive ne compte alors jamais sur une butée.
+
+Pour un rotor qui s’arrête seul, les mêmes étapes s’ouvrent sur le Drive. Quelqu’un devrait surveiller l’antenne pendant qu’elle tourne. Rien n’est enregistré avant **Enregistrer**, et **Annuler** quitte sans modification.
 
 <Shot name="limits.fr" alt="Trouver les limites, étape 1 : aller en butée antihoraire" />
 
-1. **Aller en butée antihoraire** : le rotor tourne dans le sens antihoraire jusqu’à s’arrêter sur sa butée. **Arrêt** l’arrête à tout moment. Sans fins de course, amenez-le à la butée avec **Maintenir : antihoraire** et **Maintenir : horaire**. Appuyez sur **Suivant**.
+1. **Aller en butée antihoraire** : le rotor tourne dans le sens antihoraire jusqu’à s’arrêter sur sa butée. **Arrêt** l’arrête à tout moment. Appuyez sur **Suivant**.
 2. **Aller en butée horaire** : de même, dans le sens horaire. Avec un Nortif Sense, **Rotation** indique les degrés entre les deux butées. Appuyez sur **Suivant**.
-3. **Cap en butée antihoraire** : avec un Nortif Sense, il est mesuré ; corrigez-le seulement s’il est faux. Avec un potentiomètre, saisissez-le avec la **Course** indiquée dans le manuel de votre rotor ; le **Modèle de rotor** propose la course. Appuyez sur **Suivant**.
-4. **Vérifiez les limites** et appuyez sur **Enregistrer**. La limite CCW est le cap en butée antihoraire ; la limite CW y ajoute la course.
+3. **Cap en butée antihoraire** : avec un Nortif Sense, il est mesuré ; ne le corrigez que s’il est faux. Avec un potentiomètre, saisissez-le ainsi que la **Course** indiquée dans le manuel de votre rotor ; le **Modèle de rotor** propose la course. Appuyez sur **Suivant**.
+4. **Vérifiez les limites** et appuyez sur **Enregistrer**. La limite antihoraire est le cap en butée antihoraire ; la limite horaire y ajoute la course. Une limite utile qui tombe hors des nouvelles limites est ramenée à la nouvelle extrémité.
 
-Exemple : un rotor à potentiomètre qui tourne de 450° à partir du nord. À l’étape 3, saisissez 0° comme cap en butée antihoraire et 450° comme course. Après **Enregistrer**, les limites sont CCW 0° et CW 450° : l’antenne atteint le nord-est (45°) sur l’un ou l’autre tour.
+Exemple : un rotor à potentiomètre qui tourne de 450° depuis le nord. À l’étape 3, saisissez 0° comme cap en butée antihoraire et 450° comme course. Après **Enregistrer**, les limites sont CCW 0° et CW 450°, et l’antenne atteint le nord-est (45°) sur l’un ou l’autre tour.
 
-Les étapes sont les mêmes que sur le Drive : voir [Trouver les limites](/fr/drive/rotators#find-the-limits). Les Drive au firmware plus ancien affichent à la place **Calibrer…**, qui apprend au Drive les deux butées du potentiomètre.
+Pour amener le rotor quelque part pendant ces étapes, choisissez une durée dans **Tourner pendant** (5, 10, 30 ou 60 s) et appuyez sur **CCW** ou **CW**. Il tourne pendant cette durée, avec un compte à rebours ; **Stop** termine la marche aussitôt, et **Suivant** attend que le rotor soit arrêté. Un appui donne une marche : une connexion lente ne peut donc pas laisser le moteur tourner. Les Drive au firmware plus ancien affichent à la place **Maintenir : antihoraire** et **Maintenir : horaire** : le rotor tourne tant que vous les maintenez.
+
+Sur le Drive : voir [Trouver les limites](/fr/drive/rotators#find-the-limits). Les Drive au firmware plus ancien affichent à la place **Calibrer…**, qui apprend au Drive les deux butées du potentiomètre.
+
+### Définir les limites à la main [#set-the-limits]
+
+Certains rotors, comme la série D de Prosistel, n’ont pas de butées : seul leur boîtier de commande arrête le moteur, d’après le potentiomètre. Le Drive ne mène jamais un tel rotor en bout de course. Sa page affiche **Limites · définies à la main** et **Définir les limites…** au lieu de **Trouver les limites…**, et il n’a pas de limites utiles distinctes.
+
+<Shot name="ds-nostops.fr" alt="Un rotor sans butées : limites définies à la main, avec la spirale" />
+
+Quelqu’un devrait surveiller l’antenne et le câble. Rien n’est enregistré avant **Enregistrer**.
+
+1. **Limite CCW** : tournez le rotor par marches minutées jusqu’à l’endroit où doit se trouver sa limite antihoraire, avec assez de mou dans le câble de l’antenne. Appuyez sur **Suivant**.
+2. **Limite CW**, avec un potentiomètre : de même, jusqu’à la limite horaire. Un potentiomètre ne donne pas de degrés à lui seul : le Drive le lit donc aux deux limites. Avec un Nortif Sense, cette étape n’existe pas.
+3. **Cap** : la direction de l’antenne à la limite antihoraire, de 0 à 359,9°. Avec un Nortif Sense, il est mesuré : vérifiez-le.
+4. **Rotation totale** : les degrés de la limite antihoraire à la limite horaire, jusqu’à 540° avec un potentiomètre et 720° avec un Nortif Sense. Le **Modèle de rotor** la propose.
+5. **Enregistrer** : vérifiez les valeurs et la spirale, puis enregistrez.
+
+<Shot name="limits-set.fr" alt="Définir les limites, étape 1, pendant une marche minutée de 10 s" />
+
+Exemple : un Prosistel PST-71D avec son potentiomètre et un câble qui permet 500° de course à partir de l’ouest-nord-ouest. Tournez jusqu’au départ et appuyez sur **Suivant**, tournez jusqu’à l’autre extrémité et appuyez sur **Suivant**, puis saisissez 290° comme cap et 500° comme rotation totale. La limite horaire est alors 70°, un tour et 140° plus loin. **Aller** et les préréglages utilisent les 360° centraux : 70° restent libres à chaque extrémité.
+
+<Callout type="warn">
+Seul le potentiomètre, ou le Nortif Sense, maintient un tel rotor dans ses limites. Si un mouvement ne change plus la mesure, si la mesure saute ou si un mouvement dure bien plus que prévu, le Drive arrête le rotor et refuse les mouvements jusqu’à ce que quelqu’un le vérifie : voir [les messages du Drive](/fr/drive/operation#messages).
+</Callout>
 
 ### Antennes de ce mât [#mast]
 
@@ -77,6 +115,12 @@ Nortif Control tourne vers la plus proche des deux directions qui font face au v
 <Shot name="ds-presets.fr" alt="L’onglet Préréglages avec deux préréglages et le parcage automatique" />
 
 Les préréglages enregistrés dans le Drive : cinq au plus, partagés par ses deux rotors. Choisissez-en un pour le modifier, ou un emplacement libre pour en ajouter un. Faites-les glisser pour changer leur ordre.
+
+### Préréglages hors des limites utiles [#outside]
+
+<Shot name="ds-outside.fr" alt="Un préréglage marqué Hors limites, avec les limites utiles sous la carte" />
+
+Un préréglage hors des limites utiles est conservé, mais il affiche **Hors limites**, et une ligne sous la carte le nomme avec les limites. Sur la page de l’antenne, sa case est désactivée. Pour l’utiliser de nouveau, modifiez le préréglage ou élargissez les limites utiles dans **Rotors**. Dans l’exemple ci-dessus, le préréglage 1 de la tribande pointe à 300°, au-delà de la limite utile de 290°.
 
 ### Exemple : créer un préréglage de parking [#parking]
 

@@ -52,6 +52,12 @@ Un preset salva una direzione, per un rotore o per entrambi. Il Drive ha cinque 
   <Screen name="screen-p1" caption="L'elenco Preset, aperto dalla stella" />
 </Screens>
 
+Un preset fuori dai limiti operativi del rotore mostra **fuori** nella barra. Premerlo non muove l’antenna: il Drive mostra ***Preset* è fuori dai limiti operativi** con i limiti. Cambia il preset, o i limiti operativi in [Rotori](/it/drive/rotators#operational-limits).
+
+<Screens>
+  <Screen name="screen-o1d" caption="Un preset fuori dai limiti operativi" />
+</Screens>
+
 ### Modificare un preset
 
 | Riga | Cosa imposta |
@@ -115,6 +121,8 @@ Note e avvisi si chiudono da soli dopo qualche secondo. I guasti fermano il roto
 |---|---|---|
 | **Fine corsa raggiunto** | Il rotore si è fermato al suo limite. | Ruota nell'altro senso per continuare. |
 | **Rotore bloccato** | Il rotore non si è mosso mentre era comandato, e il Drive l'ha fermato. | Controlla il rotore, il suo cavo e il cablaggio del freno. |
+| **Lettura di posizione non credibile** | La lettura di posizione è uscita dal suo intervallo o è saltata più in fretta di quanto il rotore possa ruotare. | Controlla il potenziometro o il Nortif Sense e i cavi. |
+| **Movimento troppo lungo** | Un movimento è durato molto più del normale, su un rotore senza fine corsa. | Controlla il rotore e la sua lettura di posizione. |
 | **Motore non collegato** | Il Drive ha alimentato il motore, ma non è passata corrente e il rotore non ha girato. | Controlla i fili del motore su **MOTOR**. Vedi [Motore non collegato](/it/support/troubleshooting#no-motor). |
 | **Sovracorrente** | Il motore ha assorbito troppa corrente. | Controlla il rotore e il suo cavo: un cortocircuito o un blocco. |
 | **Posizione persa** | Nessuna lettura dal potenziometro o dal Nortif Sense. | Controlla il cavo del rotore, o il cavo M8 del Sense. |

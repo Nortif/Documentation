@@ -52,6 +52,12 @@ A preset stores a direction, for one rotator or both. The Drive has five places.
   <Screen name="screen-p1" caption="The Presets list, opened from the star" />
 </Screens>
 
+A preset outside the rotator's operational limits shows **outside** in the bar. Pressing it does not move the antenna: the Drive shows ***Preset* is outside the operational limits** with the limits. Change the preset, or the operational limits in [Rotators](/en/drive/rotators#operational-limits).
+
+<Screens>
+  <Screen name="screen-o1d" caption="A preset outside the operational limits" />
+</Screens>
+
 ### Edit a preset
 
 | Row | What it sets |
@@ -115,6 +121,8 @@ Notes and warnings close by themselves after a few seconds. Faults stop the rota
 |---|---|---|
 | **End-stop reached** | The rotator stopped at its limit. | Turn back to continue. |
 | **Rotator stalled** | The rotator did not move while driven, and the Drive stopped it. | Check the rotator, its cable and the brake wiring. |
+| **Position reading not believable** | The position reading left its range, or jumped faster than the rotator can turn. | Check the potentiometer or the Nortif Sense and the wiring. |
+| **Move took too long** | A move took much longer than it should, on a rotator without end-stops. | Check the rotator and its position reading. |
 | **Motor not connected** | The Drive powered the motor, but no current flowed and the rotator did not turn. | Check the motor wires on **MOTOR**. See [Motor not connected](/en/support/troubleshooting#no-motor). |
 | **Over-current** | The motor drew too much current. | Check the rotator and its cable for a short or a jam. |
 | **Position lost** | No reading from the potentiometer or the Nortif Sense. | Check the rotator cable, or the M8 cable of the Sense. |

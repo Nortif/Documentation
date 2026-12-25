@@ -14,7 +14,7 @@ Open **Menu › Rotators** and choose a rotator. Changes are stored on the Drive
 | **Acceleration ramp** / **Deceleration ramp** | From stop to full power and back, 0.1 s to 5.0 s. |
 | **Maximum power** | Motor power cap, 20 % to 100 %; the speed follows. |
 | **Dead band** | The rotator stops this close to the target. |
-| **Limits** | The CCW and CW limits, found with the rotator in 3 steps: see [Find the limits](#find-the-limits). |
+| **Limits** | The mechanical limits, found with the rotator in 3 steps ([Find the limits](#find-the-limits)), and the operational limits inside them. A rotator without end-stops has limits set by hand instead: [No end-stops](#set-the-limits). |
 
 <Screens>
   <Screen name="screen-s2" caption="Menu › Rotators" />
@@ -47,7 +47,6 @@ Open **Limits** and press **Find the limits**. The Drive moves the rotator to ea
 4. Check the values and press **Save**. The CCW limit is the heading at the CCW end; the CW limit adds the travel to it.
 
 <Screens>
-  <Screen name="screen-g1" caption="Limits" />
   <Screen name="screen-g2" caption="1 · CCW end" />
   <Screen name="screen-g4" caption="1 · CCW end found" />
   <Screen name="screen-g6" caption="2 · CW end found: the travel" />
@@ -59,9 +58,17 @@ Open **Limits** and press **Find the limits**. The Drive moves the rotator to ea
 - **Travel under 10°: is the rotator at its end-stop?** means that both ends are the same place: start again.
 - **No end-stop after 60 s**: the Drive stops. Move the rotator to its end with the hold buttons and press **Next**.
 - The travel can be up to 540° with a potentiometer and up to 720° with a Nortif Sense.
-- On the Drive, the limits change only here.
+- On the Drive, the mechanical limits change only here; the operational limits are set below.
 
 With a Nortif Sense on the same antenna, **Menu › Nortif Sense › Calibration › Verify the potentiometer** compares both positions and corrects a constant offset. See [Sense setup](/en/sense/setup#3-check-the-potentiometer-against-the-sense).
+
+### Operational limits [#operational-limits]
+
+**Mechanical** shows the limits found: the heading at the CCW end and the total rotation. **Operational CCW** and **Operational CW** are the range the rotator works in, inside them: choose one and enter the degrees. Every move stays inside the operational limits, whether it comes from the Drive, Nortif Control or the API. They must be at least 1° apart. Elevation rotators have **Operational lower** and **Operational upper**. When **Find the limits** finds new limits that leave an operational limit outside, **Save** moves it to the new end.
+
+<Screens>
+  <Screen name="screen-g1" caption="Limits: the spiral, the mechanical limits and the operational limits" />
+</Screens>
 
 ## From Nortif Control
 
@@ -84,6 +91,8 @@ The limits keep the rotator inside its end-stops. **Find the limits** sets them.
 
 The Drive stops at a limit (**End-stop reached**) and refuses a target beyond it. A Drive with older firmware takes limits from 0° to 360° only: update it first.
 
+When the operational travel is longer than 360°, a target and the presets go to the place in its central 360°, so the rotator keeps room on both sides; with 450° from north, that is from 45° to 405°. Satellite tracking from Nortif Control may use the rest of the travel.
+
 ### Turn not known [#turn-not-known]
 
 With the Nortif Sense and a travel over 360°, the rotator reaches some headings twice. When the Drive cannot tell which turn it is on, for example because the rotator was turned while the Sense was unplugged or the Drive was off, the rotator screen shows **Turn not known** and **Find the CCW end** in place of Go. Other moves are refused until then. Press it: the rotator turns to its CCW end-stop, and the turn is known again.
@@ -92,4 +101,32 @@ If that end is more than 30° from the CCW limit, the Drive shows **End away fro
 
 <Screens>
   <Screen name="screen-g10" caption="Turn not known" />
+</Screens>
+
+## No end-stops [#set-the-limits]
+
+Some rotators, such as the Prosistel D series, have nothing that stops them at their ends. Tell the Drive in Nortif Control, in the first step of the limits ([Set the limits by hand](/en/control/drive-settings#set-the-limits)). From then on the Drive never drives that rotator to an end, and **Limits** shows **Set the limits** with the **CCW limit**, **Total rotation** and **CW limit**.
+
+**Set the limits** takes the limits as you turn the rotator with **Hold < CCW** and **Hold CW >**. Watch the antenna and the feed line:
+
+1. Turn it to the CCW limit you want and press **Next**.
+2. With a potentiometer, turn it to the CW limit and press **Next**: the Drive reads the potentiometer at both limits. With a Nortif Sense there is no such step.
+3. Enter the heading at the CCW limit (measured with a Nortif Sense) and the **Total rotation**.
+4. Check the values and press **Save**.
+
+<Screens>
+  <Screen name="screen-g1m" caption="Limits of a rotator without end-stops" />
+  <Screen name="screen-gm1" caption="1 · CCW limit" />
+  <Screen name="screen-gm2" caption="2 · CW limit (potentiometer)" />
+  <Screen name="screen-gm3" caption="Total rotation" />
+</Screens>
+
+Only the potentiometer or the Nortif Sense keeps such a rotator inside its limits, so the Drive watches every move. It stops the rotator with **Rotator stalled** when the reading does not change, **Position reading not believable** when the reading leaves its range or jumps faster than the rotator can turn, and **Move took too long** when a move takes much longer than it should. Check the rotator and its wiring, then press **OK**.
+
+### Which turn [#which-turn]
+
+With a Nortif Sense and a travel over 360°, a rotator without end-stops has no end where the Drive could find its turn again. When the turn is not known, the rotator screen shows **Which turn?** in place of Go. Press it: **Which turn is the antenna on?** offers **First turn (inner)** and **Second turn (outer)**. Check the feed line on the mast: on the outer turn it is wound one turn more. Choose and press the knob; nothing moves. Nortif Control can answer the same question: [Which turn](/en/control/stations-and-antennas#which-turn).
+
+<Screens>
+  <Screen name="screen-g12" caption="Which turn is the antenna on?" />
 </Screens>

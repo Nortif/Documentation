@@ -14,7 +14,7 @@ Ouvrez **Menu › Rotors** et choisissez un rotor. Les modifications sont enregi
 | **Rampe d’accélération** / **Rampe de décélération** | De l’arrêt à pleine puissance et inversement, de 0,1 s à 5,0 s. |
 | **Puissance maximale** | Plafond de puissance du moteur, de 20 % à 100 % ; la vitesse suit. |
 | **Zone morte** | Le rotor s’arrête à cette distance de la cible. |
-| **Limites** | Les limites antihoraire et horaire, trouvées avec le rotor en 3 étapes : voir [Trouver les limites](#find-the-limits). |
+| **Limites** | Les limites mécaniques, trouvées avec le rotor en 3 étapes ([Trouver les limites](#find-the-limits)), et les limites utiles à l’intérieur. Un rotor sans butées a à la place des limites définies à la main : [Sans butées](#set-the-limits). |
 
 *Les écrans sont montrés en anglais ; le Drive utilise la langue que vous choisissez.*
 
@@ -49,7 +49,6 @@ Ouvrez **Limites** et appuyez sur **Trouver les limites**. Le Drive amène le ro
 4. Vérifiez les valeurs et appuyez sur **Enregistrer**. La limite antihoraire est le cap en butée antihoraire ; la limite horaire y ajoute la course.
 
 <Screens>
-  <Screen name="screen-g1" caption="Limites" />
   <Screen name="screen-g2" caption="1 · Butée antihoraire" />
   <Screen name="screen-g4" caption="1 · Butée antihoraire trouvée" />
   <Screen name="screen-g6" caption="2 · Butée horaire trouvée : la course" />
@@ -61,9 +60,17 @@ Ouvrez **Limites** et appuyez sur **Trouver les limites**. Le Drive amène le ro
 - **Course de moins de 10° : le rotor est-il en butée ?** signifie que les deux butées sont au même endroit : recommencez.
 - **Aucune butée en 60 s** : le Drive s’arrête. Amenez le rotor en butée avec les boutons à maintenir et appuyez sur **Suivant**.
 - La course peut atteindre 540° avec un potentiomètre et 720° avec un Nortif Sense.
-- Sur le Drive, les limites ne changent qu’ici.
+- Sur le Drive, les limites mécaniques ne changent qu’ici ; les limites utiles se règlent plus bas.
 
 Avec un Nortif Sense sur la même antenne, **Menu › Nortif Sense › Étalonnage › Vérifier le potentiomètre** compare les deux positions et corrige un décalage constant. Voir le [réglage du Sense](/fr/sense/setup#3-comparer-le-potentiomètre-au-sense).
+
+### Limites utiles [#operational-limits]
+
+**Mécaniques** affiche les limites trouvées : le cap à la butée antihoraire et la rotation totale. **Utile antihoraire** et **Utile horaire** sont la plage dans laquelle travaille le rotor, à l’intérieur : choisissez-en une et saisissez les degrés. Tout mouvement reste dans les limites utiles, qu’il vienne du Drive, de Nortif Control ou de l’API. Elles doivent être distantes d’au moins 1°. Les rotors d’élévation ont **Utile basse** et **Utile haute**. Quand **Trouver les limites** trouve de nouvelles limites qui laissent une limite utile à l’extérieur, **Enregistrer** la ramène à la nouvelle extrémité.
+
+<Screens>
+  <Screen name="screen-g1" caption="Limites : la spirale, les limites mécaniques et les limites utiles" />
+</Screens>
 
 ## Depuis Nortif Control
 
@@ -86,6 +93,8 @@ Les limites gardent le rotor entre ses butées. **Trouver les limites** les règ
 
 Le Drive s’arrête à une limite (**Fin de course atteinte**) et refuse un objectif au-delà. Un Drive avec un firmware plus ancien n’accepte que des limites de 0° à 360° : mettez-le d’abord à jour.
 
+Quand la course utile dépasse 360°, une cible et les préréglages vont à l’endroit situé dans ses 360° centraux, si bien que le rotor garde de la marge des deux côtés ; avec 450° depuis le nord, cela va de 45° à 405°. Le suivi de satellites depuis Nortif Control peut utiliser le reste de la course.
+
 ### Tour inconnu [#turn-not-known]
 
 Avec le Nortif Sense et une course de plus de 360°, le rotor passe deux fois par certains caps. Quand le Drive ne sait pas sur quel tour il se trouve, par exemple parce que le rotor a été tourné avec le Sense débranché ou le Drive éteint, l’écran du rotor affiche **Tour inconnu** et **Trouver la butée antihoraire** à la place d’Aller. Les autres mouvements sont refusés jusque-là. Appuyez dessus : le rotor tourne jusqu’à sa butée antihoraire et le tour est de nouveau connu.
@@ -94,4 +103,32 @@ Si cette butée est à plus de 30° de la limite antihoraire, le Drive affiche *
 
 <Screens>
   <Screen name="screen-g10" caption="Tour inconnu" />
+</Screens>
+
+## Sans butées [#set-the-limits]
+
+Certains rotors, comme la série D de Prosistel, n’ont rien qui les arrête à leurs extrémités. Indiquez-le au Drive dans Nortif Control, à la première étape des limites ([Définir les limites à la main](/fr/control/drive-settings#set-the-limits)). Dès lors, le Drive ne mène jamais ce rotor en bout de course, et **Limites** affiche **Définir les limites** avec la **Limite antihoraire**, la **Rotation totale** et la **Limite horaire**.
+
+**Définir les limites** relève les limites pendant que vous tournez le rotor avec les boutons à maintenir. Surveillez l’antenne et le câble :
+
+1. Tournez-le jusqu’à la limite antihoraire voulue et appuyez sur **Suivant**.
+2. Avec un potentiomètre, tournez-le jusqu’à la limite horaire et appuyez sur **Suivant** : le Drive lit le potentiomètre aux deux limites. Avec un Nortif Sense, cette étape n’existe pas.
+3. Saisissez le cap à la limite antihoraire (mesuré avec un Nortif Sense) et la **Rotation totale**.
+4. Vérifiez les valeurs et appuyez sur **Enregistrer**.
+
+<Screens>
+  <Screen name="screen-g1m" caption="Limites d’un rotor sans butées" />
+  <Screen name="screen-gm1" caption="1 · Limite antihoraire" />
+  <Screen name="screen-gm2" caption="2 · Limite horaire (potentiomètre)" />
+  <Screen name="screen-gm3" caption="Rotation totale" />
+</Screens>
+
+Seul le potentiomètre ou le Nortif Sense maintient un tel rotor dans ses limites : le Drive surveille donc chaque mouvement. Il arrête le rotor avec **Rotor bloqué** quand la mesure ne change pas, **Mesure de position incohérente** quand la mesure sort de sa plage ou saute plus vite que le rotor ne peut tourner, et **Mouvement trop long** quand un mouvement dure bien plus que prévu. Vérifiez le rotor et son câblage, puis appuyez sur **OK**.
+
+### Quel tour [#which-turn]
+
+Avec un Nortif Sense et une course de plus de 360°, un rotor sans butées n’a pas d’extrémité où le Drive pourrait retrouver son tour. Quand le tour est inconnu, l’écran du rotor affiche **Quel tour ?** à la place d’Aller. Appuyez dessus : **Sur quel tour est l’antenne ?** propose **Premier tour (intérieur)** et **Deuxième tour (extérieur)**. Vérifiez le câble sur le mât : sur le tour extérieur, il est enroulé d’un tour de plus. Choisissez et appuyez sur le bouton ; rien ne bouge. Nortif Control peut répondre à la même question : [Quel tour](/fr/control/stations-and-antennas#which-turn).
+
+<Screens>
+  <Screen name="screen-g12" caption="Sur quel tour est l’antenne ?" />
 </Screens>

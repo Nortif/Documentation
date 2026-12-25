@@ -54,6 +54,12 @@ Un preset guarda una dirección, para un rotor o para los dos. El Drive tiene ci
   <Screen name="screen-p1" caption="La lista Presets, abierta desde la estrella" />
 </Screens>
 
+Un preset fuera de los límites operativos del rotor muestra **fuera** en la barra. Al pulsarlo la antena no se mueve: el Drive muestra ***Preset* está fuera de los límites operativos** con los límites. Cambia el preset, o los límites operativos en [Rotores](/es/drive/rotators#operational-limits).
+
+<Screens>
+  <Screen name="screen-o1d" caption="Un preset fuera de los límites operativos" />
+</Screens>
+
 ### Editar un preset
 
 | Fila | Qué ajusta |
@@ -117,6 +123,8 @@ Los avisos se cierran solos tras unos segundos. Los fallos paran el rotor y espe
 |---|---|---|
 | **Fin de recorrido** | El rotor se ha parado en su límite. | Gira en sentido contrario para seguir. |
 | **Rotor bloqueado** | El rotor no se movió con el motor alimentado, y el Drive lo paró. | Revisa el rotor, su cable y el cableado del freno. |
+| **Lectura de posición no creíble** | La lectura de posición salió de su rango o saltó más rápido de lo que el rotor puede girar. | Revisa el potenciómetro o el Nortif Sense y el cableado. |
+| **El movimiento duró demasiado** | Un movimiento duró mucho más de lo normal, en un rotor sin topes. | Revisa el rotor y su lectura de posición. |
 | **Motor no conectado** | El Drive alimentó el motor, pero no circuló corriente y el rotor no giró. | Revisa los cables del motor en **MOTOR**. Consulta [Motor no conectado](/es/support/troubleshooting#no-motor). |
 | **Sobrecorriente** | El motor consumió demasiada corriente. | Revisa el rotor y su cable por si hay un cortocircuito o un atasco. |
 | **Posición perdida** | No hay lectura del potenciómetro o del Nortif Sense. | Revisa el cable del rotor o el cable M8 del Sense. |
