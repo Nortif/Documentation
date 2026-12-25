@@ -1,6 +1,6 @@
 ---
 title: "Serielle Controller: Ham Radio Deluxe, SatPC32, Logger32, Win-Test"
-description: "Software, die einen Yaesu-GS-232- oder Hy-Gain-DCU-1-Controller an einem COM-Port steuert: an einem COM-Port, den die Bridge anlegt, an einem virtuellen COM-Port-Paar oder über einen TCP-Port."
+description: "Software, die einen Yaesu-GS-232- oder Hy-Gain-DCU-1-Controller an einem COM-Port steuert: Die Bridge legt diesen COM-Port an."
 ---
 
 Manche Programme können nur einen Rotor-Controller an einem seriellen (COM-)Port steuern. Die Bridge stellt einen Controller **Yaesu GS-232A**, **GS-232B** oder **Hy-Gain DCU-1** an einem eigenen COM-Port dar: Ihre Software öffnet diesen Port, als wäre ein echter Controller angeschlossen.
@@ -11,9 +11,10 @@ Wählen Sie unter **Software** **Eintrag hinzufügen**:
 
 - **Protokoll**: Yaesu GS-232B (am häufigsten), GS-232A oder Hy-Gain DCU-1, je nachdem, was Ihre Software anbietet.
 - **Rotor**: die Antenne, die er bedient.
-- **Verbindung**: **Bridge-COM-Port**.
 
-Beim ersten Mal fragt der Eintrag nach einem Treiber: Wählen Sie **Treiber installieren**. Windows fragt einmal nach Administratorrechten, um **usbip-win2** zu installieren, einen kostenlosen, von Microsoft signierten Treiber, mit dem die Bridge COM-Ports anlegt. Die Bridge braucht kein weiteres Werkzeug.
+Beim ersten Mal fragt der Eintrag nach einem Treiber, sofern Sie ihn nicht mit der Bridge installiert haben: Wählen Sie **Treiber installieren**. Windows fragt einmal nach Administratorrechten, um **usbip-win2** zu installieren, einen kostenlosen, von Microsoft signierten Treiber, mit dem die Bridge COM-Ports anlegt. Die Bridge braucht kein weiteres Werkzeug.
+
+Während der Treiber installiert wird, starten alle USB-Geräte des PCs kurz neu. Beenden Sie vorher die Programme und Dienste, die einen USB-Seriell-Port nutzen (CAT des Funkgeräts, Rotorsteuerungen, uRouter), und schalten Sie deren Geräte aus.
 
 Wählen Sie **Eintrag hinzufügen**. Einige Sekunden später zeigt der Eintrag seinen COM-Port, zum Beispiel **COM4**. Die Nummer bleibt bei jedem Start der Bridge gleich, und der Port existiert, solange die Bridge läuft.
 
@@ -79,17 +80,9 @@ Win-Test hat keinen Stopp-Befehl. Um die Antenne anzuhalten, klicken Sie auf ein
 
 Jede Software, die einen GS-232A-, GS-232B- oder DCU-1-Controller steuert, wird genauso eingerichtet: Wählen Sie diesen Controller am COM-Port der Bridge.
 
-## Stattdessen mit einem virtuellen COM-Port-Paar
-
-Wenn Sie bereits ein Werkzeug für virtuelle serielle Ports nutzen, kann die Bridge eines seiner Paare verwenden: zwei verbundene Ports, zum Beispiel COM20 ⇄ COM21, bei denen das, was ein Ende schreibt, das andere liest. Stellen Sie **Verbindung** auf **COM-Port** und wählen Sie **ein Ende** (COM21) und die Geschwindigkeit: 9600 Baud für GS-232, 4800 für DCU-1 oder die Ihrer Software, auf beiden Seiten gleich. Ihre Software öffnet das andere Ende (COM20). Lassen Sie das Werkzeug installiert: Wird das Paar entfernt, verschwinden die Ports.
-
-## Stattdessen mit einem TCP-Port
-
-Manche Werkzeuge machen aus einem COM-Port eine TCP-Verbindung. Stellen Sie **Verbindung** auf **TCP-Port**: Der Eintrag wartet auf TCP-Port 4535 (GS-232) oder 4536 (DCU-1) dieses PCs, und das Werkzeug verbindet seinen COM-Port mit diesem Port.
-
 ## Gut zu wissen
 
 - Im Windows-Geräte-Manager erscheint ein COM-Port der Bridge als **Serielles USB-Gerät (COM4)**. Pausieren oder Beenden der Bridge entfernt ihn; er kehrt mit derselben Nummer zurück, sobald die Bridge wieder läuft.
-- Ein Eintrag mit **Treiber fehlt** braucht den Treiber: Öffnen Sie den Eintrag und wählen Sie **Treiber installieren**. Ohne Administratorrechte nutzen Sie ein virtuelles COM-Port-Paar oder einen TCP-Port.
-- Verschwindet das Paar, während die Bridge läuft, öffnet die Bridge den Port von selbst wieder, sobald er zurück ist. Ein Eintrag, dessen Port beim Start nicht existiert, zeigt **COM-Port fehlt**.
+- Ein Eintrag mit **Treiber fehlt** braucht den Treiber: Öffnen Sie den Eintrag und wählen Sie **Treiber installieren**.
+- Hält Windows mit einem Fehler an (Bluescreen) oder startet neu, während der Treiber installiert wird, ist meist ein alter FTDI-USB-Seriell-Treiber die Ursache: Er versagt, wenn die USB-Geräte neu starten, während ein Programm seinen Port geöffnet hat. Beenden Sie uRouter und die anderen Programme und Dienste, die diesen Port nutzen, schalten Sie seine Geräte aus oder trennen Sie sie, und wählen Sie erneut **Treiber installieren**. Ein aktueller FTDI-Treiber behebt es ebenfalls. Die Bridge warnt, wenn sie einen alten FTDI-Treiber findet.
 - Unterstützte GS-232-Befehle: Positionen (`C`, `C2`, `B`), Drehungen (`M`, `W`, `R`, `L`, `U`, `D`) und Stopps (`S`, `A`, `E`). Befehle für Geschwindigkeit und 450°-Modus werden angenommen und ignoriert.

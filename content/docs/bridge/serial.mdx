@@ -1,6 +1,6 @@
 ---
 title: "Serial controllers: Ham Radio Deluxe, SatPC32, Logger32, Win-Test"
-description: "Software that drives a Yaesu GS-232 or Hy-Gain DCU-1 controller on a COM port: a COM port the bridge creates, a virtual COM port pair or a TCP port."
+description: "Software that drives a Yaesu GS-232 or Hy-Gain DCU-1 controller on a COM port: the bridge creates that COM port."
 ---
 
 Some programs can only drive a rotator controller on a serial (COM) port. The bridge plays a **Yaesu GS-232A**, **GS-232B** or **Hy-Gain DCU-1** controller on a COM port of its own: your software opens that port as if a real controller were connected to it.
@@ -11,9 +11,10 @@ In **Software**, choose **Add an entry**:
 
 - **Protocol**: Yaesu GS-232B (the most common), GS-232A or Hy-Gain DCU-1, as your software offers.
 - **Rotator**: the antenna it serves.
-- **Connection**: **Bridge COM port**.
 
-The first time, the entry asks for a driver: choose **Install driver**. Windows asks once for administrator permission to install **usbip-win2**, a free driver signed by Microsoft that lets the bridge create COM ports. The bridge needs no other tool.
+The first time, the entry asks for a driver, unless you installed it with the bridge: choose **Install driver**. Windows asks once for administrator permission to install **usbip-win2**, a free driver signed by Microsoft that lets the bridge create COM ports. The bridge needs no other tool.
+
+While the driver installs, every USB device of the PC restarts for a moment. First stop the programs and services that use a USB serial port (radio CAT, rotator controllers, uRouter) and switch off their devices.
 
 Choose **Add entry**. A few seconds later the entry shows its COM port, for example **COM4**. It keeps that number every time the bridge starts, and it exists while the bridge runs.
 
@@ -79,17 +80,9 @@ Win-Test has no Stop command. To stop the antenna, click an arrow of the rotator
 
 Any software that drives a GS-232A, GS-232B or DCU-1 controller can be set up the same way: choose that controller on the bridge's COM port.
 
-## With a virtual COM port pair instead
-
-If you already use a virtual serial port tool, the bridge can use one of its pairs: two linked ports, for example COM20 ⇄ COM21, where what one end writes the other end reads. Set **Connection** to **COM port** and choose **one end** (COM21) and the speed: 9600 baud for GS-232, 4800 for DCU-1, or what your software uses, the same on both sides. Your software opens the other end (COM20). Keep the tool installed: removing the pair removes the ports.
-
-## With a TCP port instead
-
-Some tools turn a COM port into a TCP connection. Set **Connection** to **TCP port**: the entry then listens on TCP port 4535 (GS-232) or 4536 (DCU-1) on this PC, and the tool connects its COM port to that port.
-
 ## Good to know
 
 - In Windows Device Manager, a bridge COM port is listed as **USB Serial Device (COM4)**. Pausing or quitting the bridge removes it; it comes back with the same number when the bridge runs again.
-- An entry that shows **Driver missing** needs the driver: open the entry and choose **Install driver**. Without administrator rights, use a virtual COM port pair or a TCP port.
-- If the pair disappears while the bridge runs, the bridge reopens the port by itself when it is back. An entry whose port does not exist at start shows **COM port missing**.
+- An entry that shows **Driver missing** needs the driver: open the entry and choose **Install driver**.
+- If Windows stops with an error (blue screen) or restarts while the driver installs, an old FTDI USB-serial driver is the usual cause: it fails when the USB devices restart while a program holds its port. Stop uRouter and the other programs and services that use that port, switch off or unplug its devices, then choose **Install driver** again. Updating the FTDI driver also solves it. The bridge warns when it finds an old FTDI driver.
 - GS-232 commands supported: positions (`C`, `C2`, `B`), turns (`M`, `W`, `R`, `L`, `U`, `D`) and stops (`S`, `A`, `E`). Speed and 450° mode commands are accepted and ignored.

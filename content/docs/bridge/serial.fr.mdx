@@ -1,6 +1,6 @@
 ---
 title: "Contrôleurs série : Ham Radio Deluxe, SatPC32, Logger32, Win-Test"
-description: "Les logiciels qui pilotent un contrôleur Yaesu GS-232 ou Hy-Gain DCU-1 sur un port COM : un port COM créé par le pont, une paire de ports COM virtuels ou un port TCP."
+description: "Les logiciels qui pilotent un contrôleur Yaesu GS-232 ou Hy-Gain DCU-1 sur un port COM : le pont crée ce port COM."
 ---
 
 Certains logiciels ne savent piloter un contrôleur de rotor que sur un port série (COM). Le pont joue un contrôleur **Yaesu GS-232A**, **GS-232B** ou **Hy-Gain DCU-1** sur un port COM à lui : votre logiciel ouvre ce port comme si un vrai contrôleur y était branché.
@@ -11,9 +11,10 @@ Dans **Logiciels**, choisissez **Ajouter une entrée** :
 
 - **Protocole** : Yaesu GS-232B (le plus courant), GS-232A ou Hy-Gain DCU-1, selon ce que propose votre logiciel.
 - **Rotor** : l’antenne qu’elle sert.
-- **Connexion** : **Port COM du pont**.
 
-La première fois, l’entrée demande un pilote : choisissez **Installer le pilote**. Windows demande une seule fois l’autorisation d’administrateur pour installer **usbip-win2**, un pilote gratuit signé par Microsoft qui permet au pont de créer des ports COM. Le pont n’a besoin d’aucun autre outil.
+La première fois, l’entrée demande un pilote, sauf si vous l’avez installé avec le pont : choisissez **Installer le pilote**. Windows demande une seule fois l’autorisation d’administrateur pour installer **usbip-win2**, un pilote gratuit signé par Microsoft qui permet au pont de créer des ports COM. Le pont n’a besoin d’aucun autre outil.
+
+Pendant l’installation du pilote, tous les périphériques USB du PC redémarrent un instant. Arrêtez d’abord les programmes et services qui utilisent un port série USB (CAT de la radio, contrôleurs de rotor, uRouter) et éteignez leurs appareils.
 
 Choisissez **Ajouter l’entrée**. Quelques secondes plus tard, l’entrée affiche son port COM, par exemple **COM4**. Il garde ce numéro à chaque démarrage du pont et existe tant que le pont fonctionne.
 
@@ -79,17 +80,9 @@ Win-Test n’a pas de commande d’arrêt. Pour arrêter l’antenne, cliquez su
 
 Tout logiciel qui pilote un contrôleur GS-232A, GS-232B ou DCU-1 se configure de la même façon : choisissez ce contrôleur sur le port COM du pont.
 
-## Avec une paire de ports COM virtuels
-
-Si vous utilisez déjà un outil de ports série virtuels, le pont peut utiliser l’une de ses paires : deux ports reliés, par exemple COM20 ⇄ COM21, où ce qu’écrit un bout est lu par l’autre. Réglez **Connexion** sur **Port COM** et choisissez **un bout** (COM21) et la vitesse : 9600 bauds pour GS-232, 4800 pour DCU-1, ou celle de votre logiciel, la même des deux côtés. Votre logiciel ouvre l’autre bout (COM20). Gardez l’outil installé : supprimer la paire supprime les ports.
-
-## Avec un port TCP
-
-Certains outils transforment un port COM en connexion TCP. Réglez **Connexion** sur **Port TCP** : l’entrée écoute sur le port TCP 4535 (GS-232) ou 4536 (DCU-1) de ce PC, et l’outil relie son port COM à ce port.
-
 ## Bon à savoir
 
 - Dans le Gestionnaire de périphériques de Windows, un port COM du pont apparaît comme **Périphérique série USB (COM4)**. Mettre le pont en pause ou le quitter le retire ; il revient avec le même numéro quand le pont fonctionne de nouveau.
-- Une entrée qui affiche **Pilote absent** a besoin du pilote : ouvrez l’entrée et choisissez **Installer le pilote**. Sans droits d’administrateur, utilisez une paire de ports COM virtuels ou un port TCP.
-- Si la paire disparaît pendant que le pont tourne, le pont rouvre le port de lui-même à son retour. Une entrée dont le port n’existe pas au démarrage affiche **Port COM absent**.
+- Une entrée qui affiche **Pilote absent** a besoin du pilote : ouvrez l’entrée et choisissez **Installer le pilote**.
+- Si Windows s’arrête sur une erreur (écran bleu) ou redémarre pendant l’installation du pilote, la cause habituelle est un ancien pilote série USB FTDI : il échoue quand les périphériques USB redémarrent alors qu’un programme tient son port ouvert. Arrêtez uRouter et les autres programmes et services qui utilisent ce port, éteignez ou débranchez ses appareils, puis choisissez de nouveau **Installer le pilote**. Mettre à jour le pilote FTDI règle aussi le problème. Le pont prévient quand il trouve un ancien pilote FTDI.
 - Commandes GS-232 prises en charge : positions (`C`, `C2`, `B`), rotations (`M`, `W`, `R`, `L`, `U`, `D`) et arrêts (`S`, `A`, `E`). Les commandes de vitesse et de mode 450° sont acceptées et ignorées.

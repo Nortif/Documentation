@@ -1,6 +1,6 @@
 ---
 title: "Controladores série: Ham Radio Deluxe, SatPC32, Logger32, Win-Test"
-description: "Software que controla um controlador Yaesu GS-232 ou Hy-Gain DCU-1 numa porta COM: uma porta COM criada pela ponte, um par de portas COM virtuais ou uma porta TCP."
+description: "Software que controla um controlador Yaesu GS-232 ou Hy-Gain DCU-1 numa porta COM: a ponte cria essa porta COM."
 ---
 
 Algum software só sabe controlar um controlador de rotor numa porta série (COM). A ponte emula um controlador **Yaesu GS-232A**, **GS-232B** ou **Hy-Gain DCU-1** numa porta COM própria: o seu software abre essa porta como se tivesse um controlador real ligado.
@@ -11,9 +11,10 @@ Em **Software**, escolha **Adicionar uma entrada**:
 
 - **Protocolo**: Yaesu GS-232B (o mais comum), GS-232A ou Hy-Gain DCU-1, conforme o que o seu software oferece.
 - **Rotor**: a antena que serve.
-- **Ligação**: **Porta COM da ponte**.
 
-Da primeira vez, a entrada pede um controlador: escolha **Instalar controlador**. O Windows pede uma única vez permissão de administrador para instalar o **usbip-win2**, um controlador gratuito assinado pela Microsoft que permite à ponte criar portas COM. A ponte não precisa de mais nenhuma ferramenta.
+Da primeira vez, a entrada pede um controlador, a não ser que o tenha instalado com a ponte: escolha **Instalar controlador**. O Windows pede uma única vez permissão de administrador para instalar o **usbip-win2**, um controlador gratuito assinado pela Microsoft que permite à ponte criar portas COM. A ponte não precisa de mais nenhuma ferramenta.
+
+Enquanto o controlador é instalado, todos os dispositivos USB do PC reiniciam por um momento. Antes, pare os programas e serviços que usam uma porta série USB (CAT do rádio, controladores de rotor, uRouter) e desligue os respetivos dispositivos.
 
 Escolha **Adicionar entrada**. Alguns segundos depois, a entrada mostra a sua porta COM, por exemplo **COM4**. Mantém esse número sempre que a ponte arranca e existe enquanto a ponte está a funcionar.
 
@@ -79,17 +80,9 @@ O Win-Test não tem comando de paragem. Para parar a antena, clique numa seta da
 
 Qualquer software que controle um controlador GS-232A, GS-232B ou DCU-1 configura-se da mesma forma: escolha esse controlador na porta COM da ponte.
 
-## Com um par de portas COM virtuais
-
-Se já usa uma ferramenta de portas série virtuais, a ponte pode usar um dos seus pares: duas portas ligadas, por exemplo COM20 ⇄ COM21, em que o que uma ponta escreve é lido pela outra. Defina **Ligação** como **Porta COM** e escolha **uma ponta** (COM21) e a velocidade: 9600 baud para GS-232, 4800 para DCU-1, ou a do seu software, igual dos dois lados. O seu software abre a outra ponta (COM20). Mantenha a ferramenta instalada: remover o par remove as portas.
-
-## Com uma porta TCP
-
-Algumas ferramentas transformam uma porta COM numa ligação TCP. Defina **Ligação** como **Porta TCP**: a entrada fica à escuta na porta TCP 4535 (GS-232) ou 4536 (DCU-1) deste PC, e a ferramenta liga a sua porta COM a essa porta.
-
 ## A saber
 
 - No Gestor de Dispositivos do Windows, uma porta COM da ponte aparece como **Dispositivo de série USB (COM4)**. Pausar ou fechar a ponte remove-a; volta com o mesmo número quando a ponte volta a funcionar.
-- Uma entrada que mostra **Controlador em falta** precisa do controlador: abra a entrada e escolha **Instalar controlador**. Sem permissões de administrador, use um par de portas COM virtuais ou uma porta TCP.
-- Se o par desaparecer com a ponte a funcionar, a ponte volta a abrir a porta sozinha quando ele regressa. Uma entrada cuja porta não existe no arranque mostra **Porta COM em falta**.
+- Uma entrada que mostra **Controlador em falta** precisa do controlador: abra a entrada e escolha **Instalar controlador**.
+- Se o Windows parar com um erro (ecrã azul) ou reiniciar enquanto o controlador é instalado, a causa habitual é um controlador série USB da FTDI antigo: falha quando os dispositivos USB reiniciam enquanto um programa tem a sua porta aberta. Pare o uRouter e os outros programas e serviços que usam essa porta, desligue ou desconecte os respetivos dispositivos e volte a escolher **Instalar controlador**. Atualizar o controlador da FTDI também resolve. A ponte avisa quando encontra um controlador da FTDI antigo.
 - Comandos GS-232 suportados: posições (`C`, `C2`, `B`), rotações (`M`, `W`, `R`, `L`, `U`, `D`) e paragens (`S`, `A`, `E`). Os comandos de velocidade e de modo 450° são aceites e ignorados.

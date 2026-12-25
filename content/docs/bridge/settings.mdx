@@ -66,8 +66,9 @@ The bridge never installs an update on its own, so a running contest or satellit
 | You see | What to do |
 |---|---|
 | **Port in use** on an entry | Another program uses that port, often the program the bridge replaces (N1MM Rotor, PstRotator, a `rotctld`). Close it, or give the entry another port and use that port in your software. |
-| **COM port missing** on an entry | The virtual COM port pair was removed or renamed. Make the pair again, or choose another port in the entry. |
+| **COM port missing** on an entry | The bridge could not create the entry's COM port. Pause and resume the bridge; if it stays, restart Windows. |
 | **Driver missing** on an entry | The entry uses a bridge COM port and its driver is not installed or not running. Open the entry and choose **Install driver**; if it is already installed, restart Windows. |
+| Windows restarted while the driver installed | An old FTDI USB-serial driver failed while the USB devices restarted. Stop the programs and services that use a USB serial port (such as uRouter), switch off their devices and choose **Install driver** again. See [serial controllers](/en/bridge/serial). |
 | **Token refused** | The token expired or was revoked. Create a new one and use **Replace token**. |
 | **Control unreachable** | Check the internet connection of this PC. Your software gets errors until it is back. |
 | **Drive offline** | The Drive is off or has lost its connection. Moves are refused until it is back. |

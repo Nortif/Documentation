@@ -1,6 +1,6 @@
 ---
 title: "Controller seriali: Ham Radio Deluxe, SatPC32, Logger32, Win-Test"
-description: "Software che pilotano un controller Yaesu GS-232 o Hy-Gain DCU-1 su una porta COM: una porta COM creata dal bridge, una coppia di porte COM virtuali o una porta TCP."
+description: "Software che pilotano un controller Yaesu GS-232 o Hy-Gain DCU-1 su una porta COM: il bridge crea quella porta COM."
 ---
 
 Alcuni software sanno pilotare un controller di rotore solo su una porta seriale (COM). Il bridge emula un controller **Yaesu GS-232A**, **GS-232B** o **Hy-Gain DCU-1** su una porta COM tutta sua: il tuo software apre quella porta come se ci fosse collegato un controller vero.
@@ -11,9 +11,10 @@ In **Software**, scegli **Aggiungi una voce**:
 
 - **Protocollo**: Yaesu GS-232B (il più comune), GS-232A o Hy-Gain DCU-1, secondo ciò che offre il tuo software.
 - **Rotore**: l’antenna che serve.
-- **Connessione**: **Porta COM del bridge**.
 
-La prima volta, la voce chiede un driver: scegli **Installa driver**. Windows chiede una sola volta l’autorizzazione di amministratore per installare **usbip-win2**, un driver gratuito firmato da Microsoft che permette al bridge di creare porte COM. Il bridge non ha bisogno di nessun altro strumento.
+La prima volta, la voce chiede un driver, a meno che tu non l’abbia installato con il bridge: scegli **Installa driver**. Windows chiede una sola volta l’autorizzazione di amministratore per installare **usbip-win2**, un driver gratuito firmato da Microsoft che permette al bridge di creare porte COM. Il bridge non ha bisogno di nessun altro strumento.
+
+Durante l’installazione del driver, tutti i dispositivi USB del PC si riavviano per un momento. Prima chiudi i programmi e i servizi che usano una porta seriale USB (CAT della radio, controller del rotore, uRouter) e spegni i loro dispositivi.
 
 Scegli **Aggiungi voce**. Pochi secondi dopo la voce mostra la sua porta COM, per esempio **COM4**. Mantiene quel numero a ogni avvio del bridge ed esiste finché il bridge è in funzione.
 
@@ -79,17 +80,9 @@ Win-Test non ha un comando di arresto. Per fermare l’antenna, fai clic su una 
 
 Qualsiasi software che pilota un controller GS-232A, GS-232B o DCU-1 si configura allo stesso modo: scegli quel controller sulla porta COM del bridge.
 
-## Con una coppia di porte COM virtuali
-
-Se usi già uno strumento di porte seriali virtuali, il bridge può usare una delle sue coppie: due porte collegate, per esempio COM20 ⇄ COM21, dove ciò che scrive un capo lo legge l’altro. Imposta **Connessione** su **Porta COM** e scegli **un capo** (COM21) e la velocità: 9600 baud per GS-232, 4800 per DCU-1, o quella del tuo software, uguale sui due lati. Il tuo software apre l’altro capo (COM20). Tieni lo strumento installato: eliminare la coppia elimina le porte.
-
-## Con una porta TCP
-
-Alcuni strumenti trasformano una porta COM in una connessione TCP. Imposta **Connessione** su **Porta TCP**: la voce ascolta sulla porta TCP 4535 (GS-232) o 4536 (DCU-1) di questo PC, e lo strumento collega la sua porta COM a quella porta.
-
 ## Da sapere
 
 - In Gestione dispositivi di Windows, una porta COM del bridge appare come **Dispositivo seriale USB (COM4)**. Mettere in pausa o chiudere il bridge la rimuove; ritorna con lo stesso numero quando il bridge è di nuovo in funzione.
-- Una voce che mostra **Driver mancante** ha bisogno del driver: apri la voce e scegli **Installa driver**. Senza diritti di amministratore, usa una coppia di porte COM virtuali o una porta TCP.
-- Se la coppia scompare mentre il bridge è in funzione, il bridge riapre la porta da solo quando ritorna. Una voce la cui porta non esiste all’avvio mostra **Porta COM mancante**.
+- Una voce che mostra **Driver mancante** ha bisogno del driver: apri la voce e scegli **Installa driver**.
+- Se Windows si ferma con un errore (schermata blu) o si riavvia durante l’installazione del driver, la causa abituale è un vecchio driver seriale USB FTDI: fallisce quando i dispositivi USB si riavviano mentre un programma tiene aperta la sua porta. Chiudi uRouter e gli altri programmi e servizi che usano quella porta, spegni o scollega i suoi dispositivi, poi scegli di nuovo **Installa driver**. Anche aggiornare il driver FTDI risolve il problema. Il bridge avvisa quando trova un vecchio driver FTDI.
 - Comandi GS-232 supportati: posizioni (`C`, `C2`, `B`), rotazioni (`M`, `W`, `R`, `L`, `U`, `D`) e stop (`S`, `A`, `E`). I comandi di velocità e di modo 450° sono accettati e ignorati.
