@@ -18,6 +18,16 @@ Pendant l’installation du pilote, tous les périphériques USB du PC redémarr
 
 Choisissez **Ajouter l’entrée**. Quelques secondes plus tard, l’entrée affiche son port COM, par exemple **COM4**. Il garde ce numéro à chaque démarrage du pont et existe tant que le pont fonctionne.
 
+### Choisir un autre numéro COM [#com-number]
+
+Windows choisit le numéro. Si votre logiciel en attend un autre, ou si le numéro est déjà pris, ouvrez l’entrée et choisissez **Port COM** : la liste montre tous les numéros COM du PC et ce qui les utilise.
+
+- **Utilisé** : un appareil connecté l’utilise.
+- **Réservé** : Windows le garde pour un appareil qui n’est pas connecté en ce moment.
+- **Libre** : rien ne l’utilise. Seuls les numéros libres peuvent être choisis.
+
+Choisissez un numéro libre : Windows demande l’autorisation d’administrateur et renomme le port en quelques secondes. Choisissez ensuite le nouveau numéro dans votre logiciel.
+
 ## 2. Configurer votre logiciel sur ce port COM
 
 Choisissez le port COM affiché par l’entrée. Toute vitesse convient : le port COM du pont n’en dépend pas. Les images montrent COM20 : utilisez plutôt le port de votre entrée.
@@ -85,4 +95,5 @@ Tout logiciel qui pilote un contrôleur GS-232A, GS-232B ou DCU-1 se configure d
 - Dans le Gestionnaire de périphériques de Windows, un port COM du pont apparaît comme **Périphérique série USB (COM4)**. Mettre le pont en pause ou le quitter le retire ; il revient avec le même numéro quand le pont fonctionne de nouveau.
 - Une entrée qui affiche **Pilote absent** a besoin du pilote : ouvrez l’entrée et choisissez **Installer le pilote**.
 - Si Windows s’arrête sur une erreur (écran bleu) ou redémarre pendant l’installation du pilote, la cause habituelle est un ancien pilote série USB FTDI : il échoue quand les périphériques USB redémarrent alors qu’un programme tient son port ouvert. Arrêtez uRouter et les autres programmes et services qui utilisent ce port, éteignez ou débranchez ses appareils, puis choisissez de nouveau **Installer le pilote**. Mettre à jour le pilote FTDI règle aussi le problème. Le pont prévient quand il trouve un ancien pilote FTDI.
+- Si l’entrée indique que son numéro **est utilisé deux fois**, un autre port série a le même numéro et votre logiciel risque d’ouvrir ce port à la place : le Drive ne reçoit alors aucune commande. Ouvrez l’entrée et choisissez un numéro libre.
 - Commandes GS-232 prises en charge : positions (`C`, `C2`, `B`), rotations (`M`, `W`, `R`, `L`, `U`, `D`) et arrêts (`S`, `A`, `E`). Les commandes de vitesse et de mode 450° sont acceptées et ignorées.

@@ -69,6 +69,7 @@ Il bridge non installa mai un aggiornamento da solo, quindi un contest o un pass
 | **Porta COM mancante** su una voce | Il bridge non è riuscito a creare la porta COM della voce. Metti in pausa e riprendi il bridge; se rimane, riavvia Windows. |
 | **Driver mancante** su una voce | La voce usa una porta COM del bridge e il suo driver non è installato o non funziona. Apri la voce e scegli **Installa driver**; se è già installato, riavvia Windows. |
 | Windows si è riavviato durante l’installazione del driver | Un vecchio driver seriale USB FTDI non ha retto il riavvio dei dispositivi USB. Chiudi i programmi e i servizi che usano una porta seriale USB (come uRouter), spegni i loro dispositivi e scegli di nuovo **Installa driver**. Vedi [controller seriali](/it/bridge/serial). |
+| La voce indica **COM3 è usato due volte** | Un’altra porta seriale ha lo stesso numero, quindi il tuo software potrebbe aprirla al posto della porta del bridge. Apri la voce, scegli un numero libero in **Porta COM** e usa quel numero nel tuo software. Vedi [scegliere un altro numero COM](/it/bridge/serial#com-number). |
 | **Token rifiutato** | Il token è scaduto o revocato. Creane uno nuovo e usa **Sostituisci token**. |
 | **Control non raggiungibile** | Controlla la connessione internet di questo PC. I tuoi software ricevono errori finché non torna. |
 | **Drive offline** | Il Drive è spento o ha perso la connessione. I movimenti sono rifiutati finché non torna. |

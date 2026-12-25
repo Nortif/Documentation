@@ -18,6 +18,16 @@ While the driver installs, every USB device of the PC restarts for a moment. Fir
 
 Choose **Add entry**. A few seconds later the entry shows its COM port, for example **COM4**. It keeps that number every time the bridge starts, and it exists while the bridge runs.
 
+### Choose another COM number [#com-number]
+
+Windows picks the number. If your software expects another one, or the number is already taken, open the entry and choose **COM port**: the list shows every COM number of the PC and what uses it.
+
+- **In use**: a connected device uses it.
+- **Reserved**: Windows keeps it for a device that is not connected now.
+- **Free**: nothing uses it. Only free numbers can be chosen.
+
+Choose a free number: Windows asks for administrator permission and renames the port in a few seconds. Then choose the new number in your software.
+
 ## 2. Set up your software on that COM port
 
 Choose the COM port the entry shows. Any speed works: the bridge's COM port does not depend on it. The pictures below show COM20: use your entry's port instead.
@@ -85,4 +95,5 @@ Any software that drives a GS-232A, GS-232B or DCU-1 controller can be set up th
 - In Windows Device Manager, a bridge COM port is listed as **USB Serial Device (COM4)**. Pausing or quitting the bridge removes it; it comes back with the same number when the bridge runs again.
 - An entry that shows **Driver missing** needs the driver: open the entry and choose **Install driver**.
 - If Windows stops with an error (blue screen) or restarts while the driver installs, an old FTDI USB-serial driver is the usual cause: it fails when the USB devices restart while a program holds its port. Stop uRouter and the other programs and services that use that port, switch off or unplug its devices, then choose **Install driver** again. Updating the FTDI driver also solves it. The bridge warns when it finds an old FTDI driver.
+- If the entry says its number **is used twice**, another serial port has the same number, and your software may open that port instead: the Drive then gets no commands. Open the entry and choose a free number.
 - GS-232 commands supported: positions (`C`, `C2`, `B`), turns (`M`, `W`, `R`, `L`, `U`, `D`) and stops (`S`, `A`, `E`). Speed and 450° mode commands are accepted and ignored.

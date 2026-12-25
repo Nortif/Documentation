@@ -18,6 +18,16 @@ Durante l’installazione del driver, tutti i dispositivi USB del PC si riavvian
 
 Scegli **Aggiungi voce**. Pochi secondi dopo la voce mostra la sua porta COM, per esempio **COM4**. Mantiene quel numero a ogni avvio del bridge ed esiste finché il bridge è in funzione.
 
+### Scegliere un altro numero COM [#com-number]
+
+Windows sceglie il numero. Se il tuo software se ne aspetta un altro, o il numero è già occupato, apri la voce e scegli **Porta COM**: l’elenco mostra tutti i numeri COM del PC e cosa li usa.
+
+- **In uso**: lo usa un dispositivo collegato.
+- **Riservato**: Windows lo tiene per un dispositivo che ora non è collegato.
+- **Libero**: niente lo usa. Si possono scegliere solo i numeri liberi.
+
+Scegli un numero libero: Windows chiede l’autorizzazione di amministratore e rinomina la porta in pochi secondi. Poi scegli il nuovo numero nel tuo software.
+
 ## 2. Configurare il software su quella porta COM
 
 Scegli la porta COM che mostra la voce. Va bene qualsiasi velocità: la porta COM del bridge non ne dipende. Le immagini mostrano COM20: usa invece la porta della tua voce.
@@ -85,4 +95,5 @@ Qualsiasi software che pilota un controller GS-232A, GS-232B o DCU-1 si configur
 - In Gestione dispositivi di Windows, una porta COM del bridge appare come **Dispositivo seriale USB (COM4)**. Mettere in pausa o chiudere il bridge la rimuove; ritorna con lo stesso numero quando il bridge è di nuovo in funzione.
 - Una voce che mostra **Driver mancante** ha bisogno del driver: apri la voce e scegli **Installa driver**.
 - Se Windows si ferma con un errore (schermata blu) o si riavvia durante l’installazione del driver, la causa abituale è un vecchio driver seriale USB FTDI: fallisce quando i dispositivi USB si riavviano mentre un programma tiene aperta la sua porta. Chiudi uRouter e gli altri programmi e servizi che usano quella porta, spegni o scollega i suoi dispositivi, poi scegli di nuovo **Installa driver**. Anche aggiornare il driver FTDI risolve il problema. Il bridge avvisa quando trova un vecchio driver FTDI.
+- Se la voce indica che il suo numero **è usato due volte**, un’altra porta seriale ha lo stesso numero e il tuo software potrebbe aprire quella porta: il Drive allora non riceve comandi. Apri la voce e scegli un numero libero.
 - Comandi GS-232 supportati: posizioni (`C`, `C2`, `B`), rotazioni (`M`, `W`, `R`, `L`, `U`, `D`) e stop (`S`, `A`, `E`). I comandi di velocità e di modo 450° sono accettati e ignorati.

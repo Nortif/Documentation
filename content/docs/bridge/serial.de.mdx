@@ -18,6 +18,16 @@ Während der Treiber installiert wird, starten alle USB-Geräte des PCs kurz neu
 
 Wählen Sie **Eintrag hinzufügen**. Einige Sekunden später zeigt der Eintrag seinen COM-Port, zum Beispiel **COM4**. Die Nummer bleibt bei jedem Start der Bridge gleich, und der Port existiert, solange die Bridge läuft.
 
+### Eine andere COM-Nummer wählen [#com-number]
+
+Windows wählt die Nummer. Erwartet Ihre Software eine andere oder ist die Nummer schon belegt, öffnen Sie den Eintrag und wählen Sie **COM-Port**: Die Liste zeigt alle COM-Nummern des PCs und was sie nutzt.
+
+- **Belegt**: Ein angeschlossenes Gerät nutzt sie.
+- **Reserviert**: Windows hält sie für ein Gerät frei, das gerade nicht angeschlossen ist.
+- **Frei**: Nichts nutzt sie. Nur freie Nummern lassen sich wählen.
+
+Wählen Sie eine freie Nummer: Windows fragt nach Administratorrechten und benennt den Port in wenigen Sekunden um. Wählen Sie danach die neue Nummer in Ihrer Software.
+
 ## 2. Ihre Software an diesem COM-Port einrichten
 
 Wählen Sie den COM-Port, den der Eintrag zeigt. Jede Geschwindigkeit funktioniert: Der COM-Port der Bridge hängt nicht davon ab. Die Bilder zeigen COM20: Verwenden Sie stattdessen den Port Ihres Eintrags.
@@ -85,4 +95,5 @@ Jede Software, die einen GS-232A-, GS-232B- oder DCU-1-Controller steuert, wird 
 - Im Windows-Geräte-Manager erscheint ein COM-Port der Bridge als **Serielles USB-Gerät (COM4)**. Pausieren oder Beenden der Bridge entfernt ihn; er kehrt mit derselben Nummer zurück, sobald die Bridge wieder läuft.
 - Ein Eintrag mit **Treiber fehlt** braucht den Treiber: Öffnen Sie den Eintrag und wählen Sie **Treiber installieren**.
 - Hält Windows mit einem Fehler an (Bluescreen) oder startet neu, während der Treiber installiert wird, ist meist ein alter FTDI-USB-Seriell-Treiber die Ursache: Er versagt, wenn die USB-Geräte neu starten, während ein Programm seinen Port geöffnet hat. Beenden Sie uRouter und die anderen Programme und Dienste, die diesen Port nutzen, schalten Sie seine Geräte aus oder trennen Sie sie, und wählen Sie erneut **Treiber installieren**. Ein aktueller FTDI-Treiber behebt es ebenfalls. Die Bridge warnt, wenn sie einen alten FTDI-Treiber findet.
+- Meldet der Eintrag, dass seine Nummer **doppelt belegt** ist, hat ein anderer serieller Port dieselbe Nummer, und Ihre Software öffnet womöglich diesen Port: Der Drive erhält dann keine Befehle. Öffnen Sie den Eintrag und wählen Sie eine freie Nummer.
 - Unterstützte GS-232-Befehle: Positionen (`C`, `C2`, `B`), Drehungen (`M`, `W`, `R`, `L`, `U`, `D`) und Stopps (`S`, `A`, `E`). Befehle für Geschwindigkeit und 450°-Modus werden angenommen und ignoriert.

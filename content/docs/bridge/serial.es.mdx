@@ -18,6 +18,16 @@ Mientras se instala el controlador, todos los dispositivos USB del PC se reinici
 
 Elige **Añadir entrada**. Unos segundos después la entrada muestra su puerto COM, por ejemplo **COM4**. Mantiene ese número cada vez que el puente arranca y existe mientras el puente funciona.
 
+### Elige otro número COM [#com-number]
+
+Windows elige el número. Si tu software espera otro, o el número ya está ocupado, abre la entrada y elige **Puerto COM**: la lista muestra todos los números COM del PC y qué los usa.
+
+- **En uso**: lo usa un dispositivo conectado.
+- **Reservado**: Windows lo guarda para un dispositivo que ahora no está conectado.
+- **Libre**: nada lo usa. Solo se pueden elegir números libres.
+
+Elige un número libre: Windows pide permiso de administrador y renombra el puerto en unos segundos. Después elige el nuevo número en tu software.
+
 ## 2. Configura tu software en ese puerto COM
 
 Elige el puerto COM que muestra la entrada. Cualquier velocidad sirve: el puerto COM del puente no depende de ella. Las imágenes muestran COM20: usa el puerto de tu entrada.
@@ -85,4 +95,5 @@ Cualquier software que maneje un controlador GS-232A, GS-232B o DCU-1 se configu
 - En el Administrador de dispositivos de Windows, un puerto COM del puente aparece como **Dispositivo serie USB (COM4)**. Pausar o cerrar el puente lo quita; vuelve con el mismo número cuando el puente funciona de nuevo.
 - Una entrada que muestra **Falta el controlador** necesita el controlador: abre la entrada y elige **Instalar controlador**.
 - Si Windows se detiene con un error (pantalla azul) o se reinicia mientras se instala el controlador, la causa habitual es un controlador serie USB de FTDI antiguo: falla cuando los dispositivos USB se reinician mientras un programa tiene abierto su puerto. Detén uRouter y los demás programas y servicios que usan ese puerto, apaga o desconecta sus dispositivos y vuelve a elegir **Instalar controlador**. Actualizar el controlador de FTDI también lo resuelve. El puente avisa cuando encuentra un controlador de FTDI antiguo.
+- Si la entrada indica que su número **se usa dos veces**, otro puerto serie tiene el mismo número y tu software puede abrir ese puerto en su lugar: entonces el Drive no recibe órdenes. Abre la entrada y elige un número libre.
 - Órdenes GS-232 admitidas: posiciones (`C`, `C2`, `B`), giros (`M`, `W`, `R`, `L`, `U`, `D`) y paradas (`S`, `A`, `E`). Las órdenes de velocidad y de modo 450° se aceptan y se ignoran.

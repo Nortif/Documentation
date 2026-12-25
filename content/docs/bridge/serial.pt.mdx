@@ -18,6 +18,16 @@ Enquanto o controlador é instalado, todos os dispositivos USB do PC reiniciam p
 
 Escolha **Adicionar entrada**. Alguns segundos depois, a entrada mostra a sua porta COM, por exemplo **COM4**. Mantém esse número sempre que a ponte arranca e existe enquanto a ponte está a funcionar.
 
+### Escolher outro número COM [#com-number]
+
+O Windows escolhe o número. Se o seu software espera outro, ou o número já está ocupado, abra a entrada e escolha **Porta COM**: a lista mostra todos os números COM do PC e o que os usa.
+
+- **Em uso**: um dispositivo ligado usa-o.
+- **Reservado**: o Windows guarda-o para um dispositivo que agora não está ligado.
+- **Livre**: nada o usa. Só se podem escolher números livres.
+
+Escolha um número livre: o Windows pede permissão de administrador e muda o nome da porta em poucos segundos. Depois escolha o novo número no seu software.
+
 ## 2. Configurar o software nessa porta COM
 
 Escolha a porta COM que a entrada mostra. Qualquer velocidade serve: a porta COM da ponte não depende dela. As imagens mostram a COM20: use antes a porta da sua entrada.
@@ -85,4 +95,5 @@ Qualquer software que controle um controlador GS-232A, GS-232B ou DCU-1 configur
 - No Gestor de Dispositivos do Windows, uma porta COM da ponte aparece como **Dispositivo de série USB (COM4)**. Pausar ou fechar a ponte remove-a; volta com o mesmo número quando a ponte volta a funcionar.
 - Uma entrada que mostra **Controlador em falta** precisa do controlador: abra a entrada e escolha **Instalar controlador**.
 - Se o Windows parar com um erro (ecrã azul) ou reiniciar enquanto o controlador é instalado, a causa habitual é um controlador série USB da FTDI antigo: falha quando os dispositivos USB reiniciam enquanto um programa tem a sua porta aberta. Pare o uRouter e os outros programas e serviços que usam essa porta, desligue ou desconecte os respetivos dispositivos e volte a escolher **Instalar controlador**. Atualizar o controlador da FTDI também resolve. A ponte avisa quando encontra um controlador da FTDI antigo.
+- Se a entrada indicar que o seu número **é usado duas vezes**, outra porta série tem o mesmo número e o seu software pode abrir essa porta: o Drive deixa então de receber comandos. Abra a entrada e escolha um número livre.
 - Comandos GS-232 suportados: posições (`C`, `C2`, `B`), rotações (`M`, `W`, `R`, `L`, `U`, `D`) e paragens (`S`, `A`, `E`). Os comandos de velocidade e de modo 450° são aceites e ignorados.

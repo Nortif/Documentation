@@ -69,6 +69,7 @@ El puente nunca instala una actualización por su cuenta, así que nunca interru
 | **Falta el puerto COM** en una entrada | El puente no ha podido crear el puerto COM de la entrada. Pausa y reanuda el puente; si sigue, reinicia Windows. |
 | **Falta el controlador** en una entrada | La entrada usa un puerto COM del puente y su controlador no está instalado o no funciona. Abre la entrada y elige **Instalar controlador**; si ya está instalado, reinicia Windows. |
 | Windows se reinició mientras se instalaba el controlador | Un controlador serie USB de FTDI antiguo falló mientras se reiniciaban los dispositivos USB. Detén los programas y servicios que usan un puerto serie USB (como uRouter), apaga sus dispositivos y vuelve a elegir **Instalar controlador**. Consulta [controladores serie](/es/bridge/serial). |
+| La entrada indica **COM3 se usa dos veces** | Otro puerto serie tiene el mismo número, así que tu software puede abrirlo en lugar del puerto del puente. Abre la entrada, elige un número libre en **Puerto COM** y usa ese número en tu software. Consulta [elige otro número COM](/es/bridge/serial#com-number). |
 | **Token rechazado** | El token ha caducado o se ha revocado. Crea uno nuevo y usa **Sustituir token**. |
 | **Control inaccesible** | Comprueba la conexión a internet de este PC. Tu software recibe errores hasta que vuelva. |
 | **Drive sin conexión** | El Drive está apagado o ha perdido la conexión. Los movimientos se rechazan hasta que vuelva. |
