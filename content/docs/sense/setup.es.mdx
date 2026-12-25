@@ -9,7 +9,7 @@ El Sense se ajusta desde la pantalla del Drive, en **Menú › Nortif Sense**. S
 |---|---|
 | **Activado** | Activa o desactiva el uso del Sense. |
 | **Estado** | Muestra el rumbo, el cabeceo, el alabeo, la temperatura, la declinación y la posición GNSS. |
-| **Calibración** | Calibra la brújula, a mano o en el rotor. |
+| **Calibración** | Calibra la brújula en 3D, a mano. |
 | **Montaje** | Indica al Sense cómo está montado en la antena. |
 | **Opciones** | Declinación magnética y protección de arranque en frío. |
 | **Protocolo y firmware** | Muestra el firmware del Sense y lo actualiza. |
@@ -33,20 +33,6 @@ El Sense rechaza un eje casi vertical: un rumbo a lo largo de un eje vertical no
 
 El acero y las piezas magnéticas cerca del Sense deforman el campo magnético. La calibración lo mide y lo corrige. Abre **Calibración**; muestra la fecha y el método de la última calibración.
 
-### Calibrar en el rotor
-
-Úsalo con el Sense instalado en la antena. Necesita un rotor de acimut con el Nortif Sense como realimentación (**Rotores › Realimentación**).
-
-1. Abre **Calibrar en el rotor**.
-2. Gira la antena una vuelta completa por pasos. Para tras cada paso: el Drive toma una lectura con la antena quieta.
-3. El Drive muestra el error restante antes y después de la corrección. Guárdalo en el Sense.
-
-Si las lecturas no forman un círculo, hay metal cerca del Sense o la antena se movió durante la lectura: vuelve a intentarlo.
-
-<Screens>
-  <Screen name="screen-v1" caption="Calibrar en el rotor: una vuelta completa por pasos" />
-</Screens>
-
 ### Calibrar el Nortif Sense en 3D
 
 Úsalo antes de instalar el Sense o tras restablecerlo. Coge el Sense en la mano, lejos de hierro, imanes y el mástil. Tarda unos dos minutos:
@@ -54,8 +40,6 @@ Si las lecturas no forman un círculo, hay metal cerca del Sense o la antena se 
 1. **Seis caras**: apoya el Sense quieto sobre cada una de sus seis caras durante 2 s. Cada cara se pone verde cuando está hecha.
 2. **Giro sobre la vertical**: sujétalo nivelado y dale una vuelta completa despacio, como a una brújula.
 3. **Giro de punta a punta**: dale despacio una vuelta completa sobre un eje horizontal.
-
-Cuando el Sense esté en la antena, calíbralo también en el rotor.
 
 <Screens>
   <Screen name="screen-q2" caption="3D, paso 1: seis caras" />
@@ -65,13 +49,6 @@ Cuando el Sense esté en la antena, calíbralo también en el rotor.
 ### Restablecer valores de fábrica
 
 **Restablecer valores de fábrica** hace que el Sense olvide su calibración, su montaje y su eje de elevación y vuelva a los valores de fábrica. Mantén el mando 3 s para confirmar. Su dirección y su configuración serie se conservan.
-
-## 3. Comparar el potenciómetro con el Sense
-
-Si el rotor también tiene potenciómetro, abre **Calibración › Verificar el potenciómetro** y mueve a varias posiciones:
-
-- Una **diferencia constante** entre el potenciómetro y el Sense es un desfase: **Aplicar desfase del Sense** lo corrige.
-- Una diferencia que **crece con el ángulo** indica que el recorrido es erróneo: [busca otra vez los límites](/es/drive/rotators#find-the-limits).
 
 ## Opciones
 

@@ -67,7 +67,6 @@
     "procedure": null,
     "calibrations": {
       "sense_cal_3d": "2026-11-12T09:05:00.000Z",
-      "sense_cal_rotor": "2026-11-12T09:40:00.000Z",
       "pot_cal": { "1": "2026-11-12T09:20:00.000Z", "2": null },
       "limits_cal": { "1": "2026-12-20T10:15:00.000Z", "2": null },
       "temp_cal": null

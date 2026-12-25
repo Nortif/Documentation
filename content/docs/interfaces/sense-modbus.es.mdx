@@ -122,7 +122,7 @@ Se leen con `0x03` y se escriben con `0x06` o `0x10`. Los ajustes se guardan en 
 | 6 | Filtro de salida | 0 sin filtro, 1 adaptativo, 2 medio (1 s), 3 fuerte (4 s) | 1 | adaptativo: rápido mientras la antena gira, suave cuando está quieta |
 | 7 | Reservado | — | 0 | déjalo a 0 |
 | 8 | GNSS activo | 0–1 | 1 | 0 apaga el receptor GNSS (bits de estado 5 y 6 a 0) |
-| 9–13 | Curva de desviación A, B, C, D, E | −18000…18000 | 0 | 0,01°; corrección = A + B·sen h + C·cos h + D·sen 2h + E·cos 2h; la escribe la calibración en el rotor |
+| 9–13 | Curva de desviación A, B, C, D, E | −18000…18000 | 0 | 0,01°; corrección = A + B·sen h + C·cos h + D·sen 2h + E·cos 2h; la escribía la calibración en el rotor de firmwares anteriores del Drive |
 | 20 | Comando | ver [Comandos](#comandos) | — | solo escritura; se lee 0 |
 | 21 | Estado del comando | — | — | 0 libre, 1 ocupado, 2 hecho, 3 fallido; solo lectura |
 | 45 | Eje de elevación | 0 desactivado, 1–6 = +X, −X, +Y, −Y, +Z, −Z | 0 | se rechaza si el eje está a menos de 60° de la vertical |

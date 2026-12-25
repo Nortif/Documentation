@@ -9,7 +9,7 @@ You set up the Sense from the Drive's screen, in **Menu › Nortif Sense**. Do t
 |---|---|
 | **Enabled** | Turns the use of the Sense on or off. |
 | **Status** | Shows the heading, pitch, roll, temperature, declination and GNSS position. |
-| **Calibration** | Calibrates the compass, by hand or on the rotor. |
+| **Calibration** | Calibrates the compass in 3D, by hand. |
 | **Mounting setup** | Tells the Sense how it is mounted on the antenna. |
 | **Options** | Magnetic declination and cold-start protection. |
 | **Protocol & Firmware** | Shows the firmware of the Sense and updates it. |
@@ -31,20 +31,6 @@ The Sense refuses an axis that is close to vertical: a heading along a vertical 
 
 Steel and magnetic parts near the Sense bend the magnetic field. The calibration measures this and corrects it. Open **Calibration**; it shows the date and method of the last calibration.
 
-### Calibrate on the rotor
-
-Use this with the Sense installed on the antenna. It needs an azimuth rotator with the Nortif Sense as its feedback (**Rotators › Feedback**).
-
-1. Open **Calibrate on the rotor**.
-2. Turn the antenna a full turn in steps. Stop after each step: the Drive takes a reading when the antenna is still.
-3. The Drive shows the remaining error before and after the correction. Save it to the Sense.
-
-If the readings do not form a circle, there is metal close to the Sense or the antenna moved while reading: try again.
-
-<Screens>
-  <Screen name="screen-v1" caption="Calibrate on the rotor: a full turn in steps" />
-</Screens>
-
 ### Calibrate the Nortif Sense in 3D
 
 Use this before you install the Sense, or after a factory reset. Take the Sense in your hand, away from iron, magnets and the mast. It takes about two minutes:
@@ -52,8 +38,6 @@ Use this before you install the Sense, or after a factory reset. Take the Sense 
 1. **Six sides**: rest the Sense still on each of its six sides for 2 s. Each side turns green when done.
 2. **Turn about the vertical**: hold it level and turn it slowly a full turn, like a compass.
 3. **Turn end over end**: turn it slowly a full turn about a horizontal axis.
-
-Once the Sense is on the antenna, calibrate it on the rotor as well.
 
 <Screens>
   <Screen name="screen-q2" caption="3D, step 1: six sides" />
@@ -63,13 +47,6 @@ Once the Sense is on the antenna, calibrate it on the rotor as well.
 ### Reset to defaults
 
 **Reset to defaults** makes the Sense forget its calibration, mounting and elevation axis, and return to its factory values. Hold the knob 3 s to confirm. Its address and serial settings are kept.
-
-## 3. Check the potentiometer against the Sense
-
-If the rotator has a potentiometer as well, open **Calibration › Verify the potentiometer** and jog to several positions:
-
-- A **constant difference** between the potentiometer and the Sense is an offset: **Apply offset from Sense** corrects it.
-- A difference that **grows with the angle** means the travel is wrong: [find the limits](/en/drive/rotators#find-the-limits) again.
 
 ## Options
 

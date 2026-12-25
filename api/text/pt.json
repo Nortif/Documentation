@@ -585,10 +585,6 @@
       "source": "Compass calibration in 3D",
       "text": "Calibração da bússola em 3D"
     },
-    "schema.DeviceDetail.calibrations.sense_cal_rotor": {
-      "source": "Compass calibration on the rotor",
-      "text": "Calibração da bússola no rotor"
-    },
     "schema.DeviceDetail.calibrations.pot_cal": {
       "source": "Potentiometer calibration of each rotator",
       "text": "Calibração do potenciómetro de cada rotor"
