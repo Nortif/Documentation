@@ -615,33 +615,61 @@
     960,
     991
   ],
+  "limits-el.de": [
+    480,
+    484
+  ],
+  "limits-el.en": [
+    480,
+    484
+  ],
+  "limits-el.es": [
+    480,
+    484
+  ],
+  "limits-el.fr": [
+    480,
+    484
+  ],
+  "limits-el.it": [
+    480,
+    500
+  ],
+  "limits-el.ja": [
+    480,
+    464
+  ],
+  "limits-el.pt": [
+    480,
+    484
+  ],
   "limits-path.de": [
     480,
-    562
+    424
   ],
   "limits-path.en": [
     480,
-    542
+    388
   ],
   "limits-path.es": [
     480,
-    542
+    424
   ],
   "limits-path.fr": [
     480,
-    566
+    448
   ],
   "limits-path.it": [
     480,
-    542
+    406
   ],
   "limits-path.ja": [
     480,
-    542
+    406
   ],
   "limits-path.pt": [
     480,
-    542
+    424
   ],
   "limits-set.de": [
     480,

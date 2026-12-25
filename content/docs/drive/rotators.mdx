@@ -39,7 +39,13 @@ If the Sense stops answering, a rotator that uses it has no position and does no
 
 ## Find the limits [#find-the-limits]
 
-Open **Limits** and press **Find the limits**. The Drive moves the rotator to each end-stop and measures the travel between them. Nothing is stored until you press **Save** at the end; **Cancel** leaves without changes.
+Open **Limits** and press **Find the limits**. The first screen asks **How does this rotator stop at its ends?** with the switch **End-stops at both ends**, set as the Drive has stored it. Leave it on for a rotator that stops by itself at both ends, or switch it off for one without end-stops ([No end-stops](#set-the-limits)), then press **Next**.
+
+<Screens>
+  <Screen name="screen-g0d" caption="End-stops at both ends" />
+</Screens>
+
+With the switch on, the Drive moves the rotator to each end-stop and measures the travel between them. Nothing is stored until you press **Save** at the end; **Cancel** leaves without changes.
 
 1. **CCW end**: press **Go to the CCW end**. The rotator turns counter-clockwise until its reading stops changing: that is the end. The screen also tells you when the end-stop switch stopped the motor. For a rotator without end-stop switches, move it to its end with **Hold < CCW** and **Hold CW >** instead. Press **Next**.
 2. **CW end**: press **Go to the CW end** and wait the same way. With a Nortif Sense, the Drive counts the degrees it turns, through north: that is the travel. Press **Next**.
@@ -61,6 +67,18 @@ Open **Limits** and press **Find the limits**. The Drive moves the rotator to ea
 - On the Drive, the mechanical limits change only here; the operational limits are set below.
 
 With a Nortif Sense on the same antenna, **Menu › Nortif Sense › Calibration › Verify the potentiometer** compares both positions and corrects a constant offset. See [Sense setup](/en/sense/setup#3-check-the-potentiometer-against-the-sense).
+
+### Elevation rotators [#elevation]
+
+An elevation rotator's steps say **lower end** and **upper end**: **Go to the lower end**, **Go to the upper end**, and **Hold Down** and **Hold Up** to move it yourself. Step 3 asks for the **Elevation at the lower end**, where 0° is the horizon: measured with a Nortif Sense, typed with a potentiometer together with the **Travel** from your rotator's manual, for example 90° or 180°.
+
+The limits stay between 0° and 180°. A lower end below 0° gives a lower limit of 0°, and an upper end past 180° an upper limit of 180°; the last screen says so. For example, a Nortif Sense that measures −0.4° at the lower end-stop gives a lower limit of 0°, so the antenna never points below the horizon.
+
+<Screens>
+  <Screen name="screen-g2e" caption="1 · Lower end" />
+  <Screen name="screen-g7e" caption="3 · Elevation at the lower end and travel (potentiometer)" />
+  <Screen name="screen-g8e" caption="Check the values: a lower end at −0.4° gives 0°" />
+</Screens>
 
 ### Operational limits [#operational-limits]
 
@@ -88,6 +106,7 @@ The limits keep the rotator inside its end-stops. **Find the limits** sets them.
 - The CCW limit goes from −360° to 360°, the CW limit up to 720°. The position is always shown from 0° to 360°: a target of 300° on a rotator that stops at south is reached as −60°.
 - With the **Potentiometer**, the limits are its two ends.
 - With the **Nortif Sense**, the travel can go beyond 360°: the Drive counts the turns as the rotator moves, and keeps them when it is switched off.
+- An elevation rotator's limits lie between 0° (the horizon) and 180° ([Elevation rotators](#elevation)).
 
 The Drive stops at a limit (**End-stop reached**) and refuses a target beyond it. A Drive with older firmware takes limits from 0° to 360° only: update it first.
 
@@ -105,7 +124,7 @@ If that end is more than 30° from the CCW limit, the Drive shows **End away fro
 
 ## No end-stops [#set-the-limits]
 
-Some rotators, such as the Prosistel D series, have nothing that stops them at their ends. Tell the Drive in Nortif Control, in the first step of the limits ([Set the limits by hand](/en/control/drive-settings#set-the-limits)). From then on the Drive never drives that rotator to an end, and **Limits** shows **Set the limits** with the **CCW limit**, **Total rotation** and **CW limit**.
+Some rotators, such as the Prosistel D series, have nothing that stops them at their ends. Tell the Drive with the switch **End-stops at both ends**, off, in the first step of the limits: on the Drive, or in Nortif Control ([Set the limits by hand](/en/control/drive-settings#set-the-limits)). From then on the Drive never drives that rotator to an end, and **Limits** shows **Set the limits** with the **CCW limit**, **Total rotation** and **CW limit**.
 
 **Set the limits** takes the limits as you turn the rotator with **Hold < CCW** and **Hold CW >**. Watch the antenna and the feed line:
 

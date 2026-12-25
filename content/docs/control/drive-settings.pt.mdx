@@ -39,14 +39,14 @@ Exemplo: um espia passa a noroeste da torre. Os limites mecânicos da tribanda s
 
 ### Encontrar os limites [#find-the-limits]
 
-**Encontrar os limites…** pergunta primeiro **Como para este rotor nos seus extremos?** O **Modelo do rotor** propõe a resposta.
+**Encontrar os limites…** pergunta primeiro **Como para este rotor nos seus extremos?**, com um só interruptor: **Batentes nos dois extremos**. O **Modelo do rotor** define-o; sem modelo, mostra o que o Drive tem guardado.
 
-<Shot name="limits-path.pt" alt="Como para este rotor nos seus extremos? Proposto a partir do modelo do rotor" />
+<Shot name="limits-path.pt" alt="Como para este rotor nos seus extremos? O interruptor Batentes nos dois extremos, desligado para um modelo de rotor sem batentes" />
 
-- **Para sozinho nos dois extremos**: fins de curso ou um batente mecânico. O Drive leva o rotor a cada extremo e mede o percurso (os passos abaixo).
-- **Não tem batentes**: nada o para. Os limites definem-se à mão: veja [Definir os limites à mão](#set-the-limits).
+- **Ligado**: fins de curso ou um batente mecânico nos dois extremos. O Drive leva o rotor a cada extremo e mede a amplitude (os passos abaixo).
+- **Desligado**: nada o para. Define os limites à mão com rotações temporizadas: veja [Definir os limites à mão](#set-the-limits).
 
-Não tem a certeza? Escolha **Não tem batentes**: assim o Drive nunca conta com um batente.
+Não tem a certeza? Deixe o interruptor desligado: assim o Drive nunca conta com um batente.
 
 Para um rotor que para sozinho, abrem-se os mesmos passos no Drive. Alguém deve vigiar a antena enquanto roda. Nada é guardado antes de **Guardar**, e **Cancelar** sai sem alterações.
 
@@ -63,9 +63,19 @@ Para levar o rotor a algum sítio durante estes passos, escolha um tempo em **Ro
 
 No Drive: veja [Encontrar os limites](/pt/drive/rotators#find-the-limits). Os Drive com firmware anterior mostram em vez disso **Calibrar…**, que ensina ao Drive os dois batentes do potenciómetro.
 
+### Rotores de elevação [#elevation]
+
+Num rotor de elevação, os passos falam do seu **batente inferior** e do seu **batente superior**: **Ir ao batente inferior** baixa-o, **Ir ao batente superior** sobe-o, e as rotações temporizadas chamam-se **Baixo** e **Cima**. O passo 3 é a **Elevação no batente inferior**, em que 0° é o horizonte: medida com um Nortif Sense, ou introduzida com um potenciómetro juntamente com a **Amplitude** indicada no manual do rotor, por exemplo 90° ou 180°. [Definir os limites à mão](#set-the-limits) usa as mesmas palavras.
+
+Os limites de um rotor de elevação ficam entre 0° e 180°. Um batente inferior abaixo de 0° dá um limite inferior de 0°, e um batente superior para lá de 180° um limite superior de 180°. **Verifique os limites** indica-o antes de guardar.
+
+<Shot name="limits-el.pt" alt="Verifique os limites de um rotor de elevação: um batente inferior a -2,0° dá um limite inferior de 0°" />
+
+Exemplo: um rotor de elevação com potenciómetro cujo batente inferior fica 2° abaixo do horizonte. No passo 3, introduza −2° como elevação no batente inferior e 180° como amplitude. **Verifique os limites** mostra um limite inferior de 0° e um limite superior de 178°: a antena nunca aponta abaixo do horizonte.
+
 ### Definir os limites à mão [#set-the-limits]
 
-Alguns rotores, como a série D da Prosistel, não têm batentes: só a sua caixa de controlo para o motor, a partir do potenciómetro. O Drive nunca leva um rotor assim a um extremo. A sua página mostra **Limites · definidos à mão** e **Definir os limites…** em vez de **Encontrar os limites…**, e não tem limites operacionais à parte.
+Alguns rotores, como a série D da Prosistel, não têm batentes: só a sua caixa de controlo para o motor, a partir do potenciómetro. O Drive nunca leva um rotor assim a um extremo. A sua página mostra **Limites · definidos à mão** e **Definir os limites…** em vez de **Encontrar os limites…**, e não tem limites operacionais à parte. **Definir os limites…** abre o mesmo interruptor, **Batentes nos dois extremos**.
 
 <Shot name="ds-nostops.pt" alt="Um rotor sem batentes: limites definidos à mão, com a espiral" />
 

@@ -39,14 +39,14 @@ Beispiel: Nordwestlich des Turms verläuft ein Abspannseil. Die mechanischen Gre
 
 ### Grenzen ermitteln [#find-the-limits]
 
-**Grenzen ermitteln…** fragt zuerst **Wie hält dieser Rotor an seinen Enden an?** Das **Rotormodell** schlägt die Antwort vor.
+**Grenzen ermitteln…** fragt zuerst **Wie hält dieser Rotor an seinen Enden an?**, mit einem einzigen Schalter: **Anschläge an beiden Enden**. Das **Rotormodell** stellt ihn ein; ohne Modell zeigt er, was im Drive gespeichert ist.
 
-<Shot name="limits-path.de" alt="Wie hält dieser Rotor an seinen Enden an? Vom Rotormodell vorgeschlagen" />
+<Shot name="limits-path.de" alt="Wie hält dieser Rotor an seinen Enden an? Der Schalter Anschläge an beiden Enden, aus für ein Rotormodell ohne Anschläge" />
 
-- **Er hält an beiden Enden von selbst an**: Endschalter oder ein mechanischer Anschlag. Der Drive dreht den Rotor an jedes Ende und misst den Drehbereich (die Schritte unten).
-- **Er hat keine Anschläge**: Nichts hält ihn an. Sie legen die Grenzen von Hand fest: siehe [Grenzen von Hand festlegen](#set-the-limits).
+- **Ein**: Endschalter oder ein mechanischer Anschlag an beiden Enden. Der Drive fährt den Rotor an jedes Ende und misst den Drehbereich (die Schritte unten).
+- **Aus**: Nichts hält ihn an. Sie legen die Grenzen von Hand mit zeitlich begrenzten Läufen fest: siehe [Grenzen von Hand festlegen](#set-the-limits).
 
-Nicht sicher? Wählen Sie **Er hat keine Anschläge**: Dann verlässt sich der Drive nie auf einen Anschlag.
+Nicht sicher? Lassen Sie den Schalter aus: dann verlässt sich der Drive nie auf einen Anschlag.
 
 Bei einem Rotor, der von selbst anhält, öffnen sich dieselben Schritte am Drive. Jemand sollte die Antenne beobachten, während sie dreht. Nichts wird gespeichert, bevor Sie **Speichern** drücken; **Abbrechen** verlässt ohne Änderungen.
 
@@ -63,9 +63,19 @@ Um den Rotor während dieser Schritte irgendwohin zu bringen, wählen Sie eine Z
 
 Am Drive: siehe [Grenzen ermitteln](/de/drive/rotators#find-the-limits). Drives mit älterer Firmware zeigen stattdessen **Kalibrieren…**, womit der Drive die beiden Anschläge des Potentiometers lernt.
 
+### Elevationsrotoren [#elevation]
+
+Bei einem Elevationsrotor heißen die Schritte **Unterer Anschlag** und **Oberer Anschlag**: **Zum unteren Anschlag** fährt ihn nach unten, **Zum oberen Anschlag** nach oben, und die zeitlich begrenzten Läufe heißen **Ab** und **Auf**. Schritt 3 ist die **Elevation am unteren Anschlag**, wobei 0° der Horizont ist: mit einem Nortif Sense gemessen, mit einem Potentiometer zusammen mit dem **Drehbereich** aus dem Handbuch Ihres Rotors eingegeben, zum Beispiel 90° oder 180°. [Grenzen von Hand festlegen](#set-the-limits) verwendet dieselben Begriffe.
+
+Die Grenzen eines Elevationsrotors liegen zwischen 0° und 180°. Ein unterer Anschlag unter 0° ergibt eine untere Grenze von 0°, ein oberer Anschlag über 180° eine obere Grenze von 180°. **Grenzen prüfen** zeigt das vor dem Speichern an.
+
+<Shot name="limits-el.de" alt="Grenzen prüfen bei einem Elevationsrotor: ein unteres Ende bei -2,0° ergibt eine untere Grenze von 0°" />
+
+Beispiel: ein Elevationsrotor mit Potentiometer, dessen unterer Anschlag 2° unter dem Horizont liegt. Geben Sie in Schritt 3 −2° als Elevation am unteren Anschlag und 180° als Drehbereich ein. **Grenzen prüfen** zeigt eine untere Grenze von 0° und eine obere Grenze von 178°: Die Antenne zeigt nie unter den Horizont.
+
 ### Grenzen von Hand festlegen [#set-the-limits]
 
-Manche Rotoren, etwa die D-Serie von Prosistel, haben keine Anschläge: Nur ihr Steuergerät hält den Motor an, nach dem Potentiometer. Der Drive fährt einen solchen Rotor nie an ein Ende. Seine Seite zeigt **Grenzen · von Hand festgelegt** und **Grenzen festlegen…** statt **Grenzen ermitteln…**, und er hat keine eigenen Betriebsgrenzen.
+Manche Rotoren, etwa die D-Serie von Prosistel, haben keine Anschläge: Nur ihr Steuergerät hält den Motor an, nach dem Potentiometer. Der Drive fährt einen solchen Rotor nie an ein Ende. Seine Seite zeigt **Grenzen · von Hand festgelegt** und **Grenzen festlegen…** statt **Grenzen ermitteln…**, und er hat keine eigenen Betriebsgrenzen. **Grenzen festlegen…** öffnet denselben Schalter, **Anschläge an beiden Enden**.
 
 <Shot name="ds-nostops.de" alt="Ein Rotor ohne Anschläge: Grenzen von Hand festgelegt, mit der Spirale" />
 

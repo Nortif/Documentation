@@ -39,14 +39,14 @@ Example: a guy wire runs north-west of the tower. The tribander's mechanical lim
 
 ### Find the limits [#find-the-limits]
 
-**Find the limits…** first asks **How does this rotator stop at its ends?** The **Rotator model** proposes the answer.
+**Find the limits…** first asks **How does this rotator stop at its ends?**, with one switch: **End-stops at both ends**. The **Rotator model** sets it; without a model it shows what the Drive has stored.
 
-<Shot name="limits-path.en" alt="How does this rotator stop at its ends? Proposed from the rotator model" />
+<Shot name="limits-path.en" alt="How does this rotator stop at its ends? The switch End-stops at both ends, off for a rotator model without end-stops" />
 
-- **It stops by itself at both ends**: limit switches or a mechanical stop. The Drive turns the rotator to each end and measures the travel (the steps below).
-- **It has no end-stops**: nothing stops it. You set the limits by hand: see [Set the limits by hand](#set-the-limits).
+- **On**: limit switches or a mechanical stop at both ends. The Drive turns the rotator to each end and measures the travel (the steps below).
+- **Off**: nothing stops it. You set the limits by hand with timed runs: see [Set the limits by hand](#set-the-limits).
 
-Not sure? Choose **It has no end-stops**: the Drive then never relies on an end-stop.
+Not sure? Leave the switch off: the Drive then never relies on an end-stop.
 
 For a rotator that stops by itself, the same steps open on the Drive. Somebody should watch the antenna while it turns. Nothing is stored until **Save**, and **Cancel** leaves without changes.
 
@@ -63,9 +63,19 @@ To bring the rotator somewhere during these steps, pick a time in **Turn for** (
 
 On the Drive: see [Find the limits](/en/drive/rotators#find-the-limits). Drives with older firmware show **Calibrate…** instead, which teaches the Drive the two end-stops of the potentiometer.
 
+### Elevation rotators [#elevation]
+
+For an elevation rotator the steps speak of its **lower end** and **upper end**: **Go to the lower end** turns it down, **Go to the upper end** up, and the timed runs are **Down** and **Up**. Step 3 is the **Elevation at the lower end**, where 0° is the horizon: measured with a Nortif Sense, typed with a potentiometer together with the **Travel** from your rotator's manual, for example 90° or 180°. [Set the limits by hand](#set-the-limits) uses the same words.
+
+An elevation rotator's limits stay between 0° and 180°. A lower end below 0° gives a lower limit of 0°, and an upper end past 180° an upper limit of 180°. **Check the limits** says so before you save.
+
+<Shot name="limits-el.en" alt="Check the limits of an elevation rotator: a lower end at -2.0° gives a lower limit of 0°" />
+
+Example: an elevation rotator with a potentiometer whose lower end-stop sits 2° below the horizon. In step 3, enter −2° as the elevation at the lower end and 180° as the travel. **Check the limits** shows a lower limit of 0° and an upper limit of 178°, so the antenna never points below the horizon.
+
 ### Set the limits by hand [#set-the-limits]
 
-Some rotators, such as the Prosistel D series, have no end-stops: only their control box stops the motor, from the potentiometer. The Drive never drives such a rotator to an end. Its page shows **Limits · set by hand** and **Set the limits…** in place of **Find the limits…**, and it has no separate operational limits.
+Some rotators, such as the Prosistel D series, have no end-stops: only their control box stops the motor, from the potentiometer. The Drive never drives such a rotator to an end. Its page shows **Limits · set by hand** and **Set the limits…** in place of **Find the limits…**, and it has no separate operational limits. **Set the limits…** opens the same switch, **End-stops at both ends**.
 
 <Shot name="ds-nostops.en" alt="A rotator without end-stops: limits set by hand, with the spiral" />
 

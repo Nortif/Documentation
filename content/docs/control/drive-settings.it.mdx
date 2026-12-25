@@ -39,14 +39,14 @@ Esempio: un tirante passa a nord-ovest del traliccio. I limiti meccanici della t
 
 ### Trova i limiti [#find-the-limits]
 
-**Trova i limiti…** chiede prima **Come si ferma questo rotore ai suoi estremi?** Il **Modello di rotore** propone la risposta.
+**Trova i limiti…** chiede prima **Come si ferma questo rotore ai suoi estremi?**, con un solo interruttore: **Fine corsa a entrambi gli estremi**. Il **Modello di rotore** lo imposta; senza modello mostra ciò che il Drive ha salvato.
 
-<Shot name="limits-path.it" alt="Come si ferma questo rotore ai suoi estremi? Proposto dal modello di rotore" />
+<Shot name="limits-path.it" alt="Come si ferma questo rotore ai suoi estremi? L'interruttore Fine corsa a entrambi gli estremi, disattivo per un modello di rotore senza fine corsa" />
 
-- **Si ferma da solo a entrambi gli estremi**: finecorsa elettrici o un arresto meccanico. Il Drive porta il rotore a ogni estremo e misura la corsa (i passi qui sotto).
-- **Non ha fine corsa**: niente lo ferma. I limiti si impostano a mano: vedi [Impostare i limiti a mano](#set-the-limits).
+- **Attivo**: finecorsa elettrici o un arresto meccanico a entrambi gli estremi. Il Drive porta il rotore a ogni estremo e misura l'escursione (i passi qui sotto).
+- **Disattivo**: niente lo ferma. Imposti i limiti a mano con rotazioni a tempo: vedi [Impostare i limiti a mano](#set-the-limits).
 
-Non sei sicuro? Scegli **Non ha fine corsa**: così il Drive non conta mai su un fine corsa.
+Non sei sicuro? Lascia l'interruttore disattivo: così il Drive non conta mai su un fine corsa.
 
 Per un rotore che si ferma da solo, sul Drive si aprono gli stessi passi. Qualcuno dovrebbe sorvegliare l’antenna mentre ruota. Nulla viene salvato prima di **Salva**, e **Annulla** esce senza modifiche.
 
@@ -63,9 +63,19 @@ Per portare il rotore da qualche parte durante questi passi, scegli un tempo in 
 
 Sul Drive: vedi [Trova i limiti](/it/drive/rotators#find-the-limits). I Drive con un firmware precedente mostrano invece **Calibra…**, che insegna al Drive i due fine corsa del potenziometro.
 
+### Rotori di elevazione [#elevation]
+
+Per un rotore di elevazione i passi parlano del suo **fine corsa inferiore** e del suo **fine corsa superiore**: **Vai al fine corsa inferiore** lo abbassa, **Vai al fine corsa superiore** lo alza, e le rotazioni a tempo si chiamano **Giù** e **Su**. Il passo 3 è l'**Elevazione al fine corsa inferiore**, dove 0° è l'orizzonte: misurata con un Nortif Sense, inserita con un potenziometro insieme all'**Escursione** indicata nel manuale del rotore, per esempio 90° o 180°. [Impostare i limiti a mano](#set-the-limits) usa le stesse parole.
+
+I limiti di un rotore di elevazione restano tra 0° e 180°. Un fine corsa inferiore sotto 0° dà un limite inferiore di 0°, e un fine corsa superiore oltre 180° un limite superiore di 180°. **Controlla i limiti** lo indica prima di salvare.
+
+<Shot name="limits-el.it" alt="Controlla i limiti di un rotore di elevazione: un fine corsa inferiore a -2,0° dà un limite inferiore di 0°" />
+
+Esempio: un rotore di elevazione con potenziometro il cui fine corsa inferiore si trova 2° sotto l'orizzonte. Al passo 3, inserisci −2° come elevazione al fine corsa inferiore e 180° come escursione. **Controlla i limiti** mostra un limite inferiore di 0° e un limite superiore di 178°: l'antenna non punta mai sotto l'orizzonte.
+
 ### Impostare i limiti a mano [#set-the-limits]
 
-Alcuni rotori, come la serie D di Prosistel, non hanno fine corsa: solo la loro centralina ferma il motore, in base al potenziometro. Il Drive non porta mai un rotore così a un estremo. La sua pagina mostra **Limiti · impostati a mano** e **Imposta i limiti…** al posto di **Trova i limiti…**, e non ha limiti operativi separati.
+Alcuni rotori, come la serie D di Prosistel, non hanno fine corsa: solo la loro centralina ferma il motore, in base al potenziometro. Il Drive non porta mai un rotore così a un estremo. La sua pagina mostra **Limiti · impostati a mano** e **Imposta i limiti…** al posto di **Trova i limiti…**, e non ha limiti operativi separati. **Imposta i limiti…** apre lo stesso interruttore, **Fine corsa a entrambi gli estremi**.
 
 <Shot name="ds-nostops.it" alt="Un rotore senza fine corsa: limiti impostati a mano, con la spirale" />
 

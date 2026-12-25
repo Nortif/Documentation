@@ -39,14 +39,14 @@ Exemple : un hauban passe au nord-ouest du pylône. Les limites mécaniques de l
 
 ### Trouver les limites [#find-the-limits]
 
-**Trouver les limites…** demande d’abord **Comment ce rotor s’arrête-t-il à ses extrémités ?** Le **Modèle de rotor** propose la réponse.
+**Trouver les limites…** demande d’abord **Comment ce rotor s’arrête-t-il à ses extrémités ?**, avec un seul interrupteur : **Butées aux deux extrémités**. Le **Modèle de rotor** le règle ; sans modèle, il reprend ce que le Drive a enregistré.
 
-<Shot name="limits-path.fr" alt="Comment ce rotor s’arrête-t-il à ses extrémités ? Proposé d’après le modèle de rotor" />
+<Shot name="limits-path.fr" alt="Comment ce rotor s’arrête-t-il à ses extrémités ? L’interrupteur Butées aux deux extrémités, désactivé pour un modèle de rotor sans butées" />
 
-- **Il s’arrête seul aux deux extrémités** : fins de course ou butée mécanique. Le Drive mène le rotor à chaque extrémité et mesure la course (les étapes ci-dessous).
-- **Il n’a pas de butées** : rien ne l’arrête. Vous définissez les limites à la main : voir [Définir les limites à la main](#set-the-limits).
+- **Activé** : des fins de course ou une butée mécanique aux deux extrémités. Le Drive mène le rotor à chaque extrémité et mesure la course (les étapes ci-dessous).
+- **Désactivé** : rien ne l’arrête. Vous définissez les limites à la main avec des rotations minutées : voir [Définir les limites à la main](#set-the-limits).
 
-Pas sûr ? Choisissez **Il n’a pas de butées** : le Drive ne compte alors jamais sur une butée.
+Pas sûr ? Laissez l’interrupteur désactivé : le Drive ne compte alors jamais sur une butée.
 
 Pour un rotor qui s’arrête seul, les mêmes étapes s’ouvrent sur le Drive. Quelqu’un devrait surveiller l’antenne pendant qu’elle tourne. Rien n’est enregistré avant **Enregistrer**, et **Annuler** quitte sans modification.
 
@@ -63,9 +63,19 @@ Pour amener le rotor quelque part pendant ces étapes, choisissez une durée dan
 
 Sur le Drive : voir [Trouver les limites](/fr/drive/rotators#find-the-limits). Les Drive au firmware plus ancien affichent à la place **Calibrer…**, qui apprend au Drive les deux butées du potentiomètre.
 
+### Rotors d’élévation [#elevation]
+
+Pour un rotor d’élévation, les étapes parlent de sa **butée basse** et de sa **butée haute** : **Aller en butée basse** le fait descendre, **Aller en butée haute** monter, et les rotations minutées s’appellent **Bas** et **Haut**. L’étape 3 est l’**Élévation en butée basse**, où 0° est l’horizon : mesurée avec un Nortif Sense, saisie avec un potentiomètre en même temps que la **Course** indiquée dans le manuel de votre rotor, par exemple 90° ou 180°. [Définir les limites à la main](#set-the-limits) emploie les mêmes mots.
+
+Les limites d’un rotor d’élévation restent entre 0° et 180°. Une butée basse sous 0° donne une limite basse de 0°, et une butée haute au-delà de 180° une limite haute de 180°. **Vérifiez les limites** l’indique avant l’enregistrement.
+
+<Shot name="limits-el.fr" alt="Vérifiez les limites d’un rotor d’élévation : une butée basse à -2,0° donne une limite basse de 0°" />
+
+Exemple : un rotor d’élévation à potentiomètre dont la butée basse se trouve 2° sous l’horizon. À l’étape 3, saisissez −2° comme élévation en butée basse et 180° comme course. **Vérifiez les limites** affiche une limite basse de 0° et une limite haute de 178° : l’antenne ne pointe jamais sous l’horizon.
+
 ### Définir les limites à la main [#set-the-limits]
 
-Certains rotors, comme la série D de Prosistel, n’ont pas de butées : seul leur boîtier de commande arrête le moteur, d’après le potentiomètre. Le Drive ne mène jamais un tel rotor en bout de course. Sa page affiche **Limites · définies à la main** et **Définir les limites…** au lieu de **Trouver les limites…**, et il n’a pas de limites utiles distinctes.
+Certains rotors, comme la série D de Prosistel, n’ont pas de butées : seul leur boîtier de commande arrête le moteur, d’après le potentiomètre. Le Drive ne mène jamais un tel rotor en bout de course. Sa page affiche **Limites · définies à la main** et **Définir les limites…** au lieu de **Trouver les limites…**, et il n’a pas de limites utiles distinctes. **Définir les limites…** ouvre le même interrupteur, **Butées aux deux extrémités**.
 
 <Shot name="ds-nostops.fr" alt="Un rotor sans butées : limites définies à la main, avec la spirale" />
 

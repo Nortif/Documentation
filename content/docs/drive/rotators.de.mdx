@@ -43,6 +43,12 @@ Antwortet der Sense nicht mehr, hat ein Rotor, der ihn nutzt, keine Position und
 
 Öffnen Sie **Grenzen** und drücken Sie **Grenzen ermitteln**. Der Drive fährt den Rotor an jeden Anschlag und misst den Drehbereich dazwischen. Gespeichert wird erst, wenn Sie am Ende **Speichern** drücken; **Abbrechen** verlässt ohne Änderungen.
 
+Der erste Bildschirm fragt **Wie hält dieser Rotor an seinen Enden an?**, mit dem Schalter **Anschläge an beiden Enden**, so wie er im Drive gespeichert ist. Lassen Sie ihn für einen Rotor ein, der an beiden Enden von selbst anhält, oder schalten Sie ihn für einen Rotor ohne Anschläge aus ([Keine Anschläge](#set-the-limits)), und drücken Sie **Weiter**. Die Schritte unten gelten bei eingeschaltetem Schalter.
+
+<Screens>
+  <Screen name="screen-g0d" caption="Anschläge an beiden Enden" />
+</Screens>
+
 1. **Linker Anschlag**: Drücken Sie **Zum linken Anschlag**. Der Rotor dreht gegen den Uhrzeigersinn, bis sich sein Messwert nicht mehr ändert: Das ist der Anschlag. Der Bildschirm zeigt auch, ob der Endschalter den Motor angehalten hat. Einen Rotor ohne Endschalter fahren Sie stattdessen mit **Halten < links** und **Halten rechts >** an sein Ende. Drücken Sie **Weiter**.
 2. **Rechter Anschlag**: Drücken Sie **Zum rechten Anschlag** und warten Sie ebenso. Mit einem Nortif Sense zählt der Drive die gedrehten Grad, auch über Norden hinweg: Das ist der Drehbereich. Drücken Sie **Weiter**.
 3. **Richtung am linken Anschlag**: wohin die Antenne am linken Anschlag zeigt. Mit einem Nortif Sense wird sie gemessen: Prüfen Sie sie. Mit einem Potentiometer geben Sie sie aus dem Handbuch des Rotors ein (180° bei Rotoren mit Anschlag im Süden, 0° im Norden) und dazu den **Drehbereich** von Anschlag zu Anschlag, zum Beispiel 450°.
@@ -63,6 +69,18 @@ Antwortet der Sense nicht mehr, hat ein Rotor, der ihn nutzt, keine Position und
 - Am Drive ändern sich die mechanischen Grenzen nur hier; die Betriebsgrenzen legen Sie darunter fest.
 
 Mit einem Nortif Sense an derselben Antenne vergleicht **Menü › Nortif Sense › Kalibrierung › Potentiometer prüfen** beide Positionen und korrigiert einen konstanten Versatz. Siehe [Sense-Einrichtung](/de/sense/setup#3-potentiometer-mit-dem-sense-vergleichen).
+
+### Elevationsrotoren [#elevation]
+
+Die Schritte eines Elevationsrotors heißen **Unterer Anschlag** und **Oberer Anschlag**: **Zum unteren Anschlag**, **Zum oberen Anschlag**, und **Halten abwärts** und **Halten aufwärts**, um ihn selbst zu bewegen. Schritt 3 fragt nach der **Elevation am unteren Anschlag**, wobei 0° der Horizont ist: mit einem Nortif Sense gemessen, mit einem Potentiometer zusammen mit dem **Drehbereich** aus dem Handbuch Ihres Rotors eingegeben, zum Beispiel 90° oder 180°.
+
+Die Grenzen liegen zwischen 0° und 180°. Ein unterer Anschlag unter 0° ergibt eine untere Grenze von 0°, ein oberer Anschlag über 180° eine obere Grenze von 180°; der letzte Bildschirm zeigt das an. Misst zum Beispiel ein Nortif Sense am unteren Anschlag −0,4°, ist die untere Grenze 0°: Die Antenne zeigt nie unter den Horizont.
+
+<Screens>
+  <Screen name="screen-g2e" caption="1 · Unterer Anschlag" />
+  <Screen name="screen-g7e" caption="3 · Elevation am unteren Anschlag und Drehbereich (Potentiometer)" />
+  <Screen name="screen-g8e" caption="Werte prüfen: ein unteres Ende bei −0,4° ergibt 0°" />
+</Screens>
 
 ### Betriebsgrenzen [#operational-limits]
 
@@ -90,6 +108,7 @@ Die Grenzen halten den Rotor innerhalb seiner Anschläge. **Grenzen ermitteln** 
 - Die linke Grenze reicht von −360° bis 360°, die rechte bis 720°. Die Position wird immer von 0° bis 360° angezeigt: Ein Ziel von 300° wird bei einem Rotor mit Anschlag im Süden als −60° erreicht.
 - Mit dem **Potentiometer** sind die Grenzen seine beiden Enden.
 - Mit dem **Nortif Sense** kann der Drehbereich über 360° gehen: Der Drive zählt die Umdrehungen, während sich der Rotor bewegt, und behält sie beim Ausschalten.
+- Die Grenzen eines Elevationsrotors liegen zwischen 0° (dem Horizont) und 180° ([Elevationsrotoren](#elevation)).
 
 Der Drive hält an einer Grenze an (**Endanschlag erreicht**) und lehnt ein Ziel dahinter ab. Ein Drive mit älterer Firmware nimmt nur Grenzen von 0° bis 360° an: Aktualisieren Sie ihn zuerst.
 
@@ -107,7 +126,7 @@ Liegt dieser Anschlag mehr als 30° von der linken Grenze entfernt, zeigt der Dr
 
 ## Keine Anschläge [#set-the-limits]
 
-Manche Rotoren, etwa die D-Serie von Prosistel, haben nichts, was sie an ihren Enden anhält. Teilen Sie das dem Drive in Nortif Control mit, im ersten Schritt der Grenzen ([Grenzen von Hand festlegen](/de/control/drive-settings#set-the-limits)). Von da an fährt der Drive diesen Rotor nie an ein Ende, und **Grenzen** zeigt **Grenzen festlegen** mit **Grenze links**, **Gesamtdrehung** und **Grenze rechts**.
+Manche Rotoren, etwa die D-Serie von Prosistel, haben nichts, was sie an ihren Enden anhält. Teilen Sie das dem Drive mit dem Schalter **Anschläge an beiden Enden** mit, ausgeschaltet, im ersten Schritt der Grenzen: am Drive oder in Nortif Control ([Grenzen von Hand festlegen](/de/control/drive-settings#set-the-limits)). Von da an fährt der Drive diesen Rotor nie an ein Ende, und **Grenzen** zeigt **Grenzen festlegen** mit **Grenze links**, **Gesamtdrehung** und **Grenze rechts**.
 
 **Grenzen festlegen** übernimmt die Grenzen, während Sie den Rotor mit den Halte-Tasten drehen. Beobachten Sie die Antenne und das Antennenkabel:
 

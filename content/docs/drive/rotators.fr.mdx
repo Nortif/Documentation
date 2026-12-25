@@ -43,6 +43,12 @@ Si le Sense ne répond plus, un rotor qui l’utilise n’a plus de position et 
 
 Ouvrez **Limites** et appuyez sur **Trouver les limites**. Le Drive amène le rotor à chaque butée et mesure la course entre elles. Rien n’est enregistré avant d’appuyer sur **Enregistrer** à la fin ; **Annuler** quitte sans changement.
 
+Le premier écran demande **Comment ce rotor s'arrête-t-il à ses extrémités ?**, avec l’interrupteur **Butées aux deux extrémités**, tel que le Drive l’a enregistré. Laissez-le activé pour un rotor qui s’arrête de lui-même aux deux extrémités, ou désactivez-le pour un rotor sans butées ([Sans butées](#set-the-limits)), puis appuyez sur **Suivant**. Les étapes ci-dessous sont celles de l’interrupteur activé.
+
+<Screens>
+  <Screen name="screen-g0d" caption="Butées aux deux extrémités" />
+</Screens>
+
 1. **Butée antihoraire** : appuyez sur **Aller en butée antihoraire**. Le rotor tourne dans le sens antihoraire jusqu’à ce que sa mesure ne change plus : c’est la butée. L’écran indique aussi si le fin de course a arrêté le moteur. Pour un rotor sans fin de course, amenez-le plutôt en butée avec **Maintenir < antihoraire** et **Maintenir horaire >**. Appuyez sur **Suivant**.
 2. **Butée horaire** : appuyez sur **Aller en butée horaire** et attendez de la même façon. Avec un Nortif Sense, le Drive compte les degrés parcourus, en passant par le nord : c’est la course. Appuyez sur **Suivant**.
 3. **Cap en butée antihoraire** : la direction de l’antenne en butée antihoraire. Avec un Nortif Sense, il est mesuré : vérifiez-le. Avec un potentiomètre, saisissez-le d’après le manuel du rotor (180° pour les rotors en butée au sud, 0° au nord) et saisissez aussi la **Course** d’une butée à l’autre, par exemple 450°.
@@ -63,6 +69,18 @@ Ouvrez **Limites** et appuyez sur **Trouver les limites**. Le Drive amène le ro
 - Sur le Drive, les limites mécaniques ne changent qu’ici ; les limites utiles se règlent plus bas.
 
 Avec un Nortif Sense sur la même antenne, **Menu › Nortif Sense › Étalonnage › Vérifier le potentiomètre** compare les deux positions et corrige un décalage constant. Voir le [réglage du Sense](/fr/sense/setup#3-comparer-le-potentiomètre-au-sense).
+
+### Rotors d’élévation [#elevation]
+
+Les étapes d’un rotor d’élévation parlent de **butée basse** et de **butée haute** : **Aller en butée basse**, **Aller en butée haute**, et **Maintenir bas** et **Maintenir haut** pour le déplacer vous-même. L’étape 3 demande l’**Élévation en butée basse**, où 0° est l’horizon : mesurée avec un Nortif Sense, saisie avec un potentiomètre en même temps que la **Course** indiquée dans le manuel de votre rotor, par exemple 90° ou 180°.
+
+Les limites restent entre 0° et 180°. Une butée basse sous 0° donne une limite basse de 0°, et une butée haute au-delà de 180° une limite haute de 180° ; le dernier écran l’indique. Par exemple, un Nortif Sense qui mesure −0,4° en butée basse donne une limite basse de 0° : l’antenne ne pointe jamais sous l’horizon.
+
+<Screens>
+  <Screen name="screen-g2e" caption="1 · Butée basse" />
+  <Screen name="screen-g7e" caption="3 · Élévation en butée basse et course (potentiomètre)" />
+  <Screen name="screen-g8e" caption="Vérifiez les valeurs : une butée basse à −0,4° donne 0°" />
+</Screens>
 
 ### Limites utiles [#operational-limits]
 
@@ -90,6 +108,7 @@ Les limites gardent le rotor entre ses butées. **Trouver les limites** les règ
 - La limite CCW va de −360° à 360°, la limite CW jusqu’à 720°. La position est toujours affichée de 0° à 360° : un objectif de 300° sur un rotor en butée au sud est atteint comme −60°.
 - Avec le **Potentiomètre**, les limites sont ses deux extrémités.
 - Avec le **Nortif Sense**, la course peut dépasser 360° : le Drive compte les tours pendant que le rotor bouge et les garde à l’extinction.
+- Les limites d’un rotor d’élévation restent entre 0° (l’horizon) et 180° ([Rotors d’élévation](#elevation)).
 
 Le Drive s’arrête à une limite (**Fin de course atteinte**) et refuse un objectif au-delà. Un Drive avec un firmware plus ancien n’accepte que des limites de 0° à 360° : mettez-le d’abord à jour.
 
@@ -107,7 +126,7 @@ Si cette butée est à plus de 30° de la limite antihoraire, le Drive affiche *
 
 ## Sans butées [#set-the-limits]
 
-Certains rotors, comme la série D de Prosistel, n’ont rien qui les arrête à leurs extrémités. Indiquez-le au Drive dans Nortif Control, à la première étape des limites ([Définir les limites à la main](/fr/control/drive-settings#set-the-limits)). Dès lors, le Drive ne mène jamais ce rotor en bout de course, et **Limites** affiche **Définir les limites** avec la **Limite antihoraire**, la **Rotation totale** et la **Limite horaire**.
+Certains rotors, comme la série D de Prosistel, n’ont rien qui les arrête à leurs extrémités. Indiquez-le au Drive avec l’interrupteur **Butées aux deux extrémités** désactivé, à la première étape des limites : sur le Drive ou dans Nortif Control ([Définir les limites à la main](/fr/control/drive-settings#set-the-limits)). Dès lors, le Drive ne mène jamais ce rotor en bout de course, et **Limites** affiche **Définir les limites** avec la **Limite antihoraire**, la **Rotation totale** et la **Limite horaire**.
 
 **Définir les limites** relève les limites pendant que vous tournez le rotor avec les boutons à maintenir. Surveillez l’antenne et le câble :
 

@@ -39,14 +39,14 @@ Ejemplo: un viento (cable tensor) cruza al noroeste de la torre. Los límites me
 
 ### Buscar los límites [#find-the-limits]
 
-**Buscar los límites…** pregunta primero **¿Cómo se para este rotor en sus extremos?** El **Modelo de rotor** propone la respuesta.
+**Buscar los límites…** pregunta primero **¿Cómo se para este rotor en sus extremos?**, con un solo interruptor: **Topes en ambos extremos**. El **Modelo de rotor** lo fija; sin modelo muestra lo que tiene guardado el Drive.
 
-<Shot name="limits-path.es" alt="¿Cómo se para este rotor en sus extremos? Propuesto según el modelo de rotor" />
+<Shot name="limits-path.es" alt="¿Cómo se para este rotor en sus extremos? El interruptor Topes en ambos extremos, desactivado para un modelo de rotor sin topes" />
 
-- **Se para solo en los dos extremos**: finales de carrera o un tope mecánico. El Drive lleva el rotor a cada extremo y mide el recorrido (los pasos de abajo).
-- **No tiene topes**: nada lo para. Los límites se fijan a mano: consulta [Fijar los límites a mano](#set-the-limits).
+- **Activado**: finales de carrera o un tope mecánico en ambos extremos. El Drive lleva el rotor a cada extremo y mide el recorrido (los pasos de abajo).
+- **Desactivado**: nada lo para. Los límites se fijan a mano con marchas temporizadas: consulta [Fijar los límites a mano](#set-the-limits).
 
-¿No estás seguro? Elige **No tiene topes**: así el Drive nunca cuenta con un tope.
+¿No estás seguro? Deja el interruptor desactivado: así el Drive nunca cuenta con un tope.
 
 Para un rotor que se para solo, se abren los mismos pasos en el Drive. Alguien debería vigilar la antena mientras gira. No se guarda nada hasta **Guardar**, y **Cancelar** sale sin cambios.
 
@@ -63,9 +63,19 @@ Para llevar el rotor a algún sitio durante estos pasos, elige un tiempo en **Gi
 
 En el Drive: consulta [Buscar los límites](/es/drive/rotators#find-the-limits). Los Drive con un firmware anterior muestran en su lugar **Calibrar…**, que enseña al Drive los dos topes del potenciómetro.
 
+### Rotores de elevación [#elevation]
+
+En un rotor de elevación los pasos hablan de su **tope inferior** y su **tope superior**: **Ir al tope inferior** lo baja, **Ir al tope superior** lo sube, y las marchas temporizadas son **Abajo** y **Arriba**. El paso 3 es la **Elevación en el tope inferior**, donde 0° es el horizonte: medida con un Nortif Sense, o escrita con un potenciómetro junto con el **Recorrido** del manual del rotor, por ejemplo 90° o 180°. [Fijar los límites a mano](#set-the-limits) usa las mismas palabras.
+
+Los límites de un rotor de elevación quedan entre 0° y 180°. Un tope inferior por debajo de 0° da un límite inferior de 0°, y un tope superior más allá de 180° un límite superior de 180°. **Comprueba los límites** lo indica antes de guardar.
+
+<Shot name="limits-el.es" alt="Comprueba los límites de un rotor de elevación: un tope inferior a -2,0° da un límite inferior de 0°" />
+
+Ejemplo: un rotor de elevación con potenciómetro cuyo tope inferior queda 2° por debajo del horizonte. En el paso 3, escribe −2° como elevación en el tope inferior y 180° como recorrido. **Comprueba los límites** muestra un límite inferior de 0° y un límite superior de 178°, así que la antena nunca apunta por debajo del horizonte.
+
 ### Fijar los límites a mano [#set-the-limits]
 
-Algunos rotores, como la serie D de Prosistel, no tienen topes: solo su caja de control para el motor, a partir del potenciómetro. El Drive nunca lleva un rotor así a un extremo. Su página muestra **Límites · fijados a mano** y **Fijar los límites…** en lugar de **Buscar los límites…**, y no tiene límites operativos aparte.
+Algunos rotores, como la serie D de Prosistel, no tienen topes: solo su caja de control para el motor, a partir del potenciómetro. El Drive nunca lleva un rotor así a un extremo. Su página muestra **Límites · fijados a mano** y **Fijar los límites…** en lugar de **Buscar los límites…**, y no tiene límites operativos aparte. **Fijar los límites…** abre el mismo interruptor, **Topes en ambos extremos**.
 
 <Shot name="ds-nostops.es" alt="Un rotor sin topes: límites fijados a mano, con la espiral" />
 

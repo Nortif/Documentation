@@ -43,6 +43,12 @@ Si el Sense deja de responder, un rotor que lo usa no tiene posición y no se mu
 
 Abre **Límites** y pulsa **Buscar los límites**. El Drive lleva el rotor a cada tope y mide el recorrido entre ellos. No se guarda nada hasta que pulsas **Guardar** al final; **Cancelar** sale sin cambios.
 
+La primera pantalla pregunta **¿Cómo se detiene este rotor en sus extremos?** con el interruptor **Topes en ambos extremos**, tal como lo tiene guardado el Drive. Déjalo activado para un rotor que se para solo en ambos extremos, o desactívalo para uno sin topes ([Sin topes](#set-the-limits)), y pulsa **Siguiente**. Los pasos de abajo son los del interruptor activado.
+
+<Screens>
+  <Screen name="screen-g0d" caption="Topes en ambos extremos" />
+</Screens>
+
 1. **Tope antihorario**: pulsa **Ir al tope antihorario**. El rotor gira en sentido antihorario hasta que su lectura deja de cambiar: ese es el tope. La pantalla indica también si el final de carrera paró el motor. En un rotor sin finales de carrera, llévalo a su tope con **Mantén < antihorario** y **Mantén horario >**. Pulsa **Siguiente**.
 2. **Tope horario**: pulsa **Ir al tope horario** y espera de la misma forma. Con un Nortif Sense, el Drive cuenta los grados que gira, pasando por el norte: ese es el recorrido. Pulsa **Siguiente**.
 3. **Rumbo en el tope antihorario**: hacia dónde apunta la antena en el tope antihorario. Con un Nortif Sense se mide: compruébalo. Con un potenciómetro, escríbelo según el manual de tu rotor (180° en rotores que paran al sur, 0° al norte) y escribe también el **Recorrido** de tope a tope, por ejemplo 450°.
@@ -63,6 +69,18 @@ Abre **Límites** y pulsa **Buscar los límites**. El Drive lleva el rotor a cad
 - En el Drive, los límites mecánicos solo cambian aquí; los operativos se fijan más abajo.
 
 Con un Nortif Sense en la misma antena, **Menú › Nortif Sense › Calibración › Verificar el potenciómetro** compara ambas posiciones y corrige un desfase constante. Consulta el [ajuste del Sense](/es/sense/setup#3-comparar-el-potenciómetro-con-el-sense).
+
+### Rotores de elevación [#elevation]
+
+Los pasos de un rotor de elevación dicen **tope inferior** y **tope superior**: **Ir al tope inferior**, **Ir al tope superior**, y **Mantén abajo** y **Mantén arriba** para moverlo tú. El paso 3 pide la **Elevación en el tope inferior**, donde 0° es el horizonte: medida con un Nortif Sense, o escrita con un potenciómetro junto con el **Recorrido** del manual del rotor, por ejemplo 90° o 180°.
+
+Los límites quedan entre 0° y 180°. Un tope inferior por debajo de 0° da un límite inferior de 0°, y un tope superior más allá de 180° un límite superior de 180°; la última pantalla lo indica. Por ejemplo, un Nortif Sense que mide −0,4° en el tope inferior da un límite inferior de 0°, así que la antena nunca apunta por debajo del horizonte.
+
+<Screens>
+  <Screen name="screen-g2e" caption="1 · Tope inferior" />
+  <Screen name="screen-g7e" caption="3 · Elevación en el tope inferior y recorrido (potenciómetro)" />
+  <Screen name="screen-g8e" caption="Comprueba los valores: un tope inferior a −0,4° da 0°" />
+</Screens>
 
 ### Límites operativos [#operational-limits]
 
@@ -90,6 +108,7 @@ Los límites mantienen el rotor dentro de sus topes. **Buscar los límites** los
 - El límite CCW va de −360° a 360°, el límite CW hasta 720°. La posición se muestra siempre de 0° a 360°: un objetivo de 300° en un rotor con tope al sur se alcanza como −60°.
 - Con el **Potenciómetro**, los límites son sus dos extremos.
 - Con el **Nortif Sense**, el recorrido puede pasar de 360°: el Drive cuenta las vueltas mientras el rotor se mueve y las conserva al apagarse.
+- Los límites de un rotor de elevación quedan entre 0° (el horizonte) y 180° ([Rotores de elevación](#elevation)).
 
 El Drive se para en un límite (**Fin de recorrido**) y rechaza un objetivo más allá. Un Drive con un firmware anterior solo admite límites de 0° a 360°: actualízalo antes.
 
@@ -107,7 +126,7 @@ Si ese tope queda a más de 30° del límite antihorario, el Drive muestra **Top
 
 ## Sin topes [#set-the-limits]
 
-Algunos rotores, como la serie D de Prosistel, no tienen nada que los pare en sus extremos. Indícalo al Drive en Nortif Control, en el primer paso de los límites ([Fijar los límites a mano](/es/control/drive-settings#set-the-limits)). Desde entonces el Drive nunca lleva ese rotor a un extremo, y **Límites** muestra **Fijar los límites** con el **Límite antihorario**, el **Giro total** y el **Límite horario**.
+Algunos rotores, como la serie D de Prosistel, no tienen nada que los pare en sus extremos. Indícalo al Drive con el interruptor **Topes en ambos extremos** desactivado, en el primer paso de los límites: en el Drive o en Nortif Control ([Fijar los límites a mano](/es/control/drive-settings#set-the-limits)). Desde entonces el Drive nunca lleva ese rotor a un extremo, y **Límites** muestra **Fijar los límites** con el **Límite antihorario**, el **Giro total** y el **Límite horario**.
 
 **Fijar los límites** toma los límites mientras giras el rotor con los botones de mantener pulsado. Vigila la antena y el cable:
 

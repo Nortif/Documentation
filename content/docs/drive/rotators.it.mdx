@@ -41,6 +41,12 @@ Se il Sense smette di rispondere, un rotore che lo usa non ha una posizione e no
 
 Apri **Limiti** e premi **Trova i limiti**. Il Drive porta il rotore a ogni fine corsa e misura l'escursione tra i due. Non viene salvato nulla finché non premi **Salva** alla fine; **Annulla** esce senza modifiche.
 
+La prima schermata chiede **Come si ferma questo rotore ai suoi estremi?** con l'interruttore **Fine corsa a entrambi gli estremi**, come il Drive lo ha salvato. Lascialo attivo per un rotore che si ferma da solo a entrambi gli estremi, o disattivalo per uno senza fine corsa ([Senza fine corsa](#set-the-limits)), poi premi **Avanti**. I passi qui sotto sono quelli con l'interruttore attivo.
+
+<Screens>
+  <Screen name="screen-g0d" caption="Fine corsa a entrambi gli estremi" />
+</Screens>
+
 1. **Fine corsa CCW**: premi **Vai al fine corsa CCW**. Il rotore gira in senso antiorario finché la sua lettura non cambia più: quello è il fine corsa. Lo schermo indica anche se l'interruttore di fine corsa ha fermato il motore. Un rotore senza interruttori di fine corsa portalo invece all'estremo con **Tieni < antiorario** e **Tieni orario >**. Premi **Avanti**.
 2. **Fine corsa CW**: premi **Vai al fine corsa CW** e attendi allo stesso modo. Con un Nortif Sense, il Drive conta i gradi percorsi, passando per il nord: questa è l'escursione. Premi **Avanti**.
 3. **Orientamento all'estremo CCW**: dove punta l'antenna al fine corsa CCW. Con un Nortif Sense viene misurato: controllalo. Con un potenziometro, inseriscilo dal manuale del rotore (180° per i rotori che si fermano a sud, 0° a nord) e inserisci anche l'**Escursione** da fine corsa a fine corsa, per esempio 450°.
@@ -61,6 +67,18 @@ Apri **Limiti** e premi **Trova i limiti**. Il Drive porta il rotore a ogni fine
 - Sul Drive i limiti meccanici cambiano solo qui; quelli operativi si impostano più sotto.
 
 Con un Nortif Sense sulla stessa antenna, **Menu › Nortif Sense › Calibrazione › Verifica il potenziometro** confronta le due posizioni e corregge uno scostamento costante. Vedi [Configurazione del Sense](/it/sense/setup#3-verificare-il-potenziometro-con-il-sense).
+
+### Rotori di elevazione [#elevation]
+
+I passi di un rotore di elevazione dicono **fine corsa inferiore** e **fine corsa superiore**: **Vai al fine corsa inferiore**, **Vai al fine corsa superiore**, e **Tieni giù** e **Tieni su** per muoverlo tu. Il passo 3 chiede l'**Elevazione al fine corsa inferiore**, dove 0° è l'orizzonte: misurata con un Nortif Sense, inserita con un potenziometro insieme all'**Escursione** indicata nel manuale del rotore, per esempio 90° o 180°.
+
+I limiti restano tra 0° e 180°. Un fine corsa inferiore sotto 0° dà un limite inferiore di 0°, e un fine corsa superiore oltre 180° un limite superiore di 180°; l'ultima schermata lo indica. Per esempio, un Nortif Sense che misura −0,4° al fine corsa inferiore dà un limite inferiore di 0°: l'antenna non punta mai sotto l'orizzonte.
+
+<Screens>
+  <Screen name="screen-g2e" caption="1 · Fine corsa inferiore" />
+  <Screen name="screen-g7e" caption="3 · Elevazione al fine corsa inferiore ed escursione (potenziometro)" />
+  <Screen name="screen-g8e" caption="Controlla i valori: un fine corsa inferiore a −0,4° dà 0°" />
+</Screens>
 
 ### Limiti operativi [#operational-limits]
 
@@ -88,6 +106,7 @@ I limiti tengono il rotore entro i suoi fine corsa. **Trova i limiti** li impost
 - Il limite CCW va da −360° a 360°, il limite CW fino a 720°. La posizione è sempre mostrata da 0° a 360°: un obiettivo di 300° su un rotore che si ferma a sud viene raggiunto come −60°.
 - Con il **Potenziometro**, i limiti sono i suoi due estremi.
 - Con il **Nortif Sense**, l'escursione può superare 360°: il Drive conta i giri mentre il rotore si muove e li conserva allo spegnimento.
+- I limiti di un rotore di elevazione restano tra 0° (l'orizzonte) e 180° ([Rotori di elevazione](#elevation)).
 
 Il Drive si ferma a un limite (**Fine corsa raggiunto**) e rifiuta un obiettivo oltre. Un Drive con un firmware precedente accetta solo limiti da 0° a 360°: aggiornalo prima.
 
@@ -105,7 +124,7 @@ Se quel fine corsa è a più di 30° dal limite antiorario, il Drive mostra **Fi
 
 ## Senza fine corsa [#set-the-limits]
 
-Alcuni rotori, come la serie D di Prosistel, non hanno nulla che li fermi ai loro estremi. Indicalo al Drive in Nortif Control, al primo passo dei limiti ([Impostare i limiti a mano](/it/control/drive-settings#set-the-limits)). Da allora il Drive non porta mai quel rotore a un estremo, e **Limiti** mostra **Imposta i limiti** con **Limite antiorario**, **Rotazione totale** e **Limite orario**.
+Alcuni rotori, come la serie D di Prosistel, non hanno nulla che li fermi ai loro estremi. Indicalo al Drive con l'interruttore **Fine corsa a entrambi gli estremi** disattivo, al primo passo dei limiti: sul Drive o in Nortif Control ([Impostare i limiti a mano](/it/control/drive-settings#set-the-limits)). Da allora il Drive non porta mai quel rotore a un estremo, e **Limiti** mostra **Imposta i limiti** con **Limite antiorario**, **Rotazione totale** e **Limite orario**.
 
 **Imposta i limiti** rileva i limiti mentre ruoti il rotore con i pulsanti da tenere premuti. Sorveglia l’antenna e il cavo:
 
