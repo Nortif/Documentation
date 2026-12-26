@@ -106,6 +106,8 @@ Nortif Control でアバターのメニュー › **設定** › **API** を開�
 }
 ```
 
+新しい移動に置き換えられた移動は `failed` (`superseded`) で終わります。フローが移動を続けて送るときは正常な動作で、ノードの状態は変わりません。
+
 エラー (誤った payload、拒否されたトークン、オフラインの Drive) は **catch** ノードに届きます。
 
 <NodeRedShot name="flow.ja" alt="1 秒ごとに方位を nortif rotate へ送るフロー。両方の出力に debug ノード、catch ノード付き" />

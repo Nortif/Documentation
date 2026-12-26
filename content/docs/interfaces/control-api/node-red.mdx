@@ -106,6 +106,8 @@ An azimuth outside 0–360° is the same direction: `-10` turns to 350°.
 }
 ```
 
+A move replaced by a newer one ends as `failed` with `superseded`: that is normal when a flow sends moves one after another, and the node status stays as it is.
+
 Errors (a wrong payload, a refused token, an offline Drive) go to a **catch** node.
 
 <NodeRedShot name="flow.en" alt="A flow that sends a heading every second to nortif rotate, with debug nodes on both outputs and a catch node" />

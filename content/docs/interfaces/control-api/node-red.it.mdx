@@ -106,6 +106,8 @@ L’**uscita 1** invia il comando come Nortif Control lo ha accettato; l’**usc
 }
 ```
 
+Un movimento sostituito da uno più recente termina come `failed` con `superseded`: è normale quando un flusso invia movimenti uno dopo l’altro, e lo stato del nodo non cambia.
+
 Gli errori (un payload errato, un token rifiutato, un Drive offline) vanno a un nodo **catch**.
 
 <NodeRedShot name="flow.it" alt="Un flusso che invia un orientamento ogni secondo a nortif rotate, con nodi debug su entrambe le uscite e un nodo catch" />

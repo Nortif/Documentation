@@ -106,6 +106,8 @@ La **sortie 1** envoie la commande telle que Nortif Control l’a acceptée ; la
 }
 ```
 
+Un déplacement remplacé par un plus récent se termine par `failed` avec `superseded` : c’est normal quand un flux envoie des déplacements à la suite, et l’état du nœud ne change pas.
+
 Les erreurs (un payload incorrect, un jeton refusé, un Drive hors ligne) vont vers un nœud **catch**.
 
 <NodeRedShot name="flow.fr" alt="Un flux qui envoie un azimut chaque seconde à nortif rotate, avec des nœuds debug sur les deux sorties et un nœud catch" />

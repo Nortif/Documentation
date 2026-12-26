@@ -106,6 +106,8 @@ Ein Azimut außerhalb von 0–360° ist dieselbe Richtung: `-10` dreht auf 350°
 }
 ```
 
+Eine Bewegung, die durch eine neuere ersetzt wird, endet als `failed` mit `superseded`: Das ist normal, wenn ein Flow Bewegungen nacheinander sendet, und der Status des Knotens bleibt unverändert.
+
 Fehler (ein falsches Payload, ein abgelehnter Token, ein Drive offline) gehen an einen **catch**-Knoten.
 
 <NodeRedShot name="flow.de" alt="Ein Flow, der jede Sekunde eine Richtung an nortif rotate sendet, mit debug-Knoten an beiden Ausgängen und einem catch-Knoten" />

@@ -106,6 +106,8 @@ La **salida 1** envía el comando tal como lo aceptó Nortif Control; la **salid
 }
 ```
 
+Un movimiento sustituido por otro más reciente termina como `failed` con `superseded`: es normal cuando un flujo envía movimientos seguidos, y el estado del nodo no cambia.
+
 Los errores (un payload incorrecto, un token rechazado, un Drive sin conexión) van a un nodo **catch**.
 
 <NodeRedShot name="flow.es" alt="Un flujo que envía un rumbo cada segundo a nortif rotate, con nodos debug en las dos salidas y un nodo catch" />
