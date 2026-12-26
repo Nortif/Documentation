@@ -166,6 +166,7 @@ Richiedilo di nuovo con `GET /v1/devices/{id}/commands/{commandId}`: 0,1 s dopo 
 | `local_fault` | Solo `clear_fault`: il guasto viene da un movimento avviato dallo schermo o dai pulsanti del Drive, quindi solo **OK** sul Drive lo azzera. Un guasto durante il parcheggio automatico non è tra questi: `clear_fault` lo azzera. |
 | `sense_missing` | Il rotore usa il Nortif Sense, e il Sense non risponde. |
 | `turn_unknown` | Il rotore non conosce il suo giro: invia prima `find_end`. |
+| `usb_control` | Il controllo via USB è attivo sul Drive: un programma su un computer collegato alla sua porta USB ruota le antenne. `stop` e i comandi che non muovono nulla funzionano ancora. |
 | `no_end`, `end_far` | Solo `find_end` (`failed`): nessun fine corsa trovato, oppure il fine corsa è a più di 30° dal limite antiorario. |
 | `superseded` | Un comando più recente per lo stesso rotore ha sostituito questo (`failed`). |
 | `local_override` | Il movimento è stato fermato sul Drive (`failed`). |
@@ -206,6 +207,16 @@ curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
 ```
 
 Il comando termina subito `done`, `turn_known` torna `true` e `turn_choices` scompare. Un `deg` che non è uno dei `turn_choices` (entro 1°) termina `rejected` con `invalid_args`. Richiede un firmware del Drive aggiornato: un firmware precedente risponde `409`.
+
+### Controllo via USB sul Drive [#usb-control]
+
+Quando il controllo via USB è attivo sul Drive, un programma di log o di inseguimento su un computer collegato alla sua porta USB ruota le antenne. Lo stato mostra `"usb_control": true`, e ogni movimento termina `rejected` con `usb_control`:
+
+```json
+{ "id": "019b5f2a-0000-7000-8000-0000000000c7", "name": "rotate", "args": { "ch": 1, "deg": 90 }, "status": "rejected", "code": "usb_control", … }
+```
+
+`stop` funziona ancora e ferma anche un movimento del programma. Uno script che segue un satellite dovrebbe fare una pausa finché `usb_control` è `true` e riprendere quando torna `false`: il controllo via USB si disattiva solo sul Drive.
 
 ## Nuovi tentativi e limiti
 

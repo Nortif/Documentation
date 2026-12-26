@@ -166,6 +166,7 @@ Demandez-la à nouveau avec `GET /v1/devices/{id}/commands/{commandId}` : 0,1 s 
 | `local_fault` | `clear_fault` seulement : le défaut vient d’un mouvement lancé depuis l’écran ou les boutons du Drive, seul **OK** sur le Drive l’efface. Un défaut pendant le parcage automatique n’en fait pas partie : `clear_fault` l’efface. |
 | `sense_missing` | Le rotor utilise le Nortif Sense, et le Sense ne répond pas. |
 | `turn_unknown` | Le rotor ne connaît pas son tour : envoyez d’abord `find_end`. |
+| `usb_control` | La commande par USB est activée sur le Drive : un programme sur un ordinateur connecté à son port USB oriente les antennes. `stop` et les commandes qui ne déplacent rien fonctionnent toujours. |
 | `no_end`, `end_far` | `find_end` seulement (`failed`) : aucune butée trouvée, ou la butée est à plus de 30° de la limite CCW. |
 | `superseded` | Une commande plus récente pour le même rotor a remplacé celle-ci (`failed`). |
 | `local_override` | Le mouvement a été arrêté sur le Drive (`failed`). |
@@ -206,6 +207,16 @@ curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
 ```
 
 La commande se termine `done` aussitôt, `turn_known` repasse à `true` et `turn_choices` disparaît. Un `deg` qui n’est pas l’un des `turn_choices` (à 1° près) se termine `rejected` avec `invalid_args`. Il faut un firmware récent du Drive : un firmware plus ancien répond `409`.
+
+### Commande par USB sur le Drive [#usb-control]
+
+Quand la commande par USB est activée sur le Drive, un programme de journal ou de poursuite sur un ordinateur connecté à son port USB oriente les antennes. L’état affiche `"usb_control": true`, et tout déplacement se termine `rejected` avec `usb_control` :
+
+```json
+{ "id": "019b5f2a-0000-7000-8000-0000000000c7", "name": "rotate", "args": { "ch": 1, "deg": 90 }, "status": "rejected", "code": "usb_control", … }
+```
+
+`stop` fonctionne toujours et arrête aussi un déplacement du programme. Un script qui suit un satellite doit faire une pause tant que `usb_control` vaut `true` et reprendre dès qu’il revient à `false` : la commande par USB ne se désactive que sur le Drive.
 
 ## Nouvelles tentatives et limites
 

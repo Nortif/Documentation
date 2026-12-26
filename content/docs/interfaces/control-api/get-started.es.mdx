@@ -166,6 +166,7 @@ Pídela de nuevo con `GET /v1/devices/{id}/commands/{commandId}`: 0,1 s después
 | `local_fault` | Solo `clear_fault`: el fallo viene de un giro iniciado en la pantalla o los botones del Drive, así que solo **OK** en el Drive lo borra. Un fallo durante el aparcado automático no es uno de ellos: `clear_fault` lo borra. |
 | `sense_missing` | El rotor usa el Nortif Sense y el Sense no responde. |
 | `turn_unknown` | El rotor no conoce su vuelta: envía antes `find_end`. |
+| `usb_control` | El control por USB está activado en el Drive: un programa en un ordenador conectado a su puerto USB gira las antenas. `stop` y los comandos que no mueven nada siguen funcionando. |
 | `no_end`, `end_far` | Solo `find_end` (`failed`): no se encontró ningún tope, o el tope está a más de 30° del límite CCW. |
 | `superseded` | Una orden más reciente para el mismo rotor ha sustituido a esta (`failed`). |
 | `local_override` | El movimiento se ha parado en el Drive (`failed`). |
@@ -206,6 +207,16 @@ curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
 ```
 
 La orden termina `done` al instante, `turn_known` vuelve a ser `true` y `turn_choices` desaparece. Un `deg` que no sea uno de los `turn_choices` (con 1° de margen) termina `rejected` con `invalid_args`. Necesita un firmware actual del Drive: un firmware anterior responde `409`.
+
+### Control por USB en el Drive [#usb-control]
+
+Cuando el control por USB está activado en el Drive, un programa de registro o de seguimiento en un ordenador conectado a su puerto USB gira las antenas. El estado muestra `"usb_control": true`, y todo movimiento termina `rejected` con `usb_control`:
+
+```json
+{ "id": "019b5f2a-0000-7000-8000-0000000000c7", "name": "rotate", "args": { "ch": 1, "deg": 90 }, "status": "rejected", "code": "usb_control", … }
+```
+
+`stop` sigue funcionando y también para un movimiento del programa. Un script que sigue un satélite debe pausar mientras `usb_control` sea `true` y continuar cuando vuelva a ser `false`: el control por USB solo se desactiva en el Drive.
 
 ## Reintentos y límites
 

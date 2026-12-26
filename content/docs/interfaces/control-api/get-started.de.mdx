@@ -166,6 +166,7 @@ Fragen Sie ihn mit `GET /v1/devices/{id}/commands/{commandId}` erneut ab: 0,1 s 
 | `local_fault` | Nur `clear_fault`: Der Fehler stammt von einer Drehung, die am Bildschirm oder an den Tasten des Drive gestartet wurde; nur **OK** am Drive löscht ihn. Ein Fehler beim automatischen Parken gehört nicht dazu: `clear_fault` löscht ihn. |
 | `sense_missing` | Der Rotor nutzt den Nortif Sense, und der Sense antwortet nicht. |
 | `turn_unknown` | Der Rotor kennt seine Umdrehung nicht: Senden Sie zuerst `find_end`. |
+| `usb_control` | Die USB-Steuerung ist am Drive eingeschaltet: Ein Programm auf einem an seinen USB-Anschluss angeschlossenen Computer dreht die Antennen. `stop` und Befehle, die nichts bewegen, funktionieren weiterhin. |
 | `no_end`, `end_far` | Nur `find_end` (`failed`): Es wurde kein Anschlag gefunden, oder der Anschlag liegt mehr als 30° von der CCW-Grenze entfernt. |
 | `superseded` | Ein neuerer Befehl für denselben Rotor hat diesen ersetzt (`failed`). |
 | `local_override` | Die Bewegung wurde am Drive angehalten (`failed`). |
@@ -206,6 +207,16 @@ curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
 ```
 
 Der Befehl endet sofort mit `done`, `turn_known` ist wieder `true`, und `turn_choices` verschwindet. Ein `deg`, das keiner der `turn_choices` entspricht (auf 1° genau), endet `rejected` mit `invalid_args`. Er braucht aktuelle Drive-Firmware: Ältere Firmware antwortet mit `409`.
+
+### USB-Steuerung am Drive [#usb-control]
+
+Ist die USB-Steuerung am Drive eingeschaltet, dreht ein Log- oder Tracking-Programm auf einem an seinen USB-Anschluss angeschlossenen Computer die Antennen. Der Zustand zeigt `"usb_control": true`, und jede Bewegung endet `rejected` mit `usb_control`:
+
+```json
+{ "id": "019b5f2a-0000-7000-8000-0000000000c7", "name": "rotate", "args": { "ch": 1, "deg": 90 }, "status": "rejected", "code": "usb_control", … }
+```
+
+`stop` funktioniert weiterhin und stoppt auch eine Bewegung des Programms. Ein Skript, das einem Satelliten folgt, sollte pausieren, solange `usb_control` `true` ist, und weitermachen, sobald es wieder `false` ist: Die USB-Steuerung wird nur am Drive ausgeschaltet.
 
 ## Wiederholungen und Limits
 

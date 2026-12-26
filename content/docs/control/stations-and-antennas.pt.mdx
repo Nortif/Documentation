@@ -91,6 +91,18 @@ O Drive pergunta o mesmo no seu ecrã: veja [Em que volta](/pt/drive/rotators#wh
 
 Uma predefinição fora dos limites operacionais do rotor continua no cartão, mas desativada: veja [Predefinições fora dos limites operacionais](/pt/control/drive-settings#outside).
 
+## Controlo por USB no Drive [#usb-control]
+
+Um programa de registo ou de seguimento num computador pode rodar as antenas pela porta USB do Drive quando o controlo por USB está ativado no Drive. Enquanto está ativado, o cartão e a página da antena mostram **Controlo por USB** e o aviso **O controlo por USB está ativado no Drive**: o programa roda as antenas, e o Nortif Control pode pará-las, mas não movê-las. **Ir**, as setas, as predefinições e o alvo na vista ficam desativados. **Parar** continua disponível e também para um movimento do programa. O controlo por USB só se ativa e desativa no Drive.
+
+<Shot name="usb.pt" alt="Um cartão de antena com o controlo por USB ativado no Drive" />
+
+As definições do Drive mostram o mesmo aviso por cima de cada separador, e **Encontrar os limites** e **Definir os limites** ficam em espera até o controlo por USB ser desativado, porque movem os rotores.
+
+### Exemplo: um programa de concurso roda a antena
+
+Durante um concurso, o programa de registo no computador da estação roda a log-periódica por USB. Um sócio do clube abre o Nortif Control a partir de casa: o cartão indica **O controlo por USB está ativado no Drive**, e o registo mostra *Ir para 285,0° (GS-232 M)* por *Programa USB* sempre que o programa a roda. Se a antena tiver de parar, **Parar** detém-na de imediato. Depois do concurso, basta desativar o controlo por USB no Drive para os controlos voltarem.
+
 ## Detalhes da antena
 
 <Shot name="antenna.pt" alt="A página de uma antena de azimute e elevação" />
@@ -112,6 +124,8 @@ Uma predefinição fora dos limites operacionais do rotor continua no cartão, m
 **Registo** na página da antena lista o que aconteceu, do mais recente para o mais antigo: quem enviou cada comando, como terminou, e os eventos do Drive, como ficar offline ou um movimento do Nortif Sense. Escolha a **Antena**, o **Tipo** e o **Período** no topo. **Exportar CSV** descarrega a lista. O ficheiro contém também os passos individuais das calibrações e de outros procedimentos, que a lista omite. Um movimento que pare, ou que substitua por outro, termina como *Falhou: substituído por um comando mais recente*: é normal.
 
 <Shot name="log.pt" alt="O registo de uma antena: uma predefinição, uma paragem, um movimento e um evento" />
+
+Com o controlo por USB ativado no Drive, o registo mostra também quando foi ativado ou desativado e os movimentos do programa, por exemplo *Ir para 285,0° (GS-232 M)* por *Programa USB*. Uma falha durante um desses movimentos indica *durante um movimento por USB*.
 
 ## Alertas
 

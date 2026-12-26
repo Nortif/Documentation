@@ -1641,6 +1641,10 @@
             ],
             "description": "Number of the configuration the Drive uses; lower than config_desired_rev until it applies the latest"
           },
+          "usb_control": {
+            "type": "boolean",
+            "description": "USB control is on at the Drive: a program on a computer connected to its USB port turns the antennas, and the Drive refuses moves from Nortif Control (code usb_control) until it is turned off on the Drive. Stop always works"
+          },
           "invalid_messages": {
             "type": "integer",
             "minimum": -9007199254740991,
@@ -1663,6 +1667,7 @@
           "telemetry",
           "config_desired_rev",
           "config_reported_rev",
+          "usb_control",
           "invalid_messages",
           "rate_faults"
         ],
@@ -2167,7 +2172,7 @@
       "post": {
         "operationId": "sendCommand",
         "summary": "Send a command to a Drive",
-        "description": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while and needs current Drive firmware (409 otherwise). `rotate` with `targets` moves both rotators of an az/el antenna in one command and needs Drive firmware 0.1.54 or later (409 otherwise: send one `rotate` per rotator). `find_end` turns a Nortif Sense rotator whose turn is not known (telemetry `turn_known: false`) to its CCW end-stop, which fixes the turn; until then every other move of that rotator is rejected with `turn_unknown`. `set_turn` answers which turn a Nortif Sense rotator without end-stops is on, when its turn is not known: send one of its telemetry `turn_choices`; nothing moves, and it needs current Drive firmware (409 otherwise). A command that moves a rotator under satellite tracking, or stops it, ends that tracking first, so the new aim is not overridden. Commands for guided procedures (`proc_start`, `proc_input`, `proc_cancel`, `jog`) need a signed-in session. A `jog` of more than 1000 ms (one timed run of up to 60 s) needs current Drive firmware (409 otherwise).",
+        "description": "Operator or above on the Drive's station. Answers 202 once the command is on its way; follow its status with GET or the station live stream. An offline Drive answers 409 device_offline at once: commands are never queued. `sense_raw` adds the raw Nortif Sense vectors to the telemetry for a while and needs current Drive firmware (409 otherwise). `rotate` with `targets` moves both rotators of an az/el antenna in one command and needs Drive firmware 0.1.54 or later (409 otherwise: send one `rotate` per rotator). `find_end` turns a Nortif Sense rotator whose turn is not known (telemetry `turn_known: false`) to its CCW end-stop, which fixes the turn; until then every other move of that rotator is rejected with `turn_unknown`. `set_turn` answers which turn a Nortif Sense rotator without end-stops is on, when its turn is not known: send one of its telemetry `turn_choices`; nothing moves, and it needs current Drive firmware (409 otherwise). A command that moves a rotator under satellite tracking, or stops it, ends that tracking first, so the new aim is not overridden. Commands for guided procedures (`proc_start`, `proc_input`, `proc_cancel`, `jog`) need a signed-in session. A `jog` of more than 1000 ms (one timed run of up to 60 s) needs current Drive firmware (409 otherwise). While USB control is on at the Drive (state `usb_control: true`: a program on a computer connected to its USB port turns the antennas), the Drive rejects every move with `usb_control`; `stop` still works.",
         "tags": [
           "Devices"
         ],

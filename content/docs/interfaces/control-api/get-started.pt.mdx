@@ -166,6 +166,7 @@ Peça-o de novo com `GET /v1/devices/{id}/commands/{commandId}`: 0,1 s depois es
 | `local_fault` | Só `clear_fault`: a falha veio de um movimento iniciado no ecrã ou nos botões do Drive, por isso só **OK** no Drive a limpa. Uma falha durante o estacionamento automático não é uma delas: `clear_fault` limpa-a. |
 | `sense_missing` | O rotor usa o Nortif Sense, e o Sense não responde. |
 | `turn_unknown` | O rotor não conhece a sua volta: envie primeiro `find_end`. |
+| `usb_control` | O controlo por USB está ativado no Drive: um programa num computador ligado à sua porta USB roda as antenas. `stop` e os comandos que não movem nada continuam a funcionar. |
 | `no_end`, `end_far` | Só `find_end` (`failed`): não foi encontrado nenhum batente, ou o batente está a mais de 30° do limite anti-horário. |
 | `superseded` | Um comando mais recente para o mesmo rotor substituiu este (`failed`). |
 | `local_override` | O movimento foi parado no Drive (`failed`). |
@@ -206,6 +207,16 @@ curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
 ```
 
 O comando termina `done` de imediato, `turn_known` volta a ser `true` e `turn_choices` desaparece. Um `deg` que não seja um dos `turn_choices` (com 1° de margem) termina `rejected` com `invalid_args`. Requer um firmware atual do Drive: um firmware anterior responde `409`.
+
+### Controlo por USB no Drive [#usb-control]
+
+Quando o controlo por USB está ativado no Drive, um programa de registo ou de seguimento num computador ligado à sua porta USB roda as antenas. O estado mostra `"usb_control": true`, e todos os movimentos terminam `rejected` com `usb_control`:
+
+```json
+{ "id": "019b5f2a-0000-7000-8000-0000000000c7", "name": "rotate", "args": { "ch": 1, "deg": 90 }, "status": "rejected", "code": "usb_control", … }
+```
+
+`stop` continua a funcionar e também para um movimento do programa. Um script que segue um satélite deve fazer uma pausa enquanto `usb_control` for `true` e continuar quando voltar a `false`: o controlo por USB só se desativa no Drive.
 
 ## Repetições e limites
 

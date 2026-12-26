@@ -91,6 +91,18 @@ Le Drive pose la même question sur son écran : voir [Quel tour](/fr/drive/rota
 
 Un préréglage hors des limites utiles du rotor reste sur la carte, mais désactivé : voir [Préréglages hors des limites utiles](/fr/control/drive-settings#outside).
 
+## Commande par USB sur le Drive [#usb-control]
+
+Un programme de journal ou de poursuite sur un ordinateur peut orienter les antennes par le port USB du Drive dès que la commande par USB est activée sur le Drive. Tant qu’elle est activée, la carte et la page de l’antenne affichent **Commande par USB** et l’avis **La commande par USB est activée sur le Drive** : le programme oriente les antennes, et Nortif Control peut les arrêter, mais pas les déplacer. **Aller**, les flèches, les préréglages et la cible sur la vue sont désactivés. **Arrêt** reste disponible et arrête aussi un déplacement du programme. La commande par USB ne s’active et ne se désactive que sur le Drive.
+
+<Shot name="usb.fr" alt="Une carte d’antenne avec la commande par USB activée sur le Drive" />
+
+Les réglages du Drive affichent le même avis au-dessus de chaque onglet, et **Trouver les limites** et **Définir les limites** attendent que la commande par USB soit désactivée, car elles déplacent les rotors.
+
+### Exemple : un logiciel de concours oriente l’antenne
+
+Pendant un concours, le logiciel de journal sur l’ordinateur de la station oriente la log-périodique par USB. Un membre du club ouvre Nortif Control depuis chez lui : la carte indique **La commande par USB est activée sur le Drive**, et le journal affiche *Aller à 285,0° (GS-232 M)* par *Programme USB* chaque fois que le logiciel l’oriente. Si l’antenne doit s’arrêter, **Arrêt** l’arrête aussitôt. Après le concours, désactivez la commande par USB sur le Drive, et les commandes reviennent.
+
 ## Détails de l’antenne
 
 <Shot name="antenna.fr" alt="La page d’une antenne azimut-élévation" />
@@ -112,6 +124,8 @@ Un préréglage hors des limites utiles du rotor reste sur la carte, mais désac
 **Journal**, sur la page de l’antenne, liste ce qui s’est passé, du plus récent au plus ancien : qui a envoyé chaque commande, comment elle s’est terminée, et les événements du Drive, comme une perte de connexion ou un déplacement du Nortif Sense. Choisissez en haut l’**Antenne**, le **Type** et la **Période**. **Exporter en CSV** télécharge la liste. Le fichier contient aussi les étapes des étalonnages et des autres procédures, que la liste ne montre pas. Une rotation que vous arrêtez, ou que vous remplacez par une autre, se termine par *Échouée : remplacée par une commande plus récente* : c’est normal.
 
 <Shot name="log.fr" alt="Le journal d’une antenne : un préréglage, un arrêt, une rotation et un événement" />
+
+Avec la commande par USB activée sur le Drive, le journal indique aussi quand elle a été activée ou désactivée, ainsi que les déplacements du programme, par exemple *Aller à 285,0° (GS-232 M)* par *Programme USB*. Un défaut pendant un tel déplacement porte la mention *pendant un déplacement par USB*.
 
 ## Alertes
 

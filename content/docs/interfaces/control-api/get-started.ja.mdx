@@ -166,6 +166,7 @@ curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
 | `local_fault` | `clear_fault` のみ: 故障は Drive の画面やボタンで始めた移動によるものなので、Drive の **OK** でしか解除できません。自動パーク中の故障はこれに当たらず、`clear_fault` で解除できます。 |
 | `sense_missing` | ローテーターが Nortif Sense を使っていますが、Sense が応答しません。 |
 | `turn_unknown` | ローテーターが回転数を把握していません。先に `find_end` を送ってください。 |
+| `usb_control` | Drive で USB 制御がオンになっています。USB ポートに接続されたコンピューターのプログラムがアンテナを回しています。`stop` と何も動かさないコマンドは引き続き使えます。 |
 | `no_end`, `end_far` | `find_end` のみ (`failed`): エンドストップが見つからなかったか、エンドストップが CCW リミットから 30° 以上離れています。 |
 | `superseded` | 同じローテーターへの新しいコマンドに置き換えられました (`failed`)。 |
 | `local_override` | Drive で移動が止められました (`failed`)。 |
@@ -206,6 +207,16 @@ curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
 ```
 
 コマンドはすぐに `done` で終わり、`turn_known` は再び `true` になり、`turn_choices` は表示されなくなります。`turn_choices` のどれでもない `deg` (1° 以内) は `rejected` (`invalid_args`) で終わります。最新の Drive ファームウェアが必要です。それより古いファームウェアは `409` を返します。
+
+### Drive の USB 制御 [#usb-control]
+
+Drive で USB 制御がオンのとき、USB ポートに接続されたコンピューターのログソフトや追尾ソフトがアンテナを回します。状態には `"usb_control": true` が表示され、すべての移動は `usb_control` で `rejected` になります。
+
+```json
+{ "id": "019b5f2a-0000-7000-8000-0000000000c7", "name": "rotate", "args": { "ch": 1, "deg": 90 }, "status": "rejected", "code": "usb_control", … }
+```
+
+`stop` は引き続き使えて、プログラムによる移動も止めます。衛星を追尾するスクリプトは、`usb_control` が `true` の間は一時停止し、`false` に戻ったら再開してください。USB 制御は Drive 本体でのみオフにできます。
 
 ## 再試行と制限
 

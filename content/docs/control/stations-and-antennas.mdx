@@ -91,6 +91,18 @@ The Drive asks the same on its screen: see [Which turn](/en/drive/rotators#which
 
 A preset outside the rotator's operational limits stays on the card but is off: see [Presets outside the operational limits](/en/control/drive-settings#outside).
 
+## USB control on the Drive [#usb-control]
+
+A logging or tracking program on a computer can turn the antennas through the Drive's USB port once USB control is turned on at the Drive. While it is on, the card and the antenna's page show **USB control** and the notice **USB control is on at the Drive**: the program turns the antennas, and Nortif Control can stop them but not move them. **Go**, the arrows, the presets and the target on the view are off. **Stop** stays, and it also stops a move of the program. USB control is turned on and off only on the Drive.
+
+<Shot name="usb.en" alt="An antenna card with USB control on at the Drive" />
+
+Drive settings show the same notice above every tab, and **Find the limits** and **Set the limits** wait until USB control is off, because they move the rotators.
+
+### Example: a contest logger turns the beam
+
+During a contest, the logger on the shack computer turns the log-periodic over USB. A club member opens Nortif Control from home: the card reads **USB control is on at the Drive**, and the log shows *Go to 285.0° (GS-232 M)* by *USB program* each time the logger turns it. If the antenna must stop, **Stop** halts it at once. After the contest, turn USB control off on the Drive, and the controls come back.
+
 ## Antenna details
 
 <Shot name="antenna.en" alt="The page of an azimuth and elevation antenna" />
@@ -112,6 +124,8 @@ A preset outside the rotator's operational limits stays on the card but is off: 
 **Log** on the antenna's page lists what happened, newest first: who sent each command, how it ended, and the Drive's events, such as going offline or a movement of the Nortif Sense. Choose the **Antenna**, the **Kind** and the **Period** at the top. **Export CSV** downloads the list. The file also holds the single steps of calibrations and other procedures, which the list leaves out. A move that you stop, or replace with another one, ends as *Failed: replaced by a newer command*: that is normal.
 
 <Shot name="log.en" alt="The log of an antenna: a preset, a stop, a move and an event" />
+
+With USB control on at the Drive, the log also shows when it was turned on or off and the moves of the program, for example *Go to 285.0° (GS-232 M)* by *USB program*. A fault during such a move says *during a USB move*.
 
 ## Alerts
 

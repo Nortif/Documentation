@@ -91,6 +91,18 @@ Der Drive fragt dasselbe auf seinem Bildschirm: siehe [Welche Umdrehung](/de/dri
 
 Ein Preset außerhalb der Betriebsgrenzen des Rotors bleibt auf der Karte, ist aber deaktiviert: siehe [Presets außerhalb der Betriebsgrenzen](/de/control/drive-settings#outside).
 
+## USB-Steuerung am Drive [#usb-control]
+
+Ein Log- oder Tracking-Programm auf einem Computer kann die Antennen über den USB-Anschluss des Drive drehen, sobald die USB-Steuerung am Drive eingeschaltet ist. Solange sie eingeschaltet ist, zeigen die Karte und die Seite der Antenne **USB-Steuerung** und den Hinweis **Die USB-Steuerung ist am Drive eingeschaltet**: Das Programm dreht die Antennen, und Nortif Control kann sie stoppen, aber nicht bewegen. **Los**, die Pfeile, die Presets und das Ziel in der Ansicht sind deaktiviert. **Stopp** bleibt und stoppt auch eine Bewegung des Programms. Die USB-Steuerung wird nur am Drive ein- und ausgeschaltet.
+
+<Shot name="usb.de" alt="Eine Antennenkarte mit eingeschalteter USB-Steuerung am Drive" />
+
+Die Drive-Einstellungen zeigen denselben Hinweis über jedem Tab, und **Grenzen ermitteln** und **Grenzen festlegen** warten, bis die USB-Steuerung ausgeschaltet ist, weil sie die Rotoren bewegen.
+
+### Beispiel: Ein Contest-Logger dreht den Beam
+
+Während eines Contests dreht der Logger auf dem Computer im Shack die Logperiodische über USB. Ein Clubmitglied öffnet Nortif Control von zu Hause: Die Karte zeigt **Die USB-Steuerung ist am Drive eingeschaltet**, und das Protokoll zeigt *Auf 285,0° (GS-232 M)* von *USB-Programm*, jedes Mal wenn der Logger sie dreht. Muss die Antenne anhalten, stoppt **Stopp** sie sofort. Schalten Sie nach dem Contest die USB-Steuerung am Drive aus, und die Bedienelemente sind wieder da.
+
 ## Antennendetails
 
 <Shot name="antenna.de" alt="Die Seite einer Azimut-Elevations-Antenne" />
@@ -112,6 +124,8 @@ Ein Preset außerhalb der Betriebsgrenzen des Rotors bleibt auf der Karte, ist a
 **Protokoll** auf der Seite der Antenne zeigt, was geschehen ist, das Neueste zuerst: wer welchen Befehl gesendet hat, wie er ausging, und die Ereignisse des Drive, etwa wenn er offline geht oder sich der Nortif Sense bewegt. Wählen Sie oben **Antenne**, **Art** und **Zeitraum**. **CSV exportieren** lädt die Liste herunter. Die Datei enthält auch die einzelnen Schritte von Kalibrierungen und anderen Abläufen, die die Liste weglässt. Eine Drehung, die Sie stoppen oder durch eine andere ersetzen, endet als *Fehlgeschlagen: durch einen neueren Befehl ersetzt*: Das ist normal.
 
 <Shot name="log.de" alt="Das Protokoll einer Antenne: ein Preset, ein Stopp, eine Drehung und ein Ereignis" />
+
+Bei eingeschalteter USB-Steuerung am Drive zeigt das Protokoll auch, wann sie ein- oder ausgeschaltet wurde, und die Bewegungen des Programms, zum Beispiel *Auf 285,0° (GS-232 M)* von *USB-Programm*. Ein Fehler während einer solchen Bewegung trägt den Zusatz *während einer Bewegung über USB*.
 
 ## Meldungen
 

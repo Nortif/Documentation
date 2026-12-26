@@ -166,6 +166,7 @@ Ask for it again with `GET /v1/devices/{id}/commands/{commandId}`: 0.1 s later i
 | `local_fault` | `clear_fault` only: the fault came from a move started on the Drive's screen or buttons, so only **OK** on the Drive clears it. A fault during auto park is not one of them: `clear_fault` clears it. |
 | `sense_missing` | The rotator uses the Nortif Sense, and the Sense does not answer. |
 | `turn_unknown` | The rotator does not know its turn: send `find_end` first. |
+| `usb_control` | USB control is on at the Drive: a program on a computer connected to its USB port turns the antennas. `stop` and commands that move nothing still work. |
 | `no_end`, `end_far` | `find_end` only (`failed`): no end-stop was found, or the end-stop is more than 30° from the CCW limit. |
 | `superseded` | A newer command for the same rotator replaced this one (`failed`). |
 | `local_override` | The move was stopped on the Drive (`failed`). |
@@ -206,6 +207,16 @@ curl -X POST https://api.nortif.com/v1/devices/$DRIVE_ID/commands \
 ```
 
 The command ends `done` at once, `turn_known` is `true` again and `turn_choices` disappears. A `deg` that is not one of the `turn_choices` (within 1°) ends `rejected` with `invalid_args`. It needs current Drive firmware: older firmware answers `409`.
+
+### USB control on the Drive [#usb-control]
+
+When USB control is on at the Drive, a logging or tracking program on a computer connected to its USB port turns the antennas. The state shows `"usb_control": true`, and every move ends `rejected` with `usb_control`:
+
+```json
+{ "id": "019b5f2a-0000-7000-8000-0000000000c7", "name": "rotate", "args": { "ch": 1, "deg": 90 }, "status": "rejected", "code": "usb_control", … }
+```
+
+`stop` still works, and it also stops a move of the program. A script that follows a satellite should pause while `usb_control` is `true` and go on once it is `false` again: USB control is turned off only on the Drive.
 
 ## Retries and limits
 

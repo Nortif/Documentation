@@ -87,7 +87,8 @@
     "config_desired_rev": 12,
     "config_reported_rev": 12,
     "invalid_messages": 0,
-    "rate_faults": 0
+    "rate_faults": 0,
+    "usb_control": false
   },
   "CommandRequest": { "name": "rotate", "args": { "ch": 1, "deg": 45 } },
   "Command": {
