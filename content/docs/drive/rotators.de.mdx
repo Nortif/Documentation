@@ -35,7 +35,7 @@ description: "Jeden Rotor am Nortif Drive einrichten: Achse, Positionsrückmeldu
 Jeder Rotor nutzt eine Positionsquelle:
 
 - **Potentiometer**: das Potentiometer im Rotor, an **POT 1** oder **POT 2** angeschlossen. Ermitteln Sie einmal seine Grenzen.
-- **Nortif Sense**: die an der Antenne gemessene Richtung (Azimut) oder der Elevationswinkel auf einem Elevationsausleger. Der Sense muss zuerst [eingerichtet](/de/sense/setup) sein.
+- **Nortif Sense**: der an der Antenne gemessene Kurs (Azimut) oder der Elevationswinkel auf einem Elevationsausleger. Der Sense muss zuerst [eingerichtet](/de/sense/setup) sein.
 
 Antwortet der Sense nicht mehr, hat ein Rotor, der ihn nutzt, keine Position und fährt nicht. Schalten Sie den Sense aus, wechseln seine Rotoren zum Potentiometer; wenn Sie den Sense wieder einschalten, wechseln sie nicht zurück.
 
@@ -51,14 +51,14 @@ Der erste Bildschirm fragt **Wie hält dieser Rotor an seinen Enden an?**, mit d
 
 1. **Linker Anschlag**: Drücken Sie **Zum linken Anschlag**. Der Rotor dreht gegen den Uhrzeigersinn, bis sich sein Messwert nicht mehr ändert: Das ist der Anschlag. Der Bildschirm zeigt auch, ob der Endschalter den Motor angehalten hat. Einen Rotor ohne Endschalter fahren Sie stattdessen mit **Halten < links** und **Halten rechts >** an sein Ende. Drücken Sie **Weiter**.
 2. **Rechter Anschlag**: Drücken Sie **Zum rechten Anschlag** und warten Sie ebenso. Mit einem Nortif Sense zählt der Drive die gedrehten Grad, auch über Norden hinweg: Das ist der Drehbereich. Drücken Sie **Weiter**.
-3. **Richtung am linken Ende**: wohin die Antenne am linken Anschlag zeigt. Mit einem Nortif Sense wird sie gemessen: Prüfen Sie sie. Mit einem Potentiometer geben Sie sie aus dem Handbuch des Rotors ein (180° bei Rotoren mit Anschlag im Süden, 0° im Norden) und dazu den **Drehbereich** von Anschlag zu Anschlag, zum Beispiel 450°.
-4. Prüfen Sie die Werte und drücken Sie **Speichern**. Die linke Grenze ist die Richtung am linken Anschlag; die rechte Grenze addiert den Drehbereich dazu.
+3. **Kurs am linken Ende**: wohin die Antenne am linken Anschlag zeigt. Mit einem Nortif Sense wird er gemessen: Prüfen Sie ihn. Mit einem Potentiometer geben Sie ihn aus dem Handbuch des Rotors ein (180° bei Rotoren mit Anschlag im Süden, 0° im Norden) und dazu den **Drehbereich** von Anschlag zu Anschlag, zum Beispiel 450°.
+4. Prüfen Sie die Werte und drücken Sie **Speichern**. Die linke Grenze ist der Kurs am linken Anschlag; die rechte Grenze addiert den Drehbereich dazu.
 
 <Screens>
   <Screen name="screen-g2" caption="1 · Linker Anschlag" />
   <Screen name="screen-g4" caption="1 · Linker Anschlag gefunden" />
   <Screen name="screen-g6" caption="2 · Rechter Anschlag gefunden: der Drehbereich" />
-  <Screen name="screen-g7b" caption="3 · Richtung und Drehbereich (Potentiometer)" />
+  <Screen name="screen-g7b" caption="3 · Kurs und Drehbereich (Potentiometer)" />
   <Screen name="screen-g8" caption="Werte prüfen, dann Speichern" />
 </Screens>
 
@@ -82,7 +82,7 @@ Die Grenzen liegen zwischen 0° und 180°. Ein unterer Anschlag unter 0° ergibt
 
 ### Betriebsgrenzen [#operational-limits]
 
-**Mechanisch** zeigt die ermittelten Grenzen: die Richtung am linken Anschlag und die Gesamtdrehung. **Betrieb links** und **Betrieb rechts** sind der Bereich, in dem der Rotor arbeitet, innerhalb davon: Wählen Sie eine und geben Sie die Grad ein. Jede Bewegung bleibt innerhalb der Betriebsgrenzen, ob sie vom Drive, von Nortif Control oder über die API kommt. Sie müssen mindestens 1° auseinanderliegen. Elevationsrotoren haben **Betrieb unten** und **Betrieb oben**. Findet **Grenzen ermitteln** neue Grenzen, die eine Betriebsgrenze außen lassen, rückt **Speichern** sie an das neue Ende.
+**Mechanisch** zeigt die ermittelten Grenzen: den Kurs am linken Anschlag und die Gesamtdrehung. **Betrieb links** und **Betrieb rechts** sind der Bereich, in dem der Rotor arbeitet, innerhalb davon: Wählen Sie eine und geben Sie die Grad ein. Jede Bewegung bleibt innerhalb der Betriebsgrenzen, ob sie vom Drive, von Nortif Control oder über die API kommt. Sie müssen mindestens 1° auseinanderliegen. Elevationsrotoren haben **Betrieb unten** und **Betrieb oben**. Findet **Grenzen ermitteln** neue Grenzen, die eine Betriebsgrenze außen lassen, rückt **Speichern** sie an das neue Ende.
 
 <Screens>
   <Screen name="screen-g1" caption="Grenzen: die Spirale, die mechanischen Grenzen und die Betriebsgrenzen" />
@@ -130,7 +130,7 @@ Liegt dieser Anschlag mehr als 30° von der linken Grenze entfernt, zeigt der Dr
   <Screen name="screen-g8p" caption="Werte prüfen: zwei Presets werden an die untere Grenze verschoben" />
 </Screens>
 
-Bei einem Azimutrotor geschieht das nur, wenn der Drehbereich kürzer als 360° ist: Das Preset wird dann auf die Richtung des näheren Endes verschoben. Um ein verschobenes Preset an eine andere Stelle zu legen, bearbeiten Sie das Preset.
+Bei einem Azimutrotor geschieht das nur, wenn der Drehbereich kürzer als 360° ist: Das Preset wird dann auf den Kurs des näheren Endes verschoben. Um ein verschobenes Preset an eine andere Stelle zu legen, bearbeiten Sie das Preset.
 
 ## Keine Anschläge [#set-the-limits]
 
@@ -140,7 +140,7 @@ Manche Rotoren, etwa die D-Serie von Prosistel, haben nichts, was sie an ihren E
 
 1. Drehen Sie ihn zur gewünschten linken Grenze und drücken Sie **Weiter**.
 2. Mit einem Potentiometer drehen Sie ihn zur rechten Grenze und drücken **Weiter**: Der Drive liest das Potentiometer an beiden Grenzen. Mit einem Nortif Sense entfällt dieser Schritt.
-3. Geben Sie die Richtung an der linken Grenze (mit einem Nortif Sense gemessen) und die **Gesamtdrehung** ein.
+3. Geben Sie den Kurs an der linken Grenze (mit einem Nortif Sense gemessen) und die **Gesamtdrehung** ein.
 4. Prüfen Sie die Werte und drücken Sie **Speichern**.
 
 <Screens>
