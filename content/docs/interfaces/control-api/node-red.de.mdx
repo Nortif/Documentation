@@ -1,0 +1,167 @@
+---
+title: "Node-RED"
+description: "Rotoren aus Node-RED-Flows überwachen und drehen: einer Richtung folgen, bei starkem Wind stoppen, ein eigenes Dashboard bauen."
+---
+
+Die Nortif-Knoten für [Node-RED](https://nodered.org) lesen Ihre Rotoren live und drehen sie aus einem Flow: Folgen Sie der Richtung eines Tracking-Programms, stoppen Sie die Antenne bei zu starkem Wind oder zeigen Sie die Richtung auf Ihrem eigenen Dashboard. Sie nutzen die [Nortif Control REST API](/de/interfaces/control-api) mit Ihrem API-Token; Programmieren ist nicht nötig.
+
+| Knoten | Was er tut |
+|---|---|
+| **nortif state** | Sendet eine Nachricht, wenn ein Rotor sich bewegt, stoppt oder einen Fehler meldet, oder wenn sein Drive online oder offline geht. |
+| **nortif rotate** | Dreht einen Rotor auf einen Azimut (und eine Elevation), stoppt ihn, fährt ein Preset an oder löscht einen Fehler. |
+| **nortif get** | Liest einen Drive, eine Station oder Ihr Konto, wenn eine Nachricht ankommt. |
+
+## Installieren
+
+Öffnen Sie in Node-RED das Menü › **Palette verwalten** › **Installation**, suchen Sie `@nortif/node-red` und wählen Sie **Installieren**. Die Knoten erscheinen in der Palette in der Gruppe **Nortif**.
+
+Oder führen Sie in Ihrem Node-RED-Benutzerordner (meist `~/.node-red`) diesen Befehl aus und starten Sie Node-RED neu:
+
+```sh
+npm install @nortif/node-red
+```
+
+Die Knoten brauchen Node-RED 3.1 oder neuer und Node.js 18 oder neuer.
+
+## 1. Einen Token erstellen
+
+Öffnen Sie in Nortif Control Ihr Avatar-Menü › **Einstellungen** › **API** und wählen Sie **Token erstellen**. Wählen Sie bei **Zugriff** **Nur lesen**, wenn Node-RED nur Richtungen anzeigt, oder **Lesen und steuern**, wenn es auch die Rotoren dreht. Kopieren Sie den Token: Er wird nur einmal angezeigt.
+
+<Shot name="account-api.de" alt="Die API-Einstellungen mit der Schaltfläche Token erstellen" />
+
+## 2. Ihr Konto hinzufügen
+
+Ziehen Sie einen Knoten **nortif state** oder **nortif rotate** in einen Flow und öffnen Sie ihn. Wählen Sie neben **Konto** den Stift (oder **+**), fügen Sie den Token in **API-Token** ein und wählen Sie **Prüfen**: Node-RED zeigt Ihren Namen und Ihr Rufzeichen. Wählen Sie **Hinzufügen**.
+
+Lassen Sie **API-Adresse** auf `https://api.nortif.com`. Node-RED speichert den Token verschlüsselt mit seinen Zugangsdaten: Er steht weder in Ihrer Flow-Datei noch in den Flows, die Sie exportieren.
+
+<NodeRedShot name="account.de" alt="Der Dialog nortif account: API-Token, der Link zu den API-Einstellungen, API-Adresse und Prüfen mit dem Namen des Kontos" />
+
+## 3. Den Rotor wählen
+
+Wählen Sie in jedem Knoten die **Station** und den **Drive**: Die Listen kommen aus Nortif Control (der runde Pfeil lädt sie neu). Wählen Sie dann den Rotor: **Rotor 1** oder **Rotor 2** ist der Rotoranschluss des Drive.
+
+<NodeRedShot name="rotate.de" alt="Der Dialog nortif rotate mit Station, Drive, Azimut- und Elevationsrotor, Mindestabstand, Totband und Frist" />
+
+Wählen Sie **Übernahme (deploy)**. Unter jedem Knoten zeigt ein Status die Verbindung: **verbunden** in Grün, wenn alles funktioniert (siehe [Status des Knotens](#status-des-knotens)).
+
+## nortif state
+
+Der Knoten hält eine Live-Verbindung zu Nortif Control und sendet eine Nachricht, sobald sich etwas ändert, ohne Anfragen:
+
+```json
+{
+  "topic": "nortif/<drive>/1",
+  "payload": {
+    "device_id": "019a8b00-0000-7000-8000-000000000010",
+    "ch": 1,
+    "online": true,
+    "state": "moving_cw",
+    "moving": true,
+    "fault": false,
+    "position_deg": 101.5,
+    "target_deg": 180
+  }
+}
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `ch` | Der Rotor, 1 oder 2 |
+| `online` | Der Drive ist mit Nortif Control verbunden |
+| `state` | `idle`, `moving_cw`, `moving_ccw`, `stopping` oder `fault` |
+| `moving`, `fault` | `true`, solange er sich bewegt, `true`, solange er einen Fehler hat |
+| `position_deg` | Wohin der Rotor zeigt: Azimut, bei einem Elevationsrotor die Elevation |
+| `target_deg` | Wohin er fährt, solange er sich bewegt, sonst `null` |
+
+`msg.telemetry` enthält den ganzen letzten Bericht des Drive, wie in [Die Richtung jedes Rotors](/de/interfaces/control-api/get-started#4-die-richtung-jedes-rotors).
+
+- **Senden**: **Nur Änderungen** sendet eine Nachricht, wenn sich der Zustand, das Ziel oder die Verbindung des Drive ändert, oder wenn sich die Position um mindestens das **Totband** (standardmäßig 1°) bewegt. **Jede Aktualisierung** sendet jeden Bericht des Drive.
+- **Rotor**: 1, 2 oder **Beide** (eine Nachricht pro Rotor).
+- Der Knoten sendet den aktuellen Zustand, sobald er verbunden ist, damit ein Dashboard sofort gefüllt ist.
+
+## nortif rotate
+
+Senden Sie ihm in `msg.payload`, was er tun soll. Der Token braucht **Lesen und steuern**.
+
+| `msg.payload` | Bewirkt |
+|---|---|
+| `120` | Dreht auf Azimut 120° |
+| `{"azimuth": 120, "elevation": 30}` | Dreht Azimut und Elevation zusammen (wählen Sie im Knoten den Rotor für **Elevation**; Drive-Firmware 0.1.54 oder neuer) |
+| `"stop"` | Stoppt sofort |
+| `{"preset": "P1"}` | Fährt ein Preset des Drive an |
+| `{"command": "clear_fault"}` | Löscht einen Blockier-, Überstrom- oder Einfrierfehler, damit der Rotor wieder Bewegungen annimmt |
+
+Ein Azimut außerhalb von 0–360° ist dieselbe Richtung: `-10` dreht auf 350°.
+
+**Ausgang 1** sendet den Befehl so, wie Nortif Control ihn angenommen hat; **Ausgang 2** sendet ihn bei jeder Änderung seines Status erneut, bis `done`, oder `rejected`, `failed`, `expired` oder `device_offline` (mit einem `code`, wenn der Drive einen meldet):
+
+```json
+{
+  "id": "0b6c3a51-5d7e-4f0e-9a43-2f1d8c9e7a10",
+  "name": "rotate",
+  "args": { "ch": 1, "deg": 120 },
+  "status": "done",
+  "code": null
+}
+```
+
+Fehler (ein falsches Payload, ein abgelehnter Token, ein Drive offline) gehen an einen **catch**-Knoten.
+
+<NodeRedShot name="flow.de" alt="Ein Flow, der jede Sekunde eine Richtung an nortif rotate sendet, mit debug-Knoten an beiden Ausgängen und einem catch-Knoten" />
+
+### Wie Bewegungen gesendet werden
+
+Ein Flow kann jede Sekunde einen neuen Azimut senden; Ihr Token erlaubt 60 Befehle pro Minute. Der Knoten sendet nur, was zählt:
+
+- **Mindestabstand** (2 s): höchstens eine Bewegung pro Abstand; wenn die Zeit kommt, geht der letzte Azimut hinaus, ältere werden verworfen.
+- **Totband** (1°): Eine Bewegung, die näher als dieser Wert an der letzten liegt, wird nicht erneut gesendet, solange der Rotor noch unterwegs oder schon dort ist.
+- **Frist** (10 s): Eine Bewegung, die nicht innerhalb dieser Zeit hinausgehen kann, wird verworfen, nie verspätet gesendet. Auch der Drive lehnt eine Bewegung ab, die nach ihrer Frist ankommt.
+- **Stop** geht immer zuerst, sofort, und verwirft eine wartende Bewegung.
+- Antwortet Nortif Control „zu viele Anfragen“, wartet der Knoten die verlangte Zeit und sendet dann die letzte Bewegung.
+
+## nortif get
+
+Liest bei jeder ankommenden Nachricht aus Nortif Control und legt die Antwort in `msg.payload`. Wählen Sie unter **Lesen**, was gelesen wird, oder senden Sie `msg.what`:
+
+| **Lesen** / `msg.what` | Antwort |
+|---|---|
+| Drive-Zustand (`state`) | Die Verbindung und der letzte Bericht des Drive |
+| Drive-Details (`device`) | Name, Firmware, Einstellungen und Antennen des Drive |
+| Drives der Station (`devices`) | Die Drives der Station und ob sie online sind |
+| Station (`station`) | Name, Rufzeichen und Standort der Station |
+| Alle Stationen (`stations`) | Alle Stationen, die der Token nutzen darf |
+| Konto (`me`) | Ihr Name und Ihr Rufzeichen |
+
+`msg.station_id` und `msg.device_id` ersetzen die im Knoten gewählte Station und den Drive. Um einem Rotor zu folgen, nutzen Sie besser **nortif state**: Er braucht keine Anfragen.
+
+## Beispiele
+
+Öffnen Sie das Menü › **Import** › **Beispiele** › **@nortif/node-red**:
+
+- **Position and go-to dashboard**: eine Anzeige mit dem Azimut, der Zustand, ein Feld zum Senden eines Azimuts und eine Schaltfläche **Stop**. Es braucht die Knoten von [Node-RED Dashboard 2](https://flows.nodered.org/node/@flowfuse/node-red-dashboard) (**Palette verwalten** › `@flowfuse/node-red-dashboard` installieren); öffnen Sie es unter `http://<Ihr Node-RED>/dashboard`.
+- **Follow a heading**: sendet den Azimut, den ein anderer Flow berechnet (ein Tracking-Programm, ein Peiler), an den Rotor.
+- **Stop on high wind**: stoppt den Rotor, wenn Ihre Wetterstation mehr als 60 km/h meldet. Um die Antenne stattdessen zu parken, senden Sie `{"preset": "<preset>"}`.
+
+Die Beispiele teilen sich einen Konto-Knoten: Nach dem Import eines Beispiels nutzen die anderen dasselbe Konto. Wählen Sie in jedem Nortif-Knoten Ihre Station und Ihren Drive und dann **Übernahme (deploy)**.
+
+<NodeRedShot name="dashboard" alt="Das Beispiel-Dashboard: Azimutanzeige auf 100°, Zustand idle, ein Feld zum Anfahren eines Azimuts und eine rote Schaltfläche Stop" />
+
+## Grenzen
+
+Jeder Token darf 120 Anfragen und 60 Befehle pro Minute senden und zwei Live-Verbindungen halten. Die Nortif-Knoten teilen sich eine Live-Verbindung pro Station und Token, egal wie viele Knoten Sie nutzen, und **nortif state** sendet keine Anfragen. Nutzt ein anderes Programm denselben Token (zum Beispiel die [Nortif Station Bridge](/de/bridge)), teilen sie sich diese Grenzen: Geben Sie jedem Programm einen eigenen Token.
+
+## Status des Knotens
+
+Node-RED zeigt diese Texte in der Sprache des Computers, auf dem es läuft.
+
+| Status | Was tun |
+|---|---|
+| **verbunden** (grün) | Alles funktioniert. |
+| **verbinde**, **Nortif Control nicht erreichbar** | Node-RED erreicht Nortif Control nicht; der Knoten versucht es selbst erneut. Prüfen Sie die Internetverbindung des Computers, auf dem Node-RED läuft. |
+| **Drive offline** (grau) | Der Drive ist nicht mit Nortif Control verbunden. Bewegungen werden abgelehnt, bis er zurück ist. |
+| **Station nicht gefunden**, **Drive aus der Station entfernt** | Die Station oder der Drive ist nicht mehr in Ihrem Konto, oder der Token ist auf andere Stationen beschränkt. Wählen Sie sie im Knoten neu. |
+| **Token abgelehnt** | Der Token ist falsch, abgelaufen oder widerrufen. Erstellen Sie einen neuen und fügen Sie ihn im Konto-Knoten ein. |
+| **für diesen Token nicht erlaubt** | Der Token hat den Zugriff **Nur lesen**, oder er ist auf andere Stationen beschränkt. |
+| **zu viele Anfragen, warte** | Der Token hat seine Grenzen erreicht; der Knoten macht selbst weiter. Siehe [Grenzen](#grenzen). |
+| **stoppt**, **fertig** oder ein Status mit einem `code` | Der letzte Befehl ist beendet, oder der Drive hat ihn abgelehnt; die Seite [Fehler](/de/interfaces/control-api/errors) erklärt die Codes. |

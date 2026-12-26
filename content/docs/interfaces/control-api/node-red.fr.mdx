@@ -1,0 +1,167 @@
+---
+title: "Node-RED"
+description: "Surveillez et faites tourner vos rotors depuis des flux Node-RED : suivre un azimut, arrêter par vent fort, créer votre propre tableau de bord."
+---
+
+Les nœuds Nortif pour [Node-RED](https://nodered.org) lisent vos rotors en direct et les font tourner depuis un flux : suivez l’azimut d’un programme de poursuite, arrêtez l’antenne quand le vent est trop fort ou affichez l’azimut sur votre propre tableau de bord. Ils utilisent l’[API REST de Nortif Control](/fr/interfaces/control-api) avec votre jeton d’API ; aucune programmation n’est nécessaire.
+
+| Nœud | Ce qu’il fait |
+|---|---|
+| **nortif state** | Envoie un message quand un rotor bouge, s’arrête ou signale un défaut, ou quand son Drive se connecte ou se déconnecte. |
+| **nortif rotate** | Fait tourner un rotor vers un azimut (et une élévation), l’arrête, va à un preset ou efface un défaut. |
+| **nortif get** | Lit un Drive, une station ou votre compte quand un message arrive. |
+
+## Installer
+
+Dans Node-RED, ouvrez le menu › **Gérer la palette** › **Installer**, cherchez `@nortif/node-red` et choisissez **Installer**. Les nœuds apparaissent dans la palette, dans le groupe **Nortif**.
+
+Ou bien, dans votre dossier utilisateur Node-RED (en général `~/.node-red`), lancez cette commande puis redémarrez Node-RED :
+
+```sh
+npm install @nortif/node-red
+```
+
+Les nœuds demandent Node-RED 3.1 ou plus récent et Node.js 18 ou plus récent.
+
+## 1. Créer un jeton
+
+Dans Nortif Control, ouvrez le menu de votre avatar › **Paramètres** › **API** et choisissez **Créer un jeton**. Pour **Accès**, choisissez **Lecture seule** si Node-RED affiche seulement les azimuts, ou **Lecture et commande** s’il fait aussi tourner les rotors. Copiez le jeton : il n’est affiché qu’une fois.
+
+<Shot name="account-api.fr" alt="Les paramètres API avec le bouton Créer un jeton" />
+
+## 2. Ajouter votre compte
+
+Faites glisser un nœud **nortif state** ou **nortif rotate** dans un flux et ouvrez-le. À côté de **Compte**, choisissez le crayon (ou **+**), collez le jeton dans **Jeton d’API** et choisissez **Vérifier** : Node-RED affiche votre nom et votre indicatif. Choisissez **Ajouter**.
+
+Laissez **Adresse de l’API** sur `https://api.nortif.com`. Node-RED conserve le jeton chiffré avec ses identifiants : il n’est ni dans votre fichier de flux ni dans les flux que vous exportez.
+
+<NodeRedShot name="account.fr" alt="La boîte de dialogue nortif account : jeton d’API, le lien vers les paramètres API, adresse de l’API et Vérifier avec le nom du compte" />
+
+## 3. Choisir le rotor
+
+Dans chaque nœud, choisissez la **Station** et le **Drive** : les listes viennent de Nortif Control (la flèche ronde les recharge). Choisissez ensuite le rotor : **Rotor 1** ou **Rotor 2** est le connecteur de rotor du Drive.
+
+<NodeRedShot name="rotate.fr" alt="La boîte de dialogue nortif rotate avec station, Drive, rotors d’azimut et d’élévation, intervalle minimum, zone morte et délai" />
+
+Choisissez **Déployer**. Sous chaque nœud, un état indique la connexion : **connecté** en vert quand tout fonctionne (voir [État du nœud](#état-du-nœud)).
+
+## nortif state
+
+Le nœud garde une connexion en direct avec Nortif Control et envoie un message dès que quelque chose change, sans requêtes :
+
+```json
+{
+  "topic": "nortif/<drive>/1",
+  "payload": {
+    "device_id": "019a8b00-0000-7000-8000-000000000010",
+    "ch": 1,
+    "online": true,
+    "state": "moving_cw",
+    "moving": true,
+    "fault": false,
+    "position_deg": 101.5,
+    "target_deg": 180
+  }
+}
+```
+
+| Champ | Signification |
+|---|---|
+| `ch` | Le rotor, 1 ou 2 |
+| `online` | Le Drive est connecté à Nortif Control |
+| `state` | `idle`, `moving_cw`, `moving_ccw`, `stopping` ou `fault` |
+| `moving`, `fault` | `true` tant qu’il bouge, `true` tant qu’il a un défaut |
+| `position_deg` | Où pointe le rotor : azimut, ou élévation pour un rotor d’élévation |
+| `target_deg` | Où il va tant qu’il bouge, sinon `null` |
+
+`msg.telemetry` contient le dernier rapport complet du Drive, comme dans [L’azimut de chaque rotor](/fr/interfaces/control-api/get-started#4-lazimut-de-chaque-rotor).
+
+- **Envoyer** : **Changements seulement** envoie un message quand l’état, la cible ou la connexion du Drive change, ou quand la position bouge d’au moins la **Zone morte** (1° par défaut). **Chaque mise à jour** envoie chaque rapport du Drive.
+- **Rotor** : 1, 2 ou **Les deux** (un message par rotor).
+- Le nœud envoie l’état actuel dès qu’il se connecte, pour qu’un tableau de bord soit rempli aussitôt.
+
+## nortif rotate
+
+Envoyez-lui quoi faire dans `msg.payload`. Le jeton doit avoir **Lecture et commande**.
+
+| `msg.payload` | Effet |
+|---|---|
+| `120` | Tourne vers l’azimut 120° |
+| `{"azimuth": 120, "elevation": 30}` | Tourne l’azimut et l’élévation ensemble (choisissez le rotor d’**Élévation** dans le nœud ; firmware du Drive 0.1.54 ou plus récent) |
+| `"stop"` | S’arrête aussitôt |
+| `{"preset": "P1"}` | Va à un preset du Drive |
+| `{"command": "clear_fault"}` | Efface un défaut de blocage, de surintensité ou de gel, pour que le rotor accepte de nouveau les déplacements |
+
+Un azimut hors de 0–360° est la même direction : `-10` tourne vers 350°.
+
+La **sortie 1** envoie la commande telle que Nortif Control l’a acceptée ; la **sortie 2** la renvoie à chaque changement de son statut, jusqu’à `done`, ou `rejected`, `failed`, `expired` ou `device_offline` (avec un `code` quand le Drive en donne un) :
+
+```json
+{
+  "id": "0b6c3a51-5d7e-4f0e-9a43-2f1d8c9e7a10",
+  "name": "rotate",
+  "args": { "ch": 1, "deg": 120 },
+  "status": "done",
+  "code": null
+}
+```
+
+Les erreurs (un payload incorrect, un jeton refusé, un Drive hors ligne) vont vers un nœud **catch**.
+
+<NodeRedShot name="flow.fr" alt="Un flux qui envoie un azimut chaque seconde à nortif rotate, avec des nœuds debug sur les deux sorties et un nœud catch" />
+
+### Comment les déplacements sont envoyés
+
+Un flux peut envoyer un nouvel azimut chaque seconde ; votre jeton permet 60 commandes par minute. Le nœud n’envoie que ce qui compte :
+
+- **Intervalle minimum** (2 s) : au plus un déplacement par intervalle ; le moment venu, le dernier azimut part et les plus anciens sont abandonnés.
+- **Zone morte** (1°) : un déplacement plus proche que cette valeur du précédent n’est pas renvoyé tant que le rotor est encore en route ou déjà arrivé.
+- **Délai** (10 s) : un déplacement qui ne peut pas partir dans ce temps est abandonné, jamais envoyé en retard. Le Drive refuse aussi un déplacement qui arrive après son délai.
+- **Stop** passe toujours en premier, aussitôt, et abandonne un déplacement en attente.
+- Quand Nortif Control répond « trop de requêtes », le nœud attend le temps demandé puis envoie le dernier déplacement.
+
+## nortif get
+
+Lit Nortif Control à chaque message reçu et place la réponse dans `msg.payload`. Choisissez quoi lire dans **Lire**, ou envoyez `msg.what` :
+
+| **Lire** / `msg.what` | Réponse |
+|---|---|
+| État du Drive (`state`) | La connexion et le dernier rapport du Drive |
+| Détails du Drive (`device`) | Nom, firmware, réglages et antennes du Drive |
+| Drives de la station (`devices`) | Les Drives de la station et s’ils sont connectés |
+| Station (`station`) | Nom, indicatif et emplacement de la station |
+| Toutes les stations (`stations`) | Toutes les stations que le jeton peut utiliser |
+| Compte (`me`) | Votre nom et votre indicatif |
+
+`msg.station_id` et `msg.device_id` remplacent la station et le Drive choisis dans le nœud. Pour suivre un rotor, utilisez plutôt **nortif state** : il n’a besoin d’aucune requête.
+
+## Exemples
+
+Ouvrez le menu › **Importer** › **Exemples** › **@nortif/node-red** :
+
+- **Position and go-to dashboard** : une jauge avec l’azimut, l’état, un champ pour envoyer un azimut et un bouton **Stop**. Il demande les nœuds de [Node-RED Dashboard 2](https://flows.nodered.org/node/@flowfuse/node-red-dashboard) (**Gérer la palette** › installez `@flowfuse/node-red-dashboard`) ; ouvrez-le à `http://<votre Node-RED>/dashboard`.
+- **Follow a heading** : envoie au rotor l’azimut qu’un autre flux calcule (un programme de poursuite, un radiogoniomètre).
+- **Stop on high wind** : arrête le rotor quand votre station météo indique plus de 60 km/h. Pour garer l’antenne à la place, envoyez `{"preset": "<preset>"}`.
+
+Les exemples partagent un nœud de compte : après en avoir importé un, les autres utilisent le même compte. Dans chaque nœud Nortif, choisissez votre station et votre Drive, puis choisissez **Déployer**.
+
+<NodeRedShot name="dashboard" alt="Le tableau de bord d’exemple : jauge d’azimut à 100°, état idle, un champ pour aller à un azimut et un bouton Stop rouge" />
+
+## Limites
+
+Chaque jeton peut envoyer 120 requêtes et 60 commandes par minute et garder deux connexions en direct. Les nœuds Nortif partagent une connexion en direct par station et par jeton, quel que soit le nombre de nœuds, et **nortif state** n’envoie aucune requête. Si un autre programme utilise le même jeton (par exemple [Nortif Station Bridge](/fr/bridge)), ils partagent ces limites : donnez à chaque programme son propre jeton.
+
+## État du nœud
+
+Node-RED affiche ces textes dans la langue de l’ordinateur sur lequel il fonctionne.
+
+| État | Que faire |
+|---|---|
+| **connecté** (vert) | Tout fonctionne. |
+| **connexion**, **Nortif Control injoignable** | Node-RED ne joint pas Nortif Control ; le nœud réessaie seul. Vérifiez la connexion Internet de l’ordinateur qui exécute Node-RED. |
+| **Drive hors ligne** (gris) | Le Drive n’est pas connecté à Nortif Control. Les déplacements sont refusés jusqu’à son retour. |
+| **station introuvable**, **Drive retiré de la station** | La station ou le Drive n’est plus dans votre compte, ou le jeton est limité à d’autres stations. Choisissez-les de nouveau dans le nœud. |
+| **jeton refusé** | Le jeton est incorrect, expiré ou révoqué. Créez-en un nouveau et collez-le dans le nœud de compte. |
+| **non autorisé pour ce jeton** | Le jeton a l’accès **Lecture seule**, ou il est limité à d’autres stations. |
+| **trop de requêtes, attente** | Le jeton a atteint ses limites ; le nœud continue seul. Voir [Limites](#limites). |
+| **arrêt**, **terminé** ou un état avec un `code` | La dernière commande est terminée, ou le Drive l’a refusée ; la page [erreurs](/fr/interfaces/control-api/errors) explique les codes. |

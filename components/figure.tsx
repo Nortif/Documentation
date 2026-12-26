@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import shots from '@/public/images/control/sizes.json';
 import programShots from '@/public/images/bridge/programs/sizes.json';
 import bridgeShots from '@/public/images/bridge/sizes.json';
+import nodeRedShots from '@/public/images/node-red/sizes.json';
 import sizes from '@/public/images/docs/sizes.json';
 
 /**
@@ -97,6 +98,20 @@ export function ProgramShot({ name, alt }: { name: keyof typeof programShots; al
   return (
     <figure className="nt-figure nt-shot" style={{ maxWidth: width }}>
       <ImageZoom src={`/images/bridge/programs/${name}.webp`} alt={alt} width={width} height={height} />
+    </figure>
+  );
+}
+
+/**
+ * A screenshot of the Nortif nodes in Node-RED (public/images/node-red/<name>.webp, 1.5x, placeholder data from a test
+ * Nortif Control: station Home, N0CALL, Drive Tower). Node-RED has one look, so there is no dark version; the name ends
+ * in the page's language ("rotate.es") except for pictures without Nortif texts ("dashboard").
+ */
+export function NodeRedShot({ name, alt }: { name: keyof typeof nodeRedShots; alt: string }) {
+  const [width, height] = nodeRedShots[name];
+  return (
+    <figure className="nt-figure nt-shot" style={{ maxWidth: width }}>
+      <ImageZoom src={`/images/node-red/${name}.webp`} alt={alt} width={width} height={height} />
     </figure>
   );
 }

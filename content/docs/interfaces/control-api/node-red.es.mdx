@@ -1,0 +1,167 @@
+---
+title: "Node-RED"
+description: "Supervisa y mueve tus rotores desde flujos de Node-RED: sigue un rumbo, para con viento fuerte, crea tu propio panel."
+---
+
+Los nodos Nortif para [Node-RED](https://nodered.org) leen tus rotores en directo y los mueven desde un flujo: sigue el rumbo de un programa de seguimiento, para la antena cuando el viento es demasiado fuerte o muestra el rumbo en tu propio panel. Usan la [API REST de Nortif Control](/es/interfaces/control-api) con tu token de API; no hace falta programar.
+
+| Nodo | Qué hace |
+|---|---|
+| **nortif state** | Envía un mensaje cuando un rotor se mueve, se para o informa de un fallo, o cuando su Drive se conecta o se desconecta. |
+| **nortif rotate** | Gira un rotor a un acimut (y una elevación), lo para, va a un preset o borra un fallo. |
+| **nortif get** | Lee un Drive, una estación o tu cuenta cuando llega un mensaje. |
+
+## Instalar
+
+En Node-RED, abre el menú › **Administrar paleta** › **Instalar**, busca `@nortif/node-red` y elige **instalar**. Los nodos aparecen en la paleta, en el grupo **Nortif**.
+
+O bien, en tu carpeta de usuario de Node-RED (normalmente `~/.node-red`), ejecuta esto y reinicia Node-RED:
+
+```sh
+npm install @nortif/node-red
+```
+
+Los nodos necesitan Node-RED 3.1 o posterior y Node.js 18 o posterior.
+
+## 1. Crea un token
+
+En Nortif Control, abre el menú de tu avatar › **Ajustes** › **API** y elige **Crear token**. En **Acceso**, elige **Solo lectura** si Node-RED solo muestra rumbos, o **Lectura y control** si también mueve los rotores. Copia el token: solo se muestra una vez.
+
+<Shot name="account-api.es" alt="Los ajustes de API con el botón Crear token" />
+
+## 2. Añade tu cuenta
+
+Arrastra un nodo **nortif state** o **nortif rotate** a un flujo y ábrelo. Junto a **Cuenta**, elige el lápiz (o **+**), pega el token en **Token de API** y elige **Comprobar**: Node-RED muestra tu nombre y tu indicativo. Elige **Añadir**.
+
+Deja **Dirección de la API** en `https://api.nortif.com`. Node-RED guarda el token cifrado con sus credenciales: no está en tu archivo de flujos ni en los flujos que exportas.
+
+<NodeRedShot name="account.es" alt="El diálogo nortif account: token de API, el enlace a los ajustes de API, dirección de la API y Comprobar con el nombre de la cuenta" />
+
+## 3. Elige el rotor
+
+En cada nodo, elige la **Estación** y el **Drive**: las listas vienen de Nortif Control (la flecha circular las vuelve a cargar). Después elige el rotor: **Rotor 1** o **Rotor 2** es el conector de rotor del Drive.
+
+<NodeRedShot name="rotate.es" alt="El diálogo nortif rotate con estación, Drive, rotores de acimut y elevación, intervalo mínimo, banda muerta y plazo" />
+
+Elige **Instanciar**. Debajo de cada nodo, un estado muestra la conexión: **conectado** en verde cuando todo funciona (consulta [Estado del nodo](#estado-del-nodo)).
+
+## nortif state
+
+El nodo mantiene una conexión en directo con Nortif Control y envía un mensaje en cuanto algo cambia, sin hacer solicitudes:
+
+```json
+{
+  "topic": "nortif/<drive>/1",
+  "payload": {
+    "device_id": "019a8b00-0000-7000-8000-000000000010",
+    "ch": 1,
+    "online": true,
+    "state": "moving_cw",
+    "moving": true,
+    "fault": false,
+    "position_deg": 101.5,
+    "target_deg": 180
+  }
+}
+```
+
+| Campo | Significado |
+|---|---|
+| `ch` | El rotor, 1 o 2 |
+| `online` | El Drive está conectado a Nortif Control |
+| `state` | `idle`, `moving_cw`, `moving_ccw`, `stopping` o `fault` |
+| `moving`, `fault` | `true` mientras se mueve, `true` mientras tiene un fallo |
+| `position_deg` | Hacia dónde apunta el rotor: acimut, o elevación en un rotor de elevación |
+| `target_deg` | Adónde va mientras se mueve; si no, `null` |
+
+`msg.telemetry` lleva el último informe completo del Drive, como en [El rumbo de cada rotor](/es/interfaces/control-api/get-started#4-el-rumbo-de-cada-rotor).
+
+- **Enviar**: **Solo cambios** envía un mensaje cuando cambian el estado, el destino o la conexión del Drive, o cuando la posición se mueve al menos la **Banda muerta** (1° por defecto). **Cada actualización** envía cada informe del Drive.
+- **Rotor**: 1, 2 o **Ambos** (un mensaje por rotor).
+- El nodo envía el estado actual en cuanto se conecta, así un panel se llena enseguida.
+
+## nortif rotate
+
+Envíale qué hacer en `msg.payload`. El token necesita **Lectura y control**.
+
+| `msg.payload` | Hace |
+|---|---|
+| `120` | Gira al acimut 120° |
+| `{"azimuth": 120, "elevation": 30}` | Gira acimut y elevación a la vez (elige el rotor de **Elevación** en el nodo; firmware del Drive 0.1.54 o posterior) |
+| `"stop"` | Para enseguida |
+| `{"preset": "P1"}` | Va a un preset del Drive |
+| `{"command": "clear_fault"}` | Borra un fallo de bloqueo, sobrecorriente o congelación, para que el rotor vuelva a aceptar movimientos |
+
+Un acimut fuera de 0–360° es la misma dirección: `-10` gira a 350°.
+
+La **salida 1** envía el comando tal como lo aceptó Nortif Control; la **salida 2** lo vuelve a enviar cada vez que cambia su estado, hasta `done`, o `rejected`, `failed`, `expired` o `device_offline` (con un `code` cuando el Drive lo da):
+
+```json
+{
+  "id": "0b6c3a51-5d7e-4f0e-9a43-2f1d8c9e7a10",
+  "name": "rotate",
+  "args": { "ch": 1, "deg": 120 },
+  "status": "done",
+  "code": null
+}
+```
+
+Los errores (un payload incorrecto, un token rechazado, un Drive sin conexión) van a un nodo **catch**.
+
+<NodeRedShot name="flow.es" alt="Un flujo que envía un rumbo cada segundo a nortif rotate, con nodos debug en las dos salidas y un nodo catch" />
+
+### Cómo se envían los movimientos
+
+Un flujo puede enviar un acimut nuevo cada segundo; tu token permite 60 comandos por minuto. El nodo solo envía lo que importa:
+
+- **Intervalo mínimo** (2 s): como mucho un movimiento por intervalo; cuando llega el momento, sale el último acimut y los anteriores se descartan.
+- **Banda muerta** (1°): un movimiento más cercano que esto al anterior no se vuelve a enviar mientras el rotor aún va de camino o ya ha llegado.
+- **Plazo** (10 s): un movimiento que no puede salir en este tiempo se descarta, nunca se envía tarde. El Drive también rechaza un movimiento que llega después de su plazo.
+- **Stop** siempre va primero, enseguida, y descarta un movimiento en espera.
+- Cuando Nortif Control responde «demasiadas solicitudes», el nodo espera el tiempo que pide y entonces envía el último movimiento.
+
+## nortif get
+
+Lee de Nortif Control cada vez que llega un mensaje y pone la respuesta en `msg.payload`. Elige qué leer en **Leer**, o envía `msg.what`:
+
+| **Leer** / `msg.what` | Respuesta |
+|---|---|
+| Estado del Drive (`state`) | La conexión y el último informe del Drive |
+| Detalles del Drive (`device`) | Nombre, firmware, ajustes y antenas del Drive |
+| Drives de la estación (`devices`) | Los Drives de la estación y si están conectados |
+| Estación (`station`) | Nombre, indicativo y ubicación de la estación |
+| Todas las estaciones (`stations`) | Todas las estaciones que puede usar el token |
+| Cuenta (`me`) | Tu nombre y tu indicativo |
+
+`msg.station_id` y `msg.device_id` sustituyen la estación y el Drive elegidos en el nodo. Para seguir un rotor, usa mejor **nortif state**: no necesita solicitudes.
+
+## Ejemplos
+
+Abre el menú › **Importar** › **Ejemplos** › **@nortif/node-red**:
+
+- **Position and go-to dashboard**: un indicador con el acimut, el estado, un campo para enviar un acimut y un botón **Stop**. Necesita los nodos de [Node-RED Dashboard 2](https://flows.nodered.org/node/@flowfuse/node-red-dashboard) (**Administrar paleta** › instala `@flowfuse/node-red-dashboard`); ábrelo en `http://<tu Node-RED>/dashboard`.
+- **Follow a heading**: envía al rotor el acimut que calcula otro flujo (un programa de seguimiento, un radiogoniómetro).
+- **Stop on high wind**: para el rotor cuando tu estación meteorológica indica más de 60 km/h. Para aparcar la antena en su lugar, envía `{"preset": "<preset>"}`.
+
+Los ejemplos comparten un nodo de cuenta: después de importar uno, los demás usan la misma cuenta. En cada nodo Nortif, elige tu estación y tu Drive y después elige **Instanciar**.
+
+<NodeRedShot name="dashboard" alt="El panel de ejemplo: indicador de acimut en 100°, estado idle, un campo para ir a un acimut y un botón Stop rojo" />
+
+## Límites
+
+Cada token puede enviar 120 solicitudes y 60 comandos por minuto y mantener dos conexiones en directo. Los nodos Nortif comparten una conexión en directo por estación y token, uses los nodos que uses, y **nortif state** no hace solicitudes. Si otro programa usa el mismo token (por ejemplo, [Nortif Station Bridge](/es/bridge)), comparten estos límites: da a cada programa su propio token.
+
+## Estado del nodo
+
+Node-RED muestra estos textos en el idioma del ordenador en el que funciona.
+
+| Estado | Qué hacer |
+|---|---|
+| **conectado** (verde) | Todo funciona. |
+| **conectando**, **Nortif Control no responde** | Node-RED no puede llegar a Nortif Control; el nodo vuelve a intentarlo solo. Revisa la conexión a Internet del ordenador que ejecuta Node-RED. |
+| **Drive sin conexión** (gris) | El Drive no está conectado a Nortif Control. Los movimientos se rechazan hasta que vuelva. |
+| **estación no encontrada**, **Drive quitado de la estación** | La estación o el Drive ya no están en tu cuenta, o el token está limitado a otras estaciones. Vuelve a elegirlos en el nodo. |
+| **token rechazado** | El token es incorrecto, ha caducado o fue revocado. Crea uno nuevo y pégalo en el nodo de cuenta. |
+| **no permitido con este token** | El token tiene acceso **Solo lectura**, o está limitado a otras estaciones. |
+| **demasiadas solicitudes, esperando** | El token llegó a sus límites; el nodo continúa solo. Consulta [Límites](#límites). |
+| **parando**, **hecho**, o un estado con un `code` | El último comando terminó, o el Drive lo rechazó; la página de [errores](/es/interfaces/control-api/errors) explica los códigos. |
