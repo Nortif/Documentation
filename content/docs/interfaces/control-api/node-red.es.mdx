@@ -88,6 +88,7 @@ Envíale qué hacer en `msg.payload`. El token necesita **Lectura y control**.
 |---|---|
 | `120` | Gira al acimut 120° |
 | `{"azimuth": 120, "elevation": 30}` | Gira acimut y elevación a la vez (elige el rotor de **Elevación** en el nodo; firmware del Drive 0.1.54 o posterior) |
+| `{"elevation": 30}` | Gira solo el rotor de elevación (elige el rotor de **Elevación** en el nodo) |
 | `"stop"` | Para enseguida |
 | `{"preset": "P1"}` | Va a un preset del Drive |
 | `{"command": "clear_fault"}` | Borra un fallo de bloqueo, sobrecorriente o congelación, para que el rotor vuelva a aceptar movimientos |
@@ -116,7 +117,7 @@ Los errores (un payload incorrecto, un token rechazado, un Drive sin conexión) 
 
 Un flujo puede enviar un acimut nuevo cada segundo; tu token permite 60 comandos por minuto. El nodo solo envía lo que importa:
 
-- **Intervalo mínimo** (2 s): como mucho un movimiento por intervalo; cuando llega el momento, sale el último acimut y los anteriores se descartan.
+- **Intervalo mínimo** (2 s): como mucho un movimiento por intervalo; cuando llega el momento, sale el último acimut y los anteriores se descartan. Un acimut y una elevación que llegan dentro del intervalo salen juntos en un solo movimiento (desde los dos widgets del panel, por ejemplo).
 - **Banda muerta** (1°): un movimiento más cercano que esto al anterior no se vuelve a enviar mientras el rotor aún va de camino o ya ha llegado.
 - **Plazo** (10 s): un movimiento que no puede salir en este tiempo se descarta, nunca se envía tarde. El Drive también rechaza un movimiento que llega después de su plazo.
 - **Stop** siempre va primero, enseguida, y descarta un movimiento en espera.

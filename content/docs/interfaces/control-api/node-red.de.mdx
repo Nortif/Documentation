@@ -88,6 +88,7 @@ Senden Sie ihm in `msg.payload`, was er tun soll. Der Token braucht **Lesen und 
 |---|---|
 | `120` | Dreht auf Azimut 120° |
 | `{"azimuth": 120, "elevation": 30}` | Dreht Azimut und Elevation zusammen (wählen Sie im Knoten den Rotor für **Elevation**; Drive-Firmware 0.1.54 oder neuer) |
+| `{"elevation": 30}` | Dreht nur den Elevationsrotor (wählen Sie im Knoten den Rotor für **Elevation**) |
 | `"stop"` | Stoppt sofort |
 | `{"preset": "P1"}` | Fährt ein Preset des Drive an |
 | `{"command": "clear_fault"}` | Löscht einen Blockier-, Überstrom- oder Einfrierfehler, damit der Rotor wieder Bewegungen annimmt |
@@ -116,7 +117,7 @@ Fehler (ein falsches Payload, ein abgelehnter Token, ein Drive offline) gehen an
 
 Ein Flow kann jede Sekunde einen neuen Azimut senden; Ihr Token erlaubt 60 Befehle pro Minute. Der Knoten sendet nur, was zählt:
 
-- **Mindestabstand** (2 s): höchstens eine Bewegung pro Abstand; wenn die Zeit kommt, geht der letzte Azimut hinaus, ältere werden verworfen.
+- **Mindestabstand** (2 s): höchstens eine Bewegung pro Abstand; wenn die Zeit kommt, geht der letzte Azimut hinaus, ältere werden verworfen. Ein Azimut und eine Elevation, die innerhalb des Abstands ankommen, gehen zusammen als eine Bewegung hinaus (zum Beispiel von den beiden Dashboard-Widgets).
 - **Totband** (1°): Eine Bewegung, die näher als dieser Wert an der letzten liegt, wird nicht erneut gesendet, solange der Rotor noch unterwegs oder schon dort ist.
 - **Frist** (10 s): Eine Bewegung, die nicht innerhalb dieser Zeit hinausgehen kann, wird verworfen, nie verspätet gesendet. Auch der Drive lehnt eine Bewegung ab, die nach ihrer Frist ankommt.
 - **Stop** geht immer zuerst, sofort, und verwirft eine wartende Bewegung.

@@ -88,6 +88,7 @@ Envie-lhe o que fazer em `msg.payload`. O token precisa de **Leitura e controlo*
 |---|---|
 | `120` | Roda para o azimute 120° |
 | `{"azimuth": 120, "elevation": 30}` | Roda azimute e elevação em conjunto (escolha o rotor de **Elevação** no nó; firmware do Drive 0.1.54 ou posterior) |
+| `{"elevation": 30}` | Roda apenas o rotor de elevação (escolha o rotor de **Elevação** no nó) |
 | `"stop"` | Para de imediato |
 | `{"preset": "P1"}` | Vai para uma predefinição do Drive |
 | `{"command": "clear_fault"}` | Limpa uma avaria de bloqueio, sobrecorrente ou congelamento, para que o rotor volte a aceitar movimentos |
@@ -116,7 +117,7 @@ Os erros (um payload errado, um token recusado, um Drive offline) vão para um n
 
 Um fluxo pode enviar um azimute novo a cada segundo; o seu token permite 60 comandos por minuto. O nó só envia o que importa:
 
-- **Intervalo mínimo** (2 s): no máximo um movimento por intervalo; quando chega a altura, sai o último azimute e os anteriores são descartados.
+- **Intervalo mínimo** (2 s): no máximo um movimento por intervalo; quando chega a altura, sai o último azimute e os anteriores são descartados. Um azimute e uma elevação que chegam dentro do intervalo seguem juntos como um só movimento (a partir dos dois widgets do painel, por exemplo).
 - **Banda morta** (1°): um movimento mais próximo do que este valor do anterior não volta a ser enviado enquanto o rotor ainda está a caminho ou já chegou.
 - **Prazo** (10 s): um movimento que não pode sair neste tempo é descartado, nunca enviado tarde. O Drive também recusa um movimento que chega depois do seu prazo.
 - **Stop** vai sempre primeiro, de imediato, e descarta um movimento em espera.

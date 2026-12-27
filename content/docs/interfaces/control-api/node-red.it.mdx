@@ -88,6 +88,7 @@ Mandagli cosa fare in `msg.payload`. Il token deve avere **Lettura e controllo**
 |---|---|
 | `120` | Ruota verso l’azimut 120° |
 | `{"azimuth": 120, "elevation": 30}` | Ruota azimut ed elevazione insieme (scegli il rotore di **Elevazione** nel nodo; firmware del Drive 0.1.54 o successivo) |
+| `{"elevation": 30}` | Ruota solo il rotore di elevazione (scegli il rotore di **Elevazione** nel nodo) |
 | `"stop"` | Si ferma subito |
 | `{"preset": "P1"}` | Va a un preset del Drive |
 | `{"command": "clear_fault"}` | Cancella un guasto di blocco, sovracorrente o congelamento, così il rotore accetta di nuovo i movimenti |
@@ -116,7 +117,7 @@ Gli errori (un payload errato, un token rifiutato, un Drive offline) vanno a un 
 
 Un flusso può inviare un nuovo azimut ogni secondo; il tuo token consente 60 comandi al minuto. Il nodo invia solo ciò che conta:
 
-- **Intervallo minimo** (2 s): al massimo un movimento per intervallo; quando arriva il momento parte l’ultimo azimut e i precedenti vengono scartati.
+- **Intervallo minimo** (2 s): al massimo un movimento per intervallo; quando arriva il momento parte l’ultimo azimut e i precedenti vengono scartati. Un azimut e un’elevazione che arrivano entro l’intervallo partono insieme come un solo movimento (dai due widget della dashboard, per esempio).
 - **Banda morta** (1°): un movimento più vicino di questo valore al precedente non viene inviato di nuovo mentre il rotore è ancora in viaggio o già arrivato.
 - **Scadenza** (10 s): un movimento che non può partire entro questo tempo viene scartato, mai inviato in ritardo. Anche il Drive rifiuta un movimento che arriva dopo la sua scadenza.
 - **Stop** va sempre per primo, subito, e scarta un movimento in attesa.

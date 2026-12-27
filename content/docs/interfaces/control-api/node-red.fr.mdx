@@ -88,6 +88,7 @@ Envoyez-lui quoi faire dans `msg.payload`. Le jeton doit avoir **Lecture et comm
 |---|---|
 | `120` | Tourne vers l’azimut 120° |
 | `{"azimuth": 120, "elevation": 30}` | Tourne l’azimut et l’élévation ensemble (choisissez le rotor d’**Élévation** dans le nœud ; firmware du Drive 0.1.54 ou plus récent) |
+| `{"elevation": 30}` | Tourne seulement le rotor d’élévation (choisissez le rotor d’**Élévation** dans le nœud) |
 | `"stop"` | S’arrête aussitôt |
 | `{"preset": "P1"}` | Va à un preset du Drive |
 | `{"command": "clear_fault"}` | Efface un défaut de blocage, de surintensité ou de gel, pour que le rotor accepte de nouveau les déplacements |
@@ -116,7 +117,7 @@ Les erreurs (un payload incorrect, un jeton refusé, un Drive hors ligne) vont v
 
 Un flux peut envoyer un nouvel azimut chaque seconde ; votre jeton permet 60 commandes par minute. Le nœud n’envoie que ce qui compte :
 
-- **Intervalle minimum** (2 s) : au plus un déplacement par intervalle ; le moment venu, le dernier azimut part et les plus anciens sont abandonnés.
+- **Intervalle minimum** (2 s) : au plus un déplacement par intervalle ; le moment venu, le dernier azimut part et les plus anciens sont abandonnés. Un azimut et une élévation qui arrivent dans l’intervalle partent ensemble en un seul déplacement (depuis les deux widgets du tableau de bord, par exemple).
 - **Zone morte** (1°) : un déplacement plus proche que cette valeur du précédent n’est pas renvoyé tant que le rotor est encore en route ou déjà arrivé.
 - **Délai** (10 s) : un déplacement qui ne peut pas partir dans ce temps est abandonné, jamais envoyé en retard. Le Drive refuse aussi un déplacement qui arrive après son délai.
 - **Stop** passe toujours en premier, aussitôt, et abandonne un déplacement en attente.

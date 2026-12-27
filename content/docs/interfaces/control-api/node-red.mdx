@@ -88,6 +88,7 @@ Send it what to do in `msg.payload`. The token needs **Read and control**.
 |---|---|
 | `120` | Turns to azimuth 120° |
 | `{"azimuth": 120, "elevation": 30}` | Turns azimuth and elevation together (choose the **Elevation** rotator in the node; Drive firmware 0.1.54 or later) |
+| `{"elevation": 30}` | Turns only the elevation rotator (choose the **Elevation** rotator in the node) |
 | `"stop"` | Stops at once |
 | `{"preset": "P1"}` | Goes to a preset of the Drive |
 | `{"command": "clear_fault"}` | Clears a stall, over-current or frozen fault, so the rotator accepts moves again |
@@ -116,7 +117,7 @@ Errors (a wrong payload, a refused token, an offline Drive) go to a **catch** no
 
 A flow can send a new azimuth every second; your token allows 60 commands a minute. The node sends only what matters:
 
-- **Minimum interval** (2 s): at most one move per interval; when the time comes, the latest azimuth goes out and older ones are dropped.
+- **Minimum interval** (2 s): at most one move per interval; when the time comes, the latest azimuth goes out and older ones are dropped. An azimuth and an elevation that arrive within the interval go out together as one move (from the two dashboard widgets, for example).
 - **Deadband** (1°): a move closer than this to the last one is not sent again while the rotator is still on its way or already there.
 - **Deadline** (10 s): a move that cannot leave within this time is dropped, never sent late. The Drive also refuses a move that arrives after its deadline.
 - **Stop** always goes first, at once, and drops a waiting move.
