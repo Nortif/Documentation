@@ -138,6 +138,44 @@ Lit Nortif Control à chaque message reçu et place la réponse dans `msg.payloa
 
 `msg.station_id` et `msg.device_id` remplacent la station et le Drive choisis dans le nœud. Pour suivre un rotor, utilisez plutôt **nortif state** : il n’a besoin d’aucune requête.
 
+## Widgets du tableau de bord
+
+Pour voir l’antenne sur une page de [Node-RED Dashboard 2](https://flows.nodered.org/node/@flowfuse/node-red-dashboard) et la tourner d’un clic, installez aussi les widgets : ouvrez le menu › **Gérer la palette** › **Installer**, cherchez `@nortif/node-red-dashboard-2-rotator` et choisissez **Installer**. Les widgets apparaissent dans la palette, dans le groupe **dashboard 2**.
+
+<NodeRedShot name="widgets.light" alt="Un tableau de bord avec l’antenne sur un globe polaire centré sur la station, avec le côté nuit, et sur une jauge d’élévation, avec un bouton Stop rouge" />
+
+| Widget | Affiche | Envoie |
+|---|---|---|
+| **nortif azimuth** | L’antenne et sa cible sur un globe polaire centré sur votre station, ou sur une rose | L’azimut choisi : `msg.payload = 120` |
+| **nortif elevation** | L’élévation et sa cible, de l’horizon au zénith ou jusqu’à l’horizon opposé | L’élévation choisie : `{"elevation": 30}` |
+
+Reliez-les ainsi :
+
+1. **nortif state** du rotor d’azimut › **nortif azimuth**, et **nortif state** du rotor d’élévation › **nortif elevation**.
+2. Un nœud inject qui se déclenche une fois au démarrage › **nortif get** avec **Lire** sur **Station** › **nortif azimuth**. Le globe polaire a besoin de la position de la station ; sans elle, le widget affiche la rose.
+3. Les deux widgets › **nortif rotate**, avec les rotors d’azimut et d’élévation choisis. Un azimut et une élévation choisis dans l’intervalle minimum partent en un seul déplacement.
+
+Cliquez ou faites glisser sur un widget : il envoie un déplacement quand vous relâchez. Il n’envoie rien tant que le Drive est hors ligne (l’antenne est dessinée en gris et en pointillés) ni avant l’arrivée du premier état du rotor. Un widget ne transmet jamais les messages qu’il reçoit, et il garde le dernier état et la position de la station : une page du tableau de bord ouverte plus tard les affiche aussitôt.
+
+### Réglages
+
+<NodeRedShot name="azimuth.fr" alt="La boîte de dialogue de nortif azimuth avec groupe, taille, vue, antenne bidirectionnelle, libellé et nom" />
+
+- **Vue** (nortif azimuth) : **Globe polaire** montre le monde vu depuis votre station, avec le côté nuit ; l’antenne pointe le long du grand cercle sur lequel elle rayonne. **Rose** montre l’azimut seul.
+- **Antenne** (nortif azimuth) : cochez **Antenne bidirectionnelle** pour dessiner aussi l’extrémité arrière, en pointillés et plus claire, pour un dipôle ou une autre antenne qui rayonne dans les deux sens.
+- **Plage** (nortif elevation) : **0° à 90°** pour un quart de cercle de l’horizon au zénith, **0° à 180°** pour les rotors qui passent par-dessus jusqu’à l’horizon opposé.
+- **Taille** : la largeur et la hauteur du widget dans la grille du tableau de bord. **Libellé** : un titre au-dessus du widget.
+
+<NodeRedShot name="elevation.fr" alt="La boîte de dialogue de nortif elevation avec groupe, taille, plage, libellé et nom" />
+
+Les widgets suivent le thème clair ou sombre du tableau de bord. Les points cardinaux et les avis suivent la langue de l’ordinateur sur lequel tourne Node-RED.
+
+<NodeRedShot name="widgets.dark" alt="Le même tableau de bord avec un thème sombre" />
+
+### Exemple
+
+Ouvrez le menu › **Importer** › **Exemples** › **@nortif/node-red-dashboard-2-rotator** › **Antenna on a polar globe** : les deux widgets, un bouton **Stop** rouge, **nortif get**, deux nœuds **nortif state** et **nortif rotate**, sur la page du tableau de bord `http://<votre Node-RED>/dashboard/antenna`. Dans chaque nœud Nortif, choisissez votre station et votre Drive, et dans **nortif rotate** les deux rotors ; puis choisissez **Déployer**. Sans rotor d’élévation, supprimez le widget d’élévation et son nœud **nortif state**.
+
 ## Exemples
 
 Ouvrez le menu › **Importer** › **Exemples** › **@nortif/node-red** :

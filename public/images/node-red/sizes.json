@@ -27,9 +27,65 @@
     526,
     430
   ],
+  "azimuth.de": [
+    501,
+    400
+  ],
+  "azimuth.en": [
+    501,
+    400
+  ],
+  "azimuth.es": [
+    501,
+    400
+  ],
+  "azimuth.fr": [
+    501,
+    400
+  ],
+  "azimuth.it": [
+    501,
+    400
+  ],
+  "azimuth.ja": [
+    501,
+    400
+  ],
+  "azimuth.pt": [
+    501,
+    400
+  ],
   "dashboard": [
     900,
     560
+  ],
+  "elevation.de": [
+    501,
+    363
+  ],
+  "elevation.en": [
+    501,
+    363
+  ],
+  "elevation.es": [
+    501,
+    363
+  ],
+  "elevation.fr": [
+    501,
+    363
+  ],
+  "elevation.it": [
+    501,
+    363
+  ],
+  "elevation.ja": [
+    501,
+    363
+  ],
+  "elevation.pt": [
+    501,
+    363
   ],
   "flow.de": [
     1000,
@@ -86,5 +142,13 @@
   "rotate.pt": [
     500,
     602
+  ],
+  "widgets.dark": [
+    1100,
+    620
+  ],
+  "widgets.light": [
+    1100,
+    620
   ]
 }

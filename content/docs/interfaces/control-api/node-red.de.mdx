@@ -138,6 +138,44 @@ Liest bei jeder ankommenden Nachricht aus Nortif Control und legt die Antwort in
 
 `msg.station_id` und `msg.device_id` ersetzen die im Knoten gewählte Station und den Drive. Um einem Rotor zu folgen, nutzen Sie besser **nortif state**: Er braucht keine Anfragen.
 
+## Dashboard-Widgets
+
+Um die Antenne auf einer Seite von [Node-RED Dashboard 2](https://flows.nodered.org/node/@flowfuse/node-red-dashboard) zu sehen und mit einem Klick zu drehen, installieren Sie auch die Widgets: Öffnen Sie das Menü › **Palette verwalten** › **Installation**, suchen Sie `@nortif/node-red-dashboard-2-rotator` und wählen Sie **Installieren**. Die Widgets erscheinen in der Palette in der Gruppe **dashboard 2**.
+
+<NodeRedShot name="widgets.light" alt="Ein Dashboard mit der Antenne auf einem Polarglobus mit der Station in der Mitte und der Nachtseite sowie auf einer Elevationsanzeige, mit einer roten Schaltfläche Stop" />
+
+| Widget | Zeigt | Sendet |
+|---|---|---|
+| **nortif azimuth** | Die Antenne und ihr Ziel auf einem Polarglobus mit Ihrer Station in der Mitte oder auf einer Rose | Den gewählten Azimut: `msg.payload = 120` |
+| **nortif elevation** | Die Elevation und ihr Ziel, vom Horizont bis zum Zenit oder bis zum gegenüberliegenden Horizont | Die gewählte Elevation: `{"elevation": 30}` |
+
+Verbinden Sie sie so:
+
+1. **nortif state** für den Azimutrotor › **nortif azimuth** und **nortif state** für den Elevationsrotor › **nortif elevation**.
+2. Ein Inject-Knoten, der einmal beim Start auslöst › **nortif get** mit **Lesen** auf **Station** › **nortif azimuth**. Der Polarglobus braucht die Position der Station; ohne sie zeigt das Widget die Rose.
+3. Beide Widgets › **nortif rotate**, mit gewähltem Azimut- und Elevationsrotor. Ein Azimut und eine Elevation, die innerhalb des Mindestabstands gewählt werden, gehen als eine Bewegung hinaus.
+
+Klicken oder ziehen Sie auf einem Widget: Es sendet beim Loslassen eine Bewegung. Es sendet nichts, solange der Drive offline ist (die Antenne wird grau und gestrichelt gezeichnet), und nichts, bevor der erste Zustand des Rotors eintrifft. Ein Widget gibt die empfangenen Nachrichten nie weiter und behält den letzten Zustand und die Position der Station, sodass eine später geöffnete Dashboard-Seite sie sofort zeigt.
+
+### Einstellungen
+
+<NodeRedShot name="azimuth.de" alt="Der Dialog von nortif azimuth mit Gruppe, Größe, Ansicht, bidirektionaler Antenne, Beschriftung und Name" />
+
+- **Ansicht** (nortif azimuth): **Polarglobus** zeigt die Welt von Ihrer Station aus, mit der Nachtseite; die Antenne zeigt entlang des Großkreises, auf dem sie strahlt. **Rose** zeigt nur den Azimut.
+- **Antenne** (nortif azimuth): Kreuzen Sie **Bidirektionale Antenne** an, um auch das hintere Ende zu zeichnen, gestrichelt und heller, für einen Dipol oder eine andere Antenne, die in beide Richtungen strahlt.
+- **Bereich** (nortif elevation): **0° bis 90°** für einen Viertelkreis vom Horizont bis zum Zenit, **0° bis 180°** für Rotoren, die über Kopf bis zum gegenüberliegenden Horizont drehen.
+- **Größe**: Breite und Höhe des Widgets im Raster des Dashboards. **Beschriftung**: ein Titel über dem Widget.
+
+<NodeRedShot name="elevation.de" alt="Der Dialog von nortif elevation mit Gruppe, Größe, Bereich, Beschriftung und Name" />
+
+Die Widgets folgen dem hellen oder dunklen Design des Dashboards. Die Himmelsrichtungen und Hinweise folgen der Sprache des Computers, auf dem Node-RED läuft.
+
+<NodeRedShot name="widgets.dark" alt="Dasselbe Dashboard in einem dunklen Design" />
+
+### Beispiel
+
+Öffnen Sie das Menü › **Import** › **Beispiele** › **@nortif/node-red-dashboard-2-rotator** › **Antenna on a polar globe**: beide Widgets, eine rote Schaltfläche **Stop**, **nortif get**, zwei Knoten **nortif state** und **nortif rotate**, auf der Dashboard-Seite `http://<Ihr Node-RED>/dashboard/antenna`. Wählen Sie in jedem Nortif-Knoten Ihre Station und Ihren Drive und in **nortif rotate** die beiden Rotoren; wählen Sie dann **Übernahme (deploy)**. Ohne Elevationsrotor löschen Sie das Elevations-Widget und seinen Knoten **nortif state**.
+
 ## Beispiele
 
 Öffnen Sie das Menü › **Import** › **Beispiele** › **@nortif/node-red**:

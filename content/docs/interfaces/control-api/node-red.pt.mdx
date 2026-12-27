@@ -138,6 +138,44 @@ Lê do Nortif Control sempre que chega uma mensagem e coloca a resposta em `msg.
 
 `msg.station_id` e `msg.device_id` substituem a estação e o Drive escolhidos no nó. Para seguir um rotor, use antes o **nortif state**: não precisa de pedidos.
 
+## Widgets do painel
+
+Para ver a antena numa página do [Node-RED Dashboard 2](https://flows.nodered.org/node/@flowfuse/node-red-dashboard) e rodá-la com um clique, instale também os widgets: abra o menu › **Manage palette** › **Install**, procure `@nortif/node-red-dashboard-2-rotator` e escolha **Install**. Os widgets aparecem na paleta, no grupo **dashboard 2**.
+
+<NodeRedShot name="widgets.light" alt="Um painel com a antena num globo polar centrado na estação, com o lado noturno, e num indicador de elevação, com um botão Stop vermelho" />
+
+| Widget | Mostra | Envia |
+|---|---|---|
+| **nortif azimuth** | A antena e o seu alvo num globo polar centrado na sua estação, ou numa rosa | O azimute escolhido: `msg.payload = 120` |
+| **nortif elevation** | A elevação e o seu alvo, do horizonte ao zénite ou até ao horizonte oposto | A elevação escolhida: `{"elevation": 30}` |
+
+Ligue-os assim:
+
+1. **nortif state** do rotor de azimute › **nortif azimuth**, e **nortif state** do rotor de elevação › **nortif elevation**.
+2. Um nó inject que dispara uma vez no arranque › **nortif get** com **Ler** em **Estação** › **nortif azimuth**. O globo polar precisa da posição da estação; sem ela, o widget mostra a rosa.
+3. Os dois widgets › **nortif rotate**, com os rotores de azimute e de elevação escolhidos. Um azimute e uma elevação escolhidos dentro do intervalo mínimo seguem como um só movimento.
+
+Clique ou arraste sobre um widget: envia um movimento ao largar. Não envia nada enquanto o Drive está offline (a antena é desenhada a cinzento e tracejada) nem antes de chegar o primeiro estado do rotor. Um widget nunca reencaminha as mensagens que recebe e guarda o último estado e a posição da estação, por isso uma página do painel aberta mais tarde mostra-os de imediato.
+
+### Definições
+
+<NodeRedShot name="azimuth.pt" alt="O diálogo do nortif azimuth com grupo, tamanho, vista, antena bidirecional, etiqueta e nome" />
+
+- **Vista** (nortif azimuth): **Globo polar** mostra o mundo visto da sua estação, com o lado noturno; a antena aponta ao longo do círculo máximo em que irradia. **Rosa** mostra só o azimute.
+- **Antena** (nortif azimuth): marque **Antena bidirecional** para desenhar também a extremidade traseira, tracejada e mais clara, para um dipolo ou outra antena que irradia nos dois sentidos.
+- **Intervalo** (nortif elevation): **0° a 90°** para um quarto de círculo do horizonte ao zénite, **0° a 180°** para rotores que passam por cima até ao horizonte oposto.
+- **Tamanho**: a largura e a altura do widget na grelha do painel. **Etiqueta**: um título por cima do widget.
+
+<NodeRedShot name="elevation.pt" alt="O diálogo do nortif elevation com grupo, tamanho, intervalo, etiqueta e nome" />
+
+Os widgets seguem o tema claro ou escuro do painel. Os pontos cardeais e os avisos seguem o idioma do computador onde o Node-RED funciona.
+
+<NodeRedShot name="widgets.dark" alt="O mesmo painel com um tema escuro" />
+
+### Exemplo
+
+Abra o menu › **Import** › **Examples** › **@nortif/node-red-dashboard-2-rotator** › **Antenna on a polar globe**: os dois widgets, um botão **Stop** vermelho, **nortif get**, dois nós **nortif state** e **nortif rotate**, na página do painel `http://<o seu Node-RED>/dashboard/antenna`. Em cada nó Nortif, escolha a sua estação e o seu Drive, e no **nortif rotate** os dois rotores; depois escolha **Deploy**. Sem rotor de elevação, apague o widget de elevação e o seu nó **nortif state**.
+
 ## Exemplos
 
 Abra o menu › **Import** › **Examples** › **@nortif/node-red**:
