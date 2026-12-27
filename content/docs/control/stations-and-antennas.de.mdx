@@ -70,6 +70,29 @@ Die Helix ist rechtwinklig rechts neben der Kreuzyagi montiert und zeigt daher 9
 2. Geben Sie `120` in das Zielfeld ein und wählen Sie **Los**.
 3. Der Rotor dreht auf 30°: Die Kreuzyagi zeigt auf 30°, die Helix auf 120°.
 
+## Eine bidirektionale Antenne [#bidirectional]
+
+Ein Dipol oder eine andere Antenne, die in zwei entgegengesetzte Richtungen gleich arbeitet, ist bidirektional: In den Drive-Einstellungen ist ihre **Richtcharakteristik** **Bidirektional** (siehe [Antennen an diesem Mast](/de/control/drive-settings#mast)). Nur ein Azimutrotor ohne Elevationsrotor kann eine haben.
+
+<Shot name="bidir-card.de" alt="Die Karte eines 40-m-Dipols mit beiden Enden auf der Kompassrose" />
+
+<Legend>
+1. Das vordere Ende, wohin die Antenne wie gewohnt zeigt.
+2. Das hintere Ende, gestrichelt, auf dem entgegengesetzten Kurs.
+</Legend>
+
+- Die Kompassrose und die Seite der Antenne zeigen beide Enden. Kurs und Zielfeld gelten für das vordere Ende.
+- **Los**, die Presets und die Satellitenverfolgung drehen das Ende, das die kürzere Drehung braucht. Der Rotor bewegt sich weniger, und die Antenne bedient das Ziel mit jedem ihrer Enden.
+- Die Seite der Antenne nennt unter ihrem Namen **bidirektionale Antenne**, und ein Ort im Zielfenster hat **Beide Wege** statt einer Wahl: siehe [Kurzer oder langer Weg](/de/control/targets#long-path).
+
+### Beispiel: ein 40-m-Dipol quer zu einem Tribander
+
+Der Dipol ist quer zum Boom des Tribanders montiert, er zeigt also 90° im Uhrzeigersinn neben ihn, und er ist bidirektional.
+
+1. Wählen Sie auf der Karte unter **Antenne** `40 m dipole`. Der Dipol zeigt jetzt auf 150°, sein hinteres Ende also auf 330°.
+2. Geben Sie `320` in das Zielfeld ein und wählen Sie **Los**.
+3. Der Rotor dreht um 10°: Das hintere Ende zeigt jetzt auf 320°, das vordere auf 140°. Eine gerichtete Antenne hätte sich um 170° gedreht.
+
 ## Umdrehung unbekannt [#turn-not-known]
 
 Ein Rotor mit Nortif Sense kann mehr als 360° drehen und erreicht manche Richtungen auf zwei Umdrehungen. Weiß der Drive nicht, auf welcher Umdrehung er steht, etwa weil der Rotor bei ausgeschaltetem Drive gedreht wurde, zeigen die Karte und die Seite der Antenne **Umdrehung unbekannt**. **Los** und die Presets warten, bis die Umdrehung wieder bekannt ist.

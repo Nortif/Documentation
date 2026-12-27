@@ -1108,6 +1108,10 @@
             "type": "boolean",
             "description": "The Drive firmware takes end-stops and operational limits (configuration v14): the limits_set procedure, set_turn and a timed jog of up to 60 s; it reported end_stops on its rotators"
           },
+          "settings_v15_supported": {
+            "type": "boolean",
+            "description": "The Drive firmware takes bidirectional antennas (configuration v15): it reported bidirectional on its rotators"
+          },
           "settings_v5_supported": {
             "type": "boolean",
             "description": "The Drive firmware takes the temperature calibration coldstart.temp_cal (configuration v5): it reported it"
@@ -1412,6 +1416,7 @@
           "settings_v12_supported",
           "settings_v13_supported",
           "settings_v14_supported",
+          "settings_v15_supported",
           "settings_v5_supported",
           "settings_v4_supported",
           "sense_info",
@@ -1697,6 +1702,11 @@
             "maximum": 180,
             "description": "Where it points relative to the reference antenna, degrees clockwise (-180 to 180); the first antenna has 0",
             "example": 90
+          },
+          "bidirectional": {
+            "description": "The antenna is bidirectional (it serves both ends): gauges show both ends and moves take the nearer one. Only on an azimuth rotator without an elevation rotator; absent or false means directional",
+            "example": true,
+            "type": "boolean"
           }
         },
         "required": [

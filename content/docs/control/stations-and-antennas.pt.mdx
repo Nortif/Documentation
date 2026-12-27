@@ -70,6 +70,29 @@ A hélice está montada em ângulo reto à direita da yagi cruzada, por isso apo
 2. Escreva `120` no campo do alvo e escolha **Ir**.
 3. O rotor roda para 30°: a yagi cruzada aponta para 30° e a hélice para 120°.
 
+## Uma antena bidirecional [#bidirectional]
+
+Um dipolo ou outra antena que funciona da mesma forma em duas direções opostas é bidirecional: nas definições do Drive o seu **Diagrama** é **Bidirecional** (consulte [Antenas deste mastro](/pt/control/drive-settings#mast)). Só um rotor de azimute sem rotor de elevação pode ter uma.
+
+<Shot name="bidir-card.pt" alt="O cartão de um dipolo de 40 m com as duas extremidades na rosa dos ventos" />
+
+<Legend>
+1. A extremidade dianteira, para onde a antena aponta como de costume.
+2. A extremidade traseira, tracejada, no rumo oposto.
+</Legend>
+
+- A rosa dos ventos e a página da antena mostram as duas extremidades. O rumo e o campo do alvo são os da extremidade dianteira.
+- **Ir**, as predefinições e o seguimento de satélites rodam a extremidade que precisa da rotação mais curta. O rotor move-se menos, e a antena serve o alvo com qualquer uma das extremidades.
+- A página da antena indica **antena bidirecional** sob o nome, e um local na janela do alvo tem **Ambos os percursos** em vez de uma escolha: consulte [Percurso curto ou percurso longo](/pt/control/targets#long-path).
+
+### Exemplo: um dipolo de 40 m atravessado numa tribanda
+
+O dipolo está montado atravessado no boom da tribanda, por isso aponta 90° no sentido horário em relação a ela, e é bidirecional.
+
+1. No cartão, escolha `40 m dipole` em **Antena**. O dipolo aponta agora para 150°, por isso a extremidade traseira está a 330°.
+2. Escreva `320` no campo do alvo e escolha **Ir**.
+3. O rotor roda 10°: a extremidade traseira aponta agora para 320° e a dianteira para 140°. Uma antena direcional teria rodado 170°.
+
 ## Volta desconhecida [#turn-not-known]
 
 Um rotor com um Nortif Sense pode rodar mais de 360°, por isso chega a algumas direções em duas voltas. Quando o Drive não sabe em que volta está, por exemplo porque o rotor rodou com o Drive desligado, o cartão e a página da antena mostram **Volta desconhecida**. **Ir** e as predefinições esperam até a volta ser de novo conhecida.

@@ -167,6 +167,62 @@
     430,
     564
   ],
+  "bidir-card.de": [
+    484,
+    501
+  ],
+  "bidir-card.en": [
+    484,
+    501
+  ],
+  "bidir-card.es": [
+    484,
+    501
+  ],
+  "bidir-card.fr": [
+    484,
+    501
+  ],
+  "bidir-card.it": [
+    484,
+    501
+  ],
+  "bidir-card.ja": [
+    484,
+    501
+  ],
+  "bidir-card.pt": [
+    484,
+    501
+  ],
+  "both-paths.de": [
+    952,
+    1012
+  ],
+  "both-paths.en": [
+    952,
+    1012
+  ],
+  "both-paths.es": [
+    952,
+    1012
+  ],
+  "both-paths.fr": [
+    952,
+    1012
+  ],
+  "both-paths.it": [
+    952,
+    1012
+  ],
+  "both-paths.ja": [
+    952,
+    1012
+  ],
+  "both-paths.pt": [
+    952,
+    1012
+  ],
   "card.de": [
     484,
     429
@@ -866,6 +922,34 @@
   "mast-dialog.pt": [
     960,
     546
+  ],
+  "mast-pattern.de": [
+    960,
+    666
+  ],
+  "mast-pattern.en": [
+    960,
+    632
+  ],
+  "mast-pattern.es": [
+    960,
+    666
+  ],
+  "mast-pattern.fr": [
+    960,
+    666
+  ],
+  "mast-pattern.it": [
+    960,
+    666
+  ],
+  "mast-pattern.ja": [
+    960,
+    632
+  ],
+  "mast-pattern.pt": [
+    960,
+    666
   ],
   "members.de": [
     952,

@@ -70,6 +70,29 @@ La hélice está montada en ángulo recto a la derecha de la yagi cruzada, así 
 2. Escribe `120` en el campo del objetivo y elige **Ir**.
 3. El rotor gira a 30°: la yagi cruzada apunta a 30° y la hélice a 120°.
 
+## Una antena bidireccional [#bidirectional]
+
+Un dipolo u otra antena que funciona igual en dos direcciones opuestas es bidireccional: en los ajustes del Drive su **Diagrama** es **Bidireccional** (consulta [Antenas de este mástil](/es/control/drive-settings#mast)). Solo puede tenerla un rotor de azimut sin rotor de elevación.
+
+<Shot name="bidir-card.es" alt="La tarjeta de un dipolo de 40 m con sus dos extremos en la rosa de los vientos" />
+
+<Legend>
+1. El extremo delantero, adonde apunta la antena como siempre.
+2. El extremo trasero, discontinuo, en el rumbo opuesto.
+</Legend>
+
+- La rosa de los vientos y la página de la antena muestran los dos extremos. El rumbo y el campo del objetivo son los del extremo delantero.
+- **Ir**, los presets y el seguimiento de satélites giran el extremo que necesita el giro más corto. El rotor se mueve menos, y la antena sirve al objetivo con cualquiera de sus extremos.
+- La página de la antena dice **antena bidireccional** bajo su nombre, y un lugar en la ventana del objetivo tiene **Ambos caminos** en lugar de una elección: consulta [Camino corto o camino largo](/es/control/targets#long-path).
+
+### Ejemplo: un dipolo de 40 m cruzado sobre una tribanda
+
+El dipolo está montado en cruz sobre el boom de la tribanda, así que apunta 90° en sentido horario respecto a ella, y es bidireccional.
+
+1. En la tarjeta, elige `40 m dipole` en **Antena**. El dipolo apunta ahora a 150°, así que su extremo trasero está en 330°.
+2. Escribe `320` en el campo del objetivo y elige **Ir**.
+3. El rotor gira 10°: el extremo trasero apunta ahora a 320° y el delantero a 140°. Una antena direccional habría girado 170°.
+
 ## Vuelta desconocida [#turn-not-known]
 
 Un rotor con un Nortif Sense puede girar más de 360°, así que llega a algunas direcciones en dos vueltas. Cuando el Drive no sabe en qué vuelta está, por ejemplo porque el rotor giró con el Drive apagado, la tarjeta y la página de la antena muestran **Vuelta desconocida**. **Ir** y los presets esperan hasta que se vuelve a conocer la vuelta.

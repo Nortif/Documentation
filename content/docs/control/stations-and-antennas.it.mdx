@@ -70,6 +70,29 @@ L'elica è montata ad angolo retto a destra della yagi incrociata, quindi punta 
 2. Scrivi `120` nel campo dell'obiettivo e scegli **Vai**.
 3. Il rotore gira a 30°: la yagi incrociata punta a 30° e l'elica a 120°.
 
+## Un'antenna bidirezionale [#bidirectional]
+
+Un dipolo o un'altra antenna che funziona allo stesso modo in due direzioni opposte è bidirezionale: nelle impostazioni del Drive il suo **Diagramma** è **Bidirezionale** (vedi [Antenne su questo palo](/it/control/drive-settings#mast)). Solo un rotore di azimut senza rotore di elevazione può averne una.
+
+<Shot name="bidir-card.it" alt="La scheda di un dipolo per i 40 m con le due estremità sulla rosa dei venti" />
+
+<Legend>
+1. L'estremità anteriore, dove l'antenna punta come sempre.
+2. L'estremità posteriore, tratteggiata, all'orientamento opposto.
+</Legend>
+
+- La rosa dei venti e la pagina dell'antenna mostrano le due estremità. L'orientamento e il campo dell'obiettivo sono quelli dell'estremità anteriore.
+- **Vai**, i preset e l'inseguimento dei satelliti ruotano l'estremità che richiede la rotazione più breve. Il rotore si muove meno, e l'antenna serve l'obiettivo con l'una o l'altra estremità.
+- La pagina dell'antenna riporta **antenna bidirezionale** sotto il nome, e un luogo nella finestra dell'obiettivo ha **Entrambi i percorsi** invece di una scelta: vedi [Percorso breve o percorso lungo](/it/control/targets#long-path).
+
+### Esempio: un dipolo per i 40 m di traverso su una tribanda
+
+Il dipolo è montato di traverso sul boom della tribanda, quindi punta 90° in senso orario rispetto a essa, ed è bidirezionale.
+
+1. Sulla scheda, scegli `40 m dipole` in **Antenna**. Il dipolo punta ora a 150°, quindi la sua estremità posteriore è a 330°.
+2. Scrivi `320` nel campo dell'obiettivo e scegli **Vai**.
+3. Il rotore gira di 10°: l'estremità posteriore punta ora a 320° e quella anteriore a 140°. Un'antenna direttiva avrebbe girato di 170°.
+
 ## Giro sconosciuto [#turn-not-known]
 
 Un rotore con un Nortif Sense può ruotare più di 360°, quindi raggiunge alcune direzioni su due giri. Quando il Drive non sa su quale giro si trova, per esempio perché il rotore è stato girato a Drive spento, la scheda e la pagina dell'antenna mostrano **Giro sconosciuto**. **Vai** e i preset attendono finché il giro torna noto.

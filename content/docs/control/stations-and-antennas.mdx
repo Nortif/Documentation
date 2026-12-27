@@ -70,6 +70,29 @@ The helix is mounted at right angles to the right of the cross-Yagi, so it point
 2. Type `120` in the target field and choose **Go**.
 3. The rotator turns to 30°: the cross-Yagi points at 30° and the helix at 120°.
 
+## A bidirectional antenna [#bidirectional]
+
+A dipole or another antenna that works the same in two opposite directions is bidirectional: in the Drive's settings its **Pattern** is **Bidirectional** (see [Antennas on this mast](/en/control/drive-settings#mast)). Only an azimuth rotator without an elevation rotator can have one.
+
+<Shot name="bidir-card.en" alt="The card of a 40 m dipole with both of its ends on the compass rose" />
+
+<Legend>
+1. The front end, where the antenna points as usual.
+2. The back end, dashed, at the opposite heading.
+</Legend>
+
+- The compass rose and the antenna's page show both ends. The heading and the target field are those of the front end.
+- **Go**, the presets and satellite tracking turn the end that needs the shorter turn. The rotator moves less, and the antenna serves the target either way.
+- The antenna's page says **bidirectional antenna** under its name, and a place in the target window has **Both paths** instead of a choice: see [Short path or long path](/en/control/targets#long-path).
+
+### Example: a 40 m dipole across a beam
+
+The dipole is mounted across the boom of the tribander, so it points 90° clockwise of it, and it is bidirectional.
+
+1. On the card, choose `40 m dipole` under **Antenna**. The dipole points at 150° now, so its back end is at 330°.
+2. Type `320` in the target field and choose **Go**.
+3. The rotator turns 10°: the back end now points at 320° and the front end at 140°. A directional antenna would have turned 170°.
+
 ## Turn not known [#turn-not-known]
 
 A rotator with a Nortif Sense can turn more than 360°, so it reaches some directions on two turns. When the Drive does not know which turn it is on, for example because the rotator was turned while the Drive was off, the card and the antenna's page show **Turn not known**. **Go** and the presets wait until the turn is known again.
