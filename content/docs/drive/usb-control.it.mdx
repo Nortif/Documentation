@@ -1,0 +1,89 @@
+---
+title: "Controllo via USB"
+description: "Gira l'antenna da un programma sul computer, tramite la porta USB del Drive, come con un controller Yaesu GS-232."
+---
+
+Con il **controllo via USB**, un programma sul computer accanto al Drive gira l'antenna tramite un cavo USB: Hamlib (rotctld, Gpredict), Ham Radio Deluxe, Logger32, SatPC32, Win-Test con wtRotators o qualsiasi altro programma che comanda un controller **Yaesu GS-232A** o **GS-232B**. Il Drive risponde come quel controller. Il programma non ha bisogno di software Nortif né di una rete.
+
+## Attivalo
+
+1. Collega la porta USB-C del Drive al computer.
+2. Sul Drive, premi **Menu** e apri **Impostazioni › Controllo via USB**. Attiva **Controllo via USB**.
+3. **Formato delle risposte**: **GS-232B** per la maggior parte dei programmi, o **GS-232A** se il tuo programma è impostato su GS-232A.
+4. **Rotore**: il rotore che il programma gira. Questa riga compare solo su un Drive senza una coppia azimut ed elevazione; con una coppia, il programma gira entrambi.
+
+<Screens>
+  <Screen name="screen-uc1" caption="Controllo via USB, disattivato" />
+  <Screen name="screen-uc2" caption="Controllo via USB, attivo" />
+</Screens>
+
+Il computer trova una nuova porta seriale, senza driver da installare: **Dispositivo seriale USB (COM5)** in Gestione dispositivi di Windows, `/dev/cu.usbmodem…` su macOS, `/dev/ttyACM0` su Linux. Mantiene il suo numero ogni volta che colleghi il Drive.
+
+Il controllo via USB resta attivo dopo un riavvio o un'interruzione di corrente, finché non lo disattivi. Un ripristino di fabbrica lo disattiva.
+
+## Configura il tuo programma
+
+Scegli la porta seriale del Drive e un controller Yaesu GS-232B (GS-232A se hai scelto quel formato sul Drive). Va bene qualsiasi velocità: il Drive ignora la velocità e le linee di controllo della porta. Gli esempi usano COM5: usa la porta del tuo Drive.
+
+### Hamlib: rotctld e Gpredict
+
+Avvia `rotctld` con il modello 603 (Yaesu GS-232B; 601 per GS-232A):
+
+```bash
+rotctld -m 603 -r COM5 -s 9600
+```
+
+Su Linux usa `-r /dev/ttyACM0`, su macOS `-r /dev/cu.usbmodem…`. Ora qualsiasi programma che parla con `rotctld` può girare l'antenna. In **Gpredict**: **Edit › Preferences › Interfaces › Rotators › Add new**, host `localhost`, porta `4533`. Poi apri **Antenna Control** dal menu di un modulo, scegli quel rotore e premi **Engage** e **Track**.
+
+### Ham Radio Deluxe (HRD Rotator)
+
+In **HRD Rotator**, scegli il rotore **Yaesu GS-232B Az/El** (o **Yaesu GS-232A Az/El**), la porta COM del Drive e una velocità qualsiasi, poi **Connect**. HRD mostra la posizione sui suoi indicatori e sulla mappa; un doppio clic sulla mappa gira l'antenna.
+
+### SatPC32
+
+1. **Setup › Rotor Setup**: scegli l'interfaccia **Yaesu_GS-232**, salva con il pulsante **Store** in alto e riavvia SatPC32.
+2. SatPC32 avvia il suo driver del rotore **ServerSDX**. In **Setup** di ServerSDX, scegli la porta COM del Drive, 9600 baud e **Az/El**.
+
+### Logger32
+
+1. **Setup › Rotator**: scegli **Yaesu GS232B**, la porta COM del Drive, 9600 baud e **Open rotator port automatically**.
+2. **Turn antenna to SP/LP** gira l'antenna.
+
+### Win-Test e wtRotators
+
+Win-Test invia le direzioni a **wtRotators**, il programma dei rotori installato con Win-Test, che comanda il controller.
+
+1. In Win-Test, **Options › Configure interfaces**: spunta **Enable local network**.
+2. In wtRotators, **Options › Win-Test Network Properties**: togli la spunta da **Disable Communication With Win-Test**.
+3. **Controllers › Add › Yaesu**: scegli la porta COM del Drive, un nome del rotore e ogni antenna con la sua banda.
+4. In Win-Test, **Ctrl+F12** gira l'antenna verso la stazione nel campo del nominativo, **Alt+F12** per il percorso lungo.
+
+### Altri programmi
+
+Qualsiasi programma che comanda un controller Yaesu GS-232A o GS-232B funziona allo stesso modo: scegli quel controller sulla porta del Drive.
+
+## Mentre è attivo
+
+<Screens>
+  <Screen name="screen-uc6" caption="Un movimento dal programma USB" />
+</Screens>
+
+- La barra in alto mostra un'icona USB, e **Impostazioni › Controllo via USB** mostra l'ultimo comando ricevuto e la sua ora.
+- Il primo movimento del programma mostra **Verso 143.0° dal programma USB**.
+- **I comandi del Drive vengono prima.** Premi la manopola o **Ferma**, o tocca lo schermo, e il movimento si ferma; i movimenti del programma attendono poi 30 s.
+- **Nortif Control** indica che il controllo via USB è attivo sul Drive e offre solo **Ferma** per i suoi rotori. Movimenti, preset e inseguimenti da Nortif Control attendono finché il controllo via USB non è disattivato. Attivare il controllo via USB ferma un movimento avviato da Nortif Control.
+- Satelliti e Luna si seguono solo da Nortif Control, quindi non si può scegliere un preset in movimento mentre il controllo via USB è attivo.
+- Limiti, protezioni e guasti funzionano come sempre. Il Drive rifiuta un obiettivo fuori dai limiti del rotore.
+- Il parcheggio automatico attende mentre il programma parla con il Drive, e parcheggia quando è rimasto in silenzio per il tempo impostato.
+- La console e gli aggiornamenti del firmware via USB attendono finché il controllo via USB non è disattivato. Gli aggiornamenti tramite Nortif Control funzionano come sempre.
+
+## Comandi
+
+| Comando | Cosa fa il Drive |
+|---|---|
+| `C`, `C2`, `B` | Risponde l'azimut, entrambi o l'elevazione. |
+| `M`, `W` | Gira a quell'azimut, o a quell'azimut e quell'elevazione. |
+| `R`, `L`, `U`, `D` | Gira in senso orario, antiorario, verso l'alto o verso il basso, per al massimo 60 s. |
+| `S`, `A`, `E` | Ferma tutto, l'azimut o l'elevazione. |
+
+I comandi di velocità e di modalità 450° sono accettati e ignorati. Un comando che il Drive non può eseguire (un obiettivo fuori dai limiti, una posizione che non ha) riceve `?>`.

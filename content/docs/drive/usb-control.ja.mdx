@@ -1,0 +1,89 @@
+---
+title: "USB 制御"
+description: "Yaesu GS-232 コントローラーと同じように、Drive の USB ポートを通じてコンピューターのプログラムからアンテナを回します。"
+---
+
+**USB 制御**を使うと、Drive の近くにあるコンピューターのプログラムが USB ケーブルでアンテナを回します。対応するのは Hamlib (rotctld、Gpredict)、Ham Radio Deluxe、Logger32、SatPC32、Win-Test と wtRotators、そのほか **Yaesu GS-232A** または **GS-232B** コントローラーを操作できるすべてのプログラムです。Drive はそのコントローラーとして応答します。プログラム側に Nortif のソフトウェアやネットワークは必要ありません。
+
+## オンにする
+
+1. Drive の USB-C ポートをコンピューターに接続します。
+2. Drive で **メニュー** を押し、**設定 › USB 制御** を開きます。**USB 制御** をオンにします。
+3. **応答形式**: ほとんどのプログラムは **GS-232B** です。プログラムを GS-232A に設定している場合は **GS-232A** を選びます。
+4. **ローテーター**: プログラムが回すローテーターです。この行は方位角と仰角のペアがない Drive でのみ表示されます。ペアがある場合、プログラムは両方を回します。
+
+<Screens>
+  <Screen name="screen-uc1" caption="USB 制御 (オフ)" />
+  <Screen name="screen-uc2" caption="USB 制御 (オン)" />
+</Screens>
+
+コンピューターは新しいシリアル ポートを見つけます。ドライバーのインストールは不要です。Windows のデバイス マネージャーでは **USB シリアル デバイス (COM5)**、macOS では `/dev/cu.usbmodem…`、Linux では `/dev/ttyACM0` です。Drive を接続するたびに同じ番号になります。
+
+USB 制御は、オフにするまで再起動や停電のあともオンのままです。工場出荷時へのリセットでオフになります。
+
+## プログラムを設定する
+
+Drive のシリアル ポートと Yaesu GS-232B コントローラー (Drive で GS-232A を選んだ場合は GS-232A) を選びます。速度はどれでも構いません。Drive は速度とポートの制御線を無視します。例では COM5 を使っています。お使いの Drive のポートに置き換えてください。
+
+### Hamlib: rotctld と Gpredict
+
+モデル 603 (Yaesu GS-232B。GS-232A は 601) で `rotctld` を起動します。
+
+```bash
+rotctld -m 603 -r COM5 -s 9600
+```
+
+Linux では `-r /dev/ttyACM0`、macOS では `-r /dev/cu.usbmodem…` を使います。これで `rotctld` と通信するプログラムからアンテナを回せます。**Gpredict** では **Edit › Preferences › Interfaces › Rotators › Add new** で、ホスト `localhost`、ポート `4533` を設定します。次にモジュールのメニューから **Antenna Control** を開き、そのローテーターを選んで **Engage** と **Track** を押します。
+
+### Ham Radio Deluxe (HRD Rotator)
+
+**HRD Rotator** で、ローテーター **Yaesu GS-232B Az/El** (または **Yaesu GS-232A Az/El**)、Drive の COM ポート、任意の速度を選び、**Connect** を押します。HRD はメーターと地図に位置を表示します。地図をダブルクリックするとアンテナが回ります。
+
+### SatPC32
+
+1. **Setup › Rotor Setup**: インターフェース **Yaesu_GS-232** を選び、上の **Store** ボタンで保存して SatPC32 を再起動します。
+2. SatPC32 はローター ドライバー **ServerSDX** を起動します。ServerSDX の **Setup** で、Drive の COM ポート、9600 baud、**Az/El** を選びます。
+
+### Logger32
+
+1. **Setup › Rotator**: **Yaesu GS232B**、Drive の COM ポート、9600 baud を選び、**Open rotator port automatically** をオンにします。
+2. **Turn antenna to SP/LP** でアンテナが回ります。
+
+### Win-Test と wtRotators
+
+Win-Test は方位を **wtRotators** (Win-Test と一緒にインストールされるローテーター プログラム) に送り、wtRotators がコントローラーを操作します。
+
+1. Win-Test の **Options › Configure interfaces** で **Enable local network** にチェックを入れます。
+2. wtRotators の **Options › Win-Test Network Properties** で **Disable Communication With Win-Test** のチェックを外します。
+3. **Controllers › Add › Yaesu**: Drive の COM ポート、ローテーター名、各アンテナとそのバンドを選びます。
+4. Win-Test で **Ctrl+F12** を押すとコールサイン欄の局へアンテナが回り、**Alt+F12** でロングパスへ回ります。
+
+### その他のソフトウェア
+
+Yaesu GS-232A または GS-232B コントローラーを操作できるプログラムなら、同じように使えます。Drive のポートでそのコントローラーを選んでください。
+
+## オンになっている間
+
+<Screens>
+  <Screen name="screen-uc6" caption="USB プログラムからの移動" />
+</Screens>
+
+- 上部バーに USB アイコンが表示され、**設定 › USB 制御** に最後に受信したコマンドとその時刻が表示されます。
+- プログラムからの最初の移動では **USB プログラムから 143.0° へ移動中** と表示されます。
+- **Drive 本体の操作が優先されます。** つまみか **停止** を押すか画面に触れると移動が止まり、その後 30 s はプログラムからの移動を待機します。
+- **Nortif Control** には Drive で USB 制御がオンになっていることが表示され、その Drive のローテーターには **停止** だけが表示されます。Nortif Control からの移動、プリセット、追尾は USB 制御がオフになるまで待機します。USB 制御をオンにすると、Nortif Control が始めた移動は止まります。
+- 衛星と月の追尾は Nortif Control からのみ行うため、USB 制御がオンの間は動くプリセットを選べません。
+- リミット、保護機能、故障はいつもどおりに働きます。Drive はローテーターのリミット外のターゲットを受け付けません。
+- 自動パークは、プログラムが Drive と通信している間は待機し、設定した時間だけ通信がないとパークします。
+- USB でのコンソールとファームウェアの更新は、USB 制御がオフになるまで使えません。Nortif Control を通じた更新はいつもどおり使えます。
+
+## コマンド
+
+| コマンド | Drive の動作 |
+|---|---|
+| `C`、`C2`、`B` | 方位角、両方、または仰角を返します。 |
+| `M`、`W` | その方位角へ、またはその方位角と仰角へ回します。 |
+| `R`、`L`、`U`、`D` | 時計回り、反時計回り、上、下へ、最長 60 s 回します。 |
+| `S`、`A`、`E` | すべて、方位角、または仰角を止めます。 |
+
+速度と 450° モードのコマンドは受け付けますが無視します。Drive が実行できないコマンド (リミット外のターゲット、Drive が持たない位置) には `?>` を返します。

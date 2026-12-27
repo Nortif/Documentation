@@ -1,0 +1,89 @@
+---
+title: "USB-Steuerung"
+description: "Drehen Sie die Antenne von einem Programm auf dem Computer aus, über den USB-Anschluss des Drive, wie mit einem Yaesu-GS-232-Steuergerät."
+---
+
+Mit der **USB-Steuerung** dreht ein Programm auf dem Computer neben dem Drive die Antenne über ein USB-Kabel: Hamlib (rotctld, Gpredict), Ham Radio Deluxe, Logger32, SatPC32, Win-Test mit wtRotators oder jedes andere Programm, das ein **Yaesu GS-232A** oder **GS-232B** steuert. Der Drive antwortet wie dieses Steuergerät. Das Programm braucht keine Nortif-Software und kein Netzwerk.
+
+## Einschalten
+
+1. Verbinden Sie den USB-C-Anschluss des Drive mit dem Computer.
+2. Drücken Sie am Drive **Menü** und öffnen Sie **Einstellungen › USB-Steuerung**. Schalten Sie **USB-Steuerung** ein.
+3. **Antwortformat**: **GS-232B** für die meisten Programme, oder **GS-232A**, wenn Ihr Programm auf GS-232A eingestellt ist.
+4. **Rotor**: der Rotor, den das Programm dreht. Diese Zeile erscheint nur an einem Drive ohne Azimut-Elevations-Paar; bei einem Paar dreht das Programm beide.
+
+<Screens>
+  <Screen name="screen-uc1" caption="USB-Steuerung, aus" />
+  <Screen name="screen-uc2" caption="USB-Steuerung, ein" />
+</Screens>
+
+Der Computer findet einen neuen seriellen Anschluss, ohne dass ein Treiber zu installieren ist: **Serielles USB-Gerät (COM5)** im Windows-Geräte-Manager, `/dev/cu.usbmodem…` unter macOS, `/dev/ttyACM0` unter Linux. Er behält seine Nummer bei jedem Anschließen des Drive.
+
+Die USB-Steuerung bleibt nach einem Neustart oder Stromausfall eingeschaltet, bis Sie sie ausschalten. Ein Zurücksetzen auf Werkseinstellungen schaltet sie aus.
+
+## Ihr Programm einrichten
+
+Wählen Sie den seriellen Anschluss des Drive und ein Steuergerät Yaesu GS-232B (GS-232A, wenn Sie dieses Format am Drive gewählt haben). Jede Geschwindigkeit funktioniert: Der Drive ignoriert die Geschwindigkeit und die Steuerleitungen des Anschlusses. Die Beispiele verwenden COM5: Nehmen Sie den Anschluss Ihres Drive.
+
+### Hamlib: rotctld und Gpredict
+
+Starten Sie `rotctld` mit Modell 603 (Yaesu GS-232B; 601 für GS-232A):
+
+```bash
+rotctld -m 603 -r COM5 -s 9600
+```
+
+Unter Linux `-r /dev/ttyACM0`, unter macOS `-r /dev/cu.usbmodem…`. Jedes Programm, das mit `rotctld` spricht, kann nun die Antenne drehen. In **Gpredict**: **Edit › Preferences › Interfaces › Rotators › Add new**, Host `localhost`, Port `4533`. Öffnen Sie dann **Antenna Control** im Menü eines Moduls, wählen Sie diesen Rotor und drücken Sie **Engage** und **Track**.
+
+### Ham Radio Deluxe (HRD Rotator)
+
+Wählen Sie in **HRD Rotator** den Rotor **Yaesu GS-232B Az/El** (oder **Yaesu GS-232A Az/El**), den COM-Anschluss des Drive und eine beliebige Geschwindigkeit, dann **Connect**. HRD zeigt die Position auf seinen Anzeigen und der Karte; ein Doppelklick auf die Karte dreht die Antenne.
+
+### SatPC32
+
+1. **Setup › Rotor Setup**: Wählen Sie die Schnittstelle **Yaesu_GS-232**, speichern Sie mit der oberen Schaltfläche **Store** und starten Sie SatPC32 neu.
+2. SatPC32 startet seinen Rotortreiber **ServerSDX**. Wählen Sie in dessen **Setup** den COM-Anschluss des Drive, 9600 Baud und **Az/El**.
+
+### Logger32
+
+1. **Setup › Rotator**: Wählen Sie **Yaesu GS232B**, den COM-Anschluss des Drive, 9600 Baud und **Open rotator port automatically**.
+2. **Turn antenna to SP/LP** dreht die Antenne.
+
+### Win-Test und wtRotators
+
+Win-Test sendet die Kurse an **wtRotators**, das mit Win-Test installierte Rotorprogramm, und dieses steuert das Steuergerät.
+
+1. In Win-Test, **Options › Configure interfaces**: Aktivieren Sie **Enable local network**.
+2. In wtRotators, **Options › Win-Test Network Properties**: Deaktivieren Sie **Disable Communication With Win-Test**.
+3. **Controllers › Add › Yaesu**: Wählen Sie den COM-Anschluss des Drive, einen Rotornamen und jede Antenne mit ihrem Band.
+4. In Win-Test dreht **Strg+F12** die Antenne zur Station im Rufzeichenfeld, **Alt+F12** über den langen Weg.
+
+### Andere Software
+
+Jedes Programm, das ein Yaesu GS-232A oder GS-232B steuert, funktioniert genauso: Wählen Sie dieses Steuergerät am Anschluss des Drive.
+
+## Während sie eingeschaltet ist
+
+<Screens>
+  <Screen name="screen-uc6" caption="Eine Bewegung vom USB-Programm" />
+</Screens>
+
+- Die obere Leiste zeigt ein USB-Symbol, und **Einstellungen › USB-Steuerung** zeigt den letzten empfangenen Befehl mit seiner Uhrzeit.
+- Die erste Bewegung des Programms zeigt **Dreht auf 143.0° über das USB-Programm**.
+- **Die Bedienelemente des Drive haben Vorrang.** Drücken Sie den Knopf oder **Stopp** oder berühren Sie den Bildschirm, und die Bewegung hält an; Bewegungen des Programms warten dann 30 s.
+- **Nortif Control** zeigt an, dass die USB-Steuerung am Drive eingeschaltet ist, und bietet für seine Rotoren nur **Stopp** an. Bewegungen, Presets und Verfolgungen aus Nortif Control warten, bis die USB-Steuerung aus ist. Das Einschalten der USB-Steuerung stoppt eine Bewegung, die Nortif Control gestartet hat.
+- Satelliten und der Mond werden nur über Nortif Control verfolgt, daher lässt sich ein bewegtes Preset nicht wählen, solange die USB-Steuerung eingeschaltet ist.
+- Grenzen, Schutzfunktionen und Fehler wirken wie immer. Der Drive lehnt ein Ziel außerhalb der Grenzen des Rotors ab.
+- Das automatische Parken wartet, solange das Programm mit dem Drive spricht, und parkt, wenn es die eingestellte Zeit lang still war.
+- Konsole und Firmware-Updates über USB warten, bis die USB-Steuerung aus ist. Updates über Nortif Control funktionieren wie gewohnt.
+
+## Befehle
+
+| Befehl | Was der Drive tut |
+|---|---|
+| `C`, `C2`, `B` | Antwortet mit dem Azimut, beiden Werten oder der Elevation. |
+| `M`, `W` | Dreht auf diesen Azimut, oder auf diesen Azimut und diese Elevation. |
+| `R`, `L`, `U`, `D` | Dreht im Uhrzeigersinn, gegen den Uhrzeigersinn, nach oben oder nach unten, höchstens 60 s. |
+| `S`, `A`, `E` | Stoppt alles, den Azimut oder die Elevation. |
+
+Befehle für Geschwindigkeit und 450°-Modus werden angenommen und ignoriert. Ein Befehl, den der Drive nicht ausführen kann (ein Ziel außerhalb der Grenzen, eine Position, die er nicht hat), erhält `?>`.
