@@ -108,6 +108,21 @@ O estacionamento automático envia a antena para a predefinição com a categori
   <Screen name="screen-o8" caption="Estacionamento automático a caminho da predefinição de Estacionamento" />
 </Screens>
 
+## Uma antena bidirecional [#bidirectional]
+
+Um dipolo ou outra antena que funciona da mesma forma em duas direções opostas tem duas extremidades, a 180° uma da outra. Ligue **Menu › Rotores › (rotor) › Antena bidirecional**, ou escolha **Bidirecional** como **Diagrama** da antena no Nortif Control: o Drive usa então a extremidade que precisa da rotação mais curta.
+
+- O indicador mostra a extremidade traseira como uma agulha tracejada.
+- **Ir** e os presets rodam a extremidade que precisa da rotação mais curta dentro dos limites. Quando é a traseira, a ajuda di-lo: **Ir: a traseira roda para …**, com a rotação entre parênteses.
+- Os comandos do Nortif Control e de um programa na porta USB vão exatamente para o rumo que pedem. O Nortif Control escolhe ele próprio a extremidade mais próxima.
+- Só um rotor de azimute sem rotor de elevação tem esta definição.
+
+Exemplo: o dipolo aponta para 279°, por isso a sua extremidade traseira aponta para 99°. Rode o botão até 110°: a ajuda diz **Ir: a traseira roda para 110.0° (+11.0°)**. Prima **Ir**: o rotor roda 11° até 290° e a extremidade traseira aponta para 110°, em vez de rodar 169° para levar para lá a extremidade dianteira. Um preset a 20° funciona da mesma forma: a partir de 250°, o rotor recua 50° até 200° em vez de avançar 130°.
+
+<Screens>
+  <Screen name="screen-o2b" caption="Um alvo a que a extremidade traseira chega primeiro" />
+</Screens>
+
 ## Comando local e remoto
 
 - Quando o Nortif Control move um rotor, o Drive mostra **A ir para … a partir do Nortif Control**. Prima o botão rotativo ou **Parar** para assumir o comando.

@@ -110,6 +110,21 @@ Das automatische Parken fährt die Antenne nach einer Zeit ohne Bewegung zum Pre
   <Screen name="screen-o8" caption="Automatisches Parken auf dem Weg zum Park-Preset" />
 </Screens>
 
+## Eine bidirektionale Antenne [#bidirectional]
+
+Ein Dipol oder eine andere Antenne, die in zwei entgegengesetzte Richtungen gleich arbeitet, hat zwei Enden, 180° voneinander entfernt. Schalten Sie **Menü › Rotoren › (Rotor) › Bidirektionale Antenne** ein oder wählen Sie in Nortif Control **Bidirektional** als **Richtcharakteristik** der Antenne: Der Drive nimmt dann das Ende, das die kürzere Drehung braucht.
+
+- Die Anzeige zeigt das hintere Ende als gestrichelte Nadel.
+- **Los** und die Presets drehen das Ende, das innerhalb der Grenzen die kürzere Drehung braucht. Ist es das hintere Ende, sagt es der Hinweis: **Los: Hinteres Ende auf …**, mit der Drehung in Klammern.
+- Befehle von Nortif Control und von einem Programm am USB-Anschluss gehen genau zu dem Kurs, den sie verlangen. Nortif Control wählt das nähere Ende selbst.
+- Nur ein Azimutrotor ohne Elevationsrotor hat diese Einstellung.
+
+Beispiel: Der Dipol zeigt auf 279°, sein hinteres Ende also auf 99°. Drehen Sie den Knopf auf 110°: Der Hinweis lautet **Los: Hinteres Ende auf 110.0° (+11.0°)**. Drücken Sie **Los**: Der Rotor dreht 11° auf 290°, und das hintere Ende zeigt auf 110°, statt 169° zu drehen, um das vordere Ende dorthin zu bringen. Ein Preset auf 20° geht genauso: Von 250° dreht der Rotor 50° zurück auf 200° statt 130° vorwärts.
+
+<Screens>
+  <Screen name="screen-o2b" caption="Ein Ziel, das das hintere Ende zuerst erreicht" />
+</Screens>
+
 ## Lokale und Fernsteuerung
 
 - Wenn Nortif Control einen Rotor bewegt, zeigt der Drive **Dreht auf … über Nortif Control**. Drücken Sie den Knopf oder **Stopp**, um zu übernehmen.

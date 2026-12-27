@@ -108,6 +108,21 @@ Il parcheggio automatico manda l'antenna al preset con la categoria **Parcheggio
   <Screen name="screen-o8" caption="Parcheggio automatico verso il preset di Parcheggio" />
 </Screens>
 
+## Un'antenna bidirezionale [#bidirectional]
+
+Un dipolo o un'altra antenna che funziona allo stesso modo in due direzioni opposte ha due estremità, a 180° l'una dall'altra. Attiva **Menu › Rotori › (rotore) › Antenna bidirezionale**, o scegli **Bidirezionale** come **Diagramma** dell'antenna in Nortif Control: il Drive usa allora l'estremità che richiede la rotazione più breve.
+
+- L'indicatore mostra l'estremità posteriore come un ago tratteggiato.
+- **Vai** e i preset ruotano l'estremità che richiede la rotazione più breve entro i limiti. Quando è quella posteriore, l'aiuto lo dice: **Vai: l'estremità posteriore ruota a …**, con la rotazione tra parentesi.
+- I comandi di Nortif Control e di un programma sulla porta USB vanno esattamente alla direzione che chiedono. Nortif Control sceglie da solo l'estremità più vicina.
+- Solo un rotore di azimut senza rotore di elevazione ha questa impostazione.
+
+Esempio: il dipolo punta a 279°, quindi la sua estremità posteriore punta a 99°. Gira la manopola fino a 110°: l'aiuto dice **Vai: l'estremità posteriore ruota a 110.0° (+11.0°)**. Premi **Vai**: il rotore ruota di 11° fino a 290° e l'estremità posteriore punta a 110°, invece di ruotare di 169° per portarci l'estremità anteriore. Un preset a 20° funziona allo stesso modo: da 250° il rotore torna indietro di 50° fino a 200° invece di avanzare di 130°.
+
+<Screens>
+  <Screen name="screen-o2b" caption="Un obiettivo che l'estremità posteriore raggiunge per prima" />
+</Screens>
+
 ## Comando locale e remoto
 
 - Quando Nortif Control muove un rotore, il Drive mostra **Verso … da Nortif Control**. Premi la manopola o **Ferma** per prendere il controllo.
