@@ -7,16 +7,15 @@ Some programs can only drive a rotator controller on a serial (COM) port. The br
 
 ## 1. Add the entry in the bridge
 
-In **Software**, choose **Add an entry**:
+In **Software**, choose **Add software** and your program: **Ham Radio Deluxe**, **Logger32**, **SatPC32** or **Win-Test (wtRotators)**. The bridge plays a Yaesu GS-232B for them; choose the **Rotator**, the antenna it serves.
 
-- **Protocol**: Yaesu GS-232B (the most common), GS-232A or Hy-Gain DCU-1, as your software offers.
-- **Rotator**: the antenna it serves.
+For other software, or another controller, choose **Custom entry** and the **Protocol**: Yaesu GS-232B (the most common), GS-232A or Hy-Gain DCU-1, as your software offers.
 
 The first time, the entry asks for a driver, unless you installed it with the bridge: choose **Install driver**. Windows asks once for administrator permission to install **usbip-win2**, a free driver signed by Microsoft that lets the bridge create COM ports. The bridge needs no other tool.
 
 While the driver installs, every USB device of the PC restarts for a moment. First stop the programs and services that use a USB serial port (radio CAT, rotator controllers, uRouter) and switch off their devices.
 
-Choose **Add entry**. A few seconds later the entry shows its COM port, for example **COM4**. It keeps that number every time the bridge starts, and it exists while the bridge runs.
+Choose **Add**. A few seconds later the entry shows its COM port, for example **COM4**. It keeps that number every time the bridge starts, and it exists while the bridge runs.
 
 ### Choose another COM number [#com-number]
 

@@ -1,13 +1,13 @@
 ---
-title: "N1MM Logger+"
-description: "Ruota i tuoi rotori Nortif da N1MM Logger+ tramite lo Station Bridge."
+title: "N1MM Logger+ e DXLab DXView"
+description: "Ruota i tuoi rotori Nortif da N1MM Logger+ o DXLab DXView tramite lo Station Bridge."
 ---
 
-Il bridge prende il posto del programma N1MM Rotor: N1MM Logger+ invia i comandi del rotore alla porta UDP 12040, e il bridge ruota l’antenna con lo stesso nome e restituisce il suo azimut. Una sola voce serve tutte le antenne della stazione.
+Il bridge prende il posto del programma N1MM Rotor: N1MM Logger+ invia i comandi del rotore alla porta UDP 12040, e il bridge ruota l’antenna con lo stesso nome e restituisce il suo azimut. Una sola voce serve tutte le antenne della stazione. DXLab DXView invia gli stessi comandi alla stessa porta, quindi condivide quella voce.
 
 ## Configurazione
 
-1. Nel bridge, controlla che **Software** abbia una voce **Rotore N1MM** (UDP 12040) **In ascolto**. Il primo avvio la crea se hai attivato N1MM Logger+.
+1. Nel bridge, controlla che **Software** abbia una voce **N1MM Logger+** (UDP 12040) **In ascolto**. Il primo avvio la crea se hai attivato N1MM Logger+; altrimenti scegli **Aggiungi software** › **N1MM Logger+**.
 2. Chiudi **N1MM Rotor** se è aperto: un solo programma può usare la porta 12040.
 3. In N1MM Logger+, **Config › Configure Ports, Mode Control, Winkey, etc. › Antennas**: nella **Rotor Description** di ogni antenna, scrivi il nome della sua antenna nel bridge, esattamente (le maiuscole contano), per esempio `HF Yagi`.
 
@@ -15,7 +15,7 @@ Il bridge prende il posto del programma N1MM Rotor: N1MM Logger+ invia i comandi
 
 4. Riavvia N1MM Logger+. La finestra del rotore (**Display Rotors Used By This Station**) mostra l’azimut di ogni antenna.
 
-<BridgeShot name="bridge-software.it" alt="La pagina Software: la voce Rotore N1MM con i suoi passi di configurazione" />
+<BridgeShot name="bridge-software.it" alt="La pagina Software: la voce N1MM Logger+ con i suoi passi di configurazione" />
 
 ## Uso
 
@@ -29,3 +29,14 @@ Il bridge prende il posto del programma N1MM Rotor: N1MM Logger+ invia i comandi
 ## Da sapere
 
 - N1MM Logger+ segue il formato numerico di Windows: con la virgola decimale, scrivi gli azimut senza decimali (`247`, non `247.5`). Un azimut fuori da 0–360° viene ignorato.
+
+## DXLab DXView [#dxview]
+
+DXView indica i rotori con un numero invece che con un nome: **COM1** è la prima antenna della voce, **COM2** la seconda, e così via, nell’ordine in cui la voce le elenca. Un’antenna chiamata con quel numero (`1`, `2`…) ha sempre la precedenza.
+
+1. Nel bridge, scegli **Aggiungi software** › **DXLab DXView**. Se esiste una voce di N1MM Logger+, DXView si unisce a essa; altrimenti il bridge crea la voce su UDP 12040. La voce mostra il numero di ogni antenna, per esempio `COM1 = HF Yagi, COM2 = VHF Yagi`.
+2. In DXView, **Config › Rotator Control**: spunta **Enabled**, scegli il modello **N1MM Current** e imposta **N1MM Rotor IP** a `127.0.0.1`. La porta è sempre 12040.
+3. In **N1MM Rotator Selection by Band**, imposta tutte le bande sul numero dell’antenna da ruotare (per esempio **COM1** per `HF Yagi`).
+4. Ruota l’antenna con **SP** o **LP** nella finestra Info di DXView, oppure con un pulsante sotto **Antenna presets**.
+
+DXView non invia la banda, quindi un’impostazione di banda ruota la stessa antenna su tutte le bande.

@@ -1,13 +1,13 @@
 ---
 title: "Gpredict e altri software Hamlib"
-description: "Insegui satelliti e ruota le antenne da Gpredict, CQRLOG, Look4Sat e qualsiasi software con una connessione rotctld di Hamlib."
+description: "Insegui satelliti e ruota le antenne da Gpredict, CQRLOG e qualsiasi software con una connessione rotctld di Hamlib."
 ---
 
-Il bridge risponde come il `rotctld` di Hamlib, il server di rotore in rete che conoscono Gpredict, CQRLOG, Look4Sat e molti altri software. Una voce serve un’antenna, sulla sua porta TCP (4533 per impostazione predefinita).
+Il bridge risponde come il `rotctld` di Hamlib, il server di rotore in rete che conoscono Gpredict, CQRLOG e molti altri software. Una voce serve un’antenna, sulla sua porta TCP (4533 per impostazione predefinita).
 
 ## Configurare il bridge
 
-In **Software**, controlla che una voce **Hamlib rotctld** (TCP 4533) serva l’antenna voluta e sia **In ascolto**. Per una seconda antenna, scegli **Aggiungi una voce**, protocollo **Hamlib rotctld**, quell’antenna e un’altra porta, per esempio 4534.
+In **Software**, controlla che la voce **Gpredict** (TCP 4533) serva l’antenna voluta e sia **In ascolto**. Per aggiungerne una, scegli **Aggiungi software** › **Gpredict** (o **CQRLOG**) e l’antenna; per una seconda antenna, aggiungilo di nuovo: il bridge propone la porta libera successiva, per esempio 4534. Per un altro programma Hamlib, scegli **Voce personalizzata** con il protocollo **Hamlib rotctld**.
 
 Un’antenna con rotore di elevazione si muove in azimut ed elevazione; un’antenna senza rotore di elevazione ignora l’elevazione e indica 0°.
 

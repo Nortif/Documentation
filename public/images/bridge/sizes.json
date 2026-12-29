@@ -1,4 +1,32 @@
 {
+  "bridge-add.de": [
+    1040,
+    907
+  ],
+  "bridge-add.en": [
+    1040,
+    907
+  ],
+  "bridge-add.es": [
+    1040,
+    907
+  ],
+  "bridge-add.fr": [
+    1040,
+    928
+  ],
+  "bridge-add.it": [
+    1040,
+    891
+  ],
+  "bridge-add.ja": [
+    1040,
+    959
+  ],
+  "bridge-add.pt": [
+    1040,
+    907
+  ],
   "bridge-antennas.de": [
     1040,
     735
@@ -82,6 +110,34 @@
   "bridge-overview.pt": [
     1040,
     668
+  ],
+  "bridge-programs.de": [
+    1040,
+    1093
+  ],
+  "bridge-programs.en": [
+    1040,
+    1093
+  ],
+  "bridge-programs.es": [
+    1040,
+    1093
+  ],
+  "bridge-programs.fr": [
+    1040,
+    1093
+  ],
+  "bridge-programs.it": [
+    1040,
+    1093
+  ],
+  "bridge-programs.ja": [
+    1040,
+    1170
+  ],
+  "bridge-programs.pt": [
+    1040,
+    1093
   ],
   "bridge-software.de": [
     1040,

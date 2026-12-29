@@ -33,16 +33,25 @@ Der erste Start hat drei Schritte.
    - **Elevations-Rotor**: bei einer Antenne, die sich auch in der Elevation bewegt (Satelliten), der Rotor, der sie hebt; sonst **Keiner**.
 
    **Antenne hinzufügen** verwendet einen weiteren freien Rotor, **Entfernen** gibt ihre Rotoren frei. Jeder Rotor gehört nur zu einer Antenne.
-3. **Software.** Schalten Sie die Software ein, die Sie nutzen: N1MM Logger+, Hamlib-Software (Gpredict, CQRLOG, Look4Sat), Software, die an PstRotator sendet (Log4OM), und Software an einem COM-Port (Ham Radio Deluxe, SatPC32, Logger32, Win-Test). Wählen Sie für Software an einem COM-Port den **Controller**, den sie steuert (Yaesu GS-232B, GS-232A oder Hy-Gain DCU-1), und den **Rotor**; fehlt der Treiber, wählen Sie **Treiber installieren** (siehe [serielle Controller](/de/bridge/serial)). Wählen Sie **Fertig**: **Software** zeigt dann die COM-Port-Nummer, die Sie in Ihrer Software wählen.
 
 <BridgeShot name="bridge-antennas.de" alt="Erster Start, Schritt 2: die Station und eine Antenne mit ihren Azimut- und Elevationsrotoren" />
+
+3. **Software.** Schalten Sie die Programme, die Sie nutzen, mit ihrem Namen ein: N1MM Logger+, DXLab DXView, Log4OM, Gpredict, CQRLOG, Ham Radio Deluxe, Logger32, SatPC32 und Win-Test. Die Bridge richtet jedes mit seinem Protokoll und Port ein. Ein Programm, das eine einzige Antenne dreht (Log4OM, Gpredict, die Programme an einem COM-Port …), zeigt beim Einschalten eine Liste Ihrer Antennen: Wählen Sie die, die es dreht. N1MM Logger+ und DXView bedienen alle Antennen.
+   - Programme an einem COM-Port (Ham Radio Deluxe, Logger32, SatPC32, Win-Test) erhalten jeweils einen COM-Port der Bridge. Fehlt der Treiber, wählen Sie **Treiber installieren** (siehe [serielle Controller](/de/bridge/serial)).
+   - Für jedes andere Programm schalten Sie **Andere Software** ein und wählen das **Protokoll**, das es spricht, und seinen **Rotor**.
+
+   Wählen Sie **Fertig**. **Software** zeigt dann jedes Programm mit seinem Port (oder seiner COM-Port-Nummer) und wie Sie das Programm einrichten.
+
+<BridgeShot name="bridge-programs.de" alt="Erster Start, Schritt 3: ein Schalter pro Programm, N1MM Logger+ und Gpredict eingeschaltet" />
 
 Folgen Sie dann der Anleitung für jedes Programm: [N1MM Logger+](/de/bridge/n1mm), [Hamlib-Software](/de/bridge/hamlib), [Log4OM](/de/bridge/log4om), [serielle Controller](/de/bridge/serial).
 
 ## Das Fenster
 
 - **Übersicht**: jede Antenne mit Azimut (und Elevation), der Software, die sie zuletzt bewegt hat, und einer Schaltfläche **Stopp**; die in der letzten Minute an Nortif Control gesendeten Befehle.
-- **Software**: ein Eintrag pro Programm und Port, mit seinem Zustand (Empfangsbereit, Aus, Port belegt) und den Einrichtungsschritten für das Programm. **Eintrag hinzufügen** bedient ein weiteres Programm oder eine weitere Antenne. Änderungen an einem Eintrag gelten sofort, wie in den **Einstellungen**.
+- **Software**: ein Eintrag pro Programm, mit seinem Zustand (Empfangsbereit, Aus, Port belegt) und den Einrichtungsschritten für das Programm. **Software hinzufügen** bedient ein weiteres Programm oder eine weitere Antenne: Wählen Sie das Programm mit seinem Namen, und die Bridge füllt Protokoll und Port aus (Sie wählen nur die Antenne und, wenn Sie möchten, einen anderen Port), oder wählen Sie **Eigener Eintrag** für ein anderes Programm und wählen Sie auch sein Protokoll. Änderungen an einem Eintrag gelten sofort, wie in den **Einstellungen**.
+
+<BridgeShot name="bridge-add.de" alt="Software hinzufügen: die Programme mit ihrem Namen und Eigener Eintrag" />
 - **Aktivität**: was Ihre Software angefragt und was die Bridge gesendet hat, 7 Tage auf diesem PC gespeichert. **CSV exportieren** speichert es für den Support.
 - **Einstellungen**: siehe [Einstellungen](/de/bridge/settings).
 

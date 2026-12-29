@@ -1,13 +1,13 @@
 ---
-title: "N1MM Logger+"
-description: "Station Bridge を通して N1MM Logger+ から Nortif のローテーターを回します。"
+title: "N1MM Logger+ と DXLab DXView"
+description: "Station Bridge を通して N1MM Logger+ または DXLab DXView から Nortif のローテーターを回します。"
 ---
 
-ブリッジは N1MM Rotor プログラムの代わりになります。N1MM Logger+ はローテーターのコマンドを UDP ポート 12040 に送り、ブリッジは同じ名前のアンテナを回して、その方位角を返します。1 つのエントリでステーションのすべてのアンテナに対応します。
+ブリッジは N1MM Rotor プログラムの代わりになります。N1MM Logger+ はローテーターのコマンドを UDP ポート 12040 に送り、ブリッジは同じ名前のアンテナを回して、その方位角を返します。1 つのエントリでステーションのすべてのアンテナに対応します。DXLab DXView も同じコマンドを同じポートに送るため、このエントリを共有します。
 
 ## 設定
 
-1. ブリッジの **ソフトウェア** に **N1MM ローテーター** (UDP 12040) のエントリがあり、**待ち受け中** であることを確認します。初回起動で N1MM Logger+ をオンにすると作成されます。
+1. ブリッジの **ソフトウェア** に **N1MM Logger+** (UDP 12040) のエントリがあり、**待ち受け中** であることを確認します。初回起動で N1MM Logger+ をオンにすると作成されます。ない場合は **ソフトウェアを追加** › **N1MM Logger+** を選びます。
 2. **N1MM Rotor** が動いていれば閉じます。ポート 12040 を使えるのは 1 つのプログラムだけです。
 3. N1MM Logger+ の **Config › Configure Ports, Mode Control, Winkey, etc. › Antennas** で、各アンテナの **Rotor Description** にブリッジでのアンテナ名を正確に入力します (大文字と小文字は区別されます)。例: `HF Yagi`。
 
@@ -15,7 +15,7 @@ description: "Station Bridge を通して N1MM Logger+ から Nortif のロー�
 
 4. N1MM Logger+ を再起動します。ローテーターのウィンドウ (**Display Rotors Used By This Station**) に各アンテナの方位角が表示されます。
 
-<BridgeShot name="bridge-software.ja" alt="ソフトウェアページ: N1MM ローテーターのエントリと設定手順" />
+<BridgeShot name="bridge-software.ja" alt="ソフトウェアページ: N1MM Logger+ のエントリと設定手順" />
 
 ## 使い方
 
@@ -29,3 +29,14 @@ description: "Station Bridge を通して N1MM Logger+ から Nortif のロー�
 ## 注意点
 
 - N1MM Logger+ は Windows の数値形式に従います。小数点がカンマの場合、方位角は小数なしで入力します (`247.5` ではなく `247`)。0–360° の範囲外の方位角は無視されます。
+
+## DXLab DXView [#dxview]
+
+DXView はローテーターを名前ではなく番号で指定します。**COM1** はエントリの 1 本目のアンテナ、**COM2** は 2 本目で、エントリに表示される順番です。その番号 (`1`、`2` など) と同じ名前のアンテナがあれば、そちらが優先されます。
+
+1. ブリッジで **ソフトウェアを追加** › **DXLab DXView** を選びます。N1MM Logger+ のエントリがあれば DXView はそれに加わり、なければブリッジが UDP 12040 にエントリを作成します。エントリには各アンテナの番号が表示されます (例: `COM1 = HF Yagi, COM2 = VHF Yagi`)。
+2. DXView の **Config › Rotator Control** で **Enabled** をオンにし、モデル **N1MM Current** を選び、**N1MM Rotor IP** に `127.0.0.1` を入力します。ポートは常に 12040 です。
+3. **N1MM Rotator Selection by Band** で、すべてのバンドを回すアンテナの番号にします (例: `HF Yagi` なら **COM1**)。
+4. DXView の Info ウィンドウの **SP** または **LP**、または **Antenna presets** のボタンでアンテナを回します。
+
+DXView はバンドを送らないため、バンドの設定ではすべてのバンドで同じアンテナが回ります。

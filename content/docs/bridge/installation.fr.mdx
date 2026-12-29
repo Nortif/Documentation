@@ -33,16 +33,25 @@ Le premier démarrage compte trois étapes.
    - **Rotor d’élévation** : pour une antenne qui bouge aussi en élévation (satellites), le rotor qui la lève ; sinon **Aucun**.
 
    **Ajouter une antenne** utilise un autre rotor libre, **Retirer** libère ses rotors. Chaque rotor n’appartient qu’à une antenne.
-3. **Logiciels.** Activez les logiciels que vous utilisez : N1MM Logger+, logiciels Hamlib (Gpredict, CQRLOG, Look4Sat), logiciels qui envoient à PstRotator (Log4OM) et logiciels sur un port COM (Ham Radio Deluxe, SatPC32, Logger32, Win-Test). Pour un logiciel sur un port COM, choisissez le **Contrôleur** qu’il pilote (Yaesu GS-232B, GS-232A ou Hy-Gain DCU-1) et le **Rotor** ; si le pilote manque, choisissez **Installer le pilote** (voir [contrôleurs série](/fr/bridge/serial)). Choisissez **Terminer** : **Logiciels** affiche alors le numéro de port COM à choisir dans votre logiciel.
 
 <BridgeShot name="bridge-antennas.fr" alt="Premier démarrage, étape 2 : la station et une antenne avec ses rotors d’azimut et d’élévation" />
+
+3. **Logiciels.** Activez les logiciels que vous utilisez, par leur nom : N1MM Logger+, DXLab DXView, Log4OM, Gpredict, CQRLOG, Ham Radio Deluxe, Logger32, SatPC32 et Win-Test. Le pont configure chacun avec son protocole et son port. Un logiciel qui tourne une seule antenne (Log4OM, Gpredict, les logiciels sur un port COM…) affiche une liste de vos antennes quand vous l’activez : choisissez celle qu’il tourne. N1MM Logger+ et DXView servent toutes les antennes.
+   - Les logiciels sur un port COM (Ham Radio Deluxe, Logger32, SatPC32, Win-Test) reçoivent chacun un port COM du pont. Si le pilote manque, choisissez **Installer le pilote** (voir [contrôleurs série](/fr/bridge/serial)).
+   - Pour tout autre logiciel, activez **Autre logiciel** et choisissez le **Protocole** qu’il parle et son **Rotor**.
+
+   Choisissez **Terminer**. **Logiciels** affiche alors chaque logiciel avec son port (ou son numéro de port COM) et comment le configurer.
+
+<BridgeShot name="bridge-programs.fr" alt="Premier démarrage, étape 3 : un interrupteur par logiciel, N1MM Logger+ et Gpredict activés" />
 
 Suivez ensuite le guide de chaque logiciel : [N1MM Logger+](/fr/bridge/n1mm), [logiciels Hamlib](/fr/bridge/hamlib), [Log4OM](/fr/bridge/log4om), [contrôleurs série](/fr/bridge/serial).
 
 ## La fenêtre
 
 - **Vue d’ensemble** : chaque antenne avec son azimut (et son élévation), le dernier logiciel qui l’a déplacée et un bouton **Arrêt** ; les commandes envoyées à Nortif Control dans la dernière minute.
-- **Logiciels** : une entrée par logiciel et par port, avec son état (En écoute, Désactivée, Port occupé) et les étapes de configuration de ce logiciel. **Ajouter une entrée** sert un autre logiciel ou une autre antenne. Les changements d’une entrée s’appliquent aussitôt, comme dans **Paramètres**.
+- **Logiciels** : une entrée par logiciel, avec son état (En écoute, Désactivée, Port occupé) et les étapes de configuration de ce logiciel. **Ajouter un logiciel** sert un autre logiciel ou une autre antenne : choisissez le logiciel par son nom et le pont remplit son protocole et son port (vous ne choisissez que l’antenne et, si vous le souhaitez, un autre port), ou choisissez **Entrée personnalisée** pour un autre logiciel et choisissez aussi son protocole. Les changements d’une entrée s’appliquent aussitôt, comme dans **Paramètres**.
+
+<BridgeShot name="bridge-add.fr" alt="Ajouter un logiciel : les logiciels par leur nom et Entrée personnalisée" />
 - **Activité** : ce que votre logiciel a demandé et ce que le pont a envoyé, gardé 7 jours sur ce PC. **Exporter en CSV** l’enregistre pour le support.
 - **Paramètres** : voir [Paramètres](/fr/bridge/settings).
 

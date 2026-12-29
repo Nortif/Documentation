@@ -1,13 +1,13 @@
 ---
 title: "Gpredict e outro software Hamlib"
-description: "Siga satélites e rode as suas antenas a partir do Gpredict, CQRLOG, Look4Sat e qualquer software com uma ligação rotctld do Hamlib."
+description: "Siga satélites e rode as suas antenas a partir do Gpredict, CQRLOG e qualquer software com uma ligação rotctld do Hamlib."
 ---
 
-A ponte responde como o `rotctld` do Hamlib, o servidor de rotor em rede que o Gpredict, o CQRLOG, o Look4Sat e muitos outros programas conhecem. Uma entrada serve uma antena, na sua própria porta TCP (4533 por predefinição).
+A ponte responde como o `rotctld` do Hamlib, o servidor de rotor em rede que o Gpredict, o CQRLOG e muitos outros programas conhecem. Uma entrada serve uma antena, na sua própria porta TCP (4533 por predefinição).
 
 ## Configurar a ponte
 
-Em **Software**, verifique que uma entrada **Hamlib rotctld** (TCP 4533) serve a antena pretendida e está **À escuta**. Para uma segunda antena, escolha **Adicionar uma entrada**, protocolo **Hamlib rotctld**, essa antena e outra porta, por exemplo 4534.
+Em **Software**, verifique que a entrada **Gpredict** (TCP 4533) serve a antena pretendida e está **À escuta**. Para adicionar uma, escolha **Adicionar software** › **Gpredict** (ou **CQRLOG**) e a antena; para uma segunda antena, adicione-o outra vez: a ponte propõe a porta livre seguinte, por exemplo 4534. Para outro programa Hamlib, escolha **Entrada personalizada** com o protocolo **Hamlib rotctld**.
 
 Uma antena com rotor de elevação move-se em azimute e elevação; uma antena sem rotor de elevação ignora a elevação e indica 0°.
 
