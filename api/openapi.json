@@ -1704,7 +1704,7 @@
             "example": 90
           },
           "bidirectional": {
-            "description": "The antenna is bidirectional (it serves both ends): gauges show both ends and moves take the nearer one. Only on an azimuth rotator without an elevation rotator; absent or false means directional",
+            "description": "The antenna is bidirectional (it serves both ends): gauges show both ends and moves take the nearer one. Only on an azimuth rotator; on an azimuth/elevation pair the back end serves only targets on the horizon (elevation 0°), never a satellite. Absent or false means directional",
             "example": true,
             "type": "boolean"
           }

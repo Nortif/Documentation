@@ -798,8 +798,8 @@
       "text": "基準アンテナに対して向く方向（時計回りの度数、-180〜180）。最初のアンテナは 0"
     },
     "schema.MastAntenna.bidirectional": {
-      "source": "The antenna is bidirectional (it serves both ends): gauges show both ends and moves take the nearer one. Only on an azimuth rotator without an elevation rotator; absent or false means directional",
-      "text": "アンテナは双方向（両端で使える）：ゲージに両端が表示され、移動は近い方の端を使います。仰角ローテーターのない方位角ローテーターのみ。省略または false は指向性"
+      "source": "The antenna is bidirectional (it serves both ends): gauges show both ends and moves take the nearer one. Only on an azimuth rotator; on an azimuth/elevation pair the back end serves only targets on the horizon (elevation 0°), never a satellite. Absent or false means directional",
+      "text": "アンテナは双方向（両端で使える）：ゲージに両端が表示され、移動は近い方の端を使います。方位角ローテーターのみ。方位角と仰角のペアでは、後ろ側の端は水平線上（仰角 0°）のターゲットにだけ使い、衛星には使いません。省略または false は指向性"
     },
     "schema.DeviceDetail.antennas.2": {
       "source": "The antennas on the mast of rotator 2",
