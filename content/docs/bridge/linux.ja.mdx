@@ -1,0 +1,131 @@
+---
+title: "Linux と Raspberry Pi"
+description: "Raspberry Pi や Linux コンピューターで、ウィンドウなしのブリッジをシステムサービスまたは Docker で動かします。"
+---
+
+ブリッジは Linux でもウィンドウなしで動作します。たとえば無線機のそばに置いた Raspberry Pi で使えます。Gpredict などの Hamlib ソフトウェア、N1MM Logger+、PstRotator 向けのソフトウェアに、Windows アプリと同じように対応します。COM ポート上の GS-232 と DCU-1 コントローラーは Windows アプリでのみ使えます。
+
+## 必要なもの [#what-you-need]
+
+- 64 ビットの Linux: Raspberry Pi 3、4、5 上の Raspberry Pi OS (bookworm 以降)、Debian 12、Ubuntu 22.04 以降。プロセッサーは ARM (arm64) または Intel/AMD (amd64)。
+- アクセスが **閲覧と操作** の API トークン。作り方は [インストール](/ja/bridge/installation) を参照してください。
+
+## インストール [#install]
+
+```sh
+VERSION=0.1.3
+ARCH=$(dpkg --print-architecture)   # Raspberry Pi では arm64、多くの PC では amd64
+wget https://downloads.nortif.com/station-bridge/$VERSION/nortif-bridge_${VERSION}-1_$ARCH.deb
+wget https://downloads.nortif.com/station-bridge/$VERSION/SHA256SUMS
+sha256sum --check --ignore-missing SHA256SUMS
+sudo apt install ./nortif-bridge_${VERSION}-1_$ARCH.deb
+```
+
+`sha256sum` がファイルに対して `OK` と表示すれば問題ありません。パッケージは `nortif-bridge` コマンドとシステムサービスをインストールします。サービスは、ログインして設定を書くまで停止したままです。
+
+## ログイン [#sign-in]
+
+```sh
+sudo nortif-bridge sign-in
+```
+
+トークンを貼り付けて Enter を押します。貼り付けた内容は表示されません。ブリッジは Nortif Control でトークンを確認し、管理者だけが読める `/etc/nortif-bridge/token` に保存して、トークンで使えるステーションを一覧表示します。トークンが設定ファイルに書かれることはなく、再び表示されることもありません。
+
+## 設定 [#settings]
+
+設定は Windows アプリと同じファイル `/etc/nortif-bridge/settings.json` です。例から始めます。
+
+```sh
+sudo cp /usr/share/doc/nortif-bridge/settings.example.json /etc/nortif-bridge/settings.json
+sudo nortif-bridge stations                # ステーション ID
+sudo nortif-bridge drives <ステーション ID>     # Drive の ID と各チャンネルのローテーター機種
+sudo nano /etc/nortif-bridge/settings.json
+```
+
+```json
+{
+  "version": 2,
+  "control_url": "https://api.nortif.com",
+  "station": "<ステーション ID>",
+  "rotators": [
+    { "id": "hf", "name": "HF Yagi", "azimuth": { "device": "<Drive ID>", "channel": 1 } },
+    { "id": "vhf", "name": "VHF Yagi", "azimuth": { "device": "<Drive ID>", "channel": 2 } }
+  ],
+  "entries": [
+    { "id": "gpredict", "protocol": "rotctld", "rotators": ["vhf"], "port": 4533, "enabled": true,
+      "lan": true, "allowed": ["192.168.1.20"], "software": ["gpredict"] },
+    { "id": "n1mm", "protocol": "n1mm_rotor", "rotators": ["hf", "vhf"], "port": 12040, "enabled": false,
+      "software": ["n1mm-logger"] }
+  ]
+}
+```
+
+| 設定 | 意味 |
+|---|---|
+| `station` | `nortif-bridge stations` で表示されるステーション ID |
+| `rotators` | アンテナごとに 1 つ: 短い `id`、ソフトウェアが使う `name`、ローテーターの Drive とチャンネル。仰角も動くアンテナには `"elevation": { "device": …, "channel": … }` を追加します |
+| `entries` | プログラムごとに 1 つ: `protocol` は `rotctld` (Gpredict などの Hamlib ソフトウェア、TCP 4533)、`n1mm_rotor` (N1MM Logger+、UDP 12040)、`pstrotator` (UDP 12000) のいずれか。回すアンテナとポートも指定します |
+| `enabled` | `true` でエントリを提供し、`false` で後のために残します |
+| `lan`、`allowed` | `lan` がオフのときは、このコンピューター上のプログラム (`127.0.0.1`) だけが接続できます。`lan` がオンのときは、`allowed` に入れたコンピューターも、アドレスまたは範囲 (`192.168.1.0/24`) で接続できます。それ以外のアドレスは拒否されます |
+
+すでに Windows アプリでブリッジを使っている場合は、その設定をコピーできます。Windows でのファイルは `%APPDATA%\com.nortif.stationbridge\settings.json` です。
+
+次に、設定とトークンを確認します。
+
+```sh
+sudo nortif-bridge check
+```
+
+```text
+Settings: /etc/nortif-bridge/settings.json
+Nortif Control: https://api.nortif.com
+Station: <ステーション ID>
+  rotctld → VHF Yagi: TCP 0.0.0.0:4533, from 192.168.1.20
+Token: /etc/nortif-bridge/token
+```
+
+## サービスの開始 [#start-the-service]
+
+```sh
+sudo systemctl enable --now nortif-bridge
+journalctl -u nortif-bridge -f
+```
+
+```text
+INFO Nortif Station Bridge starting version="0.1.3" settings=/etc/nortif-bridge/settings.json
+INFO server started entry=gpredict protocol="rotctld" address=0.0.0.0:4533
+INFO Nortif Control: live station="<ステーション ID>"
+INFO rotctld 192.168.1.20:50112: rotate VHF Yagi to 123.0°
+WARN client not on the allowed list, refused peer=192.168.1.35:41022 server="rotctld"
+```
+
+サービスはコンピューターの起動時に開始します。設定を変えたら `sudo systemctl reload nortif-bridge` を実行します。ブリッジは設定を読み直し、ファイルに誤りがあればその理由をログに書いて、それまでの設定のまま動き続けます。Nortif Control がトークンを拒否した場合 (期限切れまたは取り消し)、サービスは停止します。新しいトークンで `sudo nortif-bridge sign-in` を実行し、次に `sudo systemctl restart nortif-bridge` を実行してください。
+
+アクティビティログ (すべてのコマンドと拒否した接続) は `/var/lib/nortif-bridge/activity/` に 1 日 1 ファイルで 7 日間保存されます。
+
+## ソフトウェアの接続 [#connect-your-software]
+
+- **同じコンピューター上のソフトウェア**: アドレス `127.0.0.1` とエントリのポート。
+- **別のコンピューター上のソフトウェア**: エントリの `lan` をオンにし、そのコンピューターのアドレスを `allowed` に入れてサービスを再読み込みし、ソフトウェアには Raspberry Pi のアドレスを指定します。Gpredict については [Gpredict などの Hamlib ソフトウェア](/ja/bridge/hamlib) を参照してください。
+
+## Docker [#docker]
+
+ブリッジは arm64 と amd64 用の Docker イメージとしても提供されています。ホストネットワークを使ってください。同じコンピューター上のプログラムが `127.0.0.1` で接続でき、許可リストが他のコンピューターの実際のアドレスを判別できます。
+
+```sh
+sudo mkdir -p /srv/nortif-bridge
+sudo nano /srv/nortif-bridge/settings.json       # 上記と同じ設定
+sudo chown -R 65532:65532 /srv/nortif-bridge     # コンテナ内でブリッジを実行するユーザー
+docker run --rm -it --network host -v /srv/nortif-bridge:/config ghcr.io/nortif/station-bridge sign-in
+docker run --rm --network host -v /srv/nortif-bridge:/config ghcr.io/nortif/station-bridge check
+docker run -d --name nortif-bridge --restart unless-stopped --network host \
+  -v /srv/nortif-bridge:/config -v nortif-bridge-data:/data ghcr.io/nortif/station-bridge
+docker logs -f nortif-bridge
+```
+
+設定を変えたら `docker kill --signal HUP nortif-bridge` を実行します。
+
+## 更新と削除 [#update-and-remove]
+
+- **更新**: [インストール](#install) と同じ手順で新しいパッケージをダウンロードしてインストールし、`sudo systemctl restart nortif-bridge` を実行します。Docker の場合は `docker pull ghcr.io/nortif/station-bridge` の後、コンテナを削除して同じコマンドで起動し直します。
+- **削除**: `sudo nortif-bridge sign-out` でトークンを削除し、`sudo apt remove nortif-bridge` でブリッジを削除します。設定は `/etc/nortif-bridge/` に残ります。不要ならそのフォルダーを削除してください。

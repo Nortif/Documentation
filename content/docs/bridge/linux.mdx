@@ -1,0 +1,131 @@
+---
+title: "Linux and Raspberry Pi"
+description: "Run the bridge without a window on a Raspberry Pi or a Linux computer, as a system service or in Docker."
+---
+
+The bridge also runs without a window on Linux, for example on a Raspberry Pi next to the radios. It serves Gpredict and other Hamlib software, N1MM Logger+ and PstRotator software in the same way as the Windows app. GS-232 and DCU-1 controllers on a COM port are available only in the Windows app.
+
+## What you need
+
+- A 64-bit Linux: Raspberry Pi OS (bookworm or newer) on a Raspberry Pi 3, 4 or 5, Debian 12, Ubuntu 22.04 or newer, on an ARM (arm64) or Intel/AMD (amd64) processor.
+- An API token with the access **Read and control**, created as in [Installation](/en/bridge/installation#1-create-an-api-token).
+
+## Install
+
+```sh
+VERSION=0.1.3
+ARCH=$(dpkg --print-architecture)   # arm64 on a Raspberry Pi, amd64 on most PCs
+wget https://downloads.nortif.com/station-bridge/$VERSION/nortif-bridge_${VERSION}-1_$ARCH.deb
+wget https://downloads.nortif.com/station-bridge/$VERSION/SHA256SUMS
+sha256sum --check --ignore-missing SHA256SUMS
+sudo apt install ./nortif-bridge_${VERSION}-1_$ARCH.deb
+```
+
+`sha256sum` must answer `OK` for the file. The package installs the `nortif-bridge` command and a system service, which stays off until you have signed in and written the settings.
+
+## Sign in
+
+```sh
+sudo nortif-bridge sign-in
+```
+
+Paste the token and press Enter; it is not shown while you paste. The bridge checks it with Nortif Control, saves it in `/etc/nortif-bridge/token`, readable only by the administrator, and lists the stations the token can use. The token is never written in the settings and never shown again.
+
+## Settings
+
+The settings are the same file as in the Windows app: `/etc/nortif-bridge/settings.json`. Start from the example:
+
+```sh
+sudo cp /usr/share/doc/nortif-bridge/settings.example.json /etc/nortif-bridge/settings.json
+sudo nortif-bridge stations                # the station ID
+sudo nortif-bridge drives <station ID>     # the Drive IDs, and the rotator model on each channel
+sudo nano /etc/nortif-bridge/settings.json
+```
+
+```json
+{
+  "version": 2,
+  "control_url": "https://api.nortif.com",
+  "station": "<station ID>",
+  "rotators": [
+    { "id": "hf", "name": "HF Yagi", "azimuth": { "device": "<Drive ID>", "channel": 1 } },
+    { "id": "vhf", "name": "VHF Yagi", "azimuth": { "device": "<Drive ID>", "channel": 2 } }
+  ],
+  "entries": [
+    { "id": "gpredict", "protocol": "rotctld", "rotators": ["vhf"], "port": 4533, "enabled": true,
+      "lan": true, "allowed": ["192.168.1.20"], "software": ["gpredict"] },
+    { "id": "n1mm", "protocol": "n1mm_rotor", "rotators": ["hf", "vhf"], "port": 12040, "enabled": false,
+      "software": ["n1mm-logger"] }
+  ]
+}
+```
+
+| Setting | Meaning |
+|---|---|
+| `station` | The station ID from `nortif-bridge stations` |
+| `rotators` | One per antenna: a short `id`, the `name` your software uses, and the Drive and channel of its rotator. An antenna that also moves in elevation adds `"elevation": { "device": …, "channel": … }` |
+| `entries` | One per program: `protocol` `rotctld` (Gpredict and other Hamlib software, TCP 4533), `n1mm_rotor` (N1MM Logger+, UDP 12040) or `pstrotator` (UDP 12000), the antennas it turns and its port |
+| `enabled` | `true` serves the entry, `false` keeps it for later |
+| `lan`, `allowed` | With `lan` off, only programs on this computer connect (`127.0.0.1`). With `lan` on, also the computers in `allowed`, by address or range (`192.168.1.0/24`); every other address is refused |
+
+If the bridge already runs in the Windows app, you can copy its settings instead: in Windows the file is `%APPDATA%\com.nortif.stationbridge\settings.json`.
+
+Then check the settings and the token:
+
+```sh
+sudo nortif-bridge check
+```
+
+```text
+Settings: /etc/nortif-bridge/settings.json
+Nortif Control: https://api.nortif.com
+Station: <station ID>
+  rotctld → VHF Yagi: TCP 0.0.0.0:4533, from 192.168.1.20
+Token: /etc/nortif-bridge/token
+```
+
+## Start the service
+
+```sh
+sudo systemctl enable --now nortif-bridge
+journalctl -u nortif-bridge -f
+```
+
+```text
+INFO Nortif Station Bridge starting version="0.1.3" settings=/etc/nortif-bridge/settings.json
+INFO server started entry=gpredict protocol="rotctld" address=0.0.0.0:4533
+INFO Nortif Control: live station="<station ID>"
+INFO rotctld 192.168.1.20:50112: rotate VHF Yagi to 123.0°
+WARN client not on the allowed list, refused peer=192.168.1.35:41022 server="rotctld"
+```
+
+The service starts with the computer. After changing the settings, run `sudo systemctl reload nortif-bridge`: the bridge reads them again, and if the file has a mistake it writes the reason in the log and keeps the settings it has. If Nortif Control refuses the token (expired or revoked), the service stops: run `sudo nortif-bridge sign-in` with a new token, then `sudo systemctl restart nortif-bridge`.
+
+The Activity log, every command and refused connection, is kept for 7 days in `/var/lib/nortif-bridge/activity/`, one file per day.
+
+## Connect your software
+
+- **Software on the same computer**: address `127.0.0.1` and the port of the entry.
+- **Software on another computer**: turn `lan` on for the entry, put that computer's address in `allowed`, reload the service, and use the Raspberry Pi's address in your software. For Gpredict, see [Gpredict and other Hamlib software](/en/bridge/hamlib).
+
+## Docker
+
+The bridge is also available as a Docker image for arm64 and amd64. Use the host network, so that programs on the same computer reach it on `127.0.0.1` and the allowed list sees the real addresses of the other computers:
+
+```sh
+sudo mkdir -p /srv/nortif-bridge
+sudo nano /srv/nortif-bridge/settings.json       # the settings, as above
+sudo chown -R 65532:65532 /srv/nortif-bridge     # the user the bridge runs as in the container
+docker run --rm -it --network host -v /srv/nortif-bridge:/config ghcr.io/nortif/station-bridge sign-in
+docker run --rm --network host -v /srv/nortif-bridge:/config ghcr.io/nortif/station-bridge check
+docker run -d --name nortif-bridge --restart unless-stopped --network host \
+  -v /srv/nortif-bridge:/config -v nortif-bridge-data:/data ghcr.io/nortif/station-bridge
+docker logs -f nortif-bridge
+```
+
+After changing the settings: `docker kill --signal HUP nortif-bridge`.
+
+## Update and remove
+
+- **Update**: download and install the new package as in [Install](#install), then `sudo systemctl restart nortif-bridge`. Docker: `docker pull ghcr.io/nortif/station-bridge`, then remove the container and start it again with the same command.
+- **Remove**: `sudo nortif-bridge sign-out` deletes the token, then `sudo apt remove nortif-bridge` removes the bridge. Your settings stay in `/etc/nortif-bridge/`; delete that folder if you no longer need them.
