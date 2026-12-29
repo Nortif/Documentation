@@ -36,22 +36,22 @@ El primer inicio tiene tres pasos.
 
 <BridgeShot name="bridge-antennas.es" alt="Primer inicio, paso 2: la estación y una antena con sus rotores de acimut y elevación" />
 
-3. **Software.** Activa los programas que usas, por su nombre: N1MM Logger+, DXLab DXView, Log4OM, Gpredict, CQRLOG, Ham Radio Deluxe, Logger32, SatPC32 y Win-Test. El puente configura cada uno con su protocolo y su puerto. Un programa que gira una sola antena (Log4OM, Gpredict, los programas en un puerto COM…) muestra al activarlo una lista de tus antenas: elige la que gira. N1MM Logger+ y DXView atienden todas las antenas.
+3. **Software.** Añade los programas que usas: busca cada uno por su nombre (N1MM Logger+, DXLab DXView, Log4OM, Gpredict, CQRLOG, Ham Radio Deluxe, Logger32, SatPC32 y Win-Test); la lista muestra cómo se conecta cada uno (TCP, UDP o COM). El puente configura cada uno con su protocolo y su puerto. N1MM Logger+ y Gpredict ya están añadidos: quita con su papelera el programa que no uses. Un programa que gira una sola antena (Log4OM, Gpredict, los programas en un puerto COM…) muestra una lista de tus antenas: elige la que gira. N1MM Logger+ y DXView atienden todas las antenas.
    - Los programas en un puerto COM (Ham Radio Deluxe, Logger32, SatPC32, Win-Test) reciben cada uno un puerto COM del puente. Si falta el controlador, elige **Instalar controlador** (consulta [controladores serie](/es/bridge/serial)).
-   - Para cualquier otro programa, activa **Otro software** y elige el **Protocolo** que habla y su **Rotor**.
+   - Para cualquier otro programa, elige **Otro puente**, ponle un **Nombre** (se muestra en **Software**) y elige el **Protocolo** que habla y su **Rotor**.
 
    Elige **Terminar**. **Software** muestra entonces cada programa con su puerto (o su número de puerto COM) y cómo configurarlo.
 
-<BridgeShot name="bridge-programs.es" alt="Primer inicio, paso 3: un interruptor por programa, con N1MM Logger+ y Gpredict activados" />
+<BridgeShot name="bridge-programs.es" alt="Primer inicio, paso 3: la búsqueda de programas, y N1MM Logger+ y Gpredict en Tus programas" />
 
 Después sigue la guía de cada programa: [N1MM Logger+](/es/bridge/n1mm), [software Hamlib](/es/bridge/hamlib), [Log4OM](/es/bridge/log4om), [controladores serie](/es/bridge/serial).
 
 ## La ventana
 
 - **Resumen**: cada antena con su acimut (y elevación), el último software que la movió y un botón **Parar**; los comandos enviados a Nortif Control en el último minuto.
-- **Software**: una entrada por programa, con su estado (Escuchando, Desactivada, Puerto ocupado) y los pasos de configuración de ese programa. **Añadir software** atiende otro programa u otra antena: elige el programa por su nombre y el puente rellena su protocolo y su puerto (solo eliges la antena y, si quieres, otro puerto), o elige **Entrada personalizada** para otro programa y elige también su protocolo. Los cambios en una entrada se aplican al momento, como en **Ajustes**.
+- **Software**: una entrada por programa, con su estado (Escuchando, Desactivada, Puerto ocupado) y los pasos de configuración de ese programa. **Añadir software** atiende otro programa u otra antena: busca el programa por su nombre y el puente rellena su protocolo y su puerto (solo eliges la antena y, si quieres, otro puerto), o elige **Otro puente** para otro programa, ponle un nombre y elige también su protocolo. Los cambios en una entrada se aplican al momento, como en **Ajustes**.
 
-<BridgeShot name="bridge-add.es" alt="Añadir software: los programas por su nombre y Entrada personalizada" />
+<BridgeShot name="bridge-add.es" alt="Añadir software: la búsqueda de programas, con los que coinciden con «log» y cómo se conecta cada uno" />
 - **Actividad**: lo que pidió tu software y lo que envió el puente, guardado 7 días en este PC. **Exportar CSV** lo guarda para el soporte.
 - **Ajustes**: consulta [Ajustes](/es/bridge/settings).
 
