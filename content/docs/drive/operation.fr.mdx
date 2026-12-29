@@ -112,17 +112,17 @@ Le parcage automatique envoie l’antenne vers le preset de catégorie **Parking
 
 ## Une antenne bidirectionnelle [#bidirectional]
 
-Un dipôle ou une autre antenne qui fonctionne de la même façon dans deux directions opposées a deux extrémités, à 180° l’une de l’autre. Activez **Menu › Rotors › (rotor) › Antenne bidirectionnelle**, ou choisissez **Bidirectionnelle** comme **Diagramme** de l’antenne dans Nortif Control : le Drive prend alors l’extrémité qui demande la rotation la plus courte.
+Un dipôle ou une autre antenne qui fonctionne de la même façon dans deux directions opposées sert les deux caps, à 180° l’un de l’autre, à la fois : elle n’a ni avant ni arrière. Activez **Menu › Rotors › (rotor) › Antenne bidirectionnelle**, ou choisissez **Bidirectionnelle** comme **Diagramme** de l’antenne dans Nortif Control : le Drive prend alors la rotation la plus courte.
 
-- Le cadran montre l’extrémité arrière par une aiguille en pointillés.
-- **Aller** et les presets tournent l’extrémité qui demande la rotation la plus courte dans les limites. Quand c’est l’extrémité arrière, l’aide le dit : **Aller : l'arrière tourne à …**, avec la rotation entre parenthèses.
-- Les commandes de Nortif Control et d’un programme sur le port USB vont exactement au cap demandé. Nortif Control choisit lui-même l’extrémité la plus proche.
-- Seul un rotor d’azimut sans rotor d’élévation a ce réglage. Avec un rotor d’élévation, choisissez le **Diagramme** de l’antenne dans Nortif Control, qui n’utilise l’extrémité arrière que pour les cibles à l’horizon.
+- Le cadran dessine l’aiguille à travers les deux directions, et l’écran montre les deux caps, le plus petit d’abord.
+- **Aller** et les presets prennent la rotation la plus courte dans les limites. Quand le cap opposé y arrive en tournant moins, l’aide le dit : **Aller : plus court vers …**, avec la rotation entre parenthèses.
+- Les commandes de Nortif Control et d’un programme sur le port USB vont exactement au cap demandé. Nortif Control prend lui-même la rotation la plus courte.
+- Seul un rotor d’azimut sans rotor d’élévation a ce réglage. Avec un rotor d’élévation, choisissez le **Diagramme** de l’antenne dans Nortif Control, qui ne prend la rotation la plus courte que pour les cibles à l’horizon.
 
-Exemple : le dipôle pointe à 279°, son extrémité arrière pointe donc à 99°. Tournez le bouton jusqu’à 110° : l’aide indique **Aller : l'arrière tourne à 110.0° (+11.0°)**. Appuyez sur **Aller** : le rotor tourne de 11° jusqu’à 290° et l’extrémité arrière pointe à 110°, au lieu de tourner de 169° pour y amener l’extrémité avant. Un preset à 20° fonctionne de la même façon : depuis 250°, le rotor revient de 50° à 200° au lieu d’avancer de 130°.
+Exemple : l’écran affiche **99.0° · 279.0°**. Tournez le bouton jusqu’à 110° : l’aide indique **Aller : plus court vers 110.0° (+11.0°)**. Appuyez sur **Aller** : le rotor tourne de 11° et l’écran affiche **110.0° · 290.0°**, au lieu de tourner de 169°. Un preset à 20° fonctionne de la même façon : depuis **70.0° · 250.0°**, le rotor revient de 50° à **20.0° · 200.0°** au lieu d’avancer de 130°.
 
 <Screens>
-  <Screen name="screen-o2b" caption="Une cible que l’extrémité arrière atteint en premier" />
+  <Screen name="screen-o2b" caption="Une cible atteinte par la rotation la plus courte" />
 </Screens>
 
 ## Commande locale et à distance

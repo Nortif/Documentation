@@ -72,27 +72,27 @@ The helix is mounted at right angles to the right of the cross-Yagi, so it point
 
 ## A bidirectional antenna [#bidirectional]
 
-A dipole or another antenna that works the same in two opposite directions is bidirectional: in the Drive's settings its **Pattern** is **Bidirectional** (see [Antennas on this mast](/en/control/drive-settings#mast)). Only an azimuth rotator can have one.
+A dipole or another antenna that works the same in two opposite directions is bidirectional: in the Drive's settings its **Pattern** is **Bidirectional** (see [Antennas on this mast](/en/control/drive-settings#mast)). Only an azimuth rotator can have one. It has no front and no back: it serves both directions at once.
 
-<Shot name="bidir-card.en" alt="The card of a 40 m dipole with both of its ends on the compass rose" />
+<Shot name="bidir-card.en" alt="The card of a 40 m dipole: one line through both directions on the compass rose, and both headings" />
 
 <Legend>
-1. The front end, where the antenna points as usual.
-2. The back end, dashed, at the opposite heading.
+1. One line through both directions.
+2. Both headings, the smaller first.
 </Legend>
 
-- The compass rose and the antenna's page show both ends. The heading and the target field are those of the front end.
-- **Go**, the presets and satellite tracking turn the end that needs the shorter turn. The rotator moves less, and the antenna serves the target either way.
-- With an elevation rotator, the back end serves only targets on the horizon: **Go**, the presets and **Both paths** use it only when the elevation goes to 0° or stays there. Satellites, the Moon and every target above the horizon use the front end.
+- The compass rose, the map and the globe draw the antenna as one line through both directions, and its card and page show both headings. The target field takes either heading.
+- **Go**, the presets and satellite tracking take the shorter turn. The rotator moves less, and the antenna serves the target either way.
+- With an elevation rotator, the shorter turn is taken only for targets on the horizon: **Go**, the presets and **Both paths** use it only when the elevation goes to 0° or stays there. Satellites, the Moon and every target above the horizon are followed as with a directional antenna.
 - The antenna's page says **bidirectional antenna** under its name, and a place in the target window has **Both paths** instead of a choice: see [Short path or long path](/en/control/targets#long-path).
 
 ### Example: a 40 m dipole across a beam
 
 The dipole is mounted across the boom of the tribander, so it points 90° clockwise of it, and it is bidirectional.
 
-1. On the card, choose `40 m dipole` under **Antenna**. The dipole points at 150° now, so its back end is at 330°.
+1. On the card, choose `40 m dipole` under **Antenna**. The card shows **150.0° · 330.0°**: the dipole serves both headings.
 2. Type `320` in the target field and choose **Go**.
-3. The rotator turns 10°: the back end now points at 320° and the front end at 140°. A directional antenna would have turned 170°.
+3. The rotator turns 10°, and the card shows **140.0° · 320.0°**. A directional antenna would have turned 170°.
 
 ## Turn not known [#turn-not-known]
 

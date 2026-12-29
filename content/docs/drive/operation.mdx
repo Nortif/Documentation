@@ -110,17 +110,17 @@ Auto park sends the antenna to the preset with the category **Parking** after a 
 
 ## A bidirectional antenna [#bidirectional]
 
-A dipole or another antenna that works the same in two opposite directions has two ends, 180° apart. Turn on **Menu › Rotators › (rotator) › Bidirectional antenna**, or choose **Bidirectional** as the antenna's **Pattern** in Nortif Control: the Drive then uses whichever end needs the shorter turn.
+A dipole or another antenna that works the same in two opposite directions serves both headings, 180° apart, at once: it has no front and no back. Turn on **Menu › Rotators › (rotator) › Bidirectional antenna**, or choose **Bidirectional** as the antenna's **Pattern** in Nortif Control: the Drive then takes the shorter turn.
 
-- The gauge shows the back end as a dashed needle.
-- **Go** and the presets turn the end that needs the shorter turn inside the limits. When that is the back end, the hint says so: **Go: the back end turns to …**, with the turn in brackets.
-- Commands from Nortif Control and from a program on the USB port go exactly to the heading they ask for. Nortif Control picks the nearer end itself.
-- Only an azimuth rotator without an elevation rotator has the setting. With an elevation rotator, choose the antenna's **Pattern** in Nortif Control, which uses the back end only for targets on the horizon.
+- The gauge draws the needle through both directions, and the screen shows both headings, the smaller first.
+- **Go** and the presets take the shorter turn inside the limits. When the opposite heading gets there with less turning, the hint says so: **Go: shorter turn to …**, with the turn in brackets.
+- Commands from Nortif Control and from a program on the USB port go exactly to the heading they ask for. Nortif Control takes the shorter turn itself.
+- Only an azimuth rotator without an elevation rotator has the setting. With an elevation rotator, choose the antenna's **Pattern** in Nortif Control, which takes the shorter turn only for targets on the horizon.
 
-Example: the dipole points at 279°, so its back end points at 99°. Turn the knob to 110°: the hint reads **Go: the back end turns to 110.0° (+11.0°)**. Press **Go**: the rotator turns 11° to 290° and the back end points at 110°, instead of turning 169° to bring the front end there. A preset at 20° works the same way: from 250° the rotator turns 50° back to 200° instead of 130° forward.
+Example: the screen shows **99.0° · 279.0°**. Turn the knob to 110°: the hint reads **Go: shorter turn to 110.0° (+11.0°)**. Press **Go**: the rotator turns 11° and the screen shows **110.0° · 290.0°**, instead of turning 169°. A preset at 20° works the same way: from **70.0° · 250.0°** the rotator turns 50° back to **20.0° · 200.0°** instead of 130° forward.
 
 <Screens>
-  <Screen name="screen-o2b" caption="A target that the back end reaches first" />
+  <Screen name="screen-o2b" caption="A target reached with the shorter turn" />
 </Screens>
 
 ## Local and remote control

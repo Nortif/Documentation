@@ -798,8 +798,8 @@
       "text": "Adonde apunta respecto a la antena de referencia, en grados en sentido horario (de -180 a 180); la primera antena tiene 0"
     },
     "schema.MastAntenna.bidirectional": {
-      "source": "The antenna is bidirectional (it serves both ends): gauges show both ends and moves take the nearer one. Only on an azimuth rotator; on an azimuth/elevation pair the back end serves only targets on the horizon (elevation 0°), never a satellite. Absent or false means directional",
-      "text": "La antena es bidireccional (sirve por sus dos extremos): los indicadores muestran los dos extremos y los movimientos usan el más cercano. Solo en un rotor de azimut; en un par de azimut y elevación, el extremo trasero sirve solo a objetivos en el horizonte (elevación 0°), nunca a un satélite; si falta o es false, es direccional"
+      "source": "The antenna is bidirectional: it serves both directions at once, with no front and no back. Gauges draw one line through both and moves take the shorter turn. Only on an azimuth rotator; on an azimuth/elevation pair the shorter turn is taken only for targets on the horizon (elevation 0°), never for a satellite. Absent or false means directional",
+      "text": "La antena es bidireccional: sirve a las dos direcciones a la vez, sin parte delantera ni trasera. Los indicadores dibujan una línea que atraviesa ambas y los movimientos toman el giro más corto. Solo en un rotor de azimut; en un par de azimut y elevación, el giro más corto se toma solo para objetivos en el horizonte (elevación 0°), nunca para un satélite. Ausente o false significa direccional"
     },
     "schema.DeviceDetail.antennas.2": {
       "source": "The antennas on the mast of rotator 2",

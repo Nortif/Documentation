@@ -72,27 +72,27 @@ A hélice está montada em ângulo reto à direita da yagi cruzada, por isso apo
 
 ## Uma antena bidirecional [#bidirectional]
 
-Um dipolo ou outra antena que funciona da mesma forma em duas direções opostas é bidirecional: nas definições do Drive o seu **Diagrama** é **Bidirecional** (consulte [Antenas deste mastro](/pt/control/drive-settings#mast)). Só um rotor de azimute pode ter uma.
+Um dipolo ou outra antena que funciona da mesma forma em duas direções opostas é bidirecional: nas definições do Drive o seu **Diagrama** é **Bidirecional** (consulte [Antenas deste mastro](/pt/control/drive-settings#mast)). Só um rotor de azimute pode ter uma. Não tem frente nem traseira: serve as duas direções ao mesmo tempo.
 
-<Shot name="bidir-card.pt" alt="O cartão de um dipolo de 40 m com as duas extremidades na rosa dos ventos" />
+<Shot name="bidir-card.pt" alt="O cartão de um dipolo de 40 m: uma linha que atravessa as duas direções na rosa dos ventos, e os dois rumos" />
 
 <Legend>
-1. A extremidade dianteira, para onde a antena aponta como de costume.
-2. A extremidade traseira, tracejada, no rumo oposto.
+1. Uma só linha que atravessa as duas direções.
+2. Os dois rumos, primeiro o menor.
 </Legend>
 
-- A rosa dos ventos e a página da antena mostram as duas extremidades. O rumo e o campo do alvo são os da extremidade dianteira.
-- **Ir**, as predefinições e o seguimento de satélites rodam a extremidade que precisa da rotação mais curta. O rotor move-se menos, e a antena serve o alvo com qualquer uma das extremidades.
-- Com um rotor de elevação, a extremidade traseira serve apenas alvos no horizonte: **Ir**, as predefinições e **Ambos os percursos** só a usam quando a elevação vai para 0° ou fica aí. Os satélites, a Lua e qualquer alvo acima do horizonte usam a extremidade dianteira.
+- A rosa dos ventos, o mapa e o globo desenham a antena como uma só linha que atravessa as duas direções, e o seu cartão e a sua página mostram os dois rumos. O campo do alvo aceita qualquer um deles.
+- **Ir**, as predefinições e o seguimento de satélites fazem a rotação mais curta. O rotor move-se menos, e a antena serve o alvo em qualquer caso.
+- Com um rotor de elevação, a rotação mais curta só é feita para alvos no horizonte: **Ir**, as predefinições e **Ambos os percursos** só a usam quando a elevação vai para 0° ou fica aí. Os satélites, a Lua e qualquer alvo acima do horizonte são seguidos como com uma antena direcional.
 - A página da antena indica **antena bidirecional** sob o nome, e um local na janela do alvo tem **Ambos os percursos** em vez de uma escolha: consulte [Percurso curto ou percurso longo](/pt/control/targets#long-path).
 
 ### Exemplo: um dipolo de 40 m atravessado numa tribanda
 
 O dipolo está montado atravessado no boom da tribanda, por isso aponta 90° no sentido horário em relação a ela, e é bidirecional.
 
-1. No cartão, escolha `40 m dipole` em **Antena**. O dipolo aponta agora para 150°, por isso a extremidade traseira está a 330°.
+1. No cartão, escolha `40 m dipole` em **Antena**. O cartão mostra **150.0° · 330.0°**: o dipolo serve os dois rumos.
 2. Escreva `320` no campo do alvo e escolha **Ir**.
-3. O rotor roda 10°: a extremidade traseira aponta agora para 320° e a dianteira para 140°. Uma antena direcional teria rodado 170°.
+3. O rotor roda 10°, e o cartão mostra **140.0° · 320.0°**. Uma antena direcional teria rodado 170°.
 
 ## Volta desconhecida [#turn-not-known]
 

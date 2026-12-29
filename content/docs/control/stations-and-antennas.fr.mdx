@@ -72,27 +72,27 @@ L’hélice est montée à angle droit à droite de la yagi croisée : elle poin
 
 ## Une antenne bidirectionnelle [#bidirectional]
 
-Un dipôle ou une autre antenne qui fonctionne de la même façon dans deux directions opposées est bidirectionnel : dans les réglages du Drive, son **Diagramme** est **Bidirectionnelle** (voir [Antennes de ce mât](/fr/control/drive-settings#mast)). Seul un rotor d’azimut peut en avoir une.
+Un dipôle ou une autre antenne qui fonctionne de la même façon dans deux directions opposées est bidirectionnel : dans les réglages du Drive, son **Diagramme** est **Bidirectionnelle** (voir [Antennes de ce mât](/fr/control/drive-settings#mast)). Seul un rotor d’azimut peut en avoir une. Elle n’a ni avant ni arrière : elle sert les deux directions à la fois.
 
-<Shot name="bidir-card.fr" alt="La carte d’un dipôle 40 m avec ses deux extrémités sur la rose des vents" />
+<Shot name="bidir-card.fr" alt="La carte d’un dipôle 40 m : une ligne qui traverse les deux directions sur la rose des vents, et les deux caps" />
 
 <Legend>
-1. L’extrémité avant, là où l’antenne pointe comme d’habitude.
-2. L’extrémité arrière, en pointillés, au cap opposé.
+1. Une seule ligne qui traverse les deux directions.
+2. Les deux caps, le plus petit d’abord.
 </Legend>
 
-- La rose des vents et la page de l’antenne montrent les deux extrémités. Le cap et le champ de la cible sont ceux de l’extrémité avant.
-- **Aller**, les préréglages et le suivi des satellites tournent l’extrémité qui demande la rotation la plus courte. Le rotor bouge moins, et l’antenne sert la cible par l’une ou l’autre de ses extrémités.
-- Avec un rotor d’élévation, l’extrémité arrière ne sert que les cibles à l’horizon : **Aller**, les préréglages et **Les deux chemins** ne l’utilisent que lorsque l’élévation va à 0° ou y reste. Les satellites, la Lune et toute cible au-dessus de l’horizon utilisent l’extrémité avant.
+- La rose des vents, la carte et le globe dessinent l’antenne comme une seule ligne qui traverse les deux directions, et sa carte et sa page montrent les deux caps. Le champ de la cible accepte l’un ou l’autre.
+- **Aller**, les préréglages et le suivi des satellites prennent la rotation la plus courte. Le rotor bouge moins, et l’antenne sert la cible dans tous les cas.
+- Avec un rotor d’élévation, la rotation la plus courte n’est prise que pour les cibles à l’horizon : **Aller**, les préréglages et **Les deux chemins** ne l’utilisent que lorsque l’élévation va à 0° ou y reste. Les satellites, la Lune et toute cible au-dessus de l’horizon sont suivis comme avec une antenne directive.
 - La page de l’antenne indique **antenne bidirectionnelle** sous son nom, et un lieu dans la fenêtre de la cible affiche **Les deux chemins** au lieu d’un choix : voir [Chemin court ou chemin long](/fr/control/targets#long-path).
 
 ### Exemple : un dipôle 40 m en travers d’une tribande
 
 Le dipôle est monté en travers du boom de la tribande : il pointe donc 90° dans le sens horaire par rapport à elle, et il est bidirectionnel.
 
-1. Sur la carte, choisissez `40 m dipole` sous **Antenne**. Le dipôle pointe maintenant à 150°, son extrémité arrière est donc à 330°.
-2. Tapez `320` dans le champ de la cible et choisissez **Aller**.
-3. Le rotor tourne de 10° : l’extrémité arrière pointe maintenant à 320° et l’avant à 140°. Une antenne directionnelle aurait tourné de 170°.
+1. Sur la carte, choisissez `40 m dipole` sous **Antenne**. La carte affiche **150.0° · 330.0°** : le dipôle sert les deux caps.
+2. Saisissez `320` dans le champ de la cible et choisissez **Aller**.
+3. Le rotor tourne de 10°, et la carte affiche **140.0° · 320.0°**. Une antenne directive aurait tourné de 170°.
 
 ## Tour inconnu [#turn-not-known]
 

@@ -72,27 +72,27 @@ Die Helix ist rechtwinklig rechts neben der Kreuzyagi montiert und zeigt daher 9
 
 ## Eine bidirektionale Antenne [#bidirectional]
 
-Ein Dipol oder eine andere Antenne, die in zwei entgegengesetzte Richtungen gleich arbeitet, ist bidirektional: In den Drive-Einstellungen ist ihre **Richtcharakteristik** **Bidirektional** (siehe [Antennen an diesem Mast](/de/control/drive-settings#mast)). Nur ein Azimutrotor kann eine haben.
+Ein Dipol oder eine andere Antenne, die in zwei entgegengesetzte Richtungen gleich arbeitet, ist bidirektional: In den Drive-Einstellungen ist ihre **Richtcharakteristik** **Bidirektional** (siehe [Antennen an diesem Mast](/de/control/drive-settings#mast)). Nur ein Azimutrotor kann eine haben. Sie hat kein Vorne und kein Hinten: Sie dient beiden Richtungen zugleich.
 
-<Shot name="bidir-card.de" alt="Die Karte eines 40-m-Dipols mit beiden Enden auf der Kompassrose" />
+<Shot name="bidir-card.de" alt="Die Karte eines 40-m-Dipols: eine Linie durch beide Richtungen auf der Kompassrose und beide Kurse" />
 
 <Legend>
-1. Das vordere Ende, wohin die Antenne wie gewohnt zeigt.
-2. Das hintere Ende, gestrichelt, auf dem entgegengesetzten Kurs.
+1. Eine Linie durch beide Richtungen.
+2. Beide Kurse, der kleinere zuerst.
 </Legend>
 
-- Die Kompassrose und die Seite der Antenne zeigen beide Enden. Kurs und Zielfeld gelten für das vordere Ende.
-- **Los**, die Presets und die Satellitenverfolgung drehen das Ende, das die kürzere Drehung braucht. Der Rotor bewegt sich weniger, und die Antenne bedient das Ziel mit jedem ihrer Enden.
-- Mit einem Elevationsrotor bedient das hintere Ende nur Ziele am Horizont: **Los**, die Presets und **Beide Wege** nutzen es nur, wenn die Elevation auf 0° geht oder dort bleibt. Satelliten, der Mond und jedes Ziel über dem Horizont nutzen das vordere Ende.
+- Die Kompassrose, die Karte und der Globus zeichnen die Antenne als eine Linie durch beide Richtungen, und ihre Karte und ihre Seite zeigen beide Kurse. Das Zielfeld nimmt jeden der beiden.
+- **Los**, die Presets und die Satellitenverfolgung nehmen die kürzere Drehung. Der Rotor bewegt sich weniger, und die Antenne bedient das Ziel in jedem Fall.
+- Mit einem Elevationsrotor wird die kürzere Drehung nur für Ziele am Horizont genommen: **Los**, die Presets und **Beide Wege** nutzen sie nur, wenn die Elevation auf 0° geht oder dort bleibt. Satelliten, der Mond und jedes Ziel über dem Horizont werden wie mit einer Richtantenne verfolgt.
 - Die Seite der Antenne nennt unter ihrem Namen **bidirektionale Antenne**, und ein Ort im Zielfenster hat **Beide Wege** statt einer Wahl: siehe [Kurzer oder langer Weg](/de/control/targets#long-path).
 
 ### Beispiel: ein 40-m-Dipol quer zu einem Tribander
 
 Der Dipol ist quer zum Boom des Tribanders montiert, er zeigt also 90° im Uhrzeigersinn neben ihn, und er ist bidirektional.
 
-1. Wählen Sie auf der Karte unter **Antenne** `40 m dipole`. Der Dipol zeigt jetzt auf 150°, sein hinteres Ende also auf 330°.
+1. Wählen Sie auf der Karte unter **Antenne** `40 m dipole`. Die Karte zeigt **150.0° · 330.0°**: Der Dipol dient beiden Kursen.
 2. Geben Sie `320` in das Zielfeld ein und wählen Sie **Los**.
-3. Der Rotor dreht um 10°: Das hintere Ende zeigt jetzt auf 320°, das vordere auf 140°. Eine gerichtete Antenne hätte sich um 170° gedreht.
+3. Der Rotor dreht um 10°, und die Karte zeigt **140.0° · 320.0°**. Eine Richtantenne hätte sich um 170° gedreht.
 
 ## Umdrehung unbekannt [#turn-not-known]
 

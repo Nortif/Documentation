@@ -112,17 +112,17 @@ El aparcado automático lleva la antena al preset con la categoría **Parking** 
 
 ## Una antena bidireccional [#bidirectional]
 
-Un dipolo u otra antena que funciona igual en dos direcciones opuestas tiene dos extremos, a 180° uno del otro. Activa **Menú › Rotores › (rotor) › Antena bidireccional**, o elige **Bidireccional** como **Diagrama** de la antena en Nortif Control: el Drive usa entonces el extremo que necesita el giro más corto.
+Un dipolo u otra antena que funciona igual en dos direcciones opuestas sirve a la vez a los dos rumbos, a 180° uno del otro: no tiene parte delantera ni trasera. Activa **Menú › Rotores › (rotor) › Antena bidireccional**, o elige **Bidireccional** como **Diagrama** de la antena en Nortif Control: el Drive toma entonces el giro más corto.
 
-- El indicador muestra el extremo trasero como una aguja discontinua.
-- **Ir** y los presets giran el extremo que necesita el giro más corto dentro de los límites. Cuando es el extremo trasero, la ayuda lo dice: **Ir: el extremo trasero gira a …**, con el giro entre paréntesis.
-- Las órdenes de Nortif Control y de un programa en el puerto USB van exactamente al rumbo que piden. Nortif Control elige él mismo el extremo más cercano.
-- Solo un rotor de acimut sin rotor de elevación tiene este ajuste. Con un rotor de elevación, elige el **Diagrama** de la antena en Nortif Control, que usa el extremo trasero solo para objetivos en el horizonte.
+- El indicador dibuja la aguja a través de las dos direcciones, y la pantalla muestra los dos rumbos, primero el menor.
+- **Ir** y los presets toman el giro más corto dentro de los límites. Cuando el rumbo opuesto llega girando menos, la ayuda lo dice: **Ir: giro más corto a …**, con el giro entre paréntesis.
+- Las órdenes de Nortif Control y de un programa en el puerto USB van exactamente al rumbo que piden. Nortif Control toma él mismo el giro más corto.
+- Solo un rotor de acimut sin rotor de elevación tiene este ajuste. Con un rotor de elevación, elige el **Diagrama** de la antena en Nortif Control, que toma el giro más corto solo para objetivos en el horizonte.
 
-Ejemplo: el dipolo apunta a 279°, así que su extremo trasero apunta a 99°. Gira el mando hasta 110°: la ayuda dice **Ir: el extremo trasero gira a 110.0° (+11.0°)**. Pulsa **Ir**: el rotor gira 11° hasta 290° y el extremo trasero apunta a 110°, en lugar de girar 169° para llevar allí el extremo delantero. Un preset a 20° funciona igual: desde 250° el rotor vuelve 50° hasta 200° en lugar de avanzar 130°.
+Ejemplo: la pantalla muestra **99.0° · 279.0°**. Gira el mando hasta 110°: la ayuda dice **Ir: giro más corto a 110.0° (+11.0°)**. Pulsa **Ir**: el rotor gira 11° y la pantalla muestra **110.0° · 290.0°**, en lugar de girar 169°. Un preset a 20° funciona igual: desde **70.0° · 250.0°** el rotor vuelve 50° hasta **20.0° · 200.0°** en lugar de avanzar 130°.
 
 <Screens>
-  <Screen name="screen-o2b" caption="Un objetivo al que llega antes el extremo trasero" />
+  <Screen name="screen-o2b" caption="Un objetivo alcanzado con el giro más corto" />
 </Screens>
 
 ## Control local y remoto

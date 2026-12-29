@@ -110,17 +110,17 @@ Il parcheggio automatico manda l'antenna al preset con la categoria **Parcheggio
 
 ## Un'antenna bidirezionale [#bidirectional]
 
-Un dipolo o un'altra antenna che funziona allo stesso modo in due direzioni opposte ha due estremità, a 180° l'una dall'altra. Attiva **Menu › Rotori › (rotore) › Antenna bidirezionale**, o scegli **Bidirezionale** come **Diagramma** dell'antenna in Nortif Control: il Drive usa allora l'estremità che richiede la rotazione più breve.
+Un dipolo o un'altra antenna che funziona allo stesso modo in due direzioni opposte serve insieme i due orientamenti, a 180° l'uno dall'altro: non ha un davanti né un dietro. Attiva **Menu › Rotori › (rotore) › Antenna bidirezionale**, o scegli **Bidirezionale** come **Diagramma** dell'antenna in Nortif Control: il Drive prende allora la rotazione più breve.
 
-- L'indicatore mostra l'estremità posteriore come un ago tratteggiato.
-- **Vai** e i preset ruotano l'estremità che richiede la rotazione più breve entro i limiti. Quando è quella posteriore, l'aiuto lo dice: **Vai: l'estremità posteriore ruota a …**, con la rotazione tra parentesi.
-- I comandi di Nortif Control e di un programma sulla porta USB vanno esattamente alla direzione che chiedono. Nortif Control sceglie da solo l'estremità più vicina.
-- Solo un rotore di azimut senza rotore di elevazione ha questa impostazione. Con un rotore di elevazione, scegli il **Diagramma** dell'antenna in Nortif Control, che usa l'estremità posteriore solo per obiettivi sull'orizzonte.
+- L'indicatore disegna l'ago attraverso le due direzioni, e lo schermo mostra i due orientamenti, prima il minore.
+- **Vai** e i preset prendono la rotazione più breve entro i limiti. Quando l'orientamento opposto ci arriva ruotando meno, l'aiuto lo dice: **Vai: rotazione più breve a …**, con la rotazione tra parentesi.
+- I comandi di Nortif Control e di un programma sulla porta USB vanno esattamente alla direzione che chiedono. Nortif Control prende da solo la rotazione più breve.
+- Solo un rotore di azimut senza rotore di elevazione ha questa impostazione. Con un rotore di elevazione, scegli il **Diagramma** dell'antenna in Nortif Control, che prende la rotazione più breve solo per obiettivi sull'orizzonte.
 
-Esempio: il dipolo punta a 279°, quindi la sua estremità posteriore punta a 99°. Gira la manopola fino a 110°: l'aiuto dice **Vai: l'estremità posteriore ruota a 110.0° (+11.0°)**. Premi **Vai**: il rotore ruota di 11° fino a 290° e l'estremità posteriore punta a 110°, invece di ruotare di 169° per portarci l'estremità anteriore. Un preset a 20° funziona allo stesso modo: da 250° il rotore torna indietro di 50° fino a 200° invece di avanzare di 130°.
+Esempio: lo schermo mostra **99.0° · 279.0°**. Gira la manopola fino a 110°: l'aiuto dice **Vai: rotazione più breve a 110.0° (+11.0°)**. Premi **Vai**: il rotore ruota di 11° e lo schermo mostra **110.0° · 290.0°**, invece di ruotare di 169°. Un preset a 20° funziona allo stesso modo: da **70.0° · 250.0°** il rotore torna indietro di 50° fino a **20.0° · 200.0°** invece di avanzare di 130°.
 
 <Screens>
-  <Screen name="screen-o2b" caption="Un obiettivo che l'estremità posteriore raggiunge per prima" />
+  <Screen name="screen-o2b" caption="Un obiettivo raggiunto con la rotazione più breve" />
 </Screens>
 
 ## Comando locale e remoto
