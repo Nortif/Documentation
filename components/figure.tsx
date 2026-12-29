@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import shots from '@/public/images/control/sizes.json';
 import programShots from '@/public/images/bridge/programs/sizes.json';
 import bridgeShots from '@/public/images/bridge/sizes.json';
+import haShots from '@/public/images/home-assistant/sizes.json';
 import nodeRedShots from '@/public/images/node-red/sizes.json';
 import sizes from '@/public/images/docs/sizes.json';
 
@@ -112,6 +113,24 @@ export function NodeRedShot({ name, alt }: { name: keyof typeof nodeRedShots; al
   return (
     <figure className="nt-figure nt-shot" style={{ maxWidth: width }}>
       <ImageZoom src={`/images/node-red/${name}.webp`} alt={alt} width={width} height={height} />
+    </figure>
+  );
+}
+
+/**
+ * A screenshot of the Nortif integration in Home Assistant (public/images/home-assistant/<name>.light.webp and
+ * .dark.webp, 1.5x, placeholder data from a test Nortif Control: station Home, N0CALL, Drive Tower), where the name
+ * ends in the page's language: "card.es". A click shows it full size.
+ */
+export function HaShot({ name, alt }: { name: keyof typeof haShots; alt: string }) {
+  const [width, height] = haShots[name];
+  return (
+    <figure className="nt-figure nt-shot" style={{ maxWidth: width }}>
+      {(['light', 'dark'] as const).map((theme) => (
+        <span key={theme} className={theme === 'light' ? 'nt-light-only' : 'nt-dark-only'}>
+          <ImageZoom src={`/images/home-assistant/${name}.${theme}.webp`} alt={alt} width={width} height={height} />
+        </span>
+      ))}
     </figure>
   );
 }

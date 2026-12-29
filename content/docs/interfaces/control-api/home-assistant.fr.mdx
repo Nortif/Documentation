@@ -1,0 +1,166 @@
+---
+title: "Home Assistant"
+description: "Voyez votre antenne dans Home Assistant et faites-la tourner depuis un tableau de bord ou une automatisation : azimut et élévation en direct, préréglages et arrêt."
+---
+
+L’intégration Nortif pour [Home Assistant](https://www.home-assistant.io) affiche vos rotors en direct et les fait tourner depuis un tableau de bord ou une automatisation : garez l’antenne quand le vent forcit, suivez le soleil ou orientez-la d’un clic sur une carte du monde centrée sur votre station. Elle utilise l’[API REST de Nortif Control](/fr/interfaces/control-api) avec votre jeton d’API ; aucune programmation n’est nécessaire.
+
+## Installation
+
+L’intégration demande Home Assistant 2026.10 ou plus récent. Elle vient du dépôt Nortif sur GitHub :
+
+1. Ouvrez le dépôt dans Home Assistant avec ce lien : [Ouvrir le dépôt Nortif dans Home Assistant](https://my.home-assistant.io/redirect/hacs_repository/?owner=Nortif&repository=nortif_home-assistant&category=integration).
+   Ou ajoutez-le à la main : ouvrez **Paramètres** › **Marketplace**, le menu **⋮** › **Dépôts personnalisés**, collez `https://github.com/Nortif/nortif_home-assistant` dans **Lien GitHub** et choisissez le **Type** **Intégration**. La première fois, le Marketplace vous demande de choisir **Se connecter à GitHub**.
+2. Ouvrez **Nortif** et choisissez **Installer**.
+3. Redémarrez Home Assistant.
+
+Sous Home Assistant 2026.10, le même lien ouvre le dépôt dans HACS.
+
+<Callout type="warn">
+Redémarrez Home Assistant avant de configurer Nortif. D’ici là, Home Assistant ne connaît pas l’intégration et répond « Cette intégration ne prend pas en charge la configuration via l’interface utilisateur ».
+</Callout>
+
+## 1. Créer un jeton
+
+Dans Nortif Control, ouvrez le menu de votre avatar › **Paramètres** › **API** et choisissez **Créer un jeton**. Pour **Accès**, choisissez **Lecture seule** si Home Assistant affiche seulement vos antennes, ou **Lecture et commande** s’il les fait aussi tourner. Copiez le jeton : il n’est affiché qu’une fois.
+
+<Shot name="account-api.fr" alt="Les paramètres API avec le bouton Créer un jeton" />
+
+## 2. Ajouter Nortif
+
+Dans Home Assistant, ouvrez **Paramètres** › **Appareils et services** › **Ajouter une intégration** et choisissez **Nortif**. Collez le jeton dans **Jeton d’API**, choisissez **Valider**, puis choisissez les stations à ajouter.
+
+Home Assistant garde le jeton dans son propre stockage : il n’apparaît pas dans les journaux.
+
+<HaShot name="setup.fr" alt="La boîte de dialogue Se connecter à Nortif Control avec le champ Jeton d’API" />
+
+## 3. Vos Drives
+
+Chaque Drive des stations choisies devient un appareil dans Home Assistant, avec ces entités. Un rotor porte le nom de son rôle dans Nortif Control (**Azimut** ou **Élévation**), ou son propre nom quand un Drive a deux rotors de même rôle.
+
+<HaShot name="device.fr" alt="L’appareil Tower : firmware, les commandes Préréglage et Arrêt, et les capteurs d’azimut et d’élévation" />
+
+| Entité | Affiche |
+|---|---|
+| **Azimut**, **Élévation** | Où pointe le rotor, en degrés |
+| **État de l’azimut**, **État de l’élévation** | **À l’arrêt**, **Rotation horaire**, **Rotation antihoraire**, **Arrêt en cours** ou **Défaut** |
+| **Cible d’azimut**, **Cible d’élévation** | Où va le rotor ; inconnu tant qu’il est immobile |
+| **Préréglage** | Les préréglages du Drive : choisissez-en un pour y envoyer l’antenne. Il affiche le préréglage où se trouve l’antenne, et rien tant qu’elle est ailleurs |
+| **Arrêt** | Arrête tous les rotors du Drive à la fois |
+| **En ligne** | Si le Drive est connecté à Nortif Control |
+
+Les valeurs changent dès que le Drive les transmet, sans interrogation périodique. Tant qu’un Drive est hors ligne, ses entités, sauf **En ligne**, sont indisponibles.
+
+## Carte d’antenne
+
+La carte **Antenne Nortif** montre un Drive comme Nortif Control : l’antenne (ligne bleue continue) et sa cible (ligne verte en tirets) sur une carte polaire centrée sur votre station, avec le côté nuit, et l’élévation sur sa jauge.
+
+<HaShot name="card.fr" alt="La carte Antenne Nortif : l’antenne à 212° en route vers 300° sur la carte polaire, la jauge d’élévation, les champs d’azimut et d’élévation, un bouton rouge Arrêt et les préréglages Europe, USA et Park" />
+
+Pour l’ajouter, ouvrez un tableau de bord, choisissez **Modifier le tableau de bord** › **Ajouter une carte** et choisissez **Antenne Nortif**.
+
+- **Orienter l’antenne** : cliquez ou faites glisser sur la carte ou sur la jauge d’élévation. Le déplacement part quand vous relâchez.
+- **Saisir une direction** : entrez un **Azimut**, une **Élévation** ou les deux et choisissez **Aller**. Tant qu’un rotor tourne, le bouton devient **Arrêt**.
+- **Préréglages** : un bouton par préréglage du Drive ; le préréglage où se trouve l’antenne est mis en évidence.
+
+Tant que le Drive est hors ligne, la carte indique **Drive hors ligne**, dessine la dernière position connue en tirets et n’envoie rien.
+
+### Réglages
+
+<HaShot name="editor.fr" alt="Les réglages de la carte : Drive, Vue, Afficher les préréglages et Titre, à côté d’un aperçu de la carte" />
+
+- **Drive** : le Drive que montre la carte.
+- **Vue** : **Carte polaire** montre le monde vu depuis votre station, avec le côté nuit ; l’antenne pointe le long du grand cercle sur lequel elle rayonne. **Rose des vents** montre l’azimut seul. La carte polaire a besoin de la position de la station dans Nortif Control ; sans elle, la carte montre la rose et indique **Position de la station inconnue**.
+- **Afficher les préréglages** : les boutons de préréglages sous la carte.
+- **Titre** : le nom au-dessus de la carte ; par défaut, le nom du Drive.
+
+La carte suit la langue et le thème clair ou sombre de Home Assistant. En YAML (**Afficher l’éditeur de code**) :
+
+```yaml
+type: custom:nortif-antenna-card
+device_id: 0a1b2c3d4e5f60718293a4b5c6d7e8f9
+view: globe # ou rose
+show_presets: true
+title: Tower
+```
+
+## Actions
+
+Utilisez ces actions dans les automatisations et les scripts (**Paramètres** › **Automatisations et scènes** › **Créer une automatisation** › **Ajouter une action**, puis cherchez **Nortif**). Chacune reçoit le Drive en `device_id` ; déplacer l’antenne demande un jeton avec **Lecture et commande**.
+
+| Action | Fait |
+|---|---|
+| **Tourner** (`nortif.rotate`) | Tourne l’antenne vers un `azimuth` (0–360°), une `elevation` (0–180°) ou les deux |
+| **Aller à un préréglage** (`nortif.goto_preset`) | Envoie l’antenne à un `preset`, par son nom ou son ID |
+| **Arrêt** (`nortif.stop`) | Arrête tous les rotors du Drive à la fois |
+| **Effacer le défaut** (`nortif.clear_fault`) | Efface un défaut de blocage, de surintensité ou de gel, pour que les rotors acceptent de nouveau des déplacements |
+
+Un azimut hors de 0–360° est la même direction : `-10` tourne vers 350°.
+
+### Garer l’antenne par vent fort
+
+Quand votre station météo indique plus de 60 km/h, envoyez l’antenne à son préréglage de parking :
+
+```yaml
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.weather_station_wind_speed
+    above: 60
+actions:
+  - action: nortif.goto_preset
+    data:
+      device_id: 0a1b2c3d4e5f60718293a4b5c6d7e8f9
+      preset: Park
+```
+
+### Suivre le soleil
+
+Toutes les cinq minutes, tant que le soleil est au-dessus de l’horizon, pointez l’antenne vers lui, par exemple pour mesurer le bruit solaire :
+
+```yaml
+triggers:
+  - trigger: time_pattern
+    minutes: /5
+conditions:
+  - condition: numeric_state
+    entity_id: sun.sun
+    attribute: elevation
+    above: 0
+actions:
+  - action: nortif.rotate
+    data:
+      device_id: 0a1b2c3d4e5f60718293a4b5c6d7e8f9
+      azimuth: "{{ state_attr('sun.sun', 'azimuth') }}"
+      elevation: "{{ state_attr('sun.sun', 'elevation') }}"
+```
+
+Pour trouver le `device_id`, ouvrez le Drive dans **Paramètres** › **Appareils et services** : c’est la dernière partie de l’adresse de la page. Ou choisissez le Drive dans l’éditeur visuel de l’action.
+
+### Comment les déplacements sont envoyés
+
+Une automatisation peut envoyer une nouvelle direction chaque seconde ; votre jeton permet 60 commandes par minute. L’intégration n’envoie que ce qui compte :
+
+- Au plus un déplacement toutes les 2 secondes par Drive : le moment venu, la dernière direction part et les plus anciennes sont abandonnées. Un azimut et une élévation qui arrivent presque ensemble partent en un seul déplacement.
+- Un déplacement à moins de 1° du précédent n’est pas renvoyé.
+- Un déplacement qui ne peut pas partir dans les 10 secondes est abandonné, jamais envoyé en retard.
+- **Arrêt** passe toujours en premier, aussitôt, et abandonne un déplacement en attente.
+- Quand Nortif Control répond « trop de requêtes », l’intégration attend le temps demandé puis envoie le dernier déplacement.
+
+## Limites
+
+Chaque jeton peut envoyer 120 requêtes et 60 commandes par minute et garder deux connexions en direct. L’intégration garde une connexion en direct par station, quel que soit le nombre de Drives et de cartes. Si un autre programme utilise le même jeton (par exemple [Nortif Station Bridge](/fr/bridge) ou les [nœuds Node-RED](/fr/interfaces/control-api/node-red)), ils partagent ces limites : donnez à chaque programme son propre jeton.
+
+## Dépannage
+
+| Message ou problème | Que faire |
+|---|---|
+| « Cette intégration ne prend pas en charge la configuration via l’interface utilisateur » | Nortif n’est pas encore installé, ou Home Assistant n’a pas été redémarré après l’installation. Voir [Installation](#installation). |
+| **Antenne Nortif** n’apparaît pas parmi les cartes | Redémarrez Home Assistant après l’installation ou une mise à jour, puis rechargez la page dans le navigateur. |
+| « Le jeton n’est pas valide. Vérifiez que vous l’avez copié en entier et qu’il n’a pas été révoqué. » | Copiez de nouveau le jeton en entier, ou créez-en un nouveau dans Nortif Control. |
+| « Toutes les stations de ce jeton sont déjà configurées dans Home Assistant avec un autre jeton. » | Ces stations sont déjà dans Home Assistant. Pour en ajouter d’autres, ouvrez **Nortif** dans **Appareils et services** et choisissez **Configurer**. |
+| « Le jeton d’API ne fonctionne plus. Home Assistant vous en demande un nouveau. » | Le jeton a expiré ou a été révoqué. Dans **Paramètres** › **Appareils et services**, Nortif apparaît sous **Attention requise** : choisissez **Reconfigurer** et collez un nouveau jeton. |
+| « Ce jeton d’API ne peut pas déplacer l’antenne. Créez un jeton avec l’accès Lecture et commande pour cette station. » | Le jeton a l’accès **Lecture seule**. Créez un jeton avec **Lecture et commande** et utilisez-le à la place. |
+| « Le Drive est hors ligne. » | Le Drive n’est pas connecté à Nortif Control. Les déplacements sont refusés jusqu’à son retour. |
+| « Nortif Control a refusé la commande » avec un code | Le Drive a refusé le déplacement ; la page [Erreurs](/fr/interfaces/control-api/errors) explique les codes. |
+
+Pour plus de détails, ouvrez **Paramètres** › **Système** › **Journaux** et cherchez `nortif`.

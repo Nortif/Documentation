@@ -1,0 +1,166 @@
+---
+title: "Home Assistant"
+description: "See your antenna in Home Assistant and turn it from a dashboard or an automation: live azimuth and elevation, presets and Stop."
+---
+
+The Nortif integration for [Home Assistant](https://www.home-assistant.io) shows your rotators live and turns them from a dashboard or an automation: park the antenna when the wind gets strong, follow the sun, or point it with a click on a map of the world centred on your station. It uses the [Nortif Control REST API](/en/interfaces/control-api) with your API token; no programming is needed.
+
+## Install
+
+The integration needs Home Assistant 2026.10 or later. It comes from the Nortif repository on GitHub:
+
+1. Open the repository in Home Assistant with this link: [Open the Nortif repository in Home Assistant](https://my.home-assistant.io/redirect/hacs_repository/?owner=Nortif&repository=nortif_home-assistant&category=integration).
+   Or add it by hand: open **Settings** › **Marketplace**, the menu **⋮** › **Custom repositories**, paste `https://github.com/Nortif/nortif_home-assistant` in **GitHub link** and choose the **Type** **Integration**. The first time, the Marketplace asks you to **Connect GitHub**.
+2. Open **Nortif** and choose **Install**.
+3. Restart Home Assistant.
+
+On Home Assistant 2026.10, the same link opens the repository in HACS.
+
+<Callout type="warn">
+Restart Home Assistant before you set Nortif up. Until then, Home Assistant does not know the integration and answers "This integration does not support configuration via the UI".
+</Callout>
+
+## 1. Create a token
+
+In Nortif Control, open your avatar menu › **Settings** › **API** and choose **Create token**. For **Access**, choose **Read only** if Home Assistant only shows your antennas, or **Read and control** if it also turns them. Copy the token: it is shown only once.
+
+<Shot name="account-api.en" alt="The API settings with the button Create token" />
+
+## 2. Add Nortif
+
+In Home Assistant, open **Settings** › **Devices & services** › **Add integration** and choose **Nortif**. Paste the token in **API token** and choose **Submit**, then choose the stations to add.
+
+Home Assistant keeps the token in its own storage: it is not written to the logs.
+
+<HaShot name="setup.en" alt="The dialog Connect to Nortif Control with the API token field" />
+
+## 3. Your Drives
+
+Each Drive of the stations you chose becomes a device in Home Assistant, with these entities. A rotator is named after its role in Nortif Control (**Azimuth** or **Elevation**), or after its own name when a Drive has two rotators with the same role.
+
+<HaShot name="device.en" alt="The device Tower: firmware, the controls Preset and Stop, and the azimuth and elevation sensors" />
+
+| Entity | Shows |
+|---|---|
+| **Azimuth**, **Elevation** | Where the rotator points, in degrees |
+| **Azimuth state**, **Elevation state** | **Idle**, **Moving clockwise**, **Moving counter-clockwise**, **Stopping** or **Fault** |
+| **Azimuth target**, **Elevation target** | Where the rotator is going; unknown while it stands still |
+| **Preset** | The Drive's presets: choose one to send the antenna there. It shows the preset the antenna is at, and nothing while it is elsewhere |
+| **Stop** | Stops every rotator of the Drive at once |
+| **Online** | Whether the Drive is connected to Nortif Control |
+
+The values change as soon as the Drive reports them, with no polling. While a Drive is offline, its entities except **Online** are unavailable.
+
+## Antenna card
+
+The **Nortif antenna** card shows a Drive the way Nortif Control does: the antenna (solid blue line) and its target (dashed green line) on a polar map centred on your station, with the night side, and the elevation on its gauge.
+
+<HaShot name="card.en" alt="The Nortif antenna card: the antenna at 212° on its way to 300° on the polar map, the elevation gauge, the azimuth and elevation boxes, a red Stop button and the presets Europe, USA and Park" />
+
+To add it, open a dashboard, choose **Edit dashboard** › **Add card** and pick **Nortif antenna**.
+
+- **Point the antenna**: click or drag on the map or on the elevation gauge. The move is sent when you release.
+- **Type a bearing**: enter an **Azimuth**, an **Elevation** or both, and choose **Go**. While a rotator moves, the button is **Stop**.
+- **Presets**: one button per preset of the Drive; the preset the antenna is at is highlighted.
+
+While the Drive is offline, the card says **Drive offline**, draws the last known position dashed and sends nothing.
+
+### Settings
+
+<HaShot name="editor.en" alt="The card settings: Drive, View, Show presets and Title, next to a preview of the card" />
+
+- **Drive**: the Drive the card shows.
+- **View**: **Polar map** shows the world as seen from your station, with the night side; the antenna points along the great circle it radiates on. **Compass rose** shows the azimuth alone. The polar map needs the station's position in Nortif Control; without it, the card shows the rose and says **Station position unknown**.
+- **Show presets**: the preset buttons under the card.
+- **Title**: the name above the card; the Drive's name by default.
+
+The card follows the language and the light or dark theme of Home Assistant. In YAML (**Show code editor**):
+
+```yaml
+type: custom:nortif-antenna-card
+device_id: 0a1b2c3d4e5f60718293a4b5c6d7e8f9
+view: globe # or rose
+show_presets: true
+title: Tower
+```
+
+## Actions
+
+Use these actions in automations and scripts (**Settings** › **Automations & scenes** › **Create automation** › **Add action**, then search for **Nortif**). Each takes the Drive as `device_id`; moving the antenna needs a token with **Read and control**.
+
+| Action | Does |
+|---|---|
+| **Rotate** (`nortif.rotate`) | Turns the antenna to an `azimuth` (0–360°), an `elevation` (0–180°), or both |
+| **Go to preset** (`nortif.goto_preset`) | Sends the antenna to a `preset`, by its name or ID |
+| **Stop** (`nortif.stop`) | Stops every rotator of the Drive at once |
+| **Clear fault** (`nortif.clear_fault`) | Clears a stall, over-current or frozen fault, so the rotators accept moves again |
+
+An azimuth outside 0–360° is the same direction: `-10` turns to 350°.
+
+### Park the antenna in strong wind
+
+When your weather station reports more than 60 km/h, send the antenna to its parking preset:
+
+```yaml
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.weather_station_wind_speed
+    above: 60
+actions:
+  - action: nortif.goto_preset
+    data:
+      device_id: 0a1b2c3d4e5f60718293a4b5c6d7e8f9
+      preset: Park
+```
+
+### Follow the sun
+
+Every five minutes while the sun is above the horizon, point the antenna at it, for example for a solar noise measurement:
+
+```yaml
+triggers:
+  - trigger: time_pattern
+    minutes: /5
+conditions:
+  - condition: numeric_state
+    entity_id: sun.sun
+    attribute: elevation
+    above: 0
+actions:
+  - action: nortif.rotate
+    data:
+      device_id: 0a1b2c3d4e5f60718293a4b5c6d7e8f9
+      azimuth: "{{ state_attr('sun.sun', 'azimuth') }}"
+      elevation: "{{ state_attr('sun.sun', 'elevation') }}"
+```
+
+To find the `device_id`, open the Drive in **Settings** › **Devices & services**: it is the last part of the page address. Or choose the Drive in the visual editor of the action.
+
+### How moves are sent
+
+An automation can send a new bearing every second; your token allows 60 commands a minute. The integration sends only what matters:
+
+- At most one move every 2 seconds per Drive: when the time comes, the latest bearing goes out and older ones are dropped. An azimuth and an elevation that arrive close together go out as one move.
+- A move closer than 1° to the last one is not sent again.
+- A move that cannot leave within 10 seconds is dropped, never sent late.
+- **Stop** always goes first, at once, and drops a waiting move.
+- When Nortif Control answers "too many requests", the integration waits the time it asks for and sends the latest move then.
+
+## Limits
+
+Each token may send 120 requests and 60 commands a minute and keep two live connections. The integration keeps one live connection per station, however many Drives and cards you use. If another program uses the same token (for example the [Nortif Station Bridge](/en/bridge) or the [Node-RED nodes](/en/interfaces/control-api/node-red)), they share these limits: give each program its own token.
+
+## Troubleshooting
+
+| Message or problem | What to do |
+|---|---|
+| "This integration does not support configuration via the UI" | Nortif is not installed yet, or Home Assistant was not restarted after the install. See [Install](#install). |
+| **Nortif antenna** is missing from the cards | Restart Home Assistant after installing or updating, then reload the page in the browser. |
+| "The token is not valid. Check that you copied all of it, and that it was not revoked." | Copy the whole token again, or create a new one in Nortif Control. |
+| "Every station of this token is already set up in Home Assistant with another token." | These stations are already in Home Assistant. To add more, open **Nortif** in **Devices & services** and choose **Configure**. |
+| "The API token no longer works. Home Assistant asks for a new one." | The token expired or was revoked. In **Settings** › **Devices & services**, Nortif shows under **Attention required**: choose **Reconfigure** and paste a new token. |
+| "This API token cannot move the antenna. Create a token with Read and control access for this station." | The token has **Read only** access. Create a token with **Read and control** and use it instead. |
+| "The Drive is offline." | The Drive is not connected to Nortif Control. Moves are refused until it is back. |
+| "Nortif Control refused the command" with a code | The Drive refused the move; the [errors](/en/interfaces/control-api/errors) page explains the codes. |
+
+For more detail, open **Settings** › **System** › **Logs** and search for `nortif`.

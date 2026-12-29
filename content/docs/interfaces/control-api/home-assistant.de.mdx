@@ -1,0 +1,166 @@
+---
+title: "Home Assistant"
+description: "Ihre Antenne in Home Assistant sehen und aus einem Dashboard oder einer Automation drehen: Azimut und Elevation live, Presets und Stopp."
+---
+
+Die Nortif-Integration für [Home Assistant](https://www.home-assistant.io) zeigt Ihre Rotoren live und dreht sie aus einem Dashboard oder einer Automation: Parken Sie die Antenne bei starkem Wind, folgen Sie der Sonne oder richten Sie sie mit einem Klick auf einer Weltkarte aus, deren Mitte Ihre Station ist. Sie nutzt die [Nortif Control REST API](/de/interfaces/control-api) mit Ihrem API-Token; Programmieren ist nicht nötig.
+
+## Installation
+
+Die Integration braucht Home Assistant 2026.10 oder neuer. Sie kommt aus dem Nortif-Repository auf GitHub:
+
+1. Öffnen Sie das Repository mit diesem Link in Home Assistant: [Das Nortif-Repository in Home Assistant öffnen](https://my.home-assistant.io/redirect/hacs_repository/?owner=Nortif&repository=nortif_home-assistant&category=integration).
+   Oder fügen Sie es von Hand hinzu: Öffnen Sie **Einstellungen** › **Marketplace**, das Menü **⋮** › **Benutzerdefinierte Repositorys**, fügen Sie `https://github.com/Nortif/nortif_home-assistant` unter **GitHub-Link** ein und wählen Sie als **Typ** **Integration**. Beim ersten Mal bittet der Marketplace Sie, **GitHub verbinden** zu wählen.
+2. Öffnen Sie **Nortif** und wählen Sie **Installieren**.
+3. Starten Sie Home Assistant neu.
+
+Unter Home Assistant 2026.10 öffnet derselbe Link das Repository in HACS.
+
+<Callout type="warn">
+Starten Sie Home Assistant neu, bevor Sie Nortif einrichten. Bis dahin kennt Home Assistant die Integration nicht und antwortet „Diese Integration unterstützt keine Konfiguration über die Benutzeroberfläche“.
+</Callout>
+
+## 1. Einen Token erstellen
+
+Öffnen Sie in Nortif Control Ihr Avatar-Menü › **Einstellungen** › **API** und wählen Sie **Token erstellen**. Wählen Sie bei **Zugriff** **Nur lesen**, wenn Home Assistant Ihre Antennen nur anzeigt, oder **Lesen und steuern**, wenn es sie auch dreht. Kopieren Sie den Token: Er wird nur einmal angezeigt.
+
+<Shot name="account-api.de" alt="Die API-Einstellungen mit der Schaltfläche Token erstellen" />
+
+## 2. Nortif hinzufügen
+
+Öffnen Sie in Home Assistant **Einstellungen** › **Geräte & Dienste** › **Integration hinzufügen** und wählen Sie **Nortif**. Fügen Sie den Token unter **API-Token** ein, wählen Sie **OK** und dann die Stationen, die Sie hinzufügen möchten.
+
+Home Assistant speichert den Token in seinem eigenen Speicher: Er erscheint nicht in den Protokollen.
+
+<HaShot name="setup.de" alt="Der Dialog Mit Nortif Control verbinden mit dem Feld API-Token" />
+
+## 3. Ihre Drives
+
+Jeder Drive der gewählten Stationen wird ein Gerät in Home Assistant, mit diesen Entitäten. Ein Rotor heißt nach seiner Rolle in Nortif Control (**Azimut** oder **Elevation**) oder nach seinem eigenen Namen, wenn ein Drive zwei Rotoren mit derselben Rolle hat.
+
+<HaShot name="device.de" alt="Das Gerät Tower: Firmware, die Steuerungen Preset und Stopp sowie die Sensoren für Azimut und Elevation" />
+
+| Entität | Zeigt |
+|---|---|
+| **Azimut**, **Elevation** | Wohin der Rotor zeigt, in Grad |
+| **Azimut-Zustand**, **Elevation-Zustand** | **Bereit**, **Dreht im Uhrzeigersinn**, **Dreht gegen den Uhrzeigersinn**, **Hält an** oder **Fehler** |
+| **Azimut-Ziel**, **Elevation-Ziel** | Wohin der Rotor fährt; unbekannt, solange er steht |
+| **Preset** | Die Presets des Drive: Wählen Sie eines, um die Antenne dorthin zu schicken. Es zeigt das Preset, auf dem die Antenne steht, und nichts, solange sie woanders ist |
+| **Stopp** | Stoppt alle Rotoren des Drive auf einmal |
+| **Online** | Ob der Drive mit Nortif Control verbunden ist |
+
+Die Werte ändern sich, sobald der Drive sie meldet, ohne Abfragen. Solange ein Drive offline ist, sind seine Entitäten außer **Online** nicht verfügbar.
+
+## Antennenkarte
+
+Die Karte **Nortif-Antenne** zeigt einen Drive wie Nortif Control: die Antenne (durchgezogene blaue Linie) und ihr Ziel (gestrichelte grüne Linie) auf einer Polarkarte mit Ihrer Station in der Mitte, mit der Nachtseite, und die Elevation auf ihrer Skala.
+
+<HaShot name="card.de" alt="Die Karte Nortif-Antenne: die Antenne bei 212° auf dem Weg zu 300° auf der Polarkarte, die Elevationsskala, die Felder für Azimut und Elevation, eine rote Schaltfläche Stopp und die Presets Europe, USA und Park" />
+
+Um sie hinzuzufügen, öffnen Sie ein Dashboard, wählen Sie **Dashboard bearbeiten** › **Karte hinzufügen** und dann **Nortif-Antenne**.
+
+- **Antenne ausrichten**: Klicken oder ziehen Sie auf der Karte oder auf der Elevationsskala. Die Bewegung wird beim Loslassen gesendet.
+- **Richtung eingeben**: Geben Sie einen **Azimut**, eine **Elevation** oder beides ein und wählen Sie **Los**. Solange ein Rotor dreht, heißt die Schaltfläche **Stopp**.
+- **Presets**: eine Schaltfläche pro Preset des Drive; das Preset, auf dem die Antenne steht, ist hervorgehoben.
+
+Solange der Drive offline ist, zeigt die Karte **Drive offline**, zeichnet die letzte bekannte Position gestrichelt und sendet nichts.
+
+### Einstellungen
+
+<HaShot name="editor.de" alt="Die Karteneinstellungen: Drive, Ansicht, Presets anzeigen und Titel neben einer Vorschau der Karte" />
+
+- **Drive**: der Drive, den die Karte zeigt.
+- **Ansicht**: **Polarkarte** zeigt die Welt von Ihrer Station aus gesehen, mit der Nachtseite; die Antenne zeigt entlang des Großkreises, auf dem sie strahlt. **Kompassrose** zeigt nur den Azimut. Die Polarkarte braucht die Position der Station in Nortif Control; ohne sie zeigt die Karte die Rose und meldet **Position der Station unbekannt**.
+- **Presets anzeigen**: die Preset-Schaltflächen unter der Karte.
+- **Titel**: der Name über der Karte; standardmäßig der Name des Drive.
+
+Die Karte folgt der Sprache und dem hellen oder dunklen Design von Home Assistant. In YAML (**Code-Editor anzeigen**):
+
+```yaml
+type: custom:nortif-antenna-card
+device_id: 0a1b2c3d4e5f60718293a4b5c6d7e8f9
+view: globe # oder rose
+show_presets: true
+title: Tower
+```
+
+## Aktionen
+
+Nutzen Sie diese Aktionen in Automationen und Skripten (**Einstellungen** › **Automationen & Szenen** › **Automation erstellen** › **Aktion hinzufügen**, dann nach **Nortif** suchen). Jede erhält den Drive als `device_id`; um die Antenne zu bewegen, braucht der Token **Lesen und steuern**.
+
+| Aktion | Macht |
+|---|---|
+| **Drehen** (`nortif.rotate`) | Dreht die Antenne auf einen `azimuth` (0–360°), eine `elevation` (0–180°) oder beides |
+| **Zu Preset fahren** (`nortif.goto_preset`) | Schickt die Antenne zu einem `preset`, nach Name oder ID |
+| **Stopp** (`nortif.stop`) | Stoppt alle Rotoren des Drive auf einmal |
+| **Fehler löschen** (`nortif.clear_fault`) | Löscht einen Blockier-, Überstrom- oder Einfrierfehler, damit die Rotoren wieder Bewegungen annehmen |
+
+Ein Azimut außerhalb von 0–360° ist dieselbe Richtung: `-10` dreht auf 350°.
+
+### Die Antenne bei starkem Wind parken
+
+Wenn Ihre Wetterstation mehr als 60 km/h meldet, schicken Sie die Antenne zu ihrem Park-Preset:
+
+```yaml
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.weather_station_wind_speed
+    above: 60
+actions:
+  - action: nortif.goto_preset
+    data:
+      device_id: 0a1b2c3d4e5f60718293a4b5c6d7e8f9
+      preset: Park
+```
+
+### Der Sonne folgen
+
+Richten Sie die Antenne alle fünf Minuten auf die Sonne, solange sie über dem Horizont steht, zum Beispiel für eine Messung des Sonnenrauschens:
+
+```yaml
+triggers:
+  - trigger: time_pattern
+    minutes: /5
+conditions:
+  - condition: numeric_state
+    entity_id: sun.sun
+    attribute: elevation
+    above: 0
+actions:
+  - action: nortif.rotate
+    data:
+      device_id: 0a1b2c3d4e5f60718293a4b5c6d7e8f9
+      azimuth: "{{ state_attr('sun.sun', 'azimuth') }}"
+      elevation: "{{ state_attr('sun.sun', 'elevation') }}"
+```
+
+Die `device_id` finden Sie, wenn Sie den Drive unter **Einstellungen** › **Geräte & Dienste** öffnen: Sie ist der letzte Teil der Seitenadresse. Oder wählen Sie den Drive im visuellen Editor der Aktion.
+
+### Wie Bewegungen gesendet werden
+
+Eine Automation kann jede Sekunde eine neue Richtung senden; Ihr Token erlaubt 60 Befehle pro Minute. Die Integration sendet nur, was zählt:
+
+- Höchstens eine Bewegung alle 2 Sekunden pro Drive: Wenn die Zeit kommt, geht die letzte Richtung hinaus, ältere werden verworfen. Ein Azimut und eine Elevation, die kurz nacheinander ankommen, gehen zusammen als eine Bewegung hinaus.
+- Eine Bewegung, die weniger als 1° von der letzten entfernt ist, wird nicht erneut gesendet.
+- Eine Bewegung, die nicht innerhalb von 10 Sekunden hinausgehen kann, wird verworfen, nie verspätet gesendet.
+- **Stopp** geht immer zuerst, sofort, und verwirft eine wartende Bewegung.
+- Antwortet Nortif Control „zu viele Anfragen“, wartet die Integration die verlangte Zeit und sendet dann die letzte Bewegung.
+
+## Grenzen
+
+Jeder Token darf 120 Anfragen und 60 Befehle pro Minute senden und zwei Live-Verbindungen halten. Die Integration hält eine Live-Verbindung pro Station, egal wie viele Drives und Karten Sie nutzen. Nutzt ein anderes Programm denselben Token (zum Beispiel die [Nortif Station Bridge](/de/bridge) oder die [Node-RED-Knoten](/de/interfaces/control-api/node-red)), teilen sie sich diese Grenzen: Geben Sie jedem Programm einen eigenen Token.
+
+## Fehlerbehebung
+
+| Meldung oder Problem | Was tun |
+|---|---|
+| „Diese Integration unterstützt keine Konfiguration über die Benutzeroberfläche“ | Nortif ist noch nicht installiert, oder Home Assistant wurde nach der Installation nicht neu gestartet. Siehe [Installation](#installation). |
+| **Nortif-Antenne** fehlt unter den Karten | Starten Sie Home Assistant nach der Installation oder einem Update neu und laden Sie die Seite im Browser neu. |
+| „Der Token ist ungültig. Prüfen Sie, ob Sie ihn vollständig kopiert haben und ob er nicht widerrufen wurde.“ | Kopieren Sie den ganzen Token erneut oder erstellen Sie in Nortif Control einen neuen. |
+| „Alle Stationen dieses Tokens sind bereits mit einem anderen Token in Home Assistant eingerichtet.“ | Diese Stationen sind schon in Home Assistant. Um weitere hinzuzufügen, öffnen Sie **Nortif** unter **Geräte & Dienste** und wählen Sie **Konfigurieren**. |
+| „Der API-Token funktioniert nicht mehr. Home Assistant fragt nach einem neuen.“ | Der Token ist abgelaufen oder wurde widerrufen. Unter **Einstellungen** › **Geräte & Dienste** steht Nortif bei **Aufmerksamkeit erforderlich**: Wählen Sie **Neu konfigurieren** und fügen Sie einen neuen Token ein. |
+| „Dieser API-Token kann die Antenne nicht bewegen. Erstellen Sie einen Token mit Zugriff Lesen und steuern für diese Station.“ | Der Token hat Zugriff **Nur lesen**. Erstellen Sie einen Token mit **Lesen und steuern** und nutzen Sie ihn stattdessen. |
+| „Der Drive ist offline.“ | Der Drive ist nicht mit Nortif Control verbunden. Bewegungen werden abgelehnt, bis er zurück ist. |
+| „Nortif Control hat den Befehl abgelehnt“ mit einem Code | Der Drive hat die Bewegung abgelehnt; die Seite [Fehler](/de/interfaces/control-api/errors) erklärt die Codes. |
+
+Für mehr Details öffnen Sie **Einstellungen** › **System** › **Protokolle** und suchen nach `nortif`.
