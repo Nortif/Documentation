@@ -1112,6 +1112,10 @@
             "type": "boolean",
             "description": "The Drive firmware takes bidirectional antennas (configuration v15): it reported bidirectional on its rotators"
           },
+          "settings_v16_supported": {
+            "type": "boolean",
+            "description": "The Drive firmware can show a rotator's position only while it moves (configuration v16): it reported moving_only in display"
+          },
           "settings_v5_supported": {
             "type": "boolean",
             "description": "The Drive firmware takes the temperature calibration coldstart.temp_cal (configuration v5): it reported it"
@@ -1417,6 +1421,7 @@
           "settings_v13_supported",
           "settings_v14_supported",
           "settings_v15_supported",
+          "settings_v16_supported",
           "settings_v5_supported",
           "settings_v4_supported",
           "sense_info",
