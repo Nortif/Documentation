@@ -38,6 +38,22 @@ Log4OM also sends the callsign to PstRotator; the bridge ignores it.
 
 **Windows › Antenna control › Antenna rotator R1** shows the antenna's bearing; for DXLog.net the bridge answers in whole degrees. When that window opens, Windows may ask to let DXLog.net through the firewall: you can cancel, the bridge is on this PC.
 
+### Example: two antennas
+
+A tribander for 20, 15 and 10 m and a 40 m Yagi, each on its own rotator. In the bridge, the first **DXLog.net** entry turns the tribander on port 12000; for the Yagi, choose **Add software** › **DXLog.net** again and the Yagi: the bridge gives it port 12002. In DXLog.net, add two rotators:
+
+| Band(s) | IP address | Port | Type |
+|---|---|---|---|
+| `20,15,10` | `127.0.0.1` | 12000 | PSTRotatorAz |
+| `40` | `127.0.0.1` | 12002 | PSTRotatorAz |
+
+### If the antenna does not turn
+
+- In the bridge's **Software**, the DXLog.net entry is **Listening** and its port is the **Port** in DXLog.net's rotator list.
+- **Enable Rotator communication** is ticked, **Band(s)** lists the band you are on, and DXLog.net was restarted after the change.
+- The bridge's **Activity** shows each command that arrives from DXLog.net; if nothing appears, DXLog.net is sending to another port.
+- The Antenna rotator R1 window asks for the bearing when it opens: open it again after starting the bridge.
+
 ## Other software
 
 Software that sends PstRotator's UDP commands works the same way: turn (`<AZIMUTH>`, `<ELEVATION>`), stop (`<STOP>`), and reads (`AZ?`, `EL?`), answered with one decimal, for example `AZ:143.5`. While the rotator turns, the bridge also sends its position by itself, as PstRotator does. Satellite tracking and the other PstRotator features are not served.

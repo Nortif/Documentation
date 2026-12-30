@@ -38,6 +38,22 @@ Log4OM sendet auch das Rufzeichen an PstRotator; die Bridge ignoriert es.
 
 **Windows › Antenna control › Antenna rotator R1** zeigt die Richtung der Antenne; DXLog.net bekommt von der Bridge ganze Grad. Beim Öffnen dieses Fensters fragt Windows eventuell, ob DXLog.net durch die Firewall darf: Sie können abbrechen, die Bridge läuft auf diesem PC.
 
+### Beispiel: zwei Antennen
+
+Ein Tribander für 20, 15 und 10 m und eine 40-m-Yagi, jede mit eigenem Rotor. In der Bridge dreht der erste Eintrag **DXLog.net** den Tribander auf Port 12000; für die Yagi wählen Sie noch einmal **Software hinzufügen** › **DXLog.net** und die Yagi: Die Bridge gibt ihr Port 12002. Fügen Sie in DXLog.net zwei Rotoren hinzu:
+
+| Band(s) | IP address | Port | Type |
+|---|---|---|---|
+| `20,15,10` | `127.0.0.1` | 12000 | PSTRotatorAz |
+| `40` | `127.0.0.1` | 12002 | PSTRotatorAz |
+
+### Wenn die Antenne sich nicht dreht
+
+- Unter **Software** in der Bridge ist der Eintrag DXLog.net **Empfangsbereit**, und sein Port ist der **Port** in der Rotorliste von DXLog.net.
+- **Enable Rotator communication** ist angekreuzt, **Band(s)** enthält das Band, auf dem Sie arbeiten, und DXLog.net wurde nach der Änderung neu gestartet.
+- Die **Aktivität** der Bridge zeigt jeden Befehl, der von DXLog.net ankommt; erscheint nichts, sendet DXLog.net an einen anderen Port.
+- Das Fenster Antenna rotator R1 fragt beim Öffnen nach der Richtung: Öffnen Sie es nach dem Start der Bridge erneut.
+
 ## Andere Software
 
 Software, die die UDP-Befehle von PstRotator sendet, funktioniert genauso: drehen (`<AZIMUTH>`, `<ELEVATION>`), stoppen (`<STOP>`) und lesen (`AZ?`, `EL?`), beantwortet mit einer Nachkommastelle, zum Beispiel `AZ:143.5`. Während der Rotor dreht, sendet die Bridge ihre Position auch von selbst, wie PstRotator. Satelliten-Tracking und die übrigen Funktionen von PstRotator werden nicht bedient.

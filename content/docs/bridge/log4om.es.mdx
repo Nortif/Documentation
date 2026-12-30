@@ -38,6 +38,22 @@ Log4OM también envía el indicativo a PstRotator; el puente lo ignora.
 
 **Windows › Antenna control › Antenna rotator R1** muestra el rumbo de la antena; a DXLog.net el puente le responde en grados enteros. Al abrir esa ventana, Windows puede pedir permiso para DXLog.net en el firewall: puedes cancelar, el puente está en este PC.
 
+### Ejemplo: dos antenas
+
+Una tribanda para 20, 15 y 10 m y una Yagi de 40 m, cada una con su rotor. En el puente, la primera entrada **DXLog.net** gira la tribanda en el puerto 12000; para la Yagi, elige otra vez **Añadir software** › **DXLog.net** y la Yagi: el puente le da el puerto 12002. En DXLog.net, añade dos rotores:
+
+| Band(s) | IP address | Port | Type |
+|---|---|---|---|
+| `20,15,10` | `127.0.0.1` | 12000 | PSTRotatorAz |
+| `40` | `127.0.0.1` | 12002 | PSTRotatorAz |
+
+### Si la antena no gira
+
+- En **Software** del puente, la entrada DXLog.net está **Escuchando** y su puerto es el **Port** de la lista de rotores de DXLog.net.
+- **Enable Rotator communication** está marcado, **Band(s)** incluye la banda en la que estás, y DXLog.net se reinició después del cambio.
+- La **Actividad** del puente muestra cada orden que llega de DXLog.net; si no aparece nada, DXLog.net envía a otro puerto.
+- La ventana Antenna rotator R1 pide el rumbo al abrirse: vuelve a abrirla después de arrancar el puente.
+
 ## Otro software
 
 El software que envía las órdenes UDP de PstRotator funciona igual: girar (`<AZIMUTH>`, `<ELEVATION>`), parar (`<STOP>`) y leer (`AZ?`, `EL?`), con respuesta con un decimal, por ejemplo `AZ:143.5`. Mientras el rotor gira, el puente también envía su posición por sí mismo, como PstRotator. El seguimiento de satélites y las demás funciones de PstRotator no se atienden.

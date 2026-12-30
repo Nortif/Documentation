@@ -38,6 +38,22 @@ Log4OM envoie aussi l’indicatif à PstRotator ; le pont l’ignore.
 
 **Windows › Antenna control › Antenna rotator R1** affiche l’azimut de l’antenne ; à DXLog.net, le pont répond en degrés entiers. À l’ouverture de cette fenêtre, Windows peut demander d’autoriser DXLog.net dans le pare-feu : vous pouvez annuler, le pont est sur ce PC.
 
+### Exemple : deux antennes
+
+Une tribande pour 20, 15 et 10 m et une Yagi 40 m, chacune sur son rotor. Dans le pont, la première entrée **DXLog.net** tourne la tribande sur le port 12000 ; pour la Yagi, choisissez de nouveau **Ajouter un logiciel** › **DXLog.net** et la Yagi : le pont lui donne le port 12002. Dans DXLog.net, ajoutez deux rotors :
+
+| Band(s) | IP address | Port | Type |
+|---|---|---|---|
+| `20,15,10` | `127.0.0.1` | 12000 | PSTRotatorAz |
+| `40` | `127.0.0.1` | 12002 | PSTRotatorAz |
+
+### Si l’antenne ne tourne pas
+
+- Dans **Logiciels** du pont, l’entrée DXLog.net est **En écoute** et son port est le **Port** de la liste des rotors de DXLog.net.
+- **Enable Rotator communication** est coché, **Band(s)** contient la bande sur laquelle vous êtes, et DXLog.net a été redémarré après la modification.
+- L’**Activité** du pont affiche chaque commande qui arrive de DXLog.net ; si rien n’apparaît, DXLog.net envoie vers un autre port.
+- La fenêtre Antenna rotator R1 demande l’azimut à son ouverture : rouvrez-la après le démarrage du pont.
+
 ## Autres logiciels
 
 Les logiciels qui envoient les commandes UDP de PstRotator fonctionnent de la même façon : rotation (`<AZIMUTH>`, `<ELEVATION>`), arrêt (`<STOP>`) et lecture (`AZ?`, `EL?`), avec une réponse à une décimale, par exemple `AZ:143.5`. Pendant que le rotor tourne, le pont envoie aussi sa position de lui-même, comme PstRotator. La poursuite de satellites et les autres fonctions de PstRotator ne sont pas servies.
