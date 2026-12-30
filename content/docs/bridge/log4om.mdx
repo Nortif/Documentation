@@ -1,13 +1,13 @@
 ---
-title: "Log4OM and PstRotator software"
-description: "Turn your Nortif rotators from Log4OM and other software that sends to PstRotator."
+title: "Log4OM, DXLog.net and PstRotator software"
+description: "Turn your Nortif rotators from Log4OM, DXLog.net and other software that sends to PstRotator."
 ---
 
-The bridge answers like PstRotator to the software that drives it over UDP, such as Log4OM: commands arrive on UDP port 12000 and answers leave for port 12001 on this PC. One entry serves one antenna.
+The bridge answers like PstRotator to the software that drives it over UDP, such as Log4OM and DXLog.net: commands arrive on UDP port 12000 and answers leave for port 12001 on this PC. One entry serves one antenna.
 
 ## Set up the bridge
 
-In **Software**, check that the **Log4OM** entry (UDP 12000) serves the antenna you want and is **Listening**; to add one, choose **Add software** › **Log4OM** and the antenna. For other software that sends to PstRotator, choose **Other bridge** with the protocol **PstRotator UDP**. Close PstRotator if it runs: only one program can use port 12000.
+In **Software**, check that the **Log4OM** entry (UDP 12000) serves the antenna you want and is **Listening**; to add one, choose **Add software** › **Log4OM** (or **DXLog.net**) and the antenna. For other software that sends to PstRotator, choose **Other bridge** with the protocol **PstRotator UDP**. Close PstRotator if it runs: only one program can use port 12000.
 
 ## Log4OM
 
@@ -22,6 +22,21 @@ In **Software**, check that the **Log4OM** entry (UDP 12000) serves the antenna 
 3. Save. Clicking the short-path or long-path bearing in the main window turns the antenna; the rotor stop button stops it.
 
 Log4OM also sends the callsign to PstRotator; the bridge ignores it.
+
+## DXLog.net
+
+1. **Options › Rotator configuration**: tick **Enable Rotator communication** and click **Add**.
+
+   <ProgramShot name="dxlog-rotators" alt="DXLog.net Rotator configuration: Enable Rotator communication ticked, one PSTRotatorAz rotator on 127.0.0.1, port 12000" />
+
+2. In **Rotator definition**, enter your bands in **Band(s)**, for example `160,80,40,20,15,10`. Keep **Ant #** and **Radio #** at 0, **IP address** `127.0.0.1` and **Type** **PSTRotatorAz**. DXLog.net proposes port 12040: change it to the port of the DXLog.net entry, **12000** (12040 is the N1MM port). Click **OK** twice.
+
+   <ProgramShot name="dxlog-rotator" alt="DXLog.net Rotator definition: bands 160 to 10, IP address 127.0.0.1, port 12000, type PSTRotatorAz" />
+
+3. Restart DXLog.net: it reads the rotators when it starts.
+4. Type a callsign, a prefix or a bearing in the entry line and press **Ctrl+F12** to turn the antenna, or **Alt+F12** for the long path. **Ctrl+Shift+F12** (**Commands › Stop antenna**) stops it.
+
+**Windows › Antenna control › Antenna rotator R1** shows the antenna's bearing; for DXLog.net the bridge answers in whole degrees. When that window opens, Windows may ask to let DXLog.net through the firewall: you can cancel, the bridge is on this PC.
 
 ## Other software
 

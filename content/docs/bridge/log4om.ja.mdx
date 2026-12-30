@@ -1,13 +1,13 @@
 ---
-title: "Log4OM と PstRotator 用ソフトウェア"
-description: "Log4OM など PstRotator に送信するソフトウェアから Nortif のローテーターを回します。"
+title: "Log4OM、DXLog.net と PstRotator 用ソフトウェア"
+description: "Log4OM、DXLog.net など PstRotator に送信するソフトウェアから Nortif のローテーターを回します。"
 ---
 
-ブリッジは、Log4OM のように UDP で PstRotator を制御するソフトウェアに対して PstRotator として応答します。コマンドは UDP ポート 12000 に届き、応答はこの PC のポート 12001 に送られます。1 つのエントリが 1 本のアンテナに対応します。
+ブリッジは、Log4OM や DXLog.net のように UDP で PstRotator を制御するソフトウェアに対して PstRotator として応答します。コマンドは UDP ポート 12000 に届き、応答はこの PC のポート 12001 に送られます。1 つのエントリが 1 本のアンテナに対応します。
 
 ## ブリッジの設定
 
-**ソフトウェア** で、**Log4OM** (UDP 12000) のエントリが目的のアンテナに対応し、**待ち受け中** であることを確認します。追加するには **ソフトウェアを追加** › **Log4OM** とアンテナを選びます。PstRotator に送信するその他のソフトウェアには、プロトコル **PstRotator UDP** の **その他のブリッジ** を選びます。PstRotator が動いていれば閉じます。ポート 12000 を使えるのは 1 つのプログラムだけです。
+**ソフトウェア** で、**Log4OM** (UDP 12000) のエントリが目的のアンテナに対応し、**待ち受け中** であることを確認します。追加するには **ソフトウェアを追加** › **Log4OM** (または **DXLog.net**) とアンテナを選びます。PstRotator に送信するその他のソフトウェアには、プロトコル **PstRotator UDP** の **その他のブリッジ** を選びます。PstRotator が動いていれば閉じます。ポート 12000 を使えるのは 1 つのプログラムだけです。
 
 ## Log4OM
 
@@ -22,6 +22,21 @@ description: "Log4OM など PstRotator に送信するソフトウェアから N
 3. 保存します。メイン画面でショートパスまたはロングパスの方位をクリックするとアンテナが回り、ローテーターの停止ボタンで止まります。
 
 Log4OM はコールサインも PstRotator に送りますが、ブリッジは無視します。
+
+## DXLog.net
+
+1. **Options › Rotator configuration** で **Enable Rotator communication** にチェックを入れ、**Add** をクリックします。
+
+   <ProgramShot name="dxlog-rotators" alt="DXLog.net の Rotator configuration：Enable Rotator communication にチェック、PSTRotatorAz のローテーター 1 台、127.0.0.1、ポート 12000" />
+
+2. **Rotator definition** の **Band(s)** に使うバンドを入力します (例: `160,80,40,20,15,10`)。**Ant #** と **Radio #** は 0、**IP address** は `127.0.0.1`、**Type** は **PSTRotatorAz** のままにします。DXLog.net はポート 12040 を提案するので、DXLog.net のエントリのポート **12000** に変更してください (12040 は N1MM のポートです)。**OK** を 2 回クリックします。
+
+   <ProgramShot name="dxlog-rotator" alt="DXLog.net の Rotator definition：バンド 160～10、IP address 127.0.0.1、ポート 12000、種類 PSTRotatorAz" />
+
+3. DXLog.net を再起動します。ローテーターの設定は起動時に読み込まれます。
+4. 入力行にコールサイン、プリフィックスまたは方位を入力し、**Ctrl+F12** でアンテナを回します。ロングパスは **Alt+F12** です。**Ctrl+Shift+F12** (**Commands › Stop antenna**) で止まります。
+
+**Windows › Antenna control › Antenna rotator R1** にアンテナの方位が表示されます。DXLog.net にはブリッジが整数の度で応答します。このウィンドウを開くと Windows がファイアウォールで DXLog.net を許可するか尋ねることがありますが、ブリッジはこの PC 上にあるのでキャンセルしてかまいません。
 
 ## その他のソフトウェア
 

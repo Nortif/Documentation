@@ -1,13 +1,13 @@
 ---
-title: "Log4OM e software per PstRotator"
-description: "Ruota i tuoi rotori Nortif da Log4OM e altri software che inviano a PstRotator."
+title: "Log4OM, DXLog.net e software per PstRotator"
+description: "Ruota i tuoi rotori Nortif da Log4OM, DXLog.net e altri software che inviano a PstRotator."
 ---
 
-Il bridge risponde come PstRotator ai software che lo pilotano via UDP, come Log4OM: i comandi arrivano sulla porta UDP 12000 e le risposte vanno alla porta 12001 di questo PC. Una voce serve un’antenna.
+Il bridge risponde come PstRotator ai software che lo pilotano via UDP, come Log4OM e DXLog.net: i comandi arrivano sulla porta UDP 12000 e le risposte vanno alla porta 12001 di questo PC. Una voce serve un’antenna.
 
 ## Configurare il bridge
 
-In **Software**, controlla che la voce **Log4OM** (UDP 12000) serva l’antenna voluta e sia **In ascolto**; per aggiungerne una, scegli **Aggiungi software** › **Log4OM** e l’antenna. Per un altro software che invia a PstRotator, scegli **Altro bridge** con il protocollo **PstRotator UDP**. Chiudi PstRotator se è aperto: un solo programma può usare la porta 12000.
+In **Software**, controlla che la voce **Log4OM** (UDP 12000) serva l’antenna voluta e sia **In ascolto**; per aggiungerne una, scegli **Aggiungi software** › **Log4OM** (o **DXLog.net**) e l’antenna. Per un altro software che invia a PstRotator, scegli **Altro bridge** con il protocollo **PstRotator UDP**. Chiudi PstRotator se è aperto: un solo programma può usare la porta 12000.
 
 ## Log4OM
 
@@ -22,6 +22,21 @@ In **Software**, controlla che la voce **Log4OM** (UDP 12000) serva l’antenna 
 3. Salva. Un clic sull’azimut short path o long path nella finestra principale ruota l’antenna; il pulsante di stop del rotore la ferma.
 
 Log4OM invia anche il nominativo a PstRotator; il bridge lo ignora.
+
+## DXLog.net
+
+1. **Options › Rotator configuration**: spunta **Enable Rotator communication** e fai clic su **Add**.
+
+   <ProgramShot name="dxlog-rotators" alt="Rotator configuration di DXLog.net: Enable Rotator communication spuntato, un rotore PSTRotatorAz su 127.0.0.1, porta 12000" />
+
+2. In **Rotator definition**, scrivi le tue bande in **Band(s)**, per esempio `160,80,40,20,15,10`. Lascia **Ant #** e **Radio #** a 0, **IP address** a `127.0.0.1` e **Type** a **PSTRotatorAz**. DXLog.net propone la porta 12040: cambiala con la porta della voce DXLog.net, **12000** (12040 è la porta di N1MM). Fai clic due volte su **OK**.
+
+   <ProgramShot name="dxlog-rotator" alt="Rotator definition di DXLog.net: bande da 160 a 10, IP address 127.0.0.1, porta 12000, tipo PSTRotatorAz" />
+
+3. Riavvia DXLog.net: legge i rotori all’avvio.
+4. Scrivi un nominativo, un prefisso o un azimut nella riga di inserimento e premi **Ctrl+F12** per ruotare l’antenna, o **Alt+F12** per il percorso lungo. **Ctrl+Maiusc+F12** (**Commands › Stop antenna**) la ferma.
+
+**Windows › Antenna control › Antenna rotator R1** mostra l’azimut dell’antenna; a DXLog.net il bridge risponde in gradi interi. All’apertura di questa finestra, Windows può chiedere di consentire DXLog.net nel firewall: puoi annullare, il bridge è su questo PC.
 
 ## Altri software
 
