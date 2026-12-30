@@ -3,6 +3,8 @@
   "pages": [
     "index",
     "control-api",
+    "node-red",
+    "home-assistant",
     "sense-modbus"
   ]
 }
