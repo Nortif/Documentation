@@ -1,0 +1,8 @@
+{
+  "title": "Integrações",
+  "defaultOpen": true,
+  "pages": [
+    "node-red",
+    "home-assistant"
+  ]
+}

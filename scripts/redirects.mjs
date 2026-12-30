@@ -20,9 +20,11 @@ const moved = [
   ['/:lang/architecture/*', '/:lang'],
   ['/architecture', '/en'],
   ['/architecture/*', '/en'],
-  // The Node-RED and Home Assistant guides moved from the REST API folder to Interfaces.
-  ['/:lang/interfaces/control-api/node-red', '/:lang/interfaces/node-red'],
-  ['/:lang/interfaces/control-api/home-assistant', '/:lang/interfaces/home-assistant'],
+  // The Node-RED and Home Assistant guides moved from the REST API folder to Interfaces, then to Interfaces > Integrations.
+  ['/:lang/interfaces/control-api/node-red', '/:lang/interfaces/integrations/node-red'],
+  ['/:lang/interfaces/control-api/home-assistant', '/:lang/interfaces/integrations/home-assistant'],
+  ['/:lang/interfaces/node-red', '/:lang/interfaces/integrations/node-red'],
+  ['/:lang/interfaces/home-assistant', '/:lang/interfaces/integrations/home-assistant'],
 ];
 
 const sections = new Set();
