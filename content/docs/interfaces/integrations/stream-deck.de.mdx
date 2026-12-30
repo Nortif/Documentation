@@ -1,0 +1,107 @@
+---
+title: "Stream Deck"
+description: "Drehen Sie Ihre Antenne mit einem Elgato Stream Deck: eine Taste pro Preset, eine Richtung oder Stopp, mit der Live-Position auf den Tasten."
+---
+
+Das Plugin Antenna Rotator für das [Elgato Stream Deck](https://www.elgato.com/stream-deck) dreht Ihre Antenne mit einem Tastendruck: eine Taste für jedes Preset, eine Taste für eine Richtung Ihrer Wahl und eine Stopp-Taste. Jede Taste zeigt live, wohin die Antenne zeigt. Das Plugin nutzt die [REST-API von Nortif Control](/de/interfaces/control-api) mit Ihrem API-Token; Programmieren ist nicht nötig.
+
+| Aktion | Was die Taste tut |
+|---|---|
+| **Preset** | Schickt die Antenne zu einem der Presets des Drive. |
+| **Richtung** | Schickt die Antenne zu einem Azimut und einer Elevation Ihrer Wahl. |
+| **Stopp** | Stoppt alle Rotoren des Drive auf einmal. |
+
+## Installation
+
+Das Plugin braucht die Stream Deck-App 7.1 oder neuer unter Windows 10 oder neuer oder macOS 12 oder neuer und ein Stream Deck, das am Computer angeschlossen ist.
+
+Öffnen Sie in Stream Deck den **Marketplace**, suchen Sie **Antenna Rotator** und installieren Sie es. Die Aktionen erscheinen in der Aktionsliste in der Gruppe **Antenna Rotator**.
+
+## 1. Einen Token erstellen
+
+Öffnen Sie in Nortif Control Ihr Avatar-Menü › **Einstellungen** › **API** und wählen Sie **Token erstellen**. Wählen Sie bei **Zugriff** **Lesen und steuern**: Die Tasten drehen die Antenne. Kopieren Sie den Token: Er wird nur einmal angezeigt.
+
+<Shot name="account-api.de" alt="Die API-Einstellungen mit der Schaltfläche Token erstellen" />
+
+## 2. Eine Taste belegen
+
+1. Öffnen Sie in Stream Deck **Aktionen** und geben Sie `Rotator` in das Suchfeld ein.
+2. Ziehen Sie **Preset**, **Richtung** oder **Stopp** auf eine Taste. Ihre Einstellungen öffnen sich unter den Tasten.
+3. Fügen Sie den Token bei **API-Token** ein. Darunter zeigt **Konto** **Angemeldet als** mit Ihrem Namen und Rufzeichen.
+4. Wählen Sie die **Station** und den **Drive**, den die Taste bewegt.
+
+Sie fügen den Token nur einmal ein: Alle Tasten des Plugins nutzen ihn. Stream Deck speichert ihn auf diesem Computer, getrennt von den Tasteneinstellungen; er steckt also nicht in Profilen, die Sie exportieren oder teilen.
+
+<StreamDeckShot name="overview.de" alt="Stream Deck mit den Tasten Europe, 200° · 30° und Tower, den Einstellungen der Preset-Taste und den Aktionen von Antenna Rotator" />
+
+## 3. Die Tasten einrichten
+
+### Preset
+
+Wählen Sie das **Preset**. Die Liste zeigt die Presets des Drive; Sie legen sie in Nortif Control an und bearbeiten sie dort. Die Taste zeigt den Namen des Presets.
+
+### Richtung
+
+Geben Sie den **Azimut** (0 bis 360°) und die **Elevation** (0 bis 180°) ein. Lassen Sie ein Feld leer, um nur die andere Achse zu bewegen: Ohne Elevation dreht sich nur der Azimut. Die Taste zeigt die Richtung, zum Beispiel **200° · 30°**.
+
+**Elevation** erscheint nur bei einem Drive mit Elevationsrotor. Bei einem Drive mit zwei Azimutrotoren wählen Sie den **Rotor**, den die Taste dreht.
+
+<StreamDeckShot name="bearing.de" alt="Die Einstellungen einer Richtung-Taste: API-Token, Konto, Station Home, Drive Tower, Azimut 200 und Elevation 30" />
+
+### Stopp
+
+Stopp braucht nur die **Station** und den **Drive**. Die Taste zeigt den Namen des Drive.
+
+<StreamDeckShot name="stop.de" alt="Die Einstellungen einer Stopp-Taste: API-Token, Konto, Station Home und Drive Tower" />
+
+## Was die Tasten zeigen
+
+Preset- und Richtung-Tasten zeigen eine kleine Kompassrose, Norden oben:
+
+- den Azimut der Antenne als blaue Nadel und ihre Elevation in Grad unter der Mitte;
+- das Ziel der Taste als grüne Marke außerhalb des Rings;
+- steht die Antenne am Ziel der Taste, wird der Ring blau.
+
+Die Stopp-Taste ist ein rotes Quadrat. Solange sich ein Rotor dreht, hat das Quadrat einen weißen Rand.
+
+<StreamDeckShot name="keys-moving.de" alt="Die Tasten, während sich die Antenne nach Europe dreht: die Nadel auf dem Weg zur grünen Marke und die Stopp-Taste mit weißem Rand" />
+
+<StreamDeckShot name="keys-target.de" alt="Die Tasten mit der Antenne bei Europe: die Nadel auf der grünen Marke und der Ring der Taste Europe blau" />
+
+Die Tasten folgen dem Drive, sobald er eine Änderung meldet, ohne Abfragen. Kann eine Taste die Antenne nicht zeigen, nennt sie den Grund:
+
+| Text der Taste | Bedeutung |
+|---|---|
+| **Kein Token** | Noch kein API-Token. Fügen Sie einen in den Einstellungen der Taste ein. |
+| **Einrichten** | Der Taste fehlt noch Station, Drive, Preset oder Richtung, oder ihr Preset gibt es nicht mehr. |
+| **Verbinde…** | Die Taste liest den Drive aus Nortif Control. |
+| **Token abgelehnt** | Nortif Control hat den Token abgelehnt: Er ist falsch, abgelaufen oder widerrufen. |
+| **Keine Verbindung** | Nortif Control ist nicht erreichbar. Die Taste verbindet sich von selbst neu. |
+| **Kein Zugriff** | Der Token hat keinen Zugriff auf diese Station. |
+| **Nicht gefunden** | Die Station oder der Drive existiert nicht mehr. Wählen Sie eine andere bzw. einen anderen. |
+| **Drive offline** | Der Drive ist nicht mit Nortif Control verbunden. |
+| **Fehler** | Ein Rotor des Drive meldet einen Fehler. Löschen Sie ihn in Nortif Control. |
+
+Wenn Sie eine Taste drücken und die Bewegung nicht gesendet werden kann, zeigt die Taste das Warndreieck von Stream Deck.
+
+### Wie Bewegungen gesendet werden
+
+- **Preset** und **Stopp** werden sofort gesendet. **Stopp** hat immer Vorrang.
+- **Richtung**: höchstens eine Bewegung alle 2 Sekunden pro Drive; wenn es so weit ist, geht die neueste Richtung hinaus. Eine Bewegung, die weniger als 1° von der letzten abweicht, wird nicht erneut gesendet, und eine Bewegung, die nicht innerhalb von 10 Sekunden hinausgehen kann, wird verworfen, nie verspätet gesendet.
+- Antwortet Nortif Control mit „zu viele Anfragen“, wartet das Plugin die verlangte Zeit und versucht es erneut.
+
+## Grenzen
+
+Jeder Token darf 120 Anfragen und 60 Befehle pro Minute senden und zwei Live-Verbindungen halten. Das Plugin hält eine Live-Verbindung pro Station, egal wie viele Tasten Sie nutzen. Nutzt ein anderes Programm denselben Token (zum Beispiel die [Nortif Station Bridge](/de/bridge) oder [Home Assistant](/de/interfaces/integrations/home-assistant)), teilen sie sich diese Grenzen: Geben Sie jedem Programm einen eigenen Token.
+
+## Fehlerbehebung
+
+| Meldung oder Problem | Was tun |
+|---|---|
+| **Konto** zeigt „Nortif Control hat den Token abgelehnt: Er ist falsch, abgelaufen oder widerrufen“ | Kopieren Sie den ganzen Token erneut oder erstellen Sie in Nortif Control einen neuen. |
+| **Konto** zeigt „Nortif Control nicht erreichbar“ | Der Computer hat keine Antwort von Nortif Control erhalten. Prüfen Sie seine Internetverbindung und wählen Sie **Aktualisieren**. |
+| „Für diesen Token nicht erlaubt“ | Der Token hat keinen Zugriff auf diese Station oder nur **Nur lesen**. Erstellen Sie einen Token mit **Lesen und steuern**. |
+| „Station oder Drive nicht gefunden“ | Die Station oder der Drive wurde entfernt. Wählen Sie **Aktualisieren** und dann eine andere Station oder einen anderen Drive. |
+| „Zu viele Anfragen, versuchen Sie es gleich noch einmal“ | Die Grenzen des Tokens sind erreicht, oft weil andere Programme ihn ebenfalls nutzen. Warten Sie einen Moment oder geben Sie jedem Programm einen eigenen Token. |
+| Ein neues Preset oder ein neuer Drive fehlt in der Liste | Wählen Sie **Aktualisieren**: Die Listen werden neu aus Nortif Control gelesen. |
+| Die Taste zeigt beim Drücken das Warndreieck | Die Bewegung wurde nicht gesendet oder der Drive hat sie abgelehnt: Der Text der Taste nennt meist den Grund. Die Seite [Fehler](/de/interfaces/control-api/errors) erklärt die Codes von Nortif Control. |

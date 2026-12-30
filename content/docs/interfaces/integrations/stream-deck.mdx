@@ -1,0 +1,107 @@
+---
+title: "Stream Deck"
+description: "Turn your antenna from an Elgato Stream Deck: one key per preset, a bearing or Stop, with the live position drawn on the keys."
+---
+
+The Antenna Rotator plugin for the [Elgato Stream Deck](https://www.elgato.com/stream-deck) turns your antenna with one press: a key for each preset, a key for a bearing you choose and a Stop key. Each key draws where the antenna points, live. The plugin uses the [Nortif Control REST API](/en/interfaces/control-api) with your API token; no programming is needed.
+
+| Action | What the key does |
+|---|---|
+| **Preset** | Sends the antenna to one of the Drive's presets. |
+| **Bearing** | Sends the antenna to an azimuth and an elevation you choose. |
+| **Stop** | Stops every rotator of the Drive at once. |
+
+## Install
+
+The plugin needs the Stream Deck app 7.1 or later, on Windows 10 or later or macOS 12 or later, and a Stream Deck connected to the computer.
+
+In Stream Deck, open **Marketplace**, search for **Antenna Rotator** and install it. The actions appear in the actions list, in the **Antenna Rotator** group.
+
+## 1. Create a token
+
+In Nortif Control, open your avatar menu › **Settings** › **API** and choose **Create token**. For **Access**, choose **Read and control**: the keys turn the antenna. Copy the token: it is shown only once.
+
+<Shot name="account-api.en" alt="The API settings with the button Create token" />
+
+## 2. Place a key
+
+1. In Stream Deck, open **Actions** and type `Rotator` in the search field.
+2. Drag **Preset**, **Bearing** or **Stop** onto a key. Its settings open under the keys.
+3. Paste the token in **API token**. Under it, **Account** shows **Signed in as** with your name and callsign.
+4. Choose the **Station** and the **Drive** the key moves.
+
+You paste the token once: every key of the plugin uses it. Stream Deck keeps it on this computer, apart from the key settings, so it is not in the profiles you export or share.
+
+<StreamDeckShot name="overview.en" alt="Stream Deck with the keys Europe, 200° · 30° and Tower, the settings of the Preset key and the Antenna Rotator actions" />
+
+## 3. Set up the keys
+
+### Preset
+
+Choose the **Preset**. The list shows the Drive's presets; you create and edit them in Nortif Control. The key shows the preset's name.
+
+### Bearing
+
+Enter the **Azimuth** (0 to 360°) and the **Elevation** (0 to 180°). Leave a field empty to move only the other axis: an empty elevation turns only the azimuth. The key shows the bearing, for example **200° · 30°**.
+
+**Elevation** appears only for a Drive with an elevation rotator. On a Drive with two azimuth rotators, choose the **Rotator** the key turns.
+
+<StreamDeckShot name="bearing.en" alt="The settings of a Bearing key: API token, account, Station Home, Drive Tower, Azimuth 200 and Elevation 30" />
+
+### Stop
+
+Stop needs only the **Station** and the **Drive**. The key shows the Drive's name.
+
+<StreamDeckShot name="stop.en" alt="The settings of a Stop key: API token, account, Station Home and Drive Tower" />
+
+## What the keys show
+
+Preset and Bearing keys draw a small compass rose, with north up:
+
+- the antenna's azimuth as a blue needle, and its elevation in degrees under the centre;
+- the key's own target as a green mark outside the ring;
+- when the antenna is at the key's target, the ring turns blue.
+
+The Stop key is a red square. While a rotator turns, the square has a white outline.
+
+<StreamDeckShot name="keys-moving.en" alt="The keys while the antenna turns towards Europe: the needle on its way to the green mark, and the Stop key with a white outline" />
+
+<StreamDeckShot name="keys-target.en" alt="The keys with the antenna at Europe: the needle on the green mark and the ring of the Europe key blue" />
+
+The keys follow the Drive as soon as it reports a change, with no polling. When a key cannot show the antenna, it says why:
+
+| Key text | Meaning |
+|---|---|
+| **No token** | No API token yet. Paste one in the key's settings. |
+| **Set up** | The key has no station, Drive, preset or bearing yet, or its preset no longer exists. |
+| **Connecting…** | The key is reading the Drive from Nortif Control. |
+| **Token refused** | Nortif Control refused the token: it is wrong, expired or revoked. |
+| **No connection** | Nortif Control cannot be reached. The key connects again on its own. |
+| **No access** | The token has no access to this station. |
+| **Not found** | The station or the Drive no longer exists. Choose another one. |
+| **Drive offline** | The Drive is not connected to Nortif Control. |
+| **Fault** | A rotator of the Drive reports a fault. Clear it in Nortif Control. |
+
+When you press a key and the move cannot be sent, the key shows Stream Deck's warning triangle.
+
+### How moves are sent
+
+- **Preset** and **Stop** are sent at once. **Stop** always goes first.
+- **Bearing**: at most one move every 2 seconds per Drive; when the time comes, the latest bearing goes out. A move closer than 1° to the last one is not sent again, and a move that cannot leave within 10 seconds is dropped, never sent late.
+- When Nortif Control answers "too many requests", the plugin waits the time it asks for and tries again.
+
+## Limits
+
+Each token may send 120 requests and 60 commands a minute and keep two live connections. The plugin keeps one live connection per station, however many keys you use. If another program uses the same token (for example the [Nortif Station Bridge](/en/bridge) or [Home Assistant](/en/interfaces/integrations/home-assistant)), they share these limits: give each program its own token.
+
+## Troubleshooting
+
+| Message or problem | What to do |
+|---|---|
+| **Account** says "Nortif Control refused the token: it is wrong, expired or revoked" | Copy the whole token again, or create a new one in Nortif Control. |
+| **Account** says "Nortif Control unreachable" | The computer got no answer from Nortif Control. Check its internet connection and choose **Refresh**. |
+| "Not allowed for this token" | The token has no access to this station, or has **Read only** access. Create a token with **Read and control**. |
+| "Station or Drive not found" | The station or the Drive was removed. Choose **Refresh**, then another station or Drive. |
+| "Too many requests, try again in a moment" | The token's limits are reached, often because other programs use it too. Wait a moment, or give each program its own token. |
+| A new preset or Drive is missing from the list | Choose **Refresh**: the lists are read again from Nortif Control. |
+| The key shows the warning triangle when pressed | The move was not sent or the Drive refused it: the key's text usually says why. The [errors](/en/interfaces/control-api/errors) page explains Nortif Control's codes. |

@@ -5,6 +5,7 @@ import programShots from '@/public/images/bridge/programs/sizes.json';
 import bridgeShots from '@/public/images/bridge/sizes.json';
 import haShots from '@/public/images/home-assistant/sizes.json';
 import nodeRedShots from '@/public/images/node-red/sizes.json';
+import streamDeckShots from '@/public/images/stream-deck/sizes.json';
 import sizes from '@/public/images/docs/sizes.json';
 
 /**
@@ -113,6 +114,21 @@ export function NodeRedShot({ name, alt }: { name: keyof typeof nodeRedShots; al
   return (
     <figure className="nt-figure nt-shot" style={{ maxWidth: width }}>
       <ImageZoom src={`/images/node-red/${name}.webp`} alt={alt} width={width} height={height} />
+    </figure>
+  );
+}
+
+/**
+ * A screenshot of the Antenna Rotator plugin in the Stream Deck app (public/images/stream-deck/<name>.webp, 1.5x,
+ * dark as Stream Deck is, placeholder data from a test Nortif Control: station Home, N0CALL, Drive Tower), where the
+ * name ends in the page's language ("overview.es"; Italian and Portuguese pages use the English pictures), or has no
+ * language for pictures without words ("keys-moving"). A click shows it full size.
+ */
+export function StreamDeckShot({ name, alt }: { name: keyof typeof streamDeckShots; alt: string }) {
+  const [width, height] = streamDeckShots[name];
+  return (
+    <figure className="nt-figure nt-shot" style={{ maxWidth: width }}>
+      <ImageZoom src={`/images/stream-deck/${name}.webp`} alt={alt} width={width} height={height} />
     </figure>
   );
 }

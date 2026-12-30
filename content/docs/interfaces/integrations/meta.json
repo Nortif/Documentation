@@ -3,6 +3,7 @@
   "defaultOpen": true,
   "pages": [
     "node-red",
-    "home-assistant"
+    "home-assistant",
+    "stream-deck"
   ]
 }

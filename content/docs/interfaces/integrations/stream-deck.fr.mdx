@@ -1,0 +1,107 @@
+---
+title: "Stream Deck"
+description: "Tournez votre antenne depuis un Elgato Stream Deck : une touche par préréglage, une direction ou Stop, avec la position en direct dessinée sur les touches."
+---
+
+Le plugin Antenna Rotator pour l’[Elgato Stream Deck](https://www.elgato.com/stream-deck) tourne votre antenne d’une simple pression : une touche pour chaque préréglage, une touche pour la direction de votre choix et une touche Stop. Chaque touche dessine où pointe l’antenne, en direct. Le plugin utilise l’[API REST de Nortif Control](/fr/interfaces/control-api) avec votre jeton d’API ; aucune programmation n’est nécessaire.
+
+| Action | Ce que fait la touche |
+|---|---|
+| **Préréglage** | Envoie l’antenne vers l’un des préréglages du Drive. |
+| **Direction** | Envoie l’antenne vers l’azimut et l’élévation de votre choix. |
+| **Stop** | Arrête d’un coup tous les rotors du Drive. |
+
+## Installation
+
+Le plugin demande l’application Stream Deck 7.1 ou plus récente, sous Windows 10 ou plus récent ou macOS 12 ou plus récent, et un Stream Deck branché sur l’ordinateur.
+
+Dans Stream Deck, ouvrez **Marketplace**, cherchez **Antenna Rotator** et installez-le. Les actions apparaissent dans la liste des actions, dans le groupe **Antenna Rotator**.
+
+## 1. Créer un jeton
+
+Dans Nortif Control, ouvrez le menu de votre avatar › **Paramètres** › **API** et choisissez **Créer un jeton**. Pour **Accès**, choisissez **Lecture et commande** : les touches font tourner l’antenne. Copiez le jeton : il n’est affiché qu’une fois.
+
+<Shot name="account-api.fr" alt="Les paramètres API avec le bouton Créer un jeton" />
+
+## 2. Placer une touche
+
+1. Dans Stream Deck, ouvrez **Actions** et tapez `Rotator` dans le champ de recherche.
+2. Faites glisser **Préréglage**, **Direction** ou **Stop** sur une touche. Ses réglages s’ouvrent sous les touches.
+3. Collez le jeton dans **Jeton d’API**. En dessous, **Compte** affiche **Connecté en tant que** avec votre nom et votre indicatif.
+4. Choisissez la **Station** et le **Drive** que la touche fait tourner.
+
+Vous collez le jeton une seule fois : toutes les touches du plugin l’utilisent. Stream Deck le garde sur cet ordinateur, à part des réglages des touches : il ne figure donc pas dans les profils que vous exportez ou partagez.
+
+<StreamDeckShot name="overview.fr" alt="Stream Deck avec les touches Europe, 200° · 30° et Tower, les réglages de la touche Préréglage et les actions d’Antenna Rotator" />
+
+## 3. Régler les touches
+
+### Préréglage
+
+Choisissez le **Préréglage**. La liste montre les préréglages du Drive ; vous les créez et les modifiez dans Nortif Control. La touche affiche le nom du préréglage.
+
+### Direction
+
+Saisissez l’**Azimut** (0 à 360°) et l’**Élévation** (0 à 180°). Laissez un champ vide pour ne déplacer que l’autre axe : sans élévation, seul l’azimut tourne. La touche affiche la direction, par exemple **200° · 30°**.
+
+**Élévation** n’apparaît que pour un Drive avec un rotor d’élévation. Sur un Drive avec deux rotors d’azimut, choisissez le **Rotor** que la touche fait tourner.
+
+<StreamDeckShot name="bearing.fr" alt="Les réglages d’une touche Direction : jeton d’API, compte, station Home, Drive Tower, azimut 200 et élévation 30" />
+
+### Stop
+
+Stop n’a besoin que de la **Station** et du **Drive**. La touche affiche le nom du Drive.
+
+<StreamDeckShot name="stop.fr" alt="Les réglages d’une touche Stop : jeton d’API, compte, station Home et Drive Tower" />
+
+## Ce que montrent les touches
+
+Les touches Préréglage et Direction dessinent une petite rose des vents, nord en haut :
+
+- l’azimut de l’antenne en aiguille bleue, et son élévation en degrés sous le centre ;
+- la cible de la touche en repère vert à l’extérieur de l’anneau ;
+- quand l’antenne est sur la cible de la touche, l’anneau devient bleu.
+
+La touche Stop est un carré rouge. Tant qu’un rotor tourne, le carré a un contour blanc.
+
+<StreamDeckShot name="keys-moving.fr" alt="Les touches pendant que l’antenne tourne vers Europe : l’aiguille en route vers le repère vert et la touche Stop avec un contour blanc" />
+
+<StreamDeckShot name="keys-target.fr" alt="Les touches avec l’antenne sur Europe : l’aiguille sur le repère vert et l’anneau de la touche Europe en bleu" />
+
+Les touches suivent le Drive dès qu’il signale un changement, sans interrogation. Quand une touche ne peut pas montrer l’antenne, elle dit pourquoi :
+
+| Texte de la touche | Signification |
+|---|---|
+| **Aucun jeton** | Pas encore de jeton d’API. Collez-en un dans les réglages de la touche. |
+| **Configurer** | La touche n’a pas encore de station, de Drive, de préréglage ou de direction, ou son préréglage n’existe plus. |
+| **Connexion…** | La touche lit le Drive dans Nortif Control. |
+| **Jeton refusé** | Nortif Control a refusé le jeton : il est incorrect, expiré ou révoqué. |
+| **Pas de connexion** | Nortif Control est injoignable. La touche se reconnecte toute seule. |
+| **Accès refusé** | Le jeton n’a pas accès à cette station. |
+| **Introuvable** | La station ou le Drive n’existe plus. Choisissez-en un autre. |
+| **Drive hors ligne** | Le Drive n’est pas connecté à Nortif Control. |
+| **Défaut** | Un rotor du Drive signale un défaut. Effacez-le dans Nortif Control. |
+
+Quand vous appuyez sur une touche et que le déplacement ne peut pas être envoyé, la touche affiche le triangle d’avertissement de Stream Deck.
+
+### Comment les déplacements sont envoyés
+
+- **Préréglage** et **Stop** partent tout de suite. **Stop** passe toujours en premier.
+- **Direction** : au plus un déplacement toutes les 2 secondes par Drive ; le moment venu, la dernière direction part. Un déplacement à moins de 1° du précédent n’est pas renvoyé, et un déplacement qui ne peut pas partir dans les 10 secondes est abandonné, jamais envoyé en retard.
+- Quand Nortif Control répond « trop de requêtes », le plugin attend le temps demandé et réessaie.
+
+## Limites
+
+Chaque jeton peut envoyer 120 requêtes et 60 commandes par minute et garder deux connexions en direct. Le plugin garde une connexion en direct par station, quel que soit le nombre de touches. Si un autre programme utilise le même jeton (par exemple [Nortif Station Bridge](/fr/bridge) ou [Home Assistant](/fr/interfaces/integrations/home-assistant)), ils partagent ces limites : donnez à chaque programme son propre jeton.
+
+## Dépannage
+
+| Message ou problème | Que faire |
+|---|---|
+| **Compte** indique « Nortif Control a refusé le jeton : il est incorrect, expiré ou révoqué » | Copiez à nouveau le jeton en entier, ou créez-en un nouveau dans Nortif Control. |
+| **Compte** indique « Nortif Control injoignable » | L’ordinateur n’a reçu aucune réponse de Nortif Control. Vérifiez sa connexion internet et choisissez **Actualiser**. |
+| « Non autorisé pour ce jeton » | Le jeton n’a pas accès à cette station, ou n’a que l’accès **Lecture seule**. Créez un jeton **Lecture et commande**. |
+| « Station ou Drive introuvable » | La station ou le Drive a été supprimé. Choisissez **Actualiser**, puis une autre station ou un autre Drive. |
+| « Trop de requêtes, réessayez dans un instant » | Les limites du jeton sont atteintes, souvent parce que d’autres programmes l’utilisent aussi. Attendez un instant, ou donnez à chaque programme son propre jeton. |
+| Un nouveau préréglage ou Drive manque dans la liste | Choisissez **Actualiser** : les listes sont relues dans Nortif Control. |
+| La touche affiche le triangle d’avertissement quand on appuie | Le déplacement n’a pas été envoyé ou le Drive l’a refusé : le texte de la touche dit en général pourquoi. La page [Erreurs](/fr/interfaces/control-api/errors) explique les codes de Nortif Control. |

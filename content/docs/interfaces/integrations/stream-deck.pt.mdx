@@ -1,0 +1,109 @@
+---
+title: "Stream Deck"
+description: "Rodar a antena a partir de um Elgato Stream Deck: uma tecla por predefinição, uma direção ou Stop, com a posição em tempo real desenhada nas teclas."
+---
+
+O plugin Antenna Rotator para o [Elgato Stream Deck](https://www.elgato.com/stream-deck) roda a antena com um toque: uma tecla para cada predefinição, uma tecla para a direção escolhida e uma tecla Stop. Cada tecla desenha para onde a antena aponta, em tempo real. O plugin usa a [API REST do Nortif Control](/pt/interfaces/control-api) com o seu token de API; não é preciso programar.
+
+A aplicação Stream Deck e o plugin não estão disponíveis em português: aparecem em inglês, e esta página usa os seus nomes em inglês.
+
+| Ação | O que a tecla faz |
+|---|---|
+| **Preset** (predefinição) | Envia a antena para uma das predefinições do Drive. |
+| **Bearing** (direção) | Envia a antena para o azimute e a elevação escolhidos. |
+| **Stop** | Para de uma vez todos os rotores do Drive. |
+
+## Instalação
+
+O plugin precisa da aplicação Stream Deck 7.1 ou posterior, no Windows 10 ou posterior ou no macOS 12 ou posterior, e de um Stream Deck ligado ao computador.
+
+No Stream Deck, abra **Marketplace**, pesquise **Antenna Rotator** e instale-o. As ações aparecem na lista de ações, no grupo **Antenna Rotator**.
+
+## 1. Criar um token
+
+No Nortif Control, abra o menu do seu avatar › **Definições** › **API** e escolha **Criar token**. Em **Acesso**, escolha **Leitura e controlo**: as teclas rodam a antena. Copie o token: só é mostrado uma vez.
+
+<Shot name="account-api.pt" alt="As definições de API com o botão Criar token" />
+
+## 2. Colocar uma tecla
+
+1. No Stream Deck, abra **Actions** e escreva `Rotator` no campo de pesquisa.
+2. Arraste **Preset**, **Bearing** ou **Stop** para uma tecla. As suas definições abrem-se por baixo das teclas.
+3. Cole o token em **API token**. Por baixo, **Account** mostra **Signed in as** com o seu nome e indicativo.
+4. Escolha a **Station** (estação) e o **Drive** que a tecla move.
+
+O token cola-se uma só vez: todas as teclas do plugin o usam. O Stream Deck guarda-o neste computador, à parte das definições das teclas, por isso não vai nos perfis que exporta ou partilha.
+
+<StreamDeckShot name="overview.en" alt="O Stream Deck com as teclas Europe, 200° · 30° e Tower, as definições da tecla Preset e as ações do Antenna Rotator" />
+
+## 3. Configurar as teclas
+
+### Preset
+
+Escolha o **Preset** (predefinição). A lista mostra as predefinições do Drive; criam-se e editam-se no Nortif Control. A tecla mostra o nome da predefinição.
+
+### Bearing
+
+Introduza o **Azimuth** (azimute, de 0 a 360°) e a **Elevation** (elevação, de 0 a 180°). Deixe um campo vazio para mover só o outro eixo: sem elevação, roda só o azimute. A tecla mostra a direção, por exemplo **200° · 30°**.
+
+**Elevation** só aparece num Drive com rotor de elevação. Num Drive com dois rotores de azimute, escolha o **Rotator** (rotor) que a tecla roda.
+
+<StreamDeckShot name="bearing.en" alt="As definições de uma tecla Bearing: API token, conta, estação Home, Drive Tower, azimute 200 e elevação 30" />
+
+### Stop
+
+O Stop só precisa da **Station** e do **Drive**. A tecla mostra o nome do Drive.
+
+<StreamDeckShot name="stop.en" alt="As definições de uma tecla Stop: API token, conta, estação Home e Drive Tower" />
+
+## O que mostram as teclas
+
+As teclas Preset e Bearing desenham uma pequena rosa dos ventos, com o norte para cima:
+
+- o azimute da antena como uma agulha azul, e a sua elevação em graus por baixo do centro;
+- o alvo da própria tecla como uma marca verde fora do anel;
+- quando a antena está no alvo da tecla, o anel fica azul.
+
+A tecla Stop é um quadrado vermelho. Enquanto um rotor roda, o quadrado tem um contorno branco.
+
+<StreamDeckShot name="keys-moving.en" alt="As teclas enquanto a antena roda para Europe: a agulha a caminho da marca verde e a tecla Stop com contorno branco" />
+
+<StreamDeckShot name="keys-target.en" alt="As teclas com a antena em Europe: a agulha sobre a marca verde e o anel da tecla Europe azul" />
+
+As teclas seguem o Drive logo que este comunica uma alteração, sem consultas periódicas. Quando uma tecla não consegue mostrar a antena, diz porquê:
+
+| Texto da tecla | Significado |
+|---|---|
+| **No token** | Ainda não há token de API. Cole um nas definições da tecla. |
+| **Set up** | A tecla ainda não tem estação, Drive, predefinição ou direção, ou a sua predefinição já não existe. |
+| **Connecting…** | A tecla está a ler o Drive a partir do Nortif Control. |
+| **Token refused** | O Nortif Control recusou o token: está errado, expirou ou foi revogado. |
+| **No connection** | Não é possível chegar ao Nortif Control. A tecla volta a ligar-se sozinha. |
+| **No access** | O token não tem acesso a esta estação. |
+| **Not found** | A estação ou o Drive já não existe. Escolha outro. |
+| **Drive offline** | O Drive não está ligado ao Nortif Control. |
+| **Fault** | Um rotor do Drive comunica uma falha. Limpe-a no Nortif Control. |
+
+Quando carrega numa tecla e o movimento não pode ser enviado, a tecla mostra o triângulo de aviso do Stream Deck.
+
+### Como são enviados os movimentos
+
+- **Preset** e **Stop** são enviados de imediato. **Stop** passa sempre à frente.
+- **Bearing**: no máximo um movimento a cada 2 segundos por Drive; quando chega a altura, sai a direção mais recente. Um movimento a menos de 1° do anterior não é reenviado, e um movimento que não possa sair em 10 segundos é descartado, nunca enviado tarde.
+- Quando o Nortif Control responde «demasiados pedidos», o plugin espera o tempo indicado e tenta de novo.
+
+## Limites
+
+Cada token pode enviar 120 pedidos e 60 comandos por minuto e manter duas ligações em tempo real. O plugin mantém uma ligação em tempo real por estação, independentemente do número de teclas. Se outro programa usar o mesmo token (por exemplo, o [Nortif Station Bridge](/pt/bridge) ou o [Home Assistant](/pt/interfaces/integrations/home-assistant)), partilham estes limites: dê a cada programa o seu próprio token.
+
+## Resolução de problemas
+
+| Mensagem ou problema | O que fazer |
+|---|---|
+| **Account** diz "Nortif Control refused the token: it is wrong, expired or revoked" | O token está errado, expirou ou foi revogado. Copie de novo o token completo, ou crie um novo no Nortif Control. |
+| **Account** diz "Nortif Control unreachable" | O computador não recebeu resposta do Nortif Control. Verifique a ligação à internet e escolha **Refresh**. |
+| "Not allowed for this token" | O token não tem acesso a esta estação, ou tem acesso **Só leitura**. Crie um token com **Leitura e controlo**. |
+| "Station or Drive not found" | A estação ou o Drive foi removido. Escolha **Refresh** e depois outra estação ou outro Drive. |
+| "Too many requests, try again in a moment" | Os limites do token foram atingidos, muitas vezes porque outros programas também o usam. Espere um momento, ou dê a cada programa o seu próprio token. |
+| Falta uma predefinição ou um Drive novo na lista | Escolha **Refresh**: as listas são lidas de novo a partir do Nortif Control. |
+| A tecla mostra o triângulo de aviso ao carregar | O movimento não foi enviado ou o Drive recusou-o: normalmente o texto da tecla diz porquê. A página de [erros](/pt/interfaces/control-api/errors) explica os códigos do Nortif Control. |
