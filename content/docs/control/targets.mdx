@@ -57,9 +57,11 @@ A bidirectional antenna serves both paths at once: pointed along the short path,
 
 Tap a satellite or a celestial body as a target. Nortif Control follows it from the server: before it rises, the antenna waits at the azimuth where it will rise; during the pass it turns with it, also when your browser is closed. The card shows **Tracking** with its name.
 
-**Stop tracking** ends it. A command to the same antenna from someone else, a fault or the end of the pass end it too. On the antenna page, **Track** starts it for the chosen satellite. Using the Drive's own controls ends it as well, its **Stop tracking** button included, also before the satellite rises; the antenna's status then shows **Tracking of … stopped on the Drive**.
+Above **Track**, **Passes** chooses how long it follows. **Every pass**, the default, keeps going: after each set, once the satellite or body is 5° below the horizon, the antenna turns to where it rises next, waits there and follows that pass too, until you stop it. **Only this pass** ends at the set.
 
-Following needs the Drive online. A moving preset chosen on the Drive's own screen asks Nortif Control to follow it in the same way.
+**Stop tracking** ends it. A command to the same antenna from someone else, a fault or, with **Only this pass**, the end of the pass end it too. On the antenna page, **Track** starts it for the chosen satellite. Using the Drive's own controls ends it as well, its **Stop tracking** button included, also before the satellite rises; the antenna's status then shows **Tracking of … stopped on the Drive**.
+
+Following needs the Drive online. A moving preset chosen on the Drive's own screen asks Nortif Control to follow it in the same way, for every pass.
 
 On a rotator that turns several antennas, Nortif Control follows with the antenna chosen on the card or on the antenna's page: see [Several antennas on one rotator](/en/control/stations-and-antennas#mast).
 
@@ -67,8 +69,8 @@ On a rotator that turns several antennas, Nortif Control follows with the antenn
 
 1. In the menu next to **Targets**, choose **Add target**, then **Satellite**. Type `ISS`, choose it and choose **Save target**.
 2. Open the page of your azimuth and elevation antenna and tap the ISS in the sidebar. The window shows where it is now and its **Next pass**: when it rises and how high it gets.
-3. Choose **Track**. Until the ISS rises, the antenna waits where it will appear.
-4. During the pass the antenna follows it. You can close the browser.
+3. Keep **Every pass** under **Passes** and choose **Track**. Until the ISS rises, the antenna waits where it will appear: the window shows that azimuth as **Rises at**.
+4. During the pass the antenna follows it. You can close the browser. After the set the antenna waits for the next pass, and the window says when the last one set.
 5. To end early, choose **Stop tracking**.
 
 <Shot name="track.en" alt="The next pass of the ISS on an antenna's page" />

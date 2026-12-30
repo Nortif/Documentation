@@ -57,9 +57,11 @@ Une antenne bidirectionnelle sert les deux chemins à la fois : pointée sur le 
 
 Touchez un satellite ou un corps céleste comme cible. Nortif Control le suit depuis le serveur : avant son lever, l’antenne attend à l’azimut où il apparaîtra ; pendant le passage, elle tourne avec lui, même navigateur fermé. La carte affiche **Suit** et son nom.
 
-**Arrêter le suivi** y met fin. Une commande d’une autre personne vers la même antenne, un défaut ou la fin du passage y mettent fin aussi. Sur la page de l’antenne, **Suivre** le lance pour le satellite choisi. Utiliser les commandes du Drive lui-même y met fin aussi, y compris son bouton **Arrêter le suivi**, même avant le lever du satellite ; l’état de l’antenne affiche alors **Suivi de … arrêté sur le Drive**.
+Au-dessus de **Suivre**, **Passages** choisit jusqu’à quand le suivi dure. **Chaque passage**, le choix par défaut, continue : après chaque coucher, dès que le satellite ou le corps est à 5° sous l’horizon, l’antenne se tourne vers son prochain lever, y attend et suit aussi ce passage, jusqu’à ce que vous l’arrêtiez. **Ce passage seulement** s’arrête au coucher.
 
-Le suivi demande que le Drive soit en ligne. Un préréglage mobile choisi sur l’écran du Drive demande à Nortif Control de le suivre de la même façon.
+**Arrêter le suivi** y met fin. Une commande d’une autre personne vers la même antenne, un défaut ou, avec **Ce passage seulement**, la fin du passage y mettent fin aussi. Sur la page de l’antenne, **Suivre** le lance pour le satellite choisi. Utiliser les commandes du Drive lui-même y met fin aussi, y compris son bouton **Arrêter le suivi**, même avant le lever du satellite ; l’état de l’antenne affiche alors **Suivi de … arrêté sur le Drive**.
+
+Le suivi demande que le Drive soit en ligne. Un préréglage mobile choisi sur l’écran du Drive demande à Nortif Control de le suivre de la même façon, à chaque passage.
 
 Sur un rotor qui fait tourner plusieurs antennes, Nortif Control suit avec l’antenne choisie sur la carte ou sur la page de l’antenne : voir [Plusieurs antennes sur un rotor](/fr/control/stations-and-antennas#mast).
 
@@ -67,8 +69,8 @@ Sur un rotor qui fait tourner plusieurs antennes, Nortif Control suit avec l’a
 
 1. Dans le menu à côté de **Cibles**, choisissez **Ajouter une cible**, puis **Satellite**. Saisissez `ISS`, choisissez-la, puis **Enregistrer la cible**.
 2. Ouvrez la page de votre antenne azimut-élévation et touchez l’ISS dans la barre latérale. La fenêtre indique où elle se trouve et son **Prochain passage** : quand elle se lève et à quelle hauteur elle monte.
-3. Choisissez **Suivre**. Jusqu’au lever de l’ISS, l’antenne attend là où elle apparaîtra.
-4. Pendant le passage, l’antenne la suit. Vous pouvez fermer le navigateur.
+3. Gardez **Chaque passage** sous **Passages** et choisissez **Suivre**. Jusqu’au lever de l’ISS, l’antenne attend là où elle apparaîtra : la fenêtre indique cet azimut sous **Lever à**.
+4. Pendant le passage, l’antenne la suit. Vous pouvez fermer le navigateur. Après le coucher, l’antenne attend le passage suivant et la fenêtre indique l’heure de fin du dernier.
 5. Pour terminer plus tôt, choisissez **Arrêter le suivi**.
 
 <Shot name="track.fr" alt="Le prochain passage de l’ISS sur la page d’une antenne" />
