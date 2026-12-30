@@ -1,5 +1,5 @@
 ---
-title: "Contrôleurs série : Ham Radio Deluxe, SatPC32, Logger32, Win-Test"
+title: "Contrôleurs série : Ham Radio Deluxe, SatPC32, Logger32, wtRotators"
 description: "Les logiciels qui pilotent un contrôleur Yaesu GS-232 ou Hy-Gain DCU-1 sur un port COM : le pont crée ce port COM."
 ---
 
@@ -7,7 +7,7 @@ Certains logiciels ne savent piloter un contrôleur de rotor que sur un port sé
 
 ## 1. Ajouter l’entrée dans le pont
 
-Dans **Logiciels**, choisissez **Ajouter un logiciel** et votre logiciel : **Ham Radio Deluxe**, **Logger32**, **SatPC32** ou **Win-Test (wtRotators)**. Le pont joue pour eux un Yaesu GS-232B ; choisissez le **Rotor**, l’antenne qu’il sert.
+Dans **Logiciels**, choisissez **Ajouter un logiciel** et votre logiciel : **Ham Radio Deluxe**, **Logger32** ou **SatPC32**. Le pont joue pour eux un Yaesu GS-232B ; choisissez le **Rotor**, l’antenne qu’il sert.
 
 Pour un autre logiciel, ou un autre contrôleur, choisissez **Autre pont** et le **Protocole** : Yaesu GS-232B (le plus courant), GS-232A ou Hy-Gain DCU-1, selon ce que propose votre logiciel.
 
@@ -62,9 +62,9 @@ Avec **Hy-Gain DCU-1**, HRD n’envoie que l’azimut : pas de Stop, pas de posi
 2. Dans **Setup › Bands & Modes**, le rotor sert pour les bandes dont le **Rotator #** vaut 1.
 3. **Turn antenna to SP/LP** tourne l’antenne. Logger32 ne relit pas la position.
 
-### Win-Test
+### Win-Test par wtRotators [#wtrotators]
 
-Win-Test n’utilise pas de port COM lui-même : il envoie les caps par ses messages sur le réseau local à **wtRotators**, le programme de rotors installé avec Win-Test, et wtRotators pilote le contrôleur. Réglez l’entrée du pont sur **Yaesu GS-232B**.
+Win-Test atteint le pont directement par ses messages réseau, sans port COM : voir [Win-Test](/fr/bridge/wintest). N’utilisez cette voie que si vous gardez **wtRotators**, le programme de rotors installé avec Win-Test : Win-Test envoie ses caps à wtRotators, et wtRotators pilote le port COM du pont comme un contrôleur. Ajoutez l’entrée avec **Autre pont**, un nom comme **wtRotators** et le protocole **Yaesu GS-232B**.
 
 1. Dans Win-Test, **Options › Configure interfaces** : cochez **Enable local network** et gardez l’adresse de diffusion et le port 9871. Dans le menu **Options**, **Disable log synchronization on network** doit rester décoché.
 
@@ -87,7 +87,7 @@ Win-Test n’a pas de commande d’arrêt. Pour arrêter l’antenne, cliquez su
 
 #### Si l’antenne ne tourne pas
 
-- Dans **Logiciels** du pont, l’entrée Win-Test est **En écoute** et affiche son port COM, et le contrôleur Yaesu de wtRotators utilise ce même port. **Port COM absent** ou **Pilote absent** : voir Bon à savoir, plus bas.
+- Dans **Logiciels** du pont, l’entrée de wtRotators est **En écoute** et affiche son port COM, et le contrôleur Yaesu de wtRotators utilise ce même port. **Port COM absent** ou **Pilote absent** : voir Bon à savoir, plus bas.
 - Cliquez sur une flèche de la fenêtre du rotor dans wtRotators. Si l’antenne tourne, le pont fonctionne et le problème se situe entre Win-Test et wtRotators.
 - Dans Win-Test, **Enable local network** est coché et **Disable log synchronization on network** ne l’est pas ; dans wtRotators, **Disable Communication With Win-Test** n’est pas coché. Les deux utilisent le port 9871.
 - Win-Test demande à wtRotators l’antenne de la bande sur laquelle vous êtes : dans wtRotators, le contrôleur a une antenne pour cette bande.

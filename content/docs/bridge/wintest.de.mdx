@@ -1,0 +1,60 @@
+---
+title: "Win-Test"
+description: "Drehen Sie Ihre Nortif-Rotoren aus Win-Test über seine Netzwerknachrichten, ohne wtRotators und ohne COM-Port."
+---
+
+Win-Test sendet Antennenrichtungen als Nachrichten in seinem lokalen Netzwerk, UDP-Port 9871. Die Bridge empfängt sie direkt und meldet die Richtung der Antenne zurück, wie es wtRotators tun würde: Sie brauchen weder wtRotators noch einen COM-Port. Ein Eintrag dreht eine Antenne, auf allen Bändern.
+
+## 1. Die Bridge einrichten
+
+Wählen Sie unter **Software** **Software hinzufügen** › **Win-Test** und den **Rotor**: die Antenne, die Win-Test dreht. Der Eintrag zeigt **Win-Test UDP · UDP alle Schnittstellen:9871**.
+
+Der Eintrag empfängt auf allen Netzwerkschnittstellen, weil Win-Test seine Nachrichten an die Broadcast-Adresse des Netzwerks sendet. Er nimmt sie nur von diesem PC an, außer [Einstellungen › Netzwerk](/de/bridge/settings#network) lässt andere Computer zu.
+
+Schließen Sie **wtRotators**, falls es läuft: Die Bridge tritt an seine Stelle.
+
+## 2. Win-Test einrichten
+
+1. **Options › Configure interfaces**: Kreuzen Sie unter **Local Network** **Enable local network** an. Lassen Sie die von Win-Test vorgeschlagene **Broadcast address** und die **Port number** **9871**, dann wählen Sie **OK**.
+
+   <ProgramShot name="wintest-interfaces" alt="Win-Test Interfaces configuration: Enable local network angekreuzt, Broadcast-Adresse 172.30.95.255, Port 9871" />
+
+2. Im Menü **Options** muss **Disable log synchronization on network** abgewählt sein.
+3. Fragt die Windows-Firewall nach Win-Test, wählen Sie **Zulassen**: Win-Test braucht das, um mit anderen Computern zu sprechen. Mit der Bridge auf demselben PC dreht die Antenne auch, wenn Sie **Abbrechen** wählen.
+
+Der Stationsname in Win-Test (standardmäßig STN1) muss nicht geändert werden.
+
+## 3. Drehen und stoppen
+
+- **Strg+F12** dreht die Antenne zur Station im Rufzeichenfeld (kurzer Weg) und **Alt+F12** über den langen Weg. Die Statuszeile von Win-Test zeigt zum Beispiel **Pointing Antenna to 319° (SP)**.
+- **Windows › Rotators** zeigt die Antenne mit ihrer Richtung, zum Beispiel **HF Yagi 281°**, während der Drehung jede Sekunde aktualisiert. Seine Pfeile drehen die Antenne um 15° (einfacher Pfeil) oder 45° (Doppelpfeil) von dieser Richtung aus.
+
+<ProgramShot name="wintest-rotators" alt="Win-Test: Das Fenster Rotators zeigt HF Yagi 281° und die Statuszeile Pointing Antenna to 319° (SP)" />
+
+Das Fenster Rotators nennt die Antenne so wie die Bridge. Alle Bänder drehen dieselbe Antenne.
+
+Win-Test hat keinen Stopp-Befehl. Zum Stoppen der Antenne wählen Sie **Alle stoppen** im Menü des Bridge-Symbols im Infobereich oder Stopp in Nortif Control.
+
+### Beispiel
+
+Ihre Station hat einen Drive und eine Antenne **HF Yagi**, die auf 281° zeigt.
+
+1. In der Bridge **Software hinzufügen** › **Win-Test** › **HF Yagi**. Der Eintrag zeigt **Win-Test UDP · UDP alle Schnittstellen:9871** und **Empfangsbereit**.
+2. Schalten Sie in Win-Test das lokale Netzwerk auf Port 9871 ein und öffnen Sie **Windows › Rotators**: Spätestens nach 16 Sekunden zeigt es **HF Yagi 281°**.
+3. Geben Sie ein Rufzeichen ein, zum Beispiel einer JA-Station, und drücken Sie **Strg+F12**. Die Antenne dreht auf 319°; das Fenster Rotators folgt der Richtung jede Sekunde.
+4. Drücken Sie **Alt+F12** für den langen Weg: Die Antenne dreht auf 139°.
+5. Klicken Sie im Fenster Rotators auf den Doppelpfeil nach rechts: Die Antenne dreht 45° im Uhrzeigersinn von ihrer Richtung aus.
+6. **Alle stoppen** im Menü des Bridge-Symbols im Infobereich stoppt sie.
+
+## Wenn die Antenne nicht dreht
+
+- Unter **Software** in der Bridge ist der Eintrag Win-Test **Empfangsbereit** und bedient die gewünschte Antenne.
+- **wtRotators** ist geschlossen. Läuft es, antwortet es Win-Test ebenfalls, und das Fenster Rotators zeigt womöglich seine Richtung statt der der Bridge.
+- In Win-Test ist **Enable local network** angekreuzt, der Port ist **9871**, und **Disable log synchronization on network** ist nicht angekreuzt.
+- Die **Aktivität** der Bridge zeigt jede Drehung, die von Win-Test ankommt, mit der Adresse von Win-Test. Erscheint nichts, ist das lokale Netzwerk in Win-Test ausgeschaltet oder nutzt einen anderen Port.
+- Nachrichten von einem anderen Computer werden ignoriert, außer [Einstellungen › Netzwerk](/de/bridge/settings#network) lässt diesen Computer zu.
+- **Windows › Rotators** bleibt leer: Steht die Antenne still, meldet die Bridge alle 16 Sekunden; warten Sie einen Moment und prüfen Sie, dass der Eintrag Win-Test eine Antenne bedient, deren Drive online ist.
+
+## Alternative: wtRotators an einem COM-Port
+
+Behalten Sie wtRotators, etwa weil es auch andere Rotoren Ihrer Station steuert, kann die Bridge dafür stattdessen einen Yaesu-GS-232B-Controller an einem COM-Port darstellen: siehe [Win-Test über wtRotators](/de/bridge/serial#wtrotators). Nutzen Sie den einen oder den anderen Weg, nicht beide.

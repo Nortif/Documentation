@@ -20,7 +20,7 @@ Führen Sie das Installationsprogramm von Nortif Station Bridge aus, folgen Sie 
 
 Das Installationsprogramm installiert die Bridge nur für Ihren Windows-Benutzer, ohne Administratorrechte.
 
-Am Ende fragt das Installationsprogramm, ob Sie Software über COM-Ports verbinden (Ham Radio Deluxe, SatPC32, Logger32, Win-Test). **Ja** installiert den Treiber für die COM-Ports der Bridge: Windows fragt nach Administratorrechten, und alle USB-Geräte starten kurz neu. Beenden Sie deshalb vorher die Programme und Dienste, die einen USB-Seriell-Port nutzen (etwa uRouter), und schalten Sie deren Geräte aus. **Nein** überspringt das: Sie können den Treiber später im Eintrag Ihrer Software installieren ([serielle Controller](/de/bridge/serial)).
+Am Ende fragt das Installationsprogramm, ob Sie Software über COM-Ports verbinden (Ham Radio Deluxe, SatPC32, Logger32). **Ja** installiert den Treiber für die COM-Ports der Bridge: Windows fragt nach Administratorrechten, und alle USB-Geräte starten kurz neu. Beenden Sie deshalb vorher die Programme und Dienste, die einen USB-Seriell-Port nutzen (etwa uRouter), und schalten Sie deren Geräte aus. **Nein** überspringt das: Sie können den Treiber später im Eintrag Ihrer Software installieren ([serielle Controller](/de/bridge/serial)).
 
 ## 3. Erster Start
 
@@ -37,14 +37,14 @@ Der erste Start hat drei Schritte.
 <BridgeShot name="bridge-antennas.de" alt="Erster Start, Schritt 2: die Station und eine Antenne mit ihren Azimut- und Elevationsrotoren" />
 
 3. **Software.** Fügen Sie die Programme hinzu, die Sie nutzen: Suchen Sie jedes mit seinem Namen (N1MM Logger+, DXLab DXView, DXLog.net, Log4OM, Gpredict, CQRLOG, Ham Radio Deluxe, Logger32, SatPC32 und Win-Test); die Liste zeigt, wie sich jedes verbindet (TCP, UDP oder COM). Die Bridge richtet jedes mit seinem Protokoll und Port ein. N1MM Logger+ und Gpredict sind schon hinzugefügt: Entfernen Sie ein Programm, das Sie nicht nutzen, mit seinem Papierkorb. Ein Programm, das eine einzige Antenne dreht (Log4OM, Gpredict, die Programme an einem COM-Port …), zeigt eine Liste Ihrer Antennen: Wählen Sie die, die es dreht. N1MM Logger+ und DXView bedienen alle Antennen.
-   - Programme an einem COM-Port (Ham Radio Deluxe, Logger32, SatPC32, Win-Test) erhalten jeweils einen COM-Port der Bridge. Fehlt der Treiber, wählen Sie **Treiber installieren** (siehe [serielle Controller](/de/bridge/serial)).
+   - Programme an einem COM-Port (Ham Radio Deluxe, Logger32, SatPC32) erhalten jeweils einen COM-Port der Bridge. Fehlt der Treiber, wählen Sie **Treiber installieren** (siehe [serielle Controller](/de/bridge/serial)).
    - Für jedes andere Programm wählen Sie **Andere Bridge**, tragen unter **Name** einen Namen ein (wird unter **Software** angezeigt) und wählen das **Protokoll**, das es spricht, und seinen **Rotor**.
 
    Wählen Sie **Fertig**. **Software** zeigt dann jedes Programm mit seinem Port (oder seiner COM-Port-Nummer) und wie Sie das Programm einrichten.
 
 <BridgeShot name="bridge-programs.de" alt="Erster Start, Schritt 3: die Programmsuche, darunter N1MM Logger+ und Gpredict unter Ihre Programme" />
 
-Folgen Sie dann der Anleitung für jedes Programm: [N1MM Logger+](/de/bridge/n1mm), [Hamlib-Software](/de/bridge/hamlib), [Log4OM und DXLog.net](/de/bridge/log4om), [serielle Controller](/de/bridge/serial).
+Folgen Sie dann der Anleitung für jedes Programm: [N1MM Logger+](/de/bridge/n1mm), [Hamlib-Software](/de/bridge/hamlib), [Log4OM und DXLog.net](/de/bridge/log4om), [Win-Test](/de/bridge/wintest), [serielle Controller](/de/bridge/serial).
 
 ## Das Fenster
 

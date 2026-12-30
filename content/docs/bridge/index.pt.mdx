@@ -1,6 +1,6 @@
 ---
 title: "Nortif Station Bridge"
-description: "Rode os seus rotores Nortif a partir do N1MM Logger+, Gpredict, Log4OM, Ham Radio Deluxe e outro software de radioamador."
+description: "Rode os seus rotores Nortif a partir do N1MM Logger+, Gpredict, Log4OM, Win-Test, Ham Radio Deluxe e outro software de radioamador."
 ---
 
 O Nortif Station Bridge é uma aplicação Windows que permite ao seu software de registo, de concursos e de satélites rodar os seus rotores Nortif. O seu software fala com ele como com um controlador de rotor no PC; a ponte envia os movimentos para o [Nortif Control](/pt/control) com o seu token de API.
@@ -12,7 +12,8 @@ O Nortif Station Bridge é uma aplicação Windows que permite ao seu software d
 | N1MM Logger+, DXLab DXView | N1MM Rotor, porta UDP 12040 | [N1MM Logger+ e DXView](/pt/bridge/n1mm) |
 | Gpredict, CQRLOG e outro software Hamlib | `rotctld` do Hamlib, porta TCP 4533 | [Software Hamlib](/pt/bridge/hamlib) |
 | Log4OM, DXLog.net e outro software que envia para o PstRotator | PstRotator, porta UDP 12000 | [Log4OM e DXLog.net](/pt/bridge/log4om) |
-| Ham Radio Deluxe, SatPC32, Logger32, Win-Test e outro software para um controlador série | Yaesu GS-232A, GS-232B ou Hy-Gain DCU-1 numa porta COM | [Controladores série](/pt/bridge/serial) |
+| Win-Test | As mensagens de rede do Win-Test, porta UDP 9871 | [Win-Test](/pt/bridge/wintest) |
+| Ham Radio Deluxe, SatPC32, Logger32, wtRotators e outro software para um controlador série | Yaesu GS-232A, GS-232B ou Hy-Gain DCU-1 numa porta COM | [Controladores série](/pt/bridge/serial) |
 
 Pode servir vários programas ao mesmo tempo: cada um tem a sua entrada na ponte, na sua própria porta. Escolha os programas acima pelo nome e a ponte configura o protocolo e a porta; para qualquer outro software que fale um destes protocolos, escolha **Outra ponte** e dê-lhe um nome.
 

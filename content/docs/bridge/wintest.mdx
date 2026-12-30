@@ -1,0 +1,60 @@
+---
+title: "Win-Test"
+description: "Turn your Nortif rotators from Win-Test over its network messages, without wtRotators or a COM port."
+---
+
+Win-Test sends antenna headings as messages on its local network, UDP port 9871. The bridge receives them directly and reports the antenna's heading back, as wtRotators would: you need neither wtRotators nor a COM port. One entry turns one antenna, on every band.
+
+## 1. Set up the bridge
+
+In **Software**, choose **Add software** › **Win-Test** and the **Rotator**: the antenna Win-Test turns. The entry shows **Win-Test UDP · UDP all interfaces:9871**.
+
+The entry listens on every network interface, because Win-Test sends its messages to the network's broadcast address. It accepts them only from this PC, unless [Settings › Network](/en/bridge/settings#network) allows other computers.
+
+Close **wtRotators** if it runs: the bridge takes its place.
+
+## 2. Set up Win-Test
+
+1. **Options › Configure interfaces**: under **Local Network**, tick **Enable local network**. Keep the **Broadcast address** Win-Test proposes and the **Port number** **9871**, then choose **OK**.
+
+   <ProgramShot name="wintest-interfaces" alt="Win-Test Interfaces configuration: Enable local network ticked, broadcast address 172.30.95.255, port 9871" />
+
+2. In the **Options** menu, **Disable log synchronization on network** must be unticked.
+3. If Windows Firewall asks about Win-Test, choose **Allow**: Win-Test needs it to talk to other computers. With the bridge on the same PC, the antenna also turns if you choose **Cancel**.
+
+Win-Test's station name (STN1 by default) needs no change.
+
+## 3. Turn and stop
+
+- **Ctrl+F12** turns the antenna to the station in the callsign field (short path) and **Alt+F12** to the long path. Win-Test's status line shows, for example, **Pointing Antenna to 319° (SP)**.
+- **Windows › Rotators** shows the antenna with its heading, for example **HF Yagi 281°**, updated once a second while it turns. Its arrows turn the antenna 15° (single arrow) or 45° (double arrow) from that heading.
+
+<ProgramShot name="wintest-rotators" alt="Win-Test: the Rotators window shows HF Yagi 281° and the status line Pointing Antenna to 319° (SP)" />
+
+The Rotators window names the antenna as the bridge does. Every band turns the same antenna.
+
+Win-Test has no Stop command. To stop the antenna, use **Stop all** in the bridge's tray menu, or Stop in Nortif Control.
+
+### Example
+
+Your station has one Drive and an antenna **HF Yagi**, pointing at 281°.
+
+1. In the bridge, **Add software** › **Win-Test** › **HF Yagi**. The entry shows **Win-Test UDP · UDP all interfaces:9871** and **Listening**.
+2. In Win-Test, enable the local network on port 9871 and open **Windows › Rotators**: within 16 seconds it shows **HF Yagi 281°**.
+3. Type a callsign, for example a JA station, and press **Ctrl+F12**. The antenna turns to 319°; the Rotators window follows the heading once a second.
+4. Press **Alt+F12** for the long path: the antenna turns to 139°.
+5. Click the double arrow pointing right in the Rotators window: the antenna turns 45° clockwise from its heading.
+6. **Stop all** in the bridge's tray menu stops it.
+
+## If the antenna does not turn
+
+- In the bridge's **Software**, the Win-Test entry is **Listening** and serves the antenna you want.
+- **wtRotators** is closed. If it runs, it also answers Win-Test and the Rotators window may show its heading instead of the bridge's.
+- In Win-Test, **Enable local network** is ticked, the port is **9871**, and **Disable log synchronization on network** is not ticked.
+- The bridge's **Activity** shows each turn that arrives from Win-Test, with Win-Test's address. If nothing appears, Win-Test's local network is off or uses another port.
+- Messages from another computer are ignored unless [Settings › Network](/en/bridge/settings#network) allows that computer.
+- **Windows › Rotators** stays empty: the bridge reports every 16 seconds while the antenna is still; wait a moment, and check that the Win-Test entry serves an antenna whose Drive is online.
+
+## Alternative: wtRotators on a COM port
+
+If you keep wtRotators, for example because it also drives other rotators of your station, the bridge can play a Yaesu GS-232B controller for it on a COM port instead: see [Win-Test through wtRotators](/en/bridge/serial#wtrotators). Use one route or the other, not both.

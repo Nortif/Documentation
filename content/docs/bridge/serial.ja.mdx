@@ -1,5 +1,5 @@
 ---
-title: "シリアルコントローラー: Ham Radio Deluxe、SatPC32、Logger32、Win-Test"
+title: "シリアルコントローラー: Ham Radio Deluxe、SatPC32、Logger32、wtRotators"
 description: "COM ポート上の Yaesu GS-232 や Hy-Gain DCU-1 コントローラーを制御するソフトウェアに対応します。その COM ポートはブリッジが作成します。"
 ---
 
@@ -7,7 +7,7 @@ description: "COM ポート上の Yaesu GS-232 や Hy-Gain DCU-1 コントロー
 
 ## 1. ブリッジにエントリを追加する
 
-**ソフトウェア** で **ソフトウェアを追加** を選び、使うソフトウェアを選びます: **Ham Radio Deluxe**、**Logger32**、**SatPC32**、**Win-Test (wtRotators)**。ブリッジはこれらに対して Yaesu GS-232B として動作します。**ローテーター** (対象のアンテナ) を選んでください。
+**ソフトウェア** で **ソフトウェアを追加** を選び、使うソフトウェアを選びます: **Ham Radio Deluxe**、**Logger32**、**SatPC32**。ブリッジはこれらに対して Yaesu GS-232B として動作します。**ローテーター** (対象のアンテナ) を選んでください。
 
 その他のソフトウェアや別のコントローラーには **その他のブリッジ** を選び、ソフトウェアの対応に合わせて **プロトコル** を Yaesu GS-232B (最も一般的)、GS-232A、Hy-Gain DCU-1 から選びます。
 
@@ -62,9 +62,9 @@ description: "COM ポート上の Yaesu GS-232 や Hy-Gain DCU-1 コントロー
 2. **Setup › Bands & Modes** で **Rotator #** が 1 のバンドにローテーターが使われます。
 3. **Turn antenna to SP/LP** でアンテナが回ります。Logger32 は位置を読み返しません。
 
-### Win-Test
+### wtRotators 経由の Win-Test [#wtrotators]
 
-Win-Test 自体は COM ポートを使いません。方位をローカルネットワークのメッセージで **wtRotators**（Win-Test と一緒にインストールされるローテーター用プログラム）に送り、wtRotators がコントローラーを制御します。ブリッジのエントリーは **Yaesu GS-232B** にします。
+Win-Test は COM ポートなしで、ネットワークメッセージにより直接ブリッジにつながります。[Win-Test](/ja/bridge/wintest) を参照してください。この方法は **wtRotators**（Win-Test と一緒にインストールされるローテーター用プログラム）を使い続ける場合だけ使います。Win-Test が方位を wtRotators に送り、wtRotators がブリッジの COM ポートをコントローラーとして制御します。エントリは **その他のブリッジ** で追加し、名前 (たとえば **wtRotators**) とプロトコル **Yaesu GS-232B** を選びます。
 
 1. Win-Test の **Options › Configure interfaces** で **Enable local network** にチェックを入れ、ブロードキャストアドレスとポート 9871 はそのままにします。**Options** メニューの **Disable log synchronization on network** はチェックを外したままにします。
 
@@ -87,7 +87,7 @@ Win-Test には停止コマンドがありません。アンテナを止める�
 
 #### アンテナが回らないとき
 
-- ブリッジの **ソフトウェア** で Win-Test のエントリが **待ち受け中** で COM ポートを表示し、wtRotators の Yaesu コントローラーが同じポートを使っていること。**COM ポートなし** または **ドライバーなし** の場合は、下の「注意点」を参照してください。
+- ブリッジの **ソフトウェア** で wtRotators のエントリが **待ち受け中** で COM ポートを表示し、wtRotators の Yaesu コントローラーが同じポートを使っていること。**COM ポートなし** または **ドライバーなし** の場合は、下の「注意点」を参照してください。
 - wtRotators のローテーターウィンドウの矢印をクリックします。アンテナが回れば、ブリッジは動作しており、問題は Win-Test と wtRotators の間にあります。
 - Win-Test で **Enable local network** にチェックが入り、**Disable log synchronization on network** にはチェックがないこと。wtRotators で **Disable Communication With Win-Test** にチェックがないこと。どちらもポート 9871 を使います。
 - Win-Test は運用中のバンドのアンテナを wtRotators に求めます。wtRotators のコントローラーにそのバンドのアンテナがあること。

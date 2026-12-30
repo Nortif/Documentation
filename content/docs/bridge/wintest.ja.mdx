@@ -1,0 +1,60 @@
+---
+title: "Win-Test"
+description: "Win-Test のネットワークメッセージで Nortif のローテーターを回します。wtRotators も COM ポートも不要です。"
+---
+
+Win-Test は、アンテナの方位をローカルネットワーク上のメッセージ (UDP ポート 9871) として送ります。ブリッジはこれを直接受け取り、wtRotators と同じようにアンテナの方位を返します。wtRotators も COM ポートも必要ありません。1 つのエントリが、すべてのバンドで 1 本のアンテナを回します。
+
+## 1. ブリッジの設定
+
+**ソフトウェア** で **ソフトウェアを追加** › **Win-Test** と **ローテーター** (Win-Test が回すアンテナ) を選びます。エントリには **Win-Test UDP · UDP すべてのインターフェース:9871** と表示されます。
+
+Win-Test はメッセージをネットワークのブロードキャストアドレスに送るため、このエントリはすべてのネットワークインターフェースで待ち受けます。ただし、[設定 › ネットワーク](/ja/bridge/settings#network) で他のコンピューターを許可しない限り、受け付けるのはこの PC からのメッセージだけです。
+
+**wtRotators** が動いていれば閉じます。ブリッジがその代わりをします。
+
+## 2. Win-Test の設定
+
+1. **Options › Configure interfaces** の **Local Network** で **Enable local network** にチェックを入れます。**Broadcast address** は Win-Test の提案のまま、**Port number** は **9871** のままにして **OK** を選びます。
+
+   <ProgramShot name="wintest-interfaces" alt="Win-Test の Interfaces configuration: Enable local network にチェック、ブロードキャストアドレス 172.30.95.255、ポート 9871" />
+
+2. **Options** メニューの **Disable log synchronization on network** のチェックは外したままにします。
+3. Windows ファイアウォールが Win-Test について尋ねてきたら **許可** を選びます。Win-Test が他のコンピューターと通信するために必要です。ブリッジが同じ PC にあれば、**キャンセル** を選んでもアンテナは回ります。
+
+Win-Test のステーション名 (既定は STN1) は変更不要です。
+
+## 3. 回す・止める
+
+- **Ctrl+F12** でコールサイン欄の局の方向 (ショートパス) に、**Alt+F12** でロングパスにアンテナが回ります。Win-Test のステータス行には、たとえば **Pointing Antenna to 319° (SP)** と表示されます。
+- **Windows › Rotators** にはアンテナとその方位 (たとえば **HF Yagi 281°**) が表示され、回転中は毎秒更新されます。矢印をクリックすると、その方位からアンテナを 15° (一重矢印) または 45° (二重矢印) 回します。
+
+<ProgramShot name="wintest-rotators" alt="Win-Test: Rotators ウィンドウに HF Yagi 281°、ステータス行に Pointing Antenna to 319° (SP)" />
+
+Rotators ウィンドウのアンテナ名はブリッジでの名前と同じです。どのバンドでも同じアンテナが回ります。
+
+Win-Test には停止コマンドがありません。アンテナを止めるには、ブリッジの通知領域アイコンのメニューで **すべて停止** を選ぶか、Nortif Control で停止します。
+
+### 例
+
+ステーションに Drive が 1 台とアンテナ **HF Yagi** があり、281° を向いているとします。
+
+1. ブリッジで **ソフトウェアを追加** › **Win-Test** › **HF Yagi** を選びます。エントリには **Win-Test UDP · UDP すべてのインターフェース:9871** と **待ち受け中** が表示されます。
+2. Win-Test でポート 9871 のローカルネットワークを有効にし、**Windows › Rotators** を開きます。16 秒以内に **HF Yagi 281°** と表示されます。
+3. コールサイン (たとえば JA 局) を入力して **Ctrl+F12** を押します。アンテナは 319° に回り、Rotators ウィンドウが毎秒方位を追います。
+4. **Alt+F12** でロングパスにすると、アンテナは 139° に回ります。
+5. Rotators ウィンドウの右向き二重矢印をクリックすると、アンテナは今の方位から時計回りに 45° 回ります。
+6. ブリッジの通知領域アイコンのメニューの **すべて停止** で止まります。
+
+## アンテナが回らないとき
+
+- ブリッジの **ソフトウェア** で Win-Test のエントリが **待ち受け中** で、目的のアンテナに対応していること。
+- **wtRotators** が閉じていること。動いていると wtRotators も Win-Test に応答し、Rotators ウィンドウにブリッジではなく wtRotators の方位が表示されることがあります。
+- Win-Test で **Enable local network** にチェックが入り、ポートが **9871** で、**Disable log synchronization on network** にチェックが入っていないこと。
+- ブリッジの **アクティビティ** に、Win-Test から届いた回転が Win-Test のアドレスとともに表示されます。何も表示されなければ、Win-Test のローカルネットワークがオフか、別のポートを使っています。
+- 他のコンピューターからのメッセージは、[設定 › ネットワーク](/ja/bridge/settings#network) でそのコンピューターを許可しない限り無視されます。
+- **Windows › Rotators** が空のまま: アンテナが止まっている間、ブリッジは 16 秒ごとに方位を送ります。少し待ち、Win-Test のエントリが Drive のオンラインなアンテナに対応していることを確認してください。
+
+## 別の方法: COM ポートの wtRotators
+
+wtRotators を使い続ける場合 (たとえばステーションの他のローテーターも wtRotators で制御している場合)、ブリッジは代わりに COM ポート上の Yaesu GS-232B コントローラーとして wtRotators に応答できます。[wtRotators 経由の Win-Test](/ja/bridge/serial#wtrotators) を参照してください。どちらか一方の方法だけを使い、両方は使わないでください。

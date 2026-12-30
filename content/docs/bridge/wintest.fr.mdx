@@ -1,0 +1,60 @@
+---
+title: "Win-Test"
+description: "Tournez vos rotors Nortif depuis Win-Test par ses messages réseau, sans wtRotators ni port COM."
+---
+
+Win-Test envoie les caps de l’antenne sous forme de messages sur son réseau local, port UDP 9871. Le pont les reçoit directement et renvoie le cap de l’antenne, comme le ferait wtRotators : vous n’avez besoin ni de wtRotators ni d’un port COM. Une entrée tourne une antenne, sur toutes les bandes.
+
+## 1. Configurer le pont
+
+Dans **Logiciels**, choisissez **Ajouter un logiciel** › **Win-Test** et le **Rotor** : l’antenne que Win-Test tourne. L’entrée affiche **Win-Test UDP · UDP toutes les interfaces:9871**.
+
+L’entrée écoute sur toutes les interfaces réseau, car Win-Test envoie ses messages à l’adresse de diffusion (broadcast) du réseau. Elle ne les accepte que de ce PC, sauf si [Paramètres › Réseau](/fr/bridge/settings#network) autorise d’autres ordinateurs.
+
+Fermez **wtRotators** s’il tourne : le pont prend sa place.
+
+## 2. Configurer Win-Test
+
+1. **Options › Configure interfaces** : sous **Local Network**, cochez **Enable local network**. Gardez la **Broadcast address** proposée par Win-Test et le **Port number** **9871**, puis choisissez **OK**.
+
+   <ProgramShot name="wintest-interfaces" alt="Configuration des interfaces de Win-Test : Enable local network coché, adresse de diffusion 172.30.95.255, port 9871" />
+
+2. Dans le menu **Options**, **Disable log synchronization on network** doit rester décoché.
+3. Si le Pare-feu Windows pose une question sur Win-Test, choisissez **Autoriser** : Win-Test en a besoin pour parler aux autres ordinateurs. Avec le pont sur le même PC, l’antenne tourne aussi si vous choisissez **Annuler**.
+
+Le nom de station de Win-Test (STN1 par défaut) n’a pas besoin d’être changé.
+
+## 3. Tourner et arrêter
+
+- **Ctrl+F12** tourne l’antenne vers la station du champ indicatif (chemin court) et **Alt+F12** par le chemin long. La ligne d’état de Win-Test affiche par exemple **Pointing Antenna to 319° (SP)**.
+- **Windows › Rotators** affiche l’antenne avec son cap, par exemple **HF Yagi 281°**, mis à jour chaque seconde pendant la rotation. Ses flèches tournent l’antenne de 15° (flèche simple) ou de 45° (flèche double) à partir de ce cap.
+
+<ProgramShot name="wintest-rotators" alt="Win-Test : la fenêtre Rotators affiche HF Yagi 281° et la ligne d’état Pointing Antenna to 319° (SP)" />
+
+La fenêtre Rotators nomme l’antenne comme le pont. Toutes les bandes tournent la même antenne.
+
+Win-Test n’a pas de commande d’arrêt. Pour arrêter l’antenne, utilisez **Tout arrêter** dans le menu de l’icône du pont dans la zone de notification, ou Arrêter dans Nortif Control.
+
+### Exemple
+
+Votre station a un Drive et une antenne **HF Yagi**, orientée à 281°.
+
+1. Dans le pont, **Ajouter un logiciel** › **Win-Test** › **HF Yagi**. L’entrée affiche **Win-Test UDP · UDP toutes les interfaces:9871** et **En écoute**.
+2. Dans Win-Test, activez le réseau local sur le port 9871 et ouvrez **Windows › Rotators** : en 16 secondes au plus, il affiche **HF Yagi 281°**.
+3. Saisissez un indicatif, par exemple d’une station JA, et appuyez sur **Ctrl+F12**. L’antenne tourne à 319° ; la fenêtre Rotators suit le cap chaque seconde.
+4. Appuyez sur **Alt+F12** pour le chemin long : l’antenne tourne à 139°.
+5. Cliquez sur la flèche double vers la droite dans la fenêtre Rotators : l’antenne tourne de 45° dans le sens horaire à partir de son cap.
+6. **Tout arrêter** dans le menu de l’icône du pont l’arrête.
+
+## Si l’antenne ne tourne pas
+
+- Dans **Logiciels** du pont, l’entrée Win-Test est **En écoute** et sert l’antenne voulue.
+- **wtRotators** est fermé. S’il tourne, il répond aussi à Win-Test et la fenêtre Rotators peut afficher son cap au lieu de celui du pont.
+- Dans Win-Test, **Enable local network** est coché, le port est **9871** et **Disable log synchronization on network** n’est pas coché.
+- L’**Activité** du pont affiche chaque rotation qui arrive de Win-Test, avec l’adresse de Win-Test. Si rien n’apparaît, le réseau local de Win-Test est désactivé ou utilise un autre port.
+- Les messages d’un autre ordinateur sont ignorés, sauf si [Paramètres › Réseau](/fr/bridge/settings#network) autorise cet ordinateur.
+- **Windows › Rotators** reste vide : antenne immobile, le pont envoie le cap toutes les 16 secondes ; attendez un instant et vérifiez que l’entrée Win-Test sert une antenne dont le Drive est en ligne.
+
+## Autre solution : wtRotators sur un port COM
+
+Si vous gardez wtRotators, par exemple parce qu’il pilote aussi d’autres rotors de votre station, le pont peut jouer pour lui un contrôleur Yaesu GS-232B sur un port COM : voir [Win-Test par wtRotators](/fr/bridge/serial#wtrotators). Utilisez l’une ou l’autre voie, pas les deux.

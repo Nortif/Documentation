@@ -1,5 +1,5 @@
 ---
-title: "Controller seriali: Ham Radio Deluxe, SatPC32, Logger32, Win-Test"
+title: "Controller seriali: Ham Radio Deluxe, SatPC32, Logger32, wtRotators"
 description: "Software che pilotano un controller Yaesu GS-232 o Hy-Gain DCU-1 su una porta COM: il bridge crea quella porta COM."
 ---
 
@@ -7,7 +7,7 @@ Alcuni software sanno pilotare un controller di rotore solo su una porta seriale
 
 ## 1. Aggiungere la voce nel bridge
 
-In **Software**, scegli **Aggiungi software** e il tuo programma: **Ham Radio Deluxe**, **Logger32**, **SatPC32** o **Win-Test (wtRotators)**. Il bridge fa per loro da Yaesu GS-232B; scegli il **Rotore**, l’antenna che serve.
+In **Software**, scegli **Aggiungi software** e il tuo programma: **Ham Radio Deluxe**, **Logger32** o **SatPC32**. Il bridge fa per loro da Yaesu GS-232B; scegli il **Rotore**, l’antenna che serve.
 
 Per un altro software, o un altro controller, scegli **Altro bridge** e il **Protocollo**: Yaesu GS-232B (il più comune), GS-232A o Hy-Gain DCU-1, secondo ciò che offre il tuo software.
 
@@ -62,9 +62,9 @@ Con **Hy-Gain DCU-1**, HRD invia solo l’azimut: niente Stop e nessuna posizion
 2. In **Setup › Bands & Modes**, il rotore serve le bande il cui **Rotator #** è 1.
 3. **Turn antenna to SP/LP** ruota l’antenna. Logger32 non rilegge la posizione.
 
-### Win-Test
+### Win-Test tramite wtRotators [#wtrotators]
 
-Win-Test non usa una porta COM: invia le direzioni con i suoi messaggi sulla rete locale a **wtRotators**, il programma per i rotori installato con Win-Test, e wtRotators pilota il controller. Imposta la voce del bridge su **Yaesu GS-232B**.
+Win-Test raggiunge il bridge direttamente con i suoi messaggi di rete, senza porta COM: vedi [Win-Test](/it/bridge/wintest). Usa questa via solo se tieni **wtRotators**, il programma per i rotori installato con Win-Test: Win-Test invia le sue direzioni a wtRotators, e wtRotators pilota la porta COM del bridge come un controller. Aggiungi la voce con **Altro bridge**, un nome come **wtRotators** e il protocollo **Yaesu GS-232B**.
 
 1. In Win-Test, **Options › Configure interfaces**: spunta **Enable local network** e lascia l’indirizzo di broadcast e la porta 9871. Nel menu **Options**, **Disable log synchronization on network** deve restare senza spunta.
 
@@ -87,7 +87,7 @@ Win-Test non ha un comando di arresto. Per fermare l’antenna, fai clic su una 
 
 #### Se l’antenna non ruota
 
-- In **Software** del bridge, la voce Win-Test è **In ascolto** e mostra la sua porta COM, e il controller Yaesu di wtRotators usa la stessa porta. **Porta COM mancante** o **Driver mancante**: vedi Da sapere, più sotto.
+- In **Software** del bridge, la voce di wtRotators è **In ascolto** e mostra la sua porta COM, e il controller Yaesu di wtRotators usa la stessa porta. **Porta COM mancante** o **Driver mancante**: vedi Da sapere, più sotto.
 - Fai clic su una freccia della finestra del rotore in wtRotators. Se l’antenna ruota, il bridge funziona e il problema è tra Win-Test e wtRotators.
 - In Win-Test, **Enable local network** è spuntato e **Disable log synchronization on network** no; in wtRotators, **Disable Communication With Win-Test** non è spuntato. Entrambi usano la porta 9871.
 - Win-Test chiede a wtRotators l’antenna della banda su cui sei: in wtRotators, il controller ha un’antenna per quella banda.
