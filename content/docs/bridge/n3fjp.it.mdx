@@ -1,0 +1,61 @@
+---
+title: "N3FJP Software"
+description: "Ruota i tuoi rotori Nortif da Amateur Contact Log e dai log di contest di N3FJP: l’antenna segue ogni nominativo che scrivi."
+---
+
+I programmi di N3FJP, Amateur Contact Log (ACLog) e i log di contest come ARRL Field Day, calcolano la direzione di ogni nominativo che scrivi, ma non possono ruotare un rotore da soli. Il bridge si collega alla loro API, una connessione di rete inclusa in ogni programma N3FJP, e ruota la tua antenna verso quella direzione ogni volta che esci dal campo Call. Una voce ruota un’antenna e serve il programma N3FJP aperto.
+
+## 1. Configurare il bridge
+
+In **Software**, scegli **Aggiungi software** › **N3FJP Software** e il **Rotore**: l’antenna che ruota N3FJP. La voce mostra **N3FJP API · TCP → 127.0.0.1:1100**.
+
+- **Porta TCP**: la porta dell’API impostata in N3FJP, **1100** se non l’hai cambiata.
+- **Computer di N3FJP**: lascialo vuoto quando N3FJP gira su questo PC. Se gira su un altro computer della tua rete, scrivi l’indirizzo IP di quel computer, ad esempio **192.168.1.20**. Sono accettati solo indirizzi della tua rete locale.
+- **Percorso lungo**: spento, l’antenna ruota verso la direzione del percorso corto; acceso, verso il percorso lungo.
+
+Il bridge si collega da solo a N3FJP e riprova ogni pochi secondi finché N3FJP è chiuso. La voce mostra **Connessione** finché N3FJP non è aperto con la sua API attiva, poi **Connessa**.
+
+## 2. Configurare N3FJP
+
+1. In N3FJP, **Settings › Application Program Interface (API)**: spunta **TCP API Enabled (Server)** e lascia la porta **1100**.
+2. Chiudi la finestra. In pochi secondi la voce del bridge mostra **Connessa**.
+
+<ProgramShot name="aclog-api" alt="Finestra N3FJP API: TCP API Enabled (Server) spuntato, porta 1100, Server Running = True" />
+
+L’impostazione vale per ogni programma: falla in ogni programma N3FJP che usi (ACLog, Field Day, un log di contest). Solo un programma N3FJP alla volta può usare la porta 1100; aprine uno alla volta, oppure dai a ciascuno la sua porta e al bridge una voce per porta.
+
+Il bridge legge soltanto da N3FJP: non cambia mai il tuo log né i messaggi di N3FJP. Gli altri programmi collegati all’API di N3FJP continuano a funzionare.
+
+## 3. Ruotare e fermare
+
+- Scrivi un nominativo nel campo **Call** e premi **Tab**: l’antenna ruota verso la direzione che N3FJP mostra per quel nominativo, percorso corto o lungo secondo la voce.
+- Ogni nuovo nominativo ruota di nuovo l’antenna. N3FJP invia la direzione del paese della stazione (o del suo stato o locatore quando N3FJP li conosce), quindi anche le stazioni vicine ruotano l’antenna; spegni la voce quando non lo vuoi.
+
+<ProgramShot name="aclog-tab" alt="ACLog dopo aver lasciato il campo Call con JA1ABC: Bearing 320" />
+
+N3FJP non ha un comando di arresto. Per fermare l’antenna, usa **Ferma tutto** nel menu dell’icona del bridge nell’area di notifica, o Ferma in Nortif Control.
+
+### Esempio
+
+La tua stazione ha un Drive e un’antenna **HF Yagi**; N3FJP gira sullo stesso PC.
+
+1. Nel bridge, **Aggiungi software** › **N3FJP Software** › **HF Yagi**. La voce mostra **N3FJP API · TCP → 127.0.0.1:1100** e **Connessione**.
+2. In ACLog, **Settings › Application Program Interface (API)** › spunta **TCP API Enabled (Server)**. La voce passa a **Connessa**.
+3. Scrivi **JA1ABC** nel campo Call e premi **Tab**. N3FJP mostra la direzione, ad esempio 320°, e l’antenna ruota a 320°. L’**Attività** del bridge mostra **CALLTABEVENT JA1ABC BEARING 319.7**.
+4. Accendi **Percorso lungo** nella voce ed esci di nuovo dal campo Call con Tab: l’antenna ruota a 140°.
+5. **Ferma tutto** nel menu dell’icona del bridge la ferma.
+
+### N3FJP su un altro computer
+
+ACLog gira sul PC della stazione **192.168.1.20** e il bridge su un altro computer della stessa rete.
+
+1. Sul PC della stazione, attiva l’API di N3FJP come sopra. Se Windows Firewall chiede di N3FJP, consentilo sulle reti private.
+2. Nella voce N3FJP del bridge, scrivi **192.168.1.20** in **Computer di N3FJP**. La voce mostra **N3FJP API · TCP → 192.168.1.20:1100**, poi **Connessa**.
+
+## Se l’antenna non ruota
+
+- La voce resta su **Connessione**: N3FJP è chiuso, la sua API è spenta o usa un’altra porta. Controlla **Settings › Application Program Interface (API)** in N3FJP e la **Porta TCP** della voce. La finestra dell’API di N3FJP mostra **Server Running = True** quando l’API è attiva.
+- Su un altro computer: controlla l’indirizzo in **Computer di N3FJP**, e che Windows Firewall su quel computer lasci a N3FJP accettare connessioni.
+- La voce è **Connessa** ma non ruota nulla: premi **Tab** nel campo Call; scrivere solo il nominativo non invia nulla. L’**Attività** del bridge mostra ogni nominativo che arriva da N3FJP.
+- N3FJP non mostra una direzione per il nominativo (un prefisso sconosciuto): il bridge non ha dove ruotare.
+- L’antenna ruota dalla parte opposta: controlla l’interruttore **Percorso lungo**.

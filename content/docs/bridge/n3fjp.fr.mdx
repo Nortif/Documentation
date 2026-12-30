@@ -1,0 +1,61 @@
+---
+title: "N3FJP Software"
+description: "Tournez vos rotors Nortif depuis Amateur Contact Log et les logs de concours de N3FJP : l’antenne suit chaque indicatif saisi."
+---
+
+Les programmes de N3FJP, Amateur Contact Log (ACLog) et les logs de concours comme ARRL Field Day, calculent le cap de chaque indicatif saisi, mais ne peuvent pas tourner un rotor eux-mêmes. Le pont se connecte à leur API, une connexion réseau intégrée à chaque programme N3FJP, et tourne votre antenne vers ce cap chaque fois que vous quittez le champ Call. Une entrée tourne une antenne et sert le programme N3FJP ouvert.
+
+## 1. Configurer le pont
+
+Dans **Logiciels**, choisissez **Ajouter un logiciel** › **N3FJP Software** et le **Rotor** : l’antenne que tourne N3FJP. L’entrée affiche **N3FJP API · TCP → 127.0.0.1:1100**.
+
+- **Port TCP** : le port de l’API réglé dans N3FJP, **1100** si vous ne l’avez pas changé.
+- **Ordinateur de N3FJP** : laissez-le vide quand N3FJP tourne sur ce PC. S’il tourne sur un autre ordinateur de votre réseau, saisissez l’adresse IP de cet ordinateur, par exemple **192.168.1.20**. Seules les adresses de votre réseau local sont acceptées.
+- **Chemin long** : désactivé, l’antenne tourne vers le cap du chemin court ; activé, vers le chemin long.
+
+Le pont se connecte seul à N3FJP et réessaie toutes les quelques secondes tant que N3FJP est fermé. L’entrée affiche **Connexion** jusqu’à ce que N3FJP soit ouvert avec son API activée, puis **Connectée**.
+
+## 2. Configurer N3FJP
+
+1. Dans N3FJP, **Settings › Application Program Interface (API)** : cochez **TCP API Enabled (Server)** et gardez le port **1100**.
+2. Fermez la fenêtre. En quelques secondes, l’entrée du pont affiche **Connectée**.
+
+<ProgramShot name="aclog-api" alt="Fenêtre N3FJP API : TCP API Enabled (Server) coché, port 1100, Server Running = True" />
+
+Le réglage est propre à chaque programme : faites-le dans chaque programme N3FJP que vous utilisez (ACLog, Field Day, un log de concours). Un seul programme N3FJP peut utiliser le port 1100 à la fois ; ouvrez-en un à la fois, ou donnez à chacun son propre port et au pont une entrée par port.
+
+Le pont ne fait que lire N3FJP : il ne modifie jamais votre log ni les messages de N3FJP. Les autres programmes connectés à l’API de N3FJP continuent de fonctionner.
+
+## 3. Tourner et arrêter
+
+- Saisissez un indicatif dans le champ **Call** et appuyez sur **Tab** : l’antenne tourne vers le cap que N3FJP affiche pour cet indicatif, chemin court ou long selon l’entrée.
+- Chaque nouvel indicatif tourne de nouveau l’antenne. N3FJP envoie le cap du pays de la station (ou de son État ou de son locator quand N3FJP les connaît), donc les stations proches tournent aussi l’antenne ; désactivez l’entrée quand vous ne le voulez pas.
+
+<ProgramShot name="aclog-tab" alt="ACLog après avoir quitté le champ Call avec JA1ABC : Bearing 320" />
+
+N3FJP n’a pas de commande d’arrêt. Pour arrêter l’antenne, utilisez **Tout arrêter** dans le menu de l’icône du pont dans la zone de notification, ou Arrêter dans Nortif Control.
+
+### Exemple
+
+Votre station a un Drive et une antenne **HF Yagi** ; N3FJP tourne sur le même PC.
+
+1. Dans le pont, **Ajouter un logiciel** › **N3FJP Software** › **HF Yagi**. L’entrée affiche **N3FJP API · TCP → 127.0.0.1:1100** et **Connexion**.
+2. Dans ACLog, **Settings › Application Program Interface (API)** › cochez **TCP API Enabled (Server)**. L’entrée passe à **Connectée**.
+3. Saisissez **JA1ABC** dans le champ Call et appuyez sur **Tab**. N3FJP affiche le cap, par exemple 320°, et l’antenne tourne à 320°. L’**Activité** du pont affiche **CALLTABEVENT JA1ABC BEARING 319.7**.
+4. Activez **Chemin long** dans l’entrée et quittez de nouveau le champ Call avec Tab : l’antenne tourne à 140°.
+5. **Tout arrêter** dans le menu de l’icône du pont l’arrête.
+
+### N3FJP sur un autre ordinateur
+
+ACLog tourne sur le PC de la station **192.168.1.20** et le pont sur un autre ordinateur du même réseau.
+
+1. Sur le PC de la station, activez l’API de N3FJP comme ci-dessus. Si le Pare-feu Windows pose la question pour N3FJP, autorisez-le sur les réseaux privés.
+2. Dans l’entrée N3FJP du pont, saisissez **192.168.1.20** dans **Ordinateur de N3FJP**. L’entrée affiche **N3FJP API · TCP → 192.168.1.20:1100**, puis **Connectée**.
+
+## Si l’antenne ne tourne pas
+
+- L’entrée reste sur **Connexion** : N3FJP est fermé, son API est désactivée ou utilise un autre port. Vérifiez **Settings › Application Program Interface (API)** dans N3FJP et le **Port TCP** de l’entrée. La fenêtre de l’API de N3FJP affiche **Server Running = True** quand l’API est activée.
+- Sur un autre ordinateur : vérifiez l’adresse dans **Ordinateur de N3FJP**, et que le Pare-feu Windows de cet ordinateur laisse N3FJP accepter les connexions.
+- L’entrée est **Connectée** mais rien ne tourne : appuyez sur **Tab** dans le champ Call ; saisir l’indicatif seul n’envoie rien. L’**Activité** du pont affiche chaque indicatif qui arrive de N3FJP.
+- N3FJP n’affiche pas de cap pour l’indicatif (un préfixe inconnu) : le pont n’a nulle part où tourner.
+- L’antenne tourne dans l’autre sens : vérifiez l’interrupteur **Chemin long**.

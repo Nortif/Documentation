@@ -8,6 +8,7 @@
     "hamlib",
     "log4om",
     "wintest",
+    "n3fjp",
     "serial",
     "linux"
   ]

@@ -1,0 +1,61 @@
+---
+title: "N3FJP Software"
+description: "Turn your Nortif rotators from N3FJP's Amateur Contact Log and contest logs: the antenna follows each call you enter."
+---
+
+N3FJP's programs, Amateur Contact Log (ACLog) and the contest logs such as ARRL Field Day, calculate the bearing to every call you enter but cannot turn a rotator themselves. The bridge connects to their API, a network connection built into every N3FJP program, and turns your antenna to that bearing each time you leave the Call field. One entry turns one antenna; it serves whichever N3FJP program is open.
+
+## 1. Set up the bridge
+
+In **Software**, choose **Add software** › **N3FJP Software** and the **Rotator**: the antenna N3FJP turns. The entry shows **N3FJP API · TCP → 127.0.0.1:1100**.
+
+- **TCP port**: the API port set in N3FJP, **1100** unless you changed it there.
+- **N3FJP computer**: leave it empty when N3FJP runs on this PC. If it runs on another computer of your network, type that computer's IP address, for example **192.168.1.20**. Only addresses of your local network are accepted.
+- **Long path**: off, the antenna turns to the short-path bearing; on, to the long path.
+
+The bridge connects to N3FJP by itself and tries again every few seconds while N3FJP is closed. The entry shows **Connecting** until N3FJP is open with its API on, then **Connected**.
+
+## 2. Set up N3FJP
+
+1. In N3FJP, **Settings › Application Program Interface (API)**: tick **TCP API Enabled (Server)** and keep the port **1100**.
+2. Close the window. Within a few seconds the bridge's entry shows **Connected**.
+
+<ProgramShot name="aclog-api" alt="N3FJP API window: TCP API Enabled (Server) ticked, port 1100, Server Running = True" />
+
+The setting is per program: do it in each N3FJP program you use (ACLog, Field Day, a contest log). Only one N3FJP program can use port 1100 at a time; open one at a time, or give each its own port and the bridge one entry per port.
+
+The bridge only reads from N3FJP: it never changes your log or N3FJP's messages. Other programs connected to N3FJP's API keep working.
+
+## 3. Turn and stop
+
+- Type a call in the **Call** field and press **Tab**: the antenna turns to the bearing N3FJP shows for that call, short path or long path as the entry says.
+- Each new call turns the antenna again. N3FJP sends the bearing of the station's country (or of its state or grid when N3FJP knows them), so nearby stations also turn the antenna; switch the entry off when you don't want that.
+
+<ProgramShot name="aclog-tab" alt="ACLog after tabbing out of the Call field with JA1ABC: Bearing 320" />
+
+N3FJP has no Stop command. To stop the antenna, use **Stop all** in the bridge's tray menu, or Stop in Nortif Control.
+
+### Example
+
+Your station has one Drive and an antenna **HF Yagi**; N3FJP runs on the same PC.
+
+1. In the bridge, **Add software** › **N3FJP Software** › **HF Yagi**. The entry shows **N3FJP API · TCP → 127.0.0.1:1100** and **Connecting**.
+2. In ACLog, **Settings › Application Program Interface (API)** › tick **TCP API Enabled (Server)**. The entry turns **Connected**.
+3. Type **JA1ABC** in the Call field and press **Tab**. N3FJP shows the bearing, for example 320°, and the antenna turns to 320°. The bridge's **Activity** shows **CALLTABEVENT JA1ABC BEARING 319.7**.
+4. Switch on **Long path** in the entry and tab out of the Call field again: the antenna turns to 140°.
+5. **Stop all** in the bridge's tray menu stops it.
+
+### N3FJP on another computer
+
+ACLog runs on the shack PC **192.168.1.20** and the bridge on another computer of the same network.
+
+1. On the shack PC, enable N3FJP's API as above. If Windows Firewall asks about N3FJP, allow it on private networks.
+2. In the bridge's N3FJP entry, type **192.168.1.20** in **N3FJP computer**. The entry shows **N3FJP API · TCP → 192.168.1.20:1100**, then **Connected**.
+
+## If the antenna does not turn
+
+- The entry stays **Connecting**: N3FJP is closed, its API is off, or it uses another port. Check **Settings › Application Program Interface (API)** in N3FJP and the entry's **TCP port**. N3FJP's API window shows **Server Running = True** when its API is on.
+- On another computer: check the address in **N3FJP computer**, and that Windows Firewall on that computer lets N3FJP accept connections.
+- The entry is **Connected** but nothing turns: press **Tab** in the Call field; typing a call alone sends nothing. The bridge's **Activity** shows each call that arrives from N3FJP.
+- N3FJP shows no bearing for the call (an unknown prefix): the bridge has nothing to turn to.
+- The antenna turns the wrong way round: check the **Long path** switch.

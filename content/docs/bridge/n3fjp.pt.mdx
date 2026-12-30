@@ -1,0 +1,61 @@
+---
+title: "N3FJP Software"
+description: "Rode os seus rotores Nortif a partir do Amateur Contact Log e dos logs de concurso da N3FJP: a antena segue cada indicativo que escreve."
+---
+
+Os programas da N3FJP, o Amateur Contact Log (ACLog) e os logs de concurso como o ARRL Field Day, calculam o rumo para cada indicativo que escreve, mas não conseguem rodar um rotor sozinhos. A ponte liga-se à API deles, uma ligação de rede incluída em cada programa da N3FJP, e roda a sua antena para esse rumo sempre que sai do campo Call. Uma entrada roda uma antena e serve o programa da N3FJP que estiver aberto.
+
+## 1. Configurar a ponte
+
+Em **Software**, escolha **Adicionar software** › **N3FJP Software** e o **Rotor**: a antena que o N3FJP roda. A entrada mostra **N3FJP API · TCP → 127.0.0.1:1100**.
+
+- **Porta TCP**: a porta da API definida no N3FJP, **1100** se não a alterou.
+- **Computador do N3FJP**: deixe vazio quando o N3FJP é executado neste PC. Se for executado noutro computador da sua rede, escreva o endereço IP desse computador, por exemplo **192.168.1.20**. Só são aceites endereços da sua rede local.
+- **Caminho longo**: desligado, a antena roda para o rumo do caminho curto; ligado, para o caminho longo.
+
+A ponte liga-se sozinha ao N3FJP e tenta de novo a cada poucos segundos enquanto o N3FJP está fechado. A entrada mostra **A ligar** até o N3FJP estar aberto com a API ativada, e depois **Ligada**.
+
+## 2. Configurar o N3FJP
+
+1. No N3FJP, **Settings › Application Program Interface (API)**: marque **TCP API Enabled (Server)** e mantenha a porta **1100**.
+2. Feche a janela. Em poucos segundos a entrada da ponte mostra **Ligada**.
+
+<ProgramShot name="aclog-api" alt="Janela N3FJP API: TCP API Enabled (Server) assinalado, porta 1100, Server Running = True" />
+
+A definição é de cada programa: faça-a em cada programa da N3FJP que usa (ACLog, Field Day, um log de concurso). Só um programa da N3FJP pode usar a porta 1100 de cada vez; abra um de cada vez, ou dê a cada um a sua porta e à ponte uma entrada por porta.
+
+A ponte só lê do N3FJP: nunca altera o seu log nem as mensagens do N3FJP. Os outros programas ligados à API do N3FJP continuam a funcionar.
+
+## 3. Rodar e parar
+
+- Escreva um indicativo no campo **Call** e prima **Tab**: a antena roda para o rumo que o N3FJP mostra para esse indicativo, pelo caminho curto ou longo, conforme a entrada.
+- Cada novo indicativo volta a rodar a antena. O N3FJP envia o rumo do país da estação (ou do seu estado ou quadrícula quando o N3FJP os conhece), por isso as estações próximas também rodam a antena; desligue a entrada quando não quiser isso.
+
+<ProgramShot name="aclog-tab" alt="ACLog depois de sair do campo Call com JA1ABC: Bearing 320" />
+
+O N3FJP não tem comando de paragem. Para parar a antena, use **Parar tudo** no menu do ícone da ponte na área de notificação, ou Parar no Nortif Control.
+
+### Exemplo
+
+A sua estação tem um Drive e uma antena **HF Yagi**; o N3FJP é executado no mesmo PC.
+
+1. Na ponte, **Adicionar software** › **N3FJP Software** › **HF Yagi**. A entrada mostra **N3FJP API · TCP → 127.0.0.1:1100** e **A ligar**.
+2. No ACLog, **Settings › Application Program Interface (API)** › marque **TCP API Enabled (Server)**. A entrada passa a **Ligada**.
+3. Escreva **JA1ABC** no campo Call e prima **Tab**. O N3FJP mostra o rumo, por exemplo 320°, e a antena roda para 320°. A **Atividade** da ponte mostra **CALLTABEVENT JA1ABC BEARING 319.7**.
+4. Ligue **Caminho longo** na entrada e saia de novo do campo Call com Tab: a antena roda para 140°.
+5. **Parar tudo** no menu do ícone da ponte para-a.
+
+### N3FJP noutro computador
+
+O ACLog é executado no PC da estação **192.168.1.20** e a ponte noutro computador da mesma rede.
+
+1. No PC da estação, ative a API do N3FJP como acima. Se a Firewall do Windows perguntar pelo N3FJP, permita-o em redes privadas.
+2. Na entrada N3FJP da ponte, escreva **192.168.1.20** em **Computador do N3FJP**. A entrada mostra **N3FJP API · TCP → 192.168.1.20:1100** e depois **Ligada**.
+
+## Se a antena não rodar
+
+- A entrada fica em **A ligar**: o N3FJP está fechado, a API está desligada ou usa outra porta. Verifique **Settings › Application Program Interface (API)** no N3FJP e a **Porta TCP** da entrada. A janela da API do N3FJP mostra **Server Running = True** quando a API está ligada.
+- Noutro computador: verifique o endereço em **Computador do N3FJP**, e que a Firewall do Windows desse computador deixa o N3FJP aceitar ligações.
+- A entrada está **Ligada** mas nada roda: prima **Tab** no campo Call; só escrever o indicativo não envia nada. A **Atividade** da ponte mostra cada indicativo que chega do N3FJP.
+- O N3FJP não mostra rumo para o indicativo (um prefixo desconhecido): a ponte não tem para onde rodar.
+- A antena roda para o lado oposto: verifique o interruptor **Caminho longo**.
