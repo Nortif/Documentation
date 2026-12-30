@@ -26,7 +26,7 @@ At the end, the installer asks whether you will connect software through COM por
 
 The first start takes three steps.
 
-1. **Sign in.** Paste the token and choose **Continue**. The bridge checks it with Nortif Control and keeps it in the Windows Credential Manager, never in a file; it is not shown again.
+1. **Sign in.** Paste the token and choose **Continue**. The bridge checks it with Nortif Control and keeps it in the Windows Credential Manager, never in a file; it is not shown again. If you close the bridge before **Finish**, it starts again at step 2; choose **Back** to sign in with another token. If Nortif Control no longer accepts the saved token (it was deleted, revoked or has expired), the bridge comes back to this step by itself: create a new token and paste it.
 2. **Station and antennas.** Choose the station. The bridge lists one antenna per Drive, named after the Drive and turned by its rotator 1. For each antenna, check:
    - **Name**: the name your software will use (in N1MM Logger+ it must match the antenna's Rotor Description).
    - **Azimuth rotator**: the Drive rotator that turns it.

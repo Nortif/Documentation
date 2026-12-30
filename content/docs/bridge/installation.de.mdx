@@ -26,7 +26,7 @@ Am Ende fragt das Installationsprogramm, ob Sie Software über COM-Ports verbind
 
 Der erste Start hat drei Schritte.
 
-1. **Anmelden.** Fügen Sie den Token ein und wählen Sie **Weiter**. Die Bridge prüft ihn bei Nortif Control und speichert ihn in der Windows-Anmeldeinformationsverwaltung, nie in einer Datei; er wird nicht wieder angezeigt.
+1. **Anmelden.** Fügen Sie den Token ein und wählen Sie **Weiter**. Die Bridge prüft ihn bei Nortif Control und speichert ihn in der Windows-Anmeldeinformationsverwaltung, nie in einer Datei; er wird nicht wieder angezeigt. Wenn Sie die Bridge vor **Fertig** schließen, beginnt sie wieder bei Schritt 2; wählen Sie **Zurück**, um sich mit einem anderen Token anzumelden. Nimmt Nortif Control den gespeicherten Token nicht mehr an (er wurde gelöscht oder widerrufen, oder er ist abgelaufen), kehrt die Bridge von selbst zu diesem Schritt zurück: Erstellen Sie einen neuen Token und fügen Sie ihn ein.
 2. **Station und Antennen.** Wählen Sie die Station. Die Bridge schlägt eine Antenne pro Drive vor, benannt nach dem Drive und gedreht von dessen Rotor 1. Prüfen Sie für jede Antenne:
    - **Name**: der Name, den Ihre Software verwendet (in N1MM Logger+ muss er der Rotor Description der Antenne entsprechen).
    - **Azimut-Rotor**: der Rotor des Drives, der sie dreht.
