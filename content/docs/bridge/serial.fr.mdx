@@ -85,6 +85,14 @@ Win-Test n’utilise pas de port COM lui-même : il envoie les caps par ses mess
 
 Win-Test n’a pas de commande d’arrêt. Pour arrêter l’antenne, cliquez sur une flèche de la fenêtre de rotor de wtRotators : elle tourne tant que vous la maintenez et s’arrête quand vous la relâchez.
 
+#### Si l’antenne ne tourne pas
+
+- Dans **Logiciels** du pont, l’entrée Win-Test est **En écoute** et affiche son port COM, et le contrôleur Yaesu de wtRotators utilise ce même port. **Port COM absent** ou **Pilote absent** : voir Bon à savoir, plus bas.
+- Cliquez sur une flèche de la fenêtre du rotor dans wtRotators. Si l’antenne tourne, le pont fonctionne et le problème se situe entre Win-Test et wtRotators.
+- Dans Win-Test, **Enable local network** est coché et **Disable log synchronization on network** ne l’est pas ; dans wtRotators, **Disable Communication With Win-Test** n’est pas coché. Les deux utilisent le port 9871.
+- Win-Test demande à wtRotators l’antenne de la bande sur laquelle vous êtes : dans wtRotators, le contrôleur a une antenne pour cette bande.
+- L’**Activité** du pont affiche chaque rotation et chaque arrêt qui arrivent de wtRotators.
+
 ### Autres logiciels
 
 Tout logiciel qui pilote un contrôleur GS-232A, GS-232B ou DCU-1 se configure de la même façon : choisissez ce contrôleur sur le port COM du pont.

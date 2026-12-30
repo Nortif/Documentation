@@ -85,6 +85,14 @@ Win-Test no usa un puerto COM: envía los rumbos por sus mensajes de red local a
 
 Win-Test no tiene orden de parada. Para parar la antena, haz clic en una flecha de la ventana de rotor de wtRotators: gira mientras la mantienes pulsada y se para al soltarla.
 
+#### Si la antena no gira
+
+- En **Software** del puente, la entrada Win-Test está **Escuchando** y muestra su puerto COM, y el controlador Yaesu de wtRotators usa ese mismo puerto. **Falta el puerto COM** o **Falta el controlador**: consulta Conviene saber, más abajo.
+- Pulsa una flecha de la ventana del rotor en wtRotators. Si la antena gira, el puente funciona y el problema está entre Win-Test y wtRotators.
+- En Win-Test, **Enable local network** está marcado y **Disable log synchronization on network** no; en wtRotators, **Disable Communication With Win-Test** no está marcado. Los dos usan el puerto 9871.
+- Win-Test pide a wtRotators la antena de la banda en la que estás: en wtRotators, el controlador tiene una antena para esa banda.
+- La **Actividad** del puente muestra cada giro y cada parada que llegan de wtRotators.
+
 ### Otro software
 
 Cualquier software que maneje un controlador GS-232A, GS-232B o DCU-1 se configura igual: elige ese controlador en el puerto COM del puente.

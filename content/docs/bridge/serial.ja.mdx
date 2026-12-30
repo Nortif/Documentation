@@ -85,6 +85,14 @@ Win-Test 自体は COM ポートを使いません。方位をローカルネッ
 
 Win-Test には停止コマンドがありません。アンテナを止めるには、wtRotators のローテーターウィンドウの矢印をクリックします。押している間は回り、離すと止まります。
 
+#### アンテナが回らないとき
+
+- ブリッジの **ソフトウェア** で Win-Test のエントリが **待ち受け中** で COM ポートを表示し、wtRotators の Yaesu コントローラーが同じポートを使っていること。**COM ポートなし** または **ドライバーなし** の場合は、下の「注意点」を参照してください。
+- wtRotators のローテーターウィンドウの矢印をクリックします。アンテナが回れば、ブリッジは動作しており、問題は Win-Test と wtRotators の間にあります。
+- Win-Test で **Enable local network** にチェックが入り、**Disable log synchronization on network** にはチェックがないこと。wtRotators で **Disable Communication With Win-Test** にチェックがないこと。どちらもポート 9871 を使います。
+- Win-Test は運用中のバンドのアンテナを wtRotators に求めます。wtRotators のコントローラーにそのバンドのアンテナがあること。
+- ブリッジの **アクティビティ** に、wtRotators から届いた回転と停止が表示されます。
+
 ### その他のソフトウェア
 
 GS-232A、GS-232B、DCU-1 のコントローラーを制御するソフトウェアは同じ方法で設定できます。ブリッジの COM ポートでそのコントローラーを選びます。

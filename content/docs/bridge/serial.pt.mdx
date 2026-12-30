@@ -85,6 +85,14 @@ O Win-Test não usa uma porta COM: envia os rumos pelas suas mensagens de rede l
 
 O Win-Test não tem comando de paragem. Para parar a antena, clique numa seta da janela de rotor do wtRotators: roda enquanto a mantém premida e para quando a solta.
 
+#### Se a antena não rodar
+
+- Em **Software** da ponte, a entrada Win-Test está **À escuta** e mostra a sua porta COM, e o controlador Yaesu do wtRotators usa essa mesma porta. **Porta COM em falta** ou **Controlador em falta**: veja A saber, mais abaixo.
+- Clique numa seta da janela do rotor no wtRotators. Se a antena rodar, a ponte funciona e o problema está entre o Win-Test e o wtRotators.
+- No Win-Test, **Enable local network** está marcado e **Disable log synchronization on network** não; no wtRotators, **Disable Communication With Win-Test** não está marcado. Ambos usam a porta 9871.
+- O Win-Test pede ao wtRotators a antena da banda em que está: no wtRotators, o controlador tem uma antena para essa banda.
+- A **Atividade** da ponte mostra cada rotação e cada paragem que chegam do wtRotators.
+
 ### Outro software
 
 Qualquer software que controle um controlador GS-232A, GS-232B ou DCU-1 configura-se da mesma forma: escolha esse controlador na porta COM da ponte.

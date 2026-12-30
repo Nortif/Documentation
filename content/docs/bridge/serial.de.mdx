@@ -85,6 +85,14 @@ Win-Test nutzt selbst keinen COM-Port: Es sendet die Richtungen über seine Nach
 
 Win-Test hat keinen Stopp-Befehl. Um die Antenne anzuhalten, klicken Sie auf einen Pfeil im Rotorfenster von wtRotators: Sie dreht, solange Sie ihn gedrückt halten, und hält beim Loslassen an.
 
+#### Wenn die Antenne sich nicht dreht
+
+- Unter **Software** in der Bridge ist der Eintrag Win-Test **Empfangsbereit** und zeigt seinen COM-Port, und der Yaesu-Controller in wtRotators nutzt denselben Port. **COM-Port fehlt** oder **Treiber fehlt**: siehe Gut zu wissen weiter unten.
+- Klicken Sie auf einen Pfeil im Rotorfenster von wtRotators. Dreht sich die Antenne, funktioniert die Bridge, und das Problem liegt zwischen Win-Test und wtRotators.
+- In Win-Test ist **Enable local network** angekreuzt und **Disable log synchronization on network** nicht; in wtRotators ist **Disable Communication With Win-Test** nicht angekreuzt. Beide nutzen Port 9871.
+- Win-Test fragt wtRotators nach der Antenne des Bands, auf dem Sie arbeiten: In wtRotators hat der Controller eine Antenne für dieses Band.
+- Die **Aktivität** der Bridge zeigt jede Drehung und jeden Stopp, die von wtRotators ankommen.
+
 ### Andere Software
 
 Jede Software, die einen GS-232A-, GS-232B- oder DCU-1-Controller steuert, wird genauso eingerichtet: Wählen Sie diesen Controller am COM-Port der Bridge.
