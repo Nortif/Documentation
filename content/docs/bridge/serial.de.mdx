@@ -7,7 +7,7 @@ Manche Programme können nur einen Rotor-Controller an einem seriellen (COM-)Por
 
 ## 1. Den Eintrag in der Bridge hinzufügen
 
-Wählen Sie unter **Software** **Software hinzufügen** und Ihr Programm: **Ham Radio Deluxe**, **Logger32** oder **SatPC32**. Die Bridge stellt für sie einen Yaesu GS-232B dar; wählen Sie den **Rotor**, die Antenne, die er bedient.
+Wählen Sie unter **Software** **Software hinzufügen** und Ihr Programm: **Ham Radio Deluxe**, **Logger32**, **SatPC32**, **QARTest**, **HAM Office** oder **UcxLog**. Die Bridge stellt für sie einen Yaesu GS-232B dar; wählen Sie den **Rotor**, die Antenne, die er bedient.
 
 Für andere Software oder einen anderen Controller wählen Sie **Andere Bridge** und das **Protokoll**: Yaesu GS-232B (am häufigsten), GS-232A oder Hy-Gain DCU-1, je nachdem, was Ihre Software anbietet.
 
@@ -92,6 +92,40 @@ Win-Test hat keinen Stopp-Befehl. Um die Antenne anzuhalten, klicken Sie auf ein
 - In Win-Test ist **Enable local network** angekreuzt und **Disable log synchronization on network** nicht; in wtRotators ist **Disable Communication With Win-Test** nicht angekreuzt. Beide nutzen Port 9871.
 - Win-Test fragt wtRotators nach der Antenne des Bands, auf dem Sie arbeiten: In wtRotators hat der Controller eine Antenne für dieses Band.
 - Die **Aktivität** der Bridge zeigt jede Drehung und jeden Stopp, die von wtRotators ankommen.
+
+### QARTest
+
+1. **Options › Rotators Setup**: **Use Rotators** ankreuzen. In der Zeile des COM-Ports der Bridge (COM20 im Bild) das **Model** **Yaesu GS232-B**, einen **Alias** (den Namen, den QARTest zeigt, etwa `TOWER`) und die Bänder der Antenne wählen. Dann **Save**.
+
+   <ProgramShot name="qartest-rotators" alt="QARTest Rotators Setup: Use Rotators, COM20 mit dem Modell Yaesu GS232-B, Alias TOWER, alle Bänder" />
+
+2. QARTest liest die Richtung fünfmal pro Sekunde und zeigt sie im Fenster **Rotators**. **Strg+B** dreht die Antenne zur Station im Rufzeichenfeld, **Strg+Umschalt+B** stoppt sie. Ein Rechtsklick auf das Fenster Rotators › **Beam to** dreht auf 0, 45 … 315° oder eine Richtung über **Custom...**.
+
+   <ProgramShot name="qartest-beam" alt="QARTest-Fenster Rotators mit TOWER auf 281° und sein Kontextmenü Beam to: 0 bis 315 und Custom" />
+
+### HAM Office
+
+1. **Programm-Einstellungen › Extras › Rotor-Schnittstelle** (im neuen Layout: **Einstellungen › Geräte & Web › Rotor**, mit eingeschaltetem **Rotor Nr. 1**): den **COM-Port** der Bridge (20 im Bild), **Typ/Protokoll** **Yaesu GS232B** und eine beliebige **Baudrate** wählen und **automatisch starten** ankreuzen.
+
+   <ProgramShot name="hamoffice-rotor" alt="HAM Office Rotor-Schnittstelle: COM-Port 20, 9600 Baud, Yaesu GS232B, automatisch starten; Bereich Test mit aktueller Richtung 281 und neuer Richtung 200" />
+
+2. Zum Prüfen unter **Test** auf **Verbinden** klicken: **aktuelle Richtung** zeigt die Richtung der Antenne. Eine Richtung bei **neue Richtung** eingeben und **setzen** wählen, um die Antenne zu drehen; **Stop** stoppt sie.
+
+HAM Office liest die Richtung etwa fünfmal pro Sekunde. Yaesu GS232B verwenden: Dieser Controller wurde mit der Bridge geprüft.
+
+### UcxLog
+
+UcxLog zeigt seine Menüs auf Deutsch oder Englisch; die Namen unten und die Bilder sind die englischen.
+
+1. **Settings › Station** › **Other Interfaces**: unter **Rotor** **Yaesu GS-232** und die Nummer des COM-Ports der Bridge (20 im Bild) wählen. Unter **Port Settings** 9600 lassen und **Bits / Byte** auf 8 setzen. Dann **OK**.
+
+   <ProgramShot name="ucxlog-rotor" alt="UcxLog Own Station, Other Interfaces: Rotor Yaesu GS-232 an COM 20" />
+
+2. Mit einem Rufzeichen im Rufzeichenfeld dreht **Strg+O** die Antenne auf die Richtung des kurzen Wegs und **Umschalt+Strg+O** auf den langen Weg. **Set Rotor** im Hauptfenster sendet die letzte Richtung erneut. UcxLog zeigt beide Richtungen neben dem Land.
+
+   <ProgramShot name="ucxlog-main" alt="UcxLog-Hauptfenster: JA, 314° 9430 km (LP 134°) und die Schaltfläche Set Rotor" />
+
+UcxLog hat keinen Stopp und liest die Richtung nicht: Stoppen Sie die Antenne in Nortif Control. Seine Rotor-Option **UDP Port 12040** funktioniert nicht mit der Bridge: Yaesu GS-232 verwenden.
 
 ### Andere Software
 

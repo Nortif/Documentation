@@ -74,5 +74,57 @@
   "aclog-tab": [
     813,
     288
+  ],
+  "tr4w-rotator": [
+    1028,
+    692
+  ],
+  "tr4w-pstrotator": [
+    1028,
+    692
+  ],
+  "tr4w-main": [
+    1024,
+    508
+  ],
+  "swisslog-rotor": [
+    580,
+    732
+  ],
+  "swisslog-turn": [
+    1000,
+    632
+  ],
+  "ur5eqf-menu": [
+    970,
+    396
+  ],
+  "ur5eqf-rotator": [
+    328,
+    156
+  ],
+  "ur5eqf-main": [
+    556,
+    536
+  ],
+  "qartest-rotators": [
+    768,
+    328
+  ],
+  "qartest-beam": [
+    648,
+    416
+  ],
+  "hamoffice-rotor": [
+    930,
+    832
+  ],
+  "ucxlog-rotor": [
+    1044,
+    740
+  ],
+  "ucxlog-main": [
+    776,
+    288
   ]
 }

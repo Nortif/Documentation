@@ -7,7 +7,7 @@ Certains logiciels ne savent piloter un contrôleur de rotor que sur un port sé
 
 ## 1. Ajouter l’entrée dans le pont
 
-Dans **Logiciels**, choisissez **Ajouter un logiciel** et votre logiciel : **Ham Radio Deluxe**, **Logger32** ou **SatPC32**. Le pont joue pour eux un Yaesu GS-232B ; choisissez le **Rotor**, l’antenne qu’il sert.
+Dans **Logiciels**, choisissez **Ajouter un logiciel** et votre logiciel : **Ham Radio Deluxe**, **Logger32**, **SatPC32**, **QARTest**, **HAM Office** ou **UcxLog**. Le pont joue pour eux un Yaesu GS-232B ; choisissez le **Rotor**, l’antenne qu’il sert.
 
 Pour un autre logiciel, ou un autre contrôleur, choisissez **Autre pont** et le **Protocole** : Yaesu GS-232B (le plus courant), GS-232A ou Hy-Gain DCU-1, selon ce que propose votre logiciel.
 
@@ -92,6 +92,40 @@ Win-Test n’a pas de commande d’arrêt. Pour arrêter l’antenne, cliquez su
 - Dans Win-Test, **Enable local network** est coché et **Disable log synchronization on network** ne l’est pas ; dans wtRotators, **Disable Communication With Win-Test** n’est pas coché. Les deux utilisent le port 9871.
 - Win-Test demande à wtRotators l’antenne de la bande sur laquelle vous êtes : dans wtRotators, le contrôleur a une antenne pour cette bande.
 - L’**Activité** du pont affiche chaque rotation et chaque arrêt qui arrivent de wtRotators.
+
+### QARTest
+
+1. **Options › Rotators Setup** : cochez **Use Rotators**. Sur la ligne du port COM du pont (COM20 sur l’image), choisissez le **Model** **Yaesu GS232-B**, un **Alias** (le nom que QARTest affiche, comme `TOWER`) et les bandes que sert l’antenne. Puis **Save**.
+
+   <ProgramShot name="qartest-rotators" alt="Rotators Setup de QARTest : Use Rotators, COM20 avec le modèle Yaesu GS232-B, alias TOWER, toutes les bandes" />
+
+2. QARTest lit l’azimut cinq fois par seconde et l’affiche dans sa fenêtre **Rotators**. **Ctrl+B** oriente l’antenne vers la station du champ indicatif et **Ctrl+Maj+B** l’arrête. Un clic droit sur la fenêtre Rotators › **Beam to** l’oriente vers 0, 45 … 315° ou un azimut **Custom...**.
+
+   <ProgramShot name="qartest-beam" alt="Fenêtre Rotators de QARTest avec TOWER à 281° et son menu contextuel Beam to : de 0 à 315 et Custom" />
+
+### HAM Office
+
+HAM Office nomme ses réglages en allemand.
+
+1. **Programm-Einstellungen › Extras › Rotor-Schnittstelle** (dans la nouvelle présentation : **Einstellungen › Geräte & Web › Rotor**, avec **Rotor Nr. 1** activé) : choisissez le **COM-Port** du pont (20 sur l’image), **Typ/Protokoll** **Yaesu GS232B**, n’importe quel **Baudrate**, et cochez **automatisch starten**.
+
+   <ProgramShot name="hamoffice-rotor" alt="Rotor-Schnittstelle de HAM Office : COM-Port 20, 9600 bauds, Yaesu GS232B, automatisch starten ; zone Test avec aktuelle Richtung 281 et neue Richtung 200" />
+
+2. Pour vérifier, sous **Test**, choisissez **Verbinden** : **aktuelle Richtung** affiche l’azimut de l’antenne. Saisissez un azimut dans **neue Richtung** et choisissez **setzen** pour orienter l’antenne ; **Stop** l’arrête.
+
+HAM Office lit l’azimut environ cinq fois par seconde. Utilisez Yaesu GS232B : c’est le contrôleur vérifié avec le pont.
+
+### UcxLog
+
+1. **Settings › Station** › **Other Interfaces** : sous **Rotor**, choisissez **Yaesu GS-232** et le numéro du port COM du pont (20 sur l’image). Dans **Port Settings**, gardez 9600 et réglez **Bits / Byte** sur 8. Puis **OK**.
+
+   <ProgramShot name="ucxlog-rotor" alt="Own Station d’UcxLog, Other Interfaces : Rotor Yaesu GS-232 sur COM 20" />
+
+2. Avec un indicatif dans le champ indicatif, **Ctrl+O** oriente l’antenne vers l’azimut du chemin court et **Maj+Ctrl+O** vers le chemin long. **Set Rotor** dans la fenêtre principale renvoie le dernier azimut. UcxLog affiche les deux azimuts à côté du pays.
+
+   <ProgramShot name="ucxlog-main" alt="Fenêtre principale d’UcxLog : JA, 314° 9430 km (LP 134°) et le bouton Set Rotor" />
+
+UcxLog n’a pas d’arrêt et ne lit pas l’azimut : arrêtez l’antenne depuis Nortif Control. Son option de rotor **UDP Port 12040** ne fonctionne pas avec le pont : utilisez Yaesu GS-232.
 
 ### Autres logiciels
 

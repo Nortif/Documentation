@@ -7,7 +7,7 @@ The bridge answers like PstRotator to the software that drives it over UDP, such
 
 ## Set up the bridge
 
-In **Software**, check that the **Log4OM** entry (UDP 12000) serves the antenna you want and is **Listening**; to add one, choose **Add software** › **Log4OM** (or **DXLog.net**) and the antenna. For other software that sends to PstRotator, choose **Other bridge** with the protocol **PstRotator UDP**. Close PstRotator if it runs: only one program can use port 12000.
+In **Software**, check that the **Log4OM** entry (UDP 12000) serves the antenna you want and is **Listening**; to add one, choose **Add software** › **Log4OM** (or **DXLog.net**, **TR4W**, **Swisslog**, **UR5EQF_Log**) and the antenna. For other software that sends to PstRotator, choose **Other bridge** with the protocol **PstRotator UDP**. Close PstRotator if it runs: only one program can use port 12000.
 
 ## Log4OM
 
@@ -53,6 +53,84 @@ A tribander for 20, 15 and 10 m and a 40 m Yagi, each on its own rotator. In the
 - **Enable Rotator communication** is ticked, **Band(s)** lists the band you are on, and DXLog.net was restarted after the change.
 - The bridge's **Activity** shows each command that arrives from DXLog.net; if nothing appears, DXLog.net is sending to another port.
 - The Antenna rotator R1 window asks for the bearing when it opens: open it again after starting the bridge.
+
+## TR4W
+
+1. Press **Ctrl+J** (**Configuration commands**). Select each command below and choose **Modify**:
+
+   | Command | Value |
+   |---|---|
+   | ROTATOR TYPE | PSTROTATOR |
+   | PSTROTATOR IP ADDRESS | 127.0.0.1 |
+   | PSTROTATOR UDP PORT | the port of the TR4W entry, 12000 for the first |
+   | UDP BROADCAST ROTOR | FALSE |
+
+   <ProgramShot name="tr4w-rotator" alt="TR4W Configuration commands: ROTATOR TYPE set to PSTROTATOR" />
+
+   <ProgramShot name="tr4w-pstrotator" alt="TR4W Configuration commands: PSTROTATOR IP ADDRESS 127.0.0.1, PSTROTATOR UDP PORT 12000" />
+
+   The same settings can be lines of the contest's configuration file (`.CFG`):
+
+   ```
+   ROTATOR TYPE = PSTROTATOR
+   PSTROTATOR IP ADDRESS = 127.0.0.1
+   PSTROTATOR UDP PORT = 12000
+   ```
+
+2. Keep **UDP BROADCAST ROTOR** at **FALSE**: its messages carry no rotator name the bridge can use.
+3. Type a callsign in the call window and press **Ctrl+P**: the antenna turns to the bearing TR4W shows for it, for example 313° for JA1ABC from Colorado.
+
+   <ProgramShot name="tr4w-main" alt="TR4W with JA1ABC in the call window and its bearing, 313, above the log" />
+
+TR4W sends only the short-path bearing: it has no stop and does not read the position. Stop the antenna from Nortif Control.
+
+If the antenna does not turn: **PSTROTATOR UDP PORT** is the port of the bridge's TR4W entry, which is **Listening**, and the bridge's **Activity** shows each Ctrl+P.
+
+## Swisslog
+
+1. **Options › Rotor Interface › Rotor 1** opens **Rotor Control Interface 1**. Set:
+   - **Rotor Interface used**: **PstRotator**.
+   - **Name**: the antenna, for example `Tower`.
+   - Tick **Start automatically** and **Show rotor status on toolbar**.
+   - **IP Address** `127.0.0.1` and **Port**: the port of the Swisslog entry, 12000 for the first. Swisslog proposes 12040: change it (12040 is the N1MM port).
+   - **Full path and file name of the control program**: with **Search...**, choose `nortif-station-bridge.exe` in `%LOCALAPPDATA%\Nortif Station Bridge`. Swisslog needs a program here but does not start it.
+
+   Then **OK**.
+
+   <ProgramShot name="swisslog-rotor" alt="Swisslog Rotor Control Interface 1: PstRotator, name Tower, Start automatically, IP address 127.0.0.1, port 12000, path of the control program" />
+
+2. Restart Swisslog: it connects to the rotator only when it starts. The toolbar then shows **Rotor:** with the antenna's bearing.
+3. With a callsign in the QSO window, **Functions › Turn Antenna to Short Path** (**Ctrl+F2**) or **Turn Antenna to Long Path** turns the antenna; a bearing typed in the toolbar's rotor field turns it too. The arrows button next to that field stops it.
+
+   <ProgramShot name="swisslog-turn" alt="Swisslog Functions menu with Turn Antenna to Short Path (Ctrl+F2) and Turn Antenna to Long Path, over a QSO with JA1ABC: azimuth 312.44, long path 132.44" />
+
+Swisslog also sends the callsign; the bridge ignores it. Its answers arrive on the next port, 12001 for an entry on 12000.
+
+If the antenna does not turn:
+
+- Swisslog was restarted after the change, **Start automatically** is ticked and the program path is filled in.
+- **Port** is the port of the bridge's Swisslog entry. Close PstRotator: Swisslog and PstRotator cannot both use port 12001.
+- The toolbar shows no bearing: the bridge did not answer; check that its Swisslog entry is **Listening**.
+
+## UR5EQF_Log
+
+1. **Settings › Program setting › Software for Antenna Rotators**: **Port** is the port of the UR5EQF_Log entry, 12000 for the first (UR5EQF_Log proposes 12040: change it), and **IP** `127.0.0.1`. Then **OK**.
+
+   <ProgramShot name="ur5eqf-rotator" alt="UR5EQF_Log Software for Antenna Rotators: UDP port 12000, IP address 127.0.0.1" />
+
+2. Tick **Settings › Program setting › USE Antenna Rotators**.
+
+   <ProgramShot name="ur5eqf-menu" alt="UR5EQF_Log Settings › Program setting menu with Software for Antenna Rotators and USE Antenna Rotators" />
+
+3. Type a callsign: as soon as UR5EQF_Log shows its **Azimuth** (313/133 for JA1ABC, short and long path), the antenna turns to the short-path bearing.
+
+   <ProgramShot name="ur5eqf-main" alt="UR5EQF_Log with JA1ABC: Azimuth 313/133, and below the LP/SP box and the S and P buttons" />
+
+4. **S** stops the antenna and holds further turns until you press it again; **P** turns it to the rotator's park preset in Nortif Control.
+
+Keep **LP/SP** unticked: UR5EQF_Log then still sends the short-path bearing, and the bridge does not turn to the long path from it. The arrow buttons beside it do not turn the antenna either. For the long path, turn from Nortif Control.
+
+UR5EQF_Log also sends the callsign and the frequency; the bridge ignores them. It does not read the position.
 
 ## Other software
 

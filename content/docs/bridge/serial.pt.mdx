@@ -7,7 +7,7 @@ Algum software só sabe controlar um controlador de rotor numa porta série (COM
 
 ## 1. Adicionar a entrada na ponte
 
-Em **Software**, escolha **Adicionar software** e o seu programa: **Ham Radio Deluxe**, **Logger32** ou **SatPC32**. A ponte faz de Yaesu GS-232B para eles; escolha o **Rotor**, a antena que serve.
+Em **Software**, escolha **Adicionar software** e o seu programa: **Ham Radio Deluxe**, **Logger32**, **SatPC32**, **QARTest**, **HAM Office** ou **UcxLog**. A ponte faz de Yaesu GS-232B para eles; escolha o **Rotor**, a antena que serve.
 
 Para outro software, ou outro controlador, escolha **Outra ponte** e o **Protocolo**: Yaesu GS-232B (o mais comum), GS-232A ou Hy-Gain DCU-1, conforme o que o seu software oferece.
 
@@ -92,6 +92,40 @@ O Win-Test não tem comando de paragem. Para parar a antena, clique numa seta da
 - No Win-Test, **Enable local network** está marcado e **Disable log synchronization on network** não; no wtRotators, **Disable Communication With Win-Test** não está marcado. Ambos usam a porta 9871.
 - O Win-Test pede ao wtRotators a antena da banda em que está: no wtRotators, o controlador tem uma antena para essa banda.
 - A **Atividade** da ponte mostra cada rotação e cada paragem que chegam do wtRotators.
+
+### QARTest
+
+1. **Options › Rotators Setup**: marque **Use Rotators**. Na linha da porta COM da ponte (COM20 na imagem), escolha o **Model** **Yaesu GS232-B**, um **Alias** (o nome que o QARTest mostra, como `TOWER`) e as bandas servidas pela antena. Depois **Save**.
+
+   <ProgramShot name="qartest-rotators" alt="Rotators Setup do QARTest: Use Rotators, COM20 com o modelo Yaesu GS232-B, alias TOWER, todas as bandas" />
+
+2. O QARTest lê o rumo cinco vezes por segundo e mostra-o na janela **Rotators**. **Ctrl+B** roda a antena para a estação do campo de indicativo e **Ctrl+Shift+B** para-a. Com o botão direito na janela Rotators › **Beam to** roda-a para 0, 45 … 315° ou para um rumo **Custom...**.
+
+   <ProgramShot name="qartest-beam" alt="Janela Rotators do QARTest com TOWER a 281° e o menu de contexto Beam to: de 0 a 315 e Custom" />
+
+### HAM Office
+
+O HAM Office dá às suas definições nomes em alemão.
+
+1. **Programm-Einstellungen › Extras › Rotor-Schnittstelle** (no novo esquema: **Einstellungen › Geräte & Web › Rotor**, com **Rotor Nr. 1** ligado): escolha o **COM-Port** da ponte (20 na imagem), **Typ/Protokoll** **Yaesu GS232B**, qualquer **Baudrate**, e marque **automatisch starten**.
+
+   <ProgramShot name="hamoffice-rotor" alt="Rotor-Schnittstelle do HAM Office: COM-Port 20, 9600 baud, Yaesu GS232B, automatisch starten; área Test com aktuelle Richtung 281 e neue Richtung 200" />
+
+2. Para verificar, em **Test** escolha **Verbinden**: **aktuelle Richtung** mostra o rumo da antena. Escreva um rumo em **neue Richtung** e escolha **setzen** para rodar a antena; **Stop** para-a.
+
+O HAM Office lê o rumo cerca de cinco vezes por segundo. Use Yaesu GS232B: é o controlador verificado com a ponte.
+
+### UcxLog
+
+1. **Settings › Station** › **Other Interfaces**: em **Rotor**, escolha **Yaesu GS-232** e o número da porta COM da ponte (20 na imagem). Em **Port Settings**, mantenha 9600 e defina **Bits / Byte** como 8. Depois **OK**.
+
+   <ProgramShot name="ucxlog-rotor" alt="Own Station do UcxLog, Other Interfaces: Rotor Yaesu GS-232 em COM 20" />
+
+2. Com um indicativo no campo de indicativo, **Ctrl+O** roda a antena para o rumo do caminho curto e **Shift+Ctrl+O** para o caminho longo. **Set Rotor** na janela principal volta a enviar o último rumo. O UcxLog mostra os dois rumos junto ao país.
+
+   <ProgramShot name="ucxlog-main" alt="Janela principal do UcxLog: JA, 314° 9430 km (LP 134°) e o botão Set Rotor" />
+
+O UcxLog não tem paragem e não lê o rumo: pare a antena a partir do Nortif Control. A sua opção de rotor **UDP Port 12040** não funciona com a ponte: use Yaesu GS-232.
 
 ### Outro software
 

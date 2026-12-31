@@ -7,7 +7,7 @@ El puente responde como PstRotator al software que lo maneja por UDP, como Log4O
 
 ## Configura el puente
 
-En **Software**, comprueba que la entrada **Log4OM** (UDP 12000) atiende la antena que quieres y está **Escuchando**; para añadir una, elige **Añadir software** › **Log4OM** (o **DXLog.net**) y la antena. Para otro software que envía a PstRotator, elige **Otro puente** con el protocolo **PstRotator UDP**. Cierra PstRotator si está abierto: solo un programa puede usar el puerto 12000.
+En **Software**, comprueba que la entrada **Log4OM** (UDP 12000) atiende la antena que quieres y está **Escuchando**; para añadir una, elige **Añadir software** › **Log4OM** (o **DXLog.net**, **TR4W**, **Swisslog**, **UR5EQF_Log**) y la antena. Para otro software que envía a PstRotator, elige **Otro puente** con el protocolo **PstRotator UDP**. Cierra PstRotator si está abierto: solo un programa puede usar el puerto 12000.
 
 ## Log4OM
 
@@ -53,6 +53,88 @@ Una tribanda para 20, 15 y 10 m y una Yagi de 40 m, cada una con su rotor. En el
 - **Enable Rotator communication** está marcado, **Band(s)** incluye la banda en la que estás, y DXLog.net se reinició después del cambio.
 - La **Actividad** del puente muestra cada orden que llega de DXLog.net; si no aparece nada, DXLog.net envía a otro puerto.
 - La ventana Antenna rotator R1 pide el rumbo al abrirse: vuelve a abrirla después de arrancar el puente.
+
+## TR4W
+
+1. Pulsa **Ctrl+J** (**Configuration commands**). Selecciona cada orden de la tabla y elige **Modify**:
+
+   | Orden | Valor |
+   |---|---|
+   | ROTATOR TYPE | PSTROTATOR |
+   | PSTROTATOR IP ADDRESS | 127.0.0.1 |
+   | PSTROTATOR UDP PORT | el puerto de la entrada TR4W, 12000 para la primera |
+   | UDP BROADCAST ROTOR | FALSE |
+
+   <ProgramShot name="tr4w-rotator" alt="Configuration commands de TR4W: ROTATOR TYPE en PSTROTATOR" />
+
+   <ProgramShot name="tr4w-pstrotator" alt="Configuration commands de TR4W: PSTROTATOR IP ADDRESS 127.0.0.1, PSTROTATOR UDP PORT 12000" />
+
+   Los mismos ajustes pueden ser líneas del archivo de configuración del concurso (`.CFG`):
+
+   ```
+   ROTATOR TYPE = PSTROTATOR
+   PSTROTATOR IP ADDRESS = 127.0.0.1
+   PSTROTATOR UDP PORT = 12000
+   ```
+
+2. Deja **UDP BROADCAST ROTOR** en **FALSE**: sus mensajes no llevan un nombre de rotor que el puente pueda usar.
+3. Escribe un indicativo en la ventana de indicativo y pulsa **Ctrl+P**: la antena gira al rumbo que TR4W muestra para él, por ejemplo 313° para JA1ABC desde Colorado.
+
+   <ProgramShot name="tr4w-main" alt="TR4W con JA1ABC en la ventana de indicativo y su rumbo, 313, sobre el log" />
+
+TR4W solo envía el rumbo de camino corto: no tiene parada y no lee la posición. Para la antena desde Nortif Control.
+
+Si la antena no gira: **PSTROTATOR UDP PORT** es el puerto de la entrada TR4W del puente, que está **Escuchando**, y la **Actividad** del puente muestra cada Ctrl+P.
+
+## Swisslog
+
+Swisslog muestra sus menús en tu idioma; las imágenes lo muestran en inglés.
+
+1. **Opciones › Interface del rotor** abre la interfaz del rotor 1. Configura:
+   - **Interface del rotor utilizado**: **PstRotator**.
+   - **Nombre**: la antena, por ejemplo `Tower`.
+   - Marca **Iniciar automáticamente** y **Ver el estado del rotor en la barra de herramientas**.
+   - **Dirección IP** `127.0.0.1` y **Puerto**: el puerto de la entrada Swisslog, 12000 para la primera. Swisslog propone 12040: cámbialo (12040 es el puerto de N1MM).
+   - **Camino y nombre completo del programa de control**: con **Examinar...**, elige `nortif-station-bridge.exe` en `%LOCALAPPDATA%\Nortif Station Bridge`. Swisslog necesita un programa aquí, pero no lo inicia.
+
+   Después **Aceptar**.
+
+   <ProgramShot name="swisslog-rotor" alt="Interfaz del rotor 1 de Swisslog: PstRotator, nombre Tower, inicio automático, dirección IP 127.0.0.1, puerto 12000, ruta del programa de control" />
+
+2. Reinicia Swisslog: solo se conecta al rotor al arrancar. La barra de herramientas muestra entonces **Rotor:** con el rumbo de la antena.
+3. Con un indicativo en la ventana de QSO, **Funciones › Girar antena (SP)** (**Ctrl+F2**) o **Girar antena (LP)** gira la antena; un rumbo escrito en el campo del rotor de la barra de herramientas también la gira. El botón de flechas junto a ese campo la para.
+
+   <ProgramShot name="swisslog-turn" alt="Menú Funciones de Swisslog con girar la antena por camino corto (Ctrl+F2) y largo, sobre un QSO con JA1ABC: azimut 312,44, camino largo 132,44" />
+
+Swisslog también envía el indicativo; el puente lo ignora. Sus respuestas llegan al puerto siguiente, 12001 para una entrada en 12000.
+
+Si la antena no gira:
+
+- Reiniciaste Swisslog tras el cambio, **Iniciar automáticamente** está marcado y la ruta del programa está rellena.
+- **Puerto** es el puerto de la entrada Swisslog del puente. Cierra PstRotator: Swisslog y PstRotator no pueden usar ambos el puerto 12001.
+- La barra de herramientas no muestra rumbo: el puente no respondió; comprueba que su entrada Swisslog está **Escuchando**.
+
+## UR5EQF_Log
+
+UR5EQF_Log muestra sus menús en español si lo eliges en **Ajustes › Ajustes programa › Idioma de los menús**; las imágenes lo muestran en inglés.
+
+1. **Ajustes › Ajustes programa › Programa para rotor de antena**: **Puerto** es el puerto de la entrada UR5EQF_Log, 12000 para la primera (UR5EQF_Log propone 12040: cámbialo), e **IP** `127.0.0.1`. Después **OK**.
+
+   <ProgramShot name="ur5eqf-rotator" alt="Programa para rotor de antena de UR5EQF_Log: puerto UDP 12000, dirección IP 127.0.0.1" />
+
+2. Marca **Ajustes › Ajustes programa › Usar Rotor antena**.
+
+   <ProgramShot name="ur5eqf-menu" alt="Menú de ajustes del programa de UR5EQF_Log con el programa para rotor de antena y usar rotor de antena" />
+
+3. Escribe un indicativo: en cuanto UR5EQF_Log muestra su **Azimuth** (313/133 para JA1ABC, camino corto y largo), la antena gira al rumbo de camino corto.
+
+   <ProgramShot name="ur5eqf-main" alt="UR5EQF_Log con JA1ABC: Azimuth 313/133 y, debajo, la casilla LP/SP y los botones S y P" />
+
+4. **S** para la antena y retiene los siguientes giros hasta que lo vuelves a pulsar; **P** la gira al preset de aparcamiento del rotor en Nortif Control.
+
+Deja **LP/SP** sin marcar: UR5EQF_Log sigue enviando el rumbo de camino corto y el puente no gira al camino largo desde él. Los botones de flechas de al lado tampoco giran la antena. Para el camino largo, gira desde Nortif Control.
+
+UR5EQF_Log también envía el indicativo y la frecuencia; el puente los ignora. No lee la posición.
 
 ## Otro software
 

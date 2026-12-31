@@ -7,7 +7,7 @@ description: "Log4OM、DXLog.net など PstRotator に送信するソフトウ�
 
 ## ブリッジの設定
 
-**ソフトウェア** で、**Log4OM** (UDP 12000) のエントリが目的のアンテナに対応し、**待ち受け中** であることを確認します。追加するには **ソフトウェアを追加** › **Log4OM** (または **DXLog.net**) とアンテナを選びます。PstRotator に送信するその他のソフトウェアには、プロトコル **PstRotator UDP** の **その他のブリッジ** を選びます。PstRotator が動いていれば閉じます。ポート 12000 を使えるのは 1 つのプログラムだけです。
+**ソフトウェア** で、**Log4OM** (UDP 12000) のエントリが目的のアンテナに対応し、**待ち受け中** であることを確認します。追加するには **ソフトウェアを追加** › **Log4OM** (または **DXLog.net**、**TR4W**、**Swisslog**、**UR5EQF_Log**) とアンテナを選びます。PstRotator に送信するその他のソフトウェアには、プロトコル **PstRotator UDP** の **その他のブリッジ** を選びます。PstRotator が動いていれば閉じます。ポート 12000 を使えるのは 1 つのプログラムだけです。
 
 ## Log4OM
 
@@ -53,6 +53,88 @@ Log4OM はコールサインも PstRotator に送りますが、ブリッジは�
 - **Enable Rotator communication** にチェックが入り、**Band(s)** に運用中のバンドが含まれ、変更後に DXLog.net を再起動したこと。
 - ブリッジの **アクティビティ** に DXLog.net から届いたコマンドが表示されます。何も表示されなければ、DXLog.net は別のポートに送っています。
 - Antenna rotator R1 ウィンドウは開いたときに方位を問い合わせます。ブリッジを起動した後で開き直してください。
+
+## TR4W
+
+1. **Ctrl+J** (**Configuration commands**) を押します。表の各コマンドを選んで **Modify** を選びます。
+
+   | コマンド | 値 |
+   |---|---|
+   | ROTATOR TYPE | PSTROTATOR |
+   | PSTROTATOR IP ADDRESS | 127.0.0.1 |
+   | PSTROTATOR UDP PORT | TR4W エントリのポート (最初のエントリは 12000) |
+   | UDP BROADCAST ROTOR | FALSE |
+
+   <ProgramShot name="tr4w-rotator" alt="TR4W の Configuration commands: ROTATOR TYPE が PSTROTATOR" />
+
+   <ProgramShot name="tr4w-pstrotator" alt="TR4W の Configuration commands: PSTROTATOR IP ADDRESS 127.0.0.1、PSTROTATOR UDP PORT 12000" />
+
+   同じ設定は、コンテストの設定ファイル (`.CFG`) の行として書くこともできます。
+
+   ```
+   ROTATOR TYPE = PSTROTATOR
+   PSTROTATOR IP ADDRESS = 127.0.0.1
+   PSTROTATOR UDP PORT = 12000
+   ```
+
+2. **UDP BROADCAST ROTOR** は **FALSE** のままにします。そのメッセージには、ブリッジが使えるローテーター名が入っていません。
+3. コールサインウィンドウにコールサインを入力して **Ctrl+P** を押すと、TR4W が表示する方位にアンテナが回ります。たとえばコロラドから JA1ABC なら 313° です。
+
+   <ProgramShot name="tr4w-main" alt="コールサインウィンドウに JA1ABC、ログの上に方位 313 が表示された TR4W" />
+
+TR4W が送るのはショートパスの方位だけです。停止はなく、位置も読みません。アンテナの停止は Nortif Control から行います。
+
+アンテナが回らないとき: **PSTROTATOR UDP PORT** がブリッジの TR4W エントリのポートで、そのエントリが **待ち受け中** であること、ブリッジの **アクティビティ** に Ctrl+P のたびに表示が出ることを確認します。
+
+## Swisslog
+
+Swisslog には日本語のメニューがないため、以下の名前は英語版のものです。
+
+1. **Options › Rotor Interface › Rotor 1** で **Rotor Control Interface 1** が開きます。次のように設定します。
+   - **Rotor Interface used**: **PstRotator**。
+   - **Name**: アンテナ名 (例: `Tower`)。
+   - **Start automatically** と **Show rotor status on toolbar** にチェックを入れます。
+   - **IP Address** は `127.0.0.1`、**Port** は Swisslog エントリのポート (最初のエントリは 12000)。Swisslog は 12040 を提案するので変更します (12040 は N1MM のポートです)。
+   - **Full path and file name of the control program**: **Search...** で `%LOCALAPPDATA%\Nortif Station Bridge` の `nortif-station-bridge.exe` を選びます。Swisslog はここにプログラムを必要としますが、起動はしません。
+
+   最後に **OK** を押します。
+
+   <ProgramShot name="swisslog-rotor" alt="Swisslog の Rotor Control Interface 1: PstRotator、名前 Tower、Start automatically、IP アドレス 127.0.0.1、ポート 12000、制御プログラムのパス" />
+
+2. Swisslog を再起動します。ローテーターには起動時にだけ接続します。接続すると、ツールバーに **Rotor:** とアンテナの方位が表示されます。
+3. QSO ウィンドウにコールサインがある状態で、**Functions › Turn Antenna to Short Path** (**Ctrl+F2**) または **Turn Antenna to Long Path** を選ぶとアンテナが回ります。ツールバーのローテーター欄に方位を入力しても回ります。その横の矢印ボタンで止まります。
+
+   <ProgramShot name="swisslog-turn" alt="JA1ABC との QSO (方位 312.44、ロングパス 132.44) の上に開いた Swisslog の Functions メニュー: Turn Antenna to Short Path (Ctrl+F2) と Turn Antenna to Long Path" />
+
+Swisslog はコールサインも送りますが、ブリッジは無視します。応答は次のポート (12000 のエントリなら 12001) に届きます。
+
+アンテナが回らないとき:
+
+- 変更後に Swisslog を再起動したこと、**Start automatically** にチェックがあり、プログラムのパスが入っていることを確認します。
+- **Port** がブリッジの Swisslog エントリのポートであることを確認します。PstRotator は閉じてください。Swisslog と PstRotator は同時にポート 12001 を使えません。
+- ツールバーに方位が出ない場合は、ブリッジが応答していません。Swisslog エントリが **待ち受け中** であることを確認します。
+
+## UR5EQF_Log
+
+UR5EQF_Log には日本語のメニューがないため、以下の名前は英語版のものです。
+
+1. **Settings › Program setting › Software for Antenna Rotators** で、**Port** を UR5EQF_Log エントリのポート (最初のエントリは 12000。UR5EQF_Log は 12040 を提案するので変更します)、**IP** を `127.0.0.1` にして **OK** を押します。
+
+   <ProgramShot name="ur5eqf-rotator" alt="UR5EQF_Log の Software for Antenna Rotators: UDP ポート 12000、IP アドレス 127.0.0.1" />
+
+2. **Settings › Program setting › USE Antenna Rotators** にチェックを入れます。
+
+   <ProgramShot name="ur5eqf-menu" alt="UR5EQF_Log の Settings › Program setting メニュー: Software for Antenna Rotators と USE Antenna Rotators" />
+
+3. コールサインを入力します。UR5EQF_Log が **Azimuth** (JA1ABC なら 313/133、ショートパスとロングパス) を表示すると、アンテナはショートパスの方位に回ります。
+
+   <ProgramShot name="ur5eqf-main" alt="JA1ABC を入力した UR5EQF_Log: Azimuth 313/133、その下に LP/SP のチェックボックスと S、P ボタン" />
+
+4. **S** でアンテナが止まり、もう一度押すまで次の回転を待たせます。**P** で Nortif Control のローテーターのパークプリセットに回ります。
+
+**LP/SP** はチェックしないでください。チェックしても UR5EQF_Log はショートパスの方位を送り、ブリッジはロングパスに回りません。横の矢印ボタンでもアンテナは回りません。ロングパスへは Nortif Control から回します。
+
+UR5EQF_Log はコールサインと周波数も送りますが、ブリッジは無視します。位置は読みません。
 
 ## その他のソフトウェア
 

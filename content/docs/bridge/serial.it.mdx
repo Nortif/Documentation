@@ -7,7 +7,7 @@ Alcuni software sanno pilotare un controller di rotore solo su una porta seriale
 
 ## 1. Aggiungere la voce nel bridge
 
-In **Software**, scegli **Aggiungi software** e il tuo programma: **Ham Radio Deluxe**, **Logger32** o **SatPC32**. Il bridge fa per loro da Yaesu GS-232B; scegli il **Rotore**, l’antenna che serve.
+In **Software**, scegli **Aggiungi software** e il tuo programma: **Ham Radio Deluxe**, **Logger32**, **SatPC32**, **QARTest**, **HAM Office** o **UcxLog**. Il bridge fa per loro da Yaesu GS-232B; scegli il **Rotore**, l’antenna che serve.
 
 Per un altro software, o un altro controller, scegli **Altro bridge** e il **Protocollo**: Yaesu GS-232B (il più comune), GS-232A o Hy-Gain DCU-1, secondo ciò che offre il tuo software.
 
@@ -92,6 +92,40 @@ Win-Test non ha un comando di arresto. Per fermare l’antenna, fai clic su una 
 - In Win-Test, **Enable local network** è spuntato e **Disable log synchronization on network** no; in wtRotators, **Disable Communication With Win-Test** non è spuntato. Entrambi usano la porta 9871.
 - Win-Test chiede a wtRotators l’antenna della banda su cui sei: in wtRotators, il controller ha un’antenna per quella banda.
 - L’**Attività** del bridge mostra ogni rotazione e ogni stop che arrivano da wtRotators.
+
+### QARTest
+
+1. **Options › Rotators Setup**: spunta **Use Rotators**. Nella riga della porta COM del bridge (COM20 nell’immagine), scegli il **Model** **Yaesu GS232-B**, un **Alias** (il nome che mostra QARTest, come `TOWER`) e le bande servite dall’antenna. Poi **Save**.
+
+   <ProgramShot name="qartest-rotators" alt="Rotators Setup di QARTest: Use Rotators, COM20 con il modello Yaesu GS232-B, alias TOWER, tutte le bande" />
+
+2. QARTest legge l’azimut cinque volte al secondo e lo mostra nella finestra **Rotators**. **Ctrl+B** ruota l’antenna verso la stazione del campo nominativo e **Ctrl+Maiusc+B** la ferma. Con il clic destro sulla finestra Rotators › **Beam to** la ruoti a 0, 45 … 315° o a un azimut **Custom...**.
+
+   <ProgramShot name="qartest-beam" alt="Finestra Rotators di QARTest con TOWER a 281° e il suo menu contestuale Beam to: da 0 a 315 e Custom" />
+
+### HAM Office
+
+HAM Office chiama le sue impostazioni in tedesco.
+
+1. **Programm-Einstellungen › Extras › Rotor-Schnittstelle** (nel nuovo layout: **Einstellungen › Geräte & Web › Rotor**, con **Rotor Nr. 1** attivo): scegli il **COM-Port** del bridge (20 nell’immagine), **Typ/Protokoll** **Yaesu GS232B**, qualsiasi **Baudrate**, e spunta **automatisch starten**.
+
+   <ProgramShot name="hamoffice-rotor" alt="Rotor-Schnittstelle di HAM Office: COM-Port 20, 9600 baud, Yaesu GS232B, automatisch starten; area Test con aktuelle Richtung 281 e neue Richtung 200" />
+
+2. Per verificare, in **Test** scegli **Verbinden**: **aktuelle Richtung** mostra l’azimut dell’antenna. Scrivi un azimut in **neue Richtung** e scegli **setzen** per ruotare l’antenna; **Stop** la ferma.
+
+HAM Office legge l’azimut circa cinque volte al secondo. Usa Yaesu GS232B: è il controller verificato con il bridge.
+
+### UcxLog
+
+1. **Settings › Station** › **Other Interfaces**: in **Rotor**, scegli **Yaesu GS-232** e il numero della porta COM del bridge (20 nell’immagine). In **Port Settings**, lascia 9600 e imposta **Bits / Byte** su 8. Poi **OK**.
+
+   <ProgramShot name="ucxlog-rotor" alt="Own Station di UcxLog, Other Interfaces: Rotor Yaesu GS-232 su COM 20" />
+
+2. Con un nominativo nel campo nominativo, **Ctrl+O** ruota l’antenna verso l’azimut del percorso corto e **Maiusc+Ctrl+O** sul percorso lungo. **Set Rotor** nella finestra principale invia di nuovo l’ultimo azimut. UcxLog mostra entrambi gli azimut accanto al paese.
+
+   <ProgramShot name="ucxlog-main" alt="Finestra principale di UcxLog: JA, 314° 9430 km (LP 134°) e il pulsante Set Rotor" />
+
+UcxLog non ha uno stop e non legge l’azimut: ferma l’antenna da Nortif Control. La sua opzione di rotore **UDP Port 12040** non funziona con il bridge: usa Yaesu GS-232.
 
 ### Altri software
 
