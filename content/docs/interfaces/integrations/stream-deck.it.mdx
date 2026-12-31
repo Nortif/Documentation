@@ -14,7 +14,7 @@ L’app Stream Deck e il plugin non sono disponibili in italiano: li vedi in ing
 | **Turn** (ruota) | Ruota a sinistra, a destra, in alto o in basso: un passo per pressione, di continuo finché lo tieni premuto. |
 | **Stop** | Ferma insieme tutti i rotori del Drive. |
 | **Parking** (parcheggio) | Porta l’antenna sul preset di parcheggio del Drive. |
-| **Keypad** (tastierino) | Un tasto di un tastierino: una cifra, il separatore decimale, Delete (cancella) o **Go**, che invia la direzione scritta. |
+| **Keypad** (tastierino) | Un tasto di un tastierino: una cifra, il separatore decimale, Delete (cancella) o **Go**, che invia la direzione scritta e ferma l’antenna se lo premi di nuovo mentre gira. |
 | **Position** (posizione) | Mostra l’azimut e l’elevazione dell’antenna. |
 
 <StreamDeckShot name="keys-target.en" alt="Quindici tasti: i preset Europe, Japan e USA, Parking e Stop; le direzioni da 0° a 315°, la posizione 45° e 10°, e Turn a destra. L’antenna è su Europe e 45°: quei due tasti sono più chiari, con un bordo blu." />
@@ -42,7 +42,7 @@ Il token si incolla una sola volta: tutti i tasti del plugin lo usano. Stream De
 
 <StreamDeckShot name="overview.en" alt="Stream Deck con quindici tasti di Antenna Rotator, le impostazioni del tasto Preset Europe e le sette azioni di Antenna Rotator" />
 
-Uno Stream Deck da 15 tasti accoglie per esempio tre preset, Parking e Stop nella fila in alto, poi le otto direzioni, la posizione e un tasto Turn, come nell’immagine. Una seconda pagina può accogliere un tastierino.
+Uno Stream Deck da 15 tasti accoglie per esempio tre preset, Parking e Stop nella fila in alto, poi le otto direzioni, la posizione e un tasto Turn, come nell’immagine. Una seconda pagina può accogliere un tastierino, con un tasto pagina per passare dall’una all’altra (vedi Keypad).
 
 ## 3. Imposta i tasti
 
@@ -93,9 +93,11 @@ Un tastierino è fatto di più tasti Keypad: per ciascuno, scegli il **Key** (ta
 - **Delete** cancella l’ultimo carattere.
 - **Go** mostra ciò che hai scritto e lo invia. Scegli la sua **Station**, il suo **Drive** e il suo **Axis** (asse: **Azimuth** o **Elevation**). Ogni asse richiede il proprio tasto Go.
 
-I tasti del tastierino di uno stesso Stream Deck scrivono un solo valore, in qualunque pagina si trovino. Il valore si cancella dopo 15 secondi senza pressioni. Dopo una pressione di **Go**, il tasto mostra **Sent** (inviato) per 2 secondi. Un valore fuori dall’intervallo dell’asse (da 0 a 360° per l’azimut, fino al limite superiore del rotore di elevazione) colora di rosso il tasto Go e mostra l’intervallo; **Go** non lo invia.
+I tasti del tastierino di uno stesso Stream Deck scrivono un solo valore, in qualunque pagina si trovino. Il valore si cancella dopo 15 secondi senza pressioni. Dopo una pressione di **Go**, il tasto diventa rosso e mostra **STOP** e la destinazione mentre l’antenna gira verso di essa: premilo di nuovo per fermare l’antenna. Torna a mostrare **Go** quando l’antenna arriva o si ferma, o appena scrivi un nuovo valore: **Go** invia allora quello nuovo. Un valore fuori dall’intervallo dell’asse (da 0 a 360° per l’azimut, fino al limite superiore del rotore di elevazione) colora di rosso il tasto Go e mostra l’intervallo; **Go** non lo invia.
 
-<StreamDeckShot name="keys-keypad.en" alt="Una pagina di tastierino: le cifre 7, 8 e 9, Delete e Stop; 4, 5, 6, il separatore decimale e il tasto Go per l’azimut; 1, 2, 3, 0 e la posizione" />
+La pagina del tastierino non ha bisogno di un tasto Stop: mettici il tasto **Previous Page** (pagina precedente) di Stream Deck, e il suo tasto **Next Page** (pagina successiva) nello stesso punto della pagina principale. Quel tasto passa allora da una pagina all’altra.
+
+<StreamDeckShot name="keys-keypad.en" alt="Una pagina di tastierino: le cifre 7, 8 e 9, Delete e il tasto Previous Page di Stream Deck; 4, 5, 6, il separatore decimale e il tasto Go per l’azimut; 1, 2, 3, 0 e la posizione" />
 
 <StreamDeckShot name="keypad.en" alt="Le impostazioni di un tasto Go: API token, account, tasto Go, stazione Home, Drive Tower e asse Azimuth" />
 
@@ -109,7 +111,7 @@ Position mostra dove punta l’antenna: l’azimut e, su un Drive con un rotore 
 
 - Mentre il movimento di un tasto è in corso, il tasto ha un bordo blu spesso, e un tasto **Turn** diventa blu. **Stop** ha un bordo bianco mentre un rotore del Drive gira.
 - Quando l’antenna è sull’obiettivo di un Preset o di un Bearing, il tasto diventa più chiaro, con un bordo blu sottile.
-- I tasti **Turn** e **Position** mostrano la posizione in tempo reale; **Go** mostra il valore scritto.
+- I tasti **Turn** e **Position** mostrano la posizione in tempo reale; **Go** mostra il valore scritto, poi **STOP** e la destinazione mentre l’antenna gira.
 
 <StreamDeckShot name="keys-moving.en" alt="I tasti mentre l’antenna ruota verso Europe: Europe e 45° con il bordo blu, la posizione in blu e Stop con il bordo bianco" />
 

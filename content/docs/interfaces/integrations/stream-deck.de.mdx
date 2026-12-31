@@ -12,7 +12,7 @@ Das Plugin Antenna Rotator für das [Elgato Stream Deck](https://www.elgato.com/
 | **Drehen** | Dreht nach links, rechts, oben oder unten: ein Schritt pro Druck, weiter und weiter, solange Sie sie halten. |
 | **Stopp** | Stoppt alle Rotoren des Drive auf einmal. |
 | **Parken** | Schickt die Antenne zum Parken-Preset des Drive. |
-| **Tastenfeld** | Eine Taste eines Tastenfelds: eine Ziffer, das Dezimaltrennzeichen, Löschen oder **Los**, das die eingegebene Richtung sendet. |
+| **Tastenfeld** | Eine Taste eines Tastenfelds: eine Ziffer, das Dezimaltrennzeichen, Löschen oder **Los**, das die eingegebene Richtung sendet und die Antenne stoppt, wenn Sie es während der Drehung erneut drücken. |
 | **Position** | Zeigt Azimut und Elevation der Antenne. |
 
 <StreamDeckShot name="keys-target.de" alt="Fünfzehn Tasten: die Presets Europe, Japan und USA, Parken und Stopp; die Richtungen 0° bis 315°, die Position 45° und 10° und Drehen nach rechts. Die Antenne steht bei Europe und 45°: Diese beiden Tasten sind heller, mit blauem Rand." />
@@ -40,7 +40,7 @@ Sie fügen den Token nur einmal ein: Alle Tasten des Plugins nutzen ihn. Stream 
 
 <StreamDeckShot name="overview.de" alt="Stream Deck mit fünfzehn Tasten von Antenna Rotator, den Einstellungen der Preset-Taste Europe und den sieben Aktionen von Antenna Rotator" />
 
-Ein Stream Deck mit 15 Tasten fasst zum Beispiel drei Presets, Parken und Stopp in der oberen Reihe, darunter die acht Richtungen, die Position und eine Drehen-Taste, wie im Bild. Eine zweite Seite kann ein Tastenfeld aufnehmen.
+Ein Stream Deck mit 15 Tasten fasst zum Beispiel drei Presets, Parken und Stopp in der oberen Reihe, darunter die acht Richtungen, die Position und eine Drehen-Taste, wie im Bild. Eine zweite Seite kann ein Tastenfeld aufnehmen, mit einer Seitentaste zum Wechseln zwischen beiden (siehe Tastenfeld).
 
 ## 3. Die Tasten einrichten
 
@@ -91,9 +91,11 @@ Ein Tastenfeld besteht aus mehreren Tastenfeld-Tasten: Wählen Sie für jede die
 - **Löschen** entfernt das letzte Zeichen.
 - **Los** zeigt, was Sie eingegeben haben, und sendet es. Wählen Sie dafür **Station**, **Drive** und **Achse** (**Azimut** oder **Elevation**). Jede Achse braucht ihre eigene Los-Taste.
 
-Die Tastenfeld-Tasten eines Stream Deck geben einen gemeinsamen Wert ein, egal auf welcher Seite sie liegen. Der Wert wird nach 15 Sekunden ohne Tastendruck gelöscht. Nach einem Druck auf **Los** zeigt die Taste 2 Sekunden lang **Gesendet**. Ein Wert außerhalb des Bereichs der Achse (0 bis 360° für den Azimut, bis zur oberen Grenze des Elevationsrotors) färbt die Los-Taste rot und zeigt den Bereich; **Los** sendet ihn nicht.
+Die Tastenfeld-Tasten eines Stream Deck geben einen gemeinsamen Wert ein, egal auf welcher Seite sie liegen. Der Wert wird nach 15 Sekunden ohne Tastendruck gelöscht. Nach einem Druck auf **Los** wird die Taste rot und zeigt **STOPP** und das Ziel, während sich die Antenne dorthin dreht: Drücken Sie sie erneut, um die Antenne zu stoppen. Sie zeigt wieder **Los**, sobald die Antenne ankommt oder stehen bleibt oder Sie einen neuen Wert eingeben: **Los** sendet dann den neuen. Ein Wert außerhalb des Bereichs der Achse (0 bis 360° für den Azimut, bis zur oberen Grenze des Elevationsrotors) färbt die Los-Taste rot und zeigt den Bereich; **Los** sendet ihn nicht.
 
-<StreamDeckShot name="keys-keypad.de" alt="Eine Tastenfeld-Seite: die Ziffern 7, 8 und 9, Löschen und Stopp; 4, 5, 6, das Dezimaltrennzeichen und die Los-Taste für den Azimut; 1, 2, 3, 0 und die Position" />
+Die Tastenfeld-Seite braucht keine Stopp-Taste: Legen Sie dort die Stream-Deck-eigene Taste **Vorige Seite** ab und die Taste **Nächste Seite** an dieselbe Stelle der Hauptseite. Diese Taste wechselt dann zwischen den beiden Seiten.
+
+<StreamDeckShot name="keys-keypad.de" alt="Eine Tastenfeld-Seite: die Ziffern 7, 8 und 9, Löschen und die Stream-Deck-Taste Vorige Seite; 4, 5, 6, das Dezimaltrennzeichen und die Los-Taste für den Azimut; 1, 2, 3, 0 und die Position" />
 
 <StreamDeckShot name="keypad.de" alt="Die Einstellungen einer Los-Taste: API-Token, Konto, Taste Los, Station Home, Drive Tower und Achse Azimut" />
 
@@ -107,7 +109,7 @@ Position zeigt, wohin die Antenne zeigt: den Azimut und, bei einem Drive mit Ele
 
 - Solange die Bewegung einer Taste läuft, hat sie einen dicken blauen Rand, und eine **Drehen**-Taste wird blau. **Stopp** hat einen weißen Rand, solange sich ein Rotor des Drive dreht.
 - Steht die Antenne am Ziel eines Presets oder einer Richtung, wird die Taste heller, mit dünnem blauem Rand.
-- **Drehen**- und **Position**-Tasten zeigen die aktuelle Position; **Los** zeigt den eingegebenen Wert.
+- **Drehen**- und **Position**-Tasten zeigen die aktuelle Position; **Los** zeigt den eingegebenen Wert, dann **STOPP** und das Ziel, während sich die Antenne dreht.
 
 <StreamDeckShot name="keys-moving.de" alt="Die Tasten, während sich die Antenne nach Europe dreht: Europe und 45° mit blauem Rand, die Position in Blau und Stopp mit weißem Rand" />
 

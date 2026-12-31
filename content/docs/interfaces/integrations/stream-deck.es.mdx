@@ -12,7 +12,7 @@ El plugin Antenna Rotator para el [Elgato Stream Deck](https://www.elgato.com/st
 | **Girar** | Gira a la izquierda, a la derecha, arriba o abajo: un paso por pulsación, sin parar mientras la mantienes. |
 | **Parar** | Detiene a la vez todos los rotores del Drive. |
 | **Parking** | Lleva la antena al preset de parking del Drive. |
-| **Teclado** | Una tecla de un teclado: una cifra, el separador decimal, Borrar o **Ir**, que envía el rumbo que has escrito. |
+| **Teclado** | Una tecla de un teclado: una cifra, el separador decimal, Borrar o **Ir**, que envía el rumbo que has escrito y detiene la antena si lo vuelves a pulsar mientras gira. |
 | **Posición** | Muestra el acimut y la elevación de la antena. |
 
 <StreamDeckShot name="keys-target.es" alt="Quince teclas: los presets Europe, Japan y USA, Parking y Parar; los rumbos de 0° a 315°, la posición 45° y 10°, y Girar a la derecha. La antena está en Europe y 45°: esas dos teclas se ven más claras, con borde azul." />
@@ -40,7 +40,7 @@ El token se pega una sola vez: todas las teclas del plugin lo usan. Stream Deck 
 
 <StreamDeckShot name="overview.es" alt="Stream Deck con quince teclas de Antenna Rotator, los ajustes de la tecla Preset Europe y las siete acciones de Antenna Rotator" />
 
-Un Stream Deck de 15 teclas admite, por ejemplo, tres presets, Parking y Parar en la fila de arriba, y debajo los ocho rumbos, la posición y una tecla Girar, como en la imagen. Una segunda página puede llevar un teclado.
+Un Stream Deck de 15 teclas admite, por ejemplo, tres presets, Parking y Parar en la fila de arriba, y debajo los ocho rumbos, la posición y una tecla Girar, como en la imagen. Una segunda página puede llevar un teclado, con una tecla de página para pasar de una a otra (ver Teclado).
 
 ## 3. Configura las teclas
 
@@ -91,9 +91,11 @@ Un teclado se forma con varias teclas Teclado: en cada una, elige la **Tecla**.
 - **Borrar** quita el último carácter.
 - **Ir** muestra lo que has escrito y lo envía. Elige su **Estación**, su **Drive** y su **Eje** (**Acimut** o **Elevación**). Cada eje necesita su propia tecla Ir.
 
-Las teclas de teclado de un mismo Stream Deck escriben un solo valor, estén en la página que estén. El valor se borra tras 15 segundos sin pulsar ninguna. Tras pulsar **Ir**, la tecla muestra **Enviado** durante 2 segundos. Un valor fuera del rango del eje (0 a 360° para el acimut, hasta el límite superior del rotor de elevación) pone la tecla Ir en rojo y muestra el rango; **Ir** no lo envía.
+Las teclas de teclado de un mismo Stream Deck escriben un solo valor, estén en la página que estén. El valor se borra tras 15 segundos sin pulsar ninguna. Tras pulsar **Ir**, la tecla se pone roja y muestra **PARAR** y el destino mientras la antena gira hacia él: vuelve a pulsarla para detener la antena. Vuelve a mostrar **Ir** cuando la antena llega o se detiene, o en cuanto escribes un valor nuevo: **Ir** envía entonces el nuevo. Un valor fuera del rango del eje (0 a 360° para el acimut, hasta el límite superior del rotor de elevación) pone la tecla Ir en rojo y muestra el rango; **Ir** no lo envía.
 
-<StreamDeckShot name="keys-keypad.es" alt="Una página de teclado: las cifras 7, 8 y 9, Borrar y Parar; 4, 5, 6, el separador decimal y la tecla Ir del acimut; 1, 2, 3, 0 y la posición" />
+La página del teclado no necesita tecla Parar: pon ahí la tecla **Página anterior** del propio Stream Deck, y su tecla **Página siguiente** en el mismo sitio de la página principal. Esa tecla pasa entonces de una página a otra.
+
+<StreamDeckShot name="keys-keypad.es" alt="Una página de teclado: las cifras 7, 8 y 9, Borrar y la tecla Página anterior de Stream Deck; 4, 5, 6, el separador decimal y la tecla Ir del acimut; 1, 2, 3, 0 y la posición" />
 
 <StreamDeckShot name="keypad.es" alt="Los ajustes de una tecla Ir: token de API, cuenta, tecla Ir, estación Home, Drive Tower y eje Acimut" />
 
@@ -107,7 +109,7 @@ Posición muestra hacia dónde apunta la antena: el acimut y, en un Drive con ro
 
 - Mientras el movimiento de una tecla está en marcha, la tecla tiene un borde azul grueso, y una tecla **Girar** se vuelve azul. **Parar** tiene un borde blanco mientras gira cualquier rotor del Drive.
 - Cuando la antena está en el objetivo de un Preset o de un Rumbo, la tecla se aclara, con un borde azul fino.
-- Las teclas **Girar** y **Posición** muestran la posición en directo; **Ir** muestra el valor que has escrito.
+- Las teclas **Girar** y **Posición** muestran la posición en directo; **Ir** muestra el valor que has escrito y, mientras la antena gira, **PARAR** y el destino.
 
 <StreamDeckShot name="keys-moving.es" alt="Las teclas mientras la antena gira hacia Europe: Europe y 45° con borde azul, la posición en azul y Parar con borde blanco" />
 

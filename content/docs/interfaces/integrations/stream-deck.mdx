@@ -12,7 +12,7 @@ The Antenna Rotator plugin for the [Elgato Stream Deck](https://www.elgato.com/s
 | **Turn** | Turns left, right, up or down: one step per press, on and on while you hold it. |
 | **Stop** | Stops every rotator of the Drive at once. |
 | **Parking** | Sends the antenna to the Drive's parking preset. |
-| **Keypad** | One key of a keypad: a digit, the decimal separator, Delete, or **Go**, which sends the bearing you typed. |
+| **Keypad** | One key of a keypad: a digit, the decimal separator, Delete, or **Go**, which sends the bearing you typed and stops the antenna if you press it again while it turns. |
 | **Position** | Shows the antenna's azimuth and elevation. |
 
 <StreamDeckShot name="keys-target.en" alt="Fifteen keys: the presets Europe, Japan and USA, Parking and Stop; the bearings 0° to 315°, the position 45° and 10°, and Turn right. The antenna is at Europe and 45°: those two keys are lighter, with a blue outline." />
@@ -40,7 +40,7 @@ You paste the token once: every key of the plugin uses it. Stream Deck keeps it 
 
 <StreamDeckShot name="overview.en" alt="Stream Deck with fifteen Antenna Rotator keys, the settings of the Preset key Europe and the seven Antenna Rotator actions" />
 
-A Stream Deck with 15 keys holds, for example, three presets, Parking and Stop in the top row, then the eight bearings, the position and a Turn key, as in the picture. A second page can hold a keypad.
+A Stream Deck with 15 keys holds, for example, three presets, Parking and Stop in the top row, then the eight bearings, the position and a Turn key, as in the picture. A second page can hold a keypad, with a page key to switch between the two (see Keypad).
 
 ## 3. Set up the keys
 
@@ -91,9 +91,11 @@ A keypad is made of several Keypad keys: for each one, choose the **Key**.
 - **Delete** removes the last character.
 - **Go** shows what you typed and sends it. Choose its **Station**, **Drive** and **Axis** (**Azimuth** or **Elevation**). Each axis needs its own Go key.
 
-The keypad keys of one Stream Deck type one value, whatever page they are on. The value is cleared after 15 seconds without a press. After a press of **Go**, the key shows **Sent** for 2 seconds. A value outside the axis's range (0 to 360° for the azimuth, up to the elevation rotator's top limit) turns the Go key red and shows the range; **Go** does not send it.
+The keypad keys of one Stream Deck type one value, whatever page they are on. The value is cleared after 15 seconds without a press. After a press of **Go**, the key turns red and shows **STOP** and the target while the antenna turns there: press it again to stop the antenna. It shows **Go** again when the antenna arrives or stops, or as soon as you type a new value: **Go** then sends the new one. A value outside the axis's range (0 to 360° for the azimuth, up to the elevation rotator's top limit) turns the Go key red and shows the range; **Go** does not send it.
 
-<StreamDeckShot name="keys-keypad.en" alt="A keypad page: the digits 7, 8 and 9, Delete and Stop; 4, 5, 6, the decimal separator and the Go key for the azimuth; 1, 2, 3, 0 and the position" />
+The keypad page needs no Stop key: put Stream Deck's own **Previous Page** key there, and its **Next Page** key at the same place on the main page. That key then switches between the two pages.
+
+<StreamDeckShot name="keys-keypad.en" alt="A keypad page: the digits 7, 8 and 9, Delete and Stream Deck's Previous Page key; 4, 5, 6, the decimal separator and the Go key for the azimuth; 1, 2, 3, 0 and the position" />
 
 <StreamDeckShot name="keypad.en" alt="The settings of a Go key: API token, account, Key Go, Station Home, Drive Tower and Axis Azimuth" />
 
@@ -107,7 +109,7 @@ Position shows where the antenna points: the azimuth, and the elevation under it
 
 - While a key's move runs, the key has a thick blue outline, and a **Turn** key turns blue. **Stop** has a white outline while any rotator of the Drive turns.
 - When the antenna is at a Preset's or a Bearing's target, the key turns lighter, with a thin blue outline.
-- **Turn** and **Position** keys show the live position; **Go** shows the value you typed.
+- **Turn** and **Position** keys show the live position; **Go** shows the value you typed, then **STOP** and the target while the antenna turns.
 
 <StreamDeckShot name="keys-moving.en" alt="The keys while the antenna turns towards Europe: Europe and 45° with a blue outline, the position in blue and Stop with a white outline" />
 

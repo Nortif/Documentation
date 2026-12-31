@@ -14,7 +14,7 @@ A aplicação Stream Deck e o plugin não estão disponíveis em português: apa
 | **Turn** (rodar) | Roda para a esquerda, para a direita, para cima ou para baixo: um passo por toque, sem parar enquanto a mantiver premida. |
 | **Stop** | Para de uma vez todos os rotores do Drive. |
 | **Parking** (estacionamento) | Envia a antena para a predefinição de estacionamento do Drive. |
-| **Keypad** (teclado) | Uma tecla de um teclado: um algarismo, o separador decimal, Delete (apagar) ou **Go**, que envia a direção escrita. |
+| **Keypad** (teclado) | Uma tecla de um teclado: um algarismo, o separador decimal, Delete (apagar) ou **Go**, que envia a direção escrita e para a antena se lhe tocar de novo enquanto roda. |
 | **Position** (posição) | Mostra o azimute e a elevação da antena. |
 
 <StreamDeckShot name="keys-target.en" alt="Quinze teclas: as predefinições Europe, Japan e USA, Parking e Stop; as direções de 0° a 315°, a posição 45° e 10°, e Turn para a direita. A antena está em Europe e 45°: essas duas teclas ficam mais claras, com contorno azul." />
@@ -42,7 +42,7 @@ O token cola-se uma só vez: todas as teclas do plugin o usam. O Stream Deck gua
 
 <StreamDeckShot name="overview.en" alt="O Stream Deck com quinze teclas do Antenna Rotator, as definições da tecla Preset Europe e as sete ações do Antenna Rotator" />
 
-Um Stream Deck de 15 teclas leva, por exemplo, três predefinições, Parking e Stop na fila de cima, depois as oito direções, a posição e uma tecla Turn, como na imagem. Uma segunda página pode levar um teclado.
+Um Stream Deck de 15 teclas leva, por exemplo, três predefinições, Parking e Stop na fila de cima, depois as oito direções, a posição e uma tecla Turn, como na imagem. Uma segunda página pode levar um teclado, com uma tecla de página para passar de uma para a outra (ver Keypad).
 
 ## 3. Configurar as teclas
 
@@ -93,9 +93,11 @@ Um teclado é feito de várias teclas Keypad: em cada uma, escolha a **Key** (te
 - **Delete** apaga o último carácter.
 - **Go** mostra o que escreveu e envia-o. Escolha a sua **Station**, o seu **Drive** e o seu **Axis** (eixo: **Azimuth** ou **Elevation**). Cada eixo precisa da sua própria tecla Go.
 
-As teclas de teclado de um mesmo Stream Deck escrevem um só valor, esteja cada uma na página que estiver. O valor apaga-se após 15 segundos sem toques. Depois de um toque em **Go**, a tecla mostra **Sent** (enviado) durante 2 segundos. Um valor fora do intervalo do eixo (0 a 360° para o azimute, até ao limite superior do rotor de elevação) põe a tecla Go a vermelho e mostra o intervalo; **Go** não o envia.
+As teclas de teclado de um mesmo Stream Deck escrevem um só valor, esteja cada uma na página que estiver. O valor apaga-se após 15 segundos sem toques. Depois de um toque em **Go**, a tecla fica vermelha e mostra **STOP** e o destino enquanto a antena roda para lá: toque-lhe de novo para parar a antena. Volta a mostrar **Go** quando a antena chega ou para, ou assim que escreve um valor novo: **Go** envia então o novo. Um valor fora do intervalo do eixo (0 a 360° para o azimute, até ao limite superior do rotor de elevação) põe a tecla Go a vermelho e mostra o intervalo; **Go** não o envia.
 
-<StreamDeckShot name="keys-keypad.en" alt="Uma página de teclado: os algarismos 7, 8 e 9, Delete e Stop; 4, 5, 6, o separador decimal e a tecla Go do azimute; 1, 2, 3, 0 e a posição" />
+A página do teclado não precisa de tecla Stop: coloque lá a tecla **Previous Page** (página anterior) do Stream Deck, e a sua tecla **Next Page** (página seguinte) no mesmo sítio da página principal. Essa tecla passa então de uma página para a outra.
+
+<StreamDeckShot name="keys-keypad.en" alt="Uma página de teclado: os algarismos 7, 8 e 9, Delete e a tecla Previous Page do Stream Deck; 4, 5, 6, o separador decimal e a tecla Go do azimute; 1, 2, 3, 0 e a posição" />
 
 <StreamDeckShot name="keypad.en" alt="As definições de uma tecla Go: API token, conta, tecla Go, estação Home, Drive Tower e eixo Azimuth" />
 
@@ -109,7 +111,7 @@ O Position mostra para onde a antena aponta: o azimute e, num Drive com rotor de
 
 - Enquanto o movimento de uma tecla está em curso, a tecla tem um contorno azul grosso, e uma tecla **Turn** fica azul. **Stop** tem um contorno branco enquanto algum rotor do Drive roda.
 - Quando a antena está no alvo de um Preset ou de um Bearing, a tecla fica mais clara, com um contorno azul fino.
-- As teclas **Turn** e **Position** mostram a posição em tempo real; **Go** mostra o valor escrito.
+- As teclas **Turn** e **Position** mostram a posição em tempo real; **Go** mostra o valor escrito e, enquanto a antena roda, **STOP** e o destino.
 
 <StreamDeckShot name="keys-moving.en" alt="As teclas enquanto a antena roda para Europe: Europe e 45° com contorno azul, a posição a azul e Stop com contorno branco" />
 

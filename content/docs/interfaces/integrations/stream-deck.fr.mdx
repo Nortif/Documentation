@@ -12,7 +12,7 @@ Le plugin Antenna Rotator pour l’[Elgato Stream Deck](https://www.elgato.com/s
 | **Tourner** | Tourne à gauche, à droite, vers le haut ou vers le bas : un pas par pression, en continu tant que vous la maintenez. |
 | **Stop** | Arrête d’un coup tous les rotors du Drive. |
 | **Parking** | Envoie l’antenne vers le préréglage de parking du Drive. |
-| **Pavé numérique** | Une touche d’un pavé numérique : un chiffre, le séparateur décimal, Effacer, ou **Aller**, qui envoie la direction saisie. |
+| **Pavé numérique** | Une touche d’un pavé numérique : un chiffre, le séparateur décimal, Effacer, ou **Aller**, qui envoie la direction saisie et arrête l’antenne si vous appuyez de nouveau pendant qu’elle tourne. |
 | **Position** | Affiche l’azimut et l’élévation de l’antenne. |
 
 <StreamDeckShot name="keys-target.fr" alt="Quinze touches : les préréglages Europe, Japan et USA, Parking et Stop ; les directions de 0° à 315°, la position 45° et 10°, et Tourner à droite. L’antenne est sur Europe et 45° : ces deux touches sont plus claires, avec un contour bleu." />
@@ -40,7 +40,7 @@ Vous collez le jeton une seule fois : toutes les touches du plugin l’utilisent
 
 <StreamDeckShot name="overview.fr" alt="Stream Deck avec quinze touches d’Antenna Rotator, les réglages de la touche Préréglage Europe et les sept actions d’Antenna Rotator" />
 
-Un Stream Deck de 15 touches accueille par exemple trois préréglages, Parking et Stop sur la rangée du haut, puis les huit directions, la position et une touche Tourner, comme sur l’image. Une deuxième page peut accueillir un pavé numérique.
+Un Stream Deck de 15 touches accueille par exemple trois préréglages, Parking et Stop sur la rangée du haut, puis les huit directions, la position et une touche Tourner, comme sur l’image. Une deuxième page peut accueillir un pavé numérique, avec une touche de page pour passer de l’une à l’autre (voir Pavé numérique).
 
 ## 3. Régler les touches
 
@@ -91,9 +91,11 @@ Un pavé numérique se compose de plusieurs touches Pavé numérique : pour chac
 - **Effacer** retire le dernier caractère.
 - **Aller** affiche ce que vous avez saisi et l’envoie. Choisissez sa **Station**, son **Drive** et son **Axe** (**Azimut** ou **Élévation**). Chaque axe a besoin de sa propre touche Aller.
 
-Les touches du pavé numérique d’un même Stream Deck saisissent une seule valeur, quelle que soit leur page. La valeur s’efface après 15 secondes sans pression. Après une pression sur **Aller**, la touche affiche **Envoyé** pendant 2 secondes. Une valeur hors de la plage de l’axe (0 à 360° pour l’azimut, jusqu’à la limite haute du rotor d’élévation) met la touche Aller en rouge et affiche la plage ; **Aller** ne l’envoie pas.
+Les touches du pavé numérique d’un même Stream Deck saisissent une seule valeur, quelle que soit leur page. La valeur s’efface après 15 secondes sans pression. Après une pression sur **Aller**, la touche devient rouge et affiche **STOP** et la cible pendant que l’antenne tourne vers elle : appuyez de nouveau pour arrêter l’antenne. Elle affiche de nouveau **Aller** quand l’antenne arrive ou s’arrête, ou dès que vous saisissez une nouvelle valeur : **Aller** envoie alors la nouvelle. Une valeur hors de la plage de l’axe (0 à 360° pour l’azimut, jusqu’à la limite haute du rotor d’élévation) met la touche Aller en rouge et affiche la plage ; **Aller** ne l’envoie pas.
 
-<StreamDeckShot name="keys-keypad.fr" alt="Une page de pavé numérique : les chiffres 7, 8 et 9, Effacer et Stop ; 4, 5, 6, le séparateur décimal et la touche Aller pour l’azimut ; 1, 2, 3, 0 et la position" />
+La page du pavé numérique n’a pas besoin de touche Stop : placez-y la touche **Page précédente** de Stream Deck, et sa touche **Page suivante** au même endroit de la page principale. Cette touche passe alors d’une page à l’autre.
+
+<StreamDeckShot name="keys-keypad.fr" alt="Une page de pavé numérique : les chiffres 7, 8 et 9, Effacer et la touche Page précédente de Stream Deck ; 4, 5, 6, le séparateur décimal et la touche Aller pour l’azimut ; 1, 2, 3, 0 et la position" />
 
 <StreamDeckShot name="keypad.fr" alt="Les réglages d’une touche Aller : jeton d’API, compte, touche Aller, station Home, Drive Tower et axe Azimut" />
 
@@ -107,7 +109,7 @@ Position affiche où pointe l’antenne : l’azimut et, sur un Drive avec un ro
 
 - Tant que le déplacement d’une touche est en cours, la touche a un contour bleu épais, et une touche **Tourner** devient bleue. **Stop** a un contour blanc tant qu’un rotor du Drive tourne.
 - Quand l’antenne est sur la cible d’un Préréglage ou d’une Direction, la touche s’éclaircit, avec un contour bleu fin.
-- Les touches **Tourner** et **Position** affichent la position en direct ; **Aller** affiche la valeur saisie.
+- Les touches **Tourner** et **Position** affichent la position en direct ; **Aller** affiche la valeur saisie, puis **STOP** et la cible pendant que l’antenne tourne.
 
 <StreamDeckShot name="keys-moving.fr" alt="Les touches pendant que l’antenne tourne vers Europe : Europe et 45° avec un contour bleu, la position en bleu et Stop avec un contour blanc" />
 
