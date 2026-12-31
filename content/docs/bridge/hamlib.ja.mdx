@@ -1,13 +1,13 @@
 ---
 title: "Gpredict などの Hamlib ソフトウェア"
-description: "Gpredict、CQRLOG、QLog、SDRangel など、Hamlib の rotctld 接続を持つソフトウェアから衛星を追尾し、アンテナを回します。"
+description: "Gpredict、CQRLOG、QLog、SDRangel、SatNOGS など、Hamlib の rotctld 接続を持つソフトウェアから衛星を追尾し、アンテナを回します。"
 ---
 
-ブリッジは Hamlib の `rotctld` として応答します。これは Gpredict、CQRLOG、QLog、SDRangel など多くのソフトウェアが対応しているネットワーク型のローテーターサーバーです。1 つのエントリが 1 本のアンテナに対応し、専用の TCP ポート (初期値 4533) を使います。
+ブリッジは Hamlib の `rotctld` として応答します。これは Gpredict、CQRLOG、QLog、SDRangel、SatNOGS など多くのソフトウェアが対応しているネットワーク型のローテーターサーバーです。1 つのエントリが 1 本のアンテナに対応し、専用の TCP ポート (初期値 4533) を使います。
 
 ## ブリッジの設定
 
-**ソフトウェア** で、**Gpredict** (TCP 4533) のエントリが目的のアンテナに対応し、**待ち受け中** であることを確認します。追加するには **ソフトウェアを追加** › **Gpredict** (または **CQRLOG**、**QLog**、**SDRangel**) とアンテナを選びます。2 本目のアンテナにはもう一度追加すると、ブリッジが次の空きポート (例: 4534) を提案します。その他の Hamlib ソフトウェアには、プロトコル **Hamlib rotctld** の **その他のブリッジ** を選びます。
+**ソフトウェア** で、**Gpredict** (TCP 4533) のエントリが目的のアンテナに対応し、**待ち受け中** であることを確認します。追加するには **ソフトウェアを追加** › **Gpredict** (または **CQRLOG**、**QLog**、**SDRangel**、**SatNOGS client**) とアンテナを選びます。2 本目のアンテナにはもう一度追加すると、ブリッジが次の空きポート (例: 4534) を提案します。その他の Hamlib ソフトウェアには、プロトコル **Hamlib rotctld** の **その他のブリッジ** を選びます。
 
 仰角ローテーターのあるアンテナは方位角と仰角の両方で動きます。仰角ローテーターのないアンテナは仰角を無視し、0° を返します。
 
@@ -77,6 +77,24 @@ SDRangel は Windows、Linux、macOS で動きます。ブリッジの PC でも
    <ProgramShot name="sdrangel-star-tracker" alt="SDRangel の Star Tracker: 緯度 39.7392、経度 -104.9903、目標は方位角 129°28'、仰角 8°24' の太陽" />
 
 SDRangel の Stop (■) は送信をやめて接続を閉じるだけで、アンテナは最後の目標まで動き続けます。アンテナを止めるには Nortif Control か Drive を使います。SDRangel が「rotctld error」を表示して停止した場合、目標がアンテナの範囲外でした。**Azimuth max** と **Elevation max** を確認します。アンテナが回らない場合は、**Host** と **Port**、エントリが **待ち受け中** であること、別のコンピューターからならそのアドレスが許可されていることを確認します。
+
+## SatNOGS クライアント [#satnogs]
+
+SatNOGS クライアントは、Linux (多くはアンテナのそばの Raspberry Pi) で SatNOGS 地上局を動かします。SatNOGS Network でステーションに予定された観測を受け取り、Hamlib のネットワークローテーターで各衛星を追尾します。ブリッジをそのローテーターにすると、Nortif Control を通してアンテナを回します。
+
+1. ブリッジで **ソフトウェアを追加** › **SatNOGS client** とアンテナを選びます。[設定 › ネットワーク](/ja/bridge/settings#network) で他のコンピューターを許可し、ステーションのアドレスを追加します。
+2. ステーションで `sudo satnogs-setup` を実行し、**Advanced** › **Rotator** を選びます。**SATNOGS_ROT_ENABLED** を **Yes**、**SATNOGS_ROT_MODEL** を `ROT_MODEL_NETROTCTL` にします。
+
+   <ProgramShot name="satnogs-rotator" alt="SatNOGS クライアントの設定、Rotator settings: SATNOGS_ROT_ENABLED True、SATNOGS_ROT_MODEL ROT_MODEL_NETROTCTL、SATNOGS_ROT_PORT 192.168.1.20:4533" />
+
+3. **SATNOGS_ROT_PORT** を選び、ブリッジの PC のアドレスとエントリのポート (例: `192.168.1.20:4533`) を入力して **Save** を選びます。**SATNOGS_ROT_THRESHOLD** は 4 のままにします。衛星がアンテナの位置から 4° を超えて動くと、クライアントが新しい目標を送ります。
+
+   <ProgramShot name="satnogs-rotator-port" alt="SatNOGS クライアントの設定、Define Hamlib rotctld port: 192.168.1.20:4533" />
+
+4. **Advanced** › **Hamlib** › **rotctld** の **ROTCTLD_ENABLED** は **No** のままにします。ブリッジがステーションの rotctld になります。**Back** でメインメニューに戻り、**Exit** を選ぶと satnogs-setup が設定を適用します。
+5. これでステーションの観測のたびにアンテナが回ります。開始時にクライアントがブリッジにつながってアンテナを衛星に向け、パスの終わりまで 3 秒ごとに確認し、その後切断します。
+
+SatNOGS クライアントには停止がなく、アンテナをパークもしません。パスの後、アンテナは衛星が沈んだ方向に残ります。止めたり回したりするには Nortif Control か Drive を使います。仰角ローテーターのないアンテナは方位角だけ回ります。観測でアンテナが回らない場合は、**SATNOGS_ROT_PORT**、エントリが **待ち受け中** であること、ステーションのアドレスが許可されていることを確認します。
 
 ## その他の Hamlib ソフトウェア
 

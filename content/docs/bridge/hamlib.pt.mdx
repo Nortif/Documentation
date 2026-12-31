@@ -1,13 +1,13 @@
 ---
 title: "Gpredict e outro software Hamlib"
-description: "Siga satélites e rode as suas antenas a partir do Gpredict, CQRLOG, QLog, SDRangel e qualquer software com uma ligação rotctld do Hamlib."
+description: "Siga satélites e rode as suas antenas a partir do Gpredict, CQRLOG, QLog, SDRangel, SatNOGS e qualquer software com uma ligação rotctld do Hamlib."
 ---
 
-A ponte responde como o `rotctld` do Hamlib, o servidor de rotor em rede que o Gpredict, o CQRLOG, o QLog, o SDRangel e muitos outros programas conhecem. Uma entrada serve uma antena, na sua própria porta TCP (4533 por predefinição).
+A ponte responde como o `rotctld` do Hamlib, o servidor de rotor em rede que o Gpredict, o CQRLOG, o QLog, o SDRangel, o SatNOGS e muitos outros programas conhecem. Uma entrada serve uma antena, na sua própria porta TCP (4533 por predefinição).
 
 ## Configurar a ponte
 
-Em **Software**, verifique que a entrada **Gpredict** (TCP 4533) serve a antena pretendida e está **À escuta**. Para adicionar uma, escolha **Adicionar software** › **Gpredict** (ou **CQRLOG**, **QLog**, **SDRangel**) e a antena; para uma segunda antena, adicione-o outra vez: a ponte propõe a porta livre seguinte, por exemplo 4534. Para outro programa Hamlib, escolha **Outra ponte** com o protocolo **Hamlib rotctld**.
+Em **Software**, verifique que a entrada **Gpredict** (TCP 4533) serve a antena pretendida e está **À escuta**. Para adicionar uma, escolha **Adicionar software** › **Gpredict** (ou **CQRLOG**, **QLog**, **SDRangel**, **SatNOGS client**) e a antena; para uma segunda antena, adicione-o outra vez: a ponte propõe a porta livre seguinte, por exemplo 4534. Para outro programa Hamlib, escolha **Outra ponte** com o protocolo **Hamlib rotctld**.
 
 Uma antena com rotor de elevação move-se em azimute e elevação; uma antena sem rotor de elevação ignora a elevação e indica 0°.
 
@@ -77,6 +77,24 @@ O SDRangel funciona em Windows, Linux e macOS: no PC da ponte ou noutro computad
    <ProgramShot name="sdrangel-star-tracker" alt="Star Tracker do SDRangel: latitude 39.7392, longitude -104.9903, alvo o Sol no azimute 129°28' e elevação 8°24'" />
 
 O Stop (■) do SDRangel só deixa de enviar e fecha a ligação: a antena continua até ao último alvo. Para parar a antena, use o Nortif Control ou o Drive. Se o SDRangel mostrar um «rotctld error» e parar, o alvo estava fora do alcance da antena: verifique **Azimuth max** e **Elevation max**. Se a antena não rodar, verifique **Host** e **Port**, se a entrada está **À escuta** e, a partir de outro computador, se o seu endereço está permitido.
+
+## Cliente SatNOGS [#satnogs]
+
+O cliente SatNOGS faz funcionar uma estação terrestre SatNOGS em Linux, normalmente um Raspberry Pi junto à antena. Recebe as observações agendadas para a sua estação na SatNOGS Network e segue cada satélite pelo rotor em rede do Hamlib. Com a ponte como esse rotor, roda a sua antena através do Nortif Control.
+
+1. Na ponte, escolha **Adicionar software** › **SatNOGS client** e a antena. Em [Definições › Rede](/pt/bridge/settings#network), permita outros computadores e adicione o endereço da sua estação.
+2. Na estação, execute `sudo satnogs-setup` e escolha **Advanced** › **Rotator**. Defina **SATNOGS_ROT_ENABLED** em **Yes** e **SATNOGS_ROT_MODEL** em `ROT_MODEL_NETROTCTL`.
+
+   <ProgramShot name="satnogs-rotator" alt="Configuração do cliente SatNOGS, Rotator settings: SATNOGS_ROT_ENABLED True, SATNOGS_ROT_MODEL ROT_MODEL_NETROTCTL, SATNOGS_ROT_PORT 192.168.1.20:4533" />
+
+3. Selecione **SATNOGS_ROT_PORT**, escreva o endereço do PC da ponte e a porta da entrada, por exemplo `192.168.1.20:4533`, e escolha **Save**. Deixe **SATNOGS_ROT_THRESHOLD** em 4: o cliente envia um novo alvo quando o satélite se afastou mais de 4° da posição da antena.
+
+   <ProgramShot name="satnogs-rotator-port" alt="Configuração do cliente SatNOGS, Define Hamlib rotctld port: 192.168.1.20:4533" />
+
+4. Em **Advanced** › **Hamlib** › **rotctld**, deixe **ROTCTLD_ENABLED** em **No**: a ponte é o rotctld da estação. Volte ao menu principal com **Back** e escolha **Exit**: o satnogs-setup aplica as definições.
+5. Cada observação da sua estação passa a rodar a antena: no início, o cliente liga-se à ponte e aponta a antena ao satélite, verifica a cada 3 segundos até ao fim da passagem e depois desliga-se.
+
+O cliente SatNOGS não tem paragem nem estaciona a antena: depois de uma passagem, a antena fica onde o satélite se pôs. Para a parar ou rodar, use o Nortif Control ou o Drive. Uma antena sem rotor de elevação roda só em azimute. Se as observações não rodarem a antena, verifique **SATNOGS_ROT_PORT**, se a entrada está **À escuta** e se o endereço da estação está permitido.
 
 ## Outro software Hamlib
 

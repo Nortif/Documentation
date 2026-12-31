@@ -1,13 +1,13 @@
 ---
 title: "Gpredict e altri software Hamlib"
-description: "Insegui satelliti e ruota le antenne da Gpredict, CQRLOG, QLog, SDRangel e qualsiasi software con una connessione rotctld di Hamlib."
+description: "Insegui satelliti e ruota le antenne da Gpredict, CQRLOG, QLog, SDRangel, SatNOGS e qualsiasi software con una connessione rotctld di Hamlib."
 ---
 
-Il bridge risponde come il `rotctld` di Hamlib, il server di rotore in rete che conoscono Gpredict, CQRLOG, QLog, SDRangel e molti altri software. Una voce serve un’antenna, sulla sua porta TCP (4533 per impostazione predefinita).
+Il bridge risponde come il `rotctld` di Hamlib, il server di rotore in rete che conoscono Gpredict, CQRLOG, QLog, SDRangel, SatNOGS e molti altri software. Una voce serve un’antenna, sulla sua porta TCP (4533 per impostazione predefinita).
 
 ## Configurare il bridge
 
-In **Software**, controlla che la voce **Gpredict** (TCP 4533) serva l’antenna voluta e sia **In ascolto**. Per aggiungerne una, scegli **Aggiungi software** › **Gpredict** (o **CQRLOG**, **QLog**, **SDRangel**) e l’antenna; per una seconda antenna, aggiungilo di nuovo: il bridge propone la porta libera successiva, per esempio 4534. Per un altro programma Hamlib, scegli **Altro bridge** con il protocollo **Hamlib rotctld**.
+In **Software**, controlla che la voce **Gpredict** (TCP 4533) serva l’antenna voluta e sia **In ascolto**. Per aggiungerne una, scegli **Aggiungi software** › **Gpredict** (o **CQRLOG**, **QLog**, **SDRangel**, **SatNOGS client**) e l’antenna; per una seconda antenna, aggiungilo di nuovo: il bridge propone la porta libera successiva, per esempio 4534. Per un altro programma Hamlib, scegli **Altro bridge** con il protocollo **Hamlib rotctld**.
 
 Un’antenna con rotore di elevazione si muove in azimut ed elevazione; un’antenna senza rotore di elevazione ignora l’elevazione e indica 0°.
 
@@ -77,6 +77,24 @@ SDRangel funziona su Windows, Linux e macOS: sul PC del bridge o su un altro com
    <ProgramShot name="sdrangel-star-tracker" alt="Star Tracker di SDRangel: latitudine 39.7392, longitudine -104.9903, obiettivo il Sole ad azimut 129°28' ed elevazione 8°24'" />
 
 Lo Stop (■) di SDRangel smette solo di inviare e chiude la connessione: l’antenna prosegue fino all’ultimo obiettivo. Per fermare l’antenna, usa Nortif Control o il Drive. Se SDRangel mostra un «rotctld error» e si ferma, l’obiettivo era fuori dalla portata dell’antenna: controlla **Azimuth max** ed **Elevation max**. Se l’antenna non gira, controlla **Host** e **Port**, che la voce sia **In ascolto** e, da un altro computer, che il suo indirizzo sia consentito.
+
+## Client SatNOGS [#satnogs]
+
+Il client SatNOGS fa funzionare una stazione di terra SatNOGS su Linux, di solito un Raspberry Pi vicino all’antenna. Riceve le osservazioni programmate per la tua stazione nella SatNOGS Network e segue ogni satellite con il rotore di rete di Hamlib. Con il bridge come quel rotore, ruota la tua antenna tramite Nortif Control.
+
+1. Nel bridge, scegli **Aggiungi software** › **SatNOGS client** e l’antenna. In [Impostazioni › Rete](/it/bridge/settings#network), consenti altri computer e aggiungi l’indirizzo della tua stazione.
+2. Sulla stazione, esegui `sudo satnogs-setup` e scegli **Advanced** › **Rotator**. Imposta **SATNOGS_ROT_ENABLED** su **Yes** e **SATNOGS_ROT_MODEL** su `ROT_MODEL_NETROTCTL`.
+
+   <ProgramShot name="satnogs-rotator" alt="Configurazione del client SatNOGS, Rotator settings: SATNOGS_ROT_ENABLED True, SATNOGS_ROT_MODEL ROT_MODEL_NETROTCTL, SATNOGS_ROT_PORT 192.168.1.20:4533" />
+
+3. Seleziona **SATNOGS_ROT_PORT**, scrivi l’indirizzo del PC del bridge e la porta della voce, per esempio `192.168.1.20:4533`, e scegli **Save**. Lascia **SATNOGS_ROT_THRESHOLD** a 4: il client invia un nuovo obiettivo quando il satellite si è spostato di più di 4° dalla posizione dell’antenna.
+
+   <ProgramShot name="satnogs-rotator-port" alt="Configurazione del client SatNOGS, Define Hamlib rotctld port: 192.168.1.20:4533" />
+
+4. In **Advanced** › **Hamlib** › **rotctld**, lascia **ROTCTLD_ENABLED** su **No**: il bridge è il rotctld della stazione. Torna al menu principale con **Back** e scegli **Exit**: satnogs-setup applica le impostazioni.
+5. Ogni osservazione della tua stazione ora ruota l’antenna: all’inizio il client si collega al bridge e punta l’antenna sul satellite, controlla ogni 3 secondi fino alla fine del passaggio, poi si scollega.
+
+Il client SatNOGS non ha uno stop e non parcheggia l’antenna: dopo un passaggio, l’antenna resta dove il satellite è tramontato. Per fermarla o ruotarla, usa Nortif Control o il Drive. Un’antenna senza rotore di elevazione ruota solo in azimut. Se le osservazioni non ruotano l’antenna, controlla **SATNOGS_ROT_PORT**, che la voce sia **In ascolto** e che l’indirizzo della stazione sia consentito.
 
 ## Altri software Hamlib
 

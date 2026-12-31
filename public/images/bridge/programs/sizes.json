@@ -166,5 +166,13 @@
   "sdrangel-star-tracker": [
     637,
     330
+  ],
+  "satnogs-rotator": [
+    810,
+    493
+  ],
+  "satnogs-rotator-port": [
+    810,
+    493
   ]
 }

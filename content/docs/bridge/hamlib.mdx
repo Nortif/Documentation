@@ -1,13 +1,13 @@
 ---
 title: "Gpredict and other Hamlib software"
-description: "Track satellites and turn your antennas from Gpredict, CQRLOG, QLog, SDRangel and any software with a Hamlib rotctld connection."
+description: "Track satellites and turn your antennas from Gpredict, CQRLOG, QLog, SDRangel, SatNOGS and any software with a Hamlib rotctld connection."
 ---
 
-The bridge answers like Hamlib's `rotctld`, the network rotator server that Gpredict, CQRLOG, QLog, SDRangel and many other programs know. One entry serves one antenna, on its own TCP port (4533 by default).
+The bridge answers like Hamlib's `rotctld`, the network rotator server that Gpredict, CQRLOG, QLog, SDRangel, SatNOGS and many other programs know. One entry serves one antenna, on its own TCP port (4533 by default).
 
 ## Set up the bridge
 
-In **Software**, check that the **Gpredict** entry (TCP 4533) serves the antenna you want and is **Listening**. To add one, choose **Add software** › **Gpredict** (or **CQRLOG**, **QLog**, **SDRangel**) and the antenna; for a second antenna, add it again: the bridge proposes the next free port, for example 4534. For another Hamlib program, choose **Other bridge** with the protocol **Hamlib rotctld**.
+In **Software**, check that the **Gpredict** entry (TCP 4533) serves the antenna you want and is **Listening**. To add one, choose **Add software** › **Gpredict** (or **CQRLOG**, **QLog**, **SDRangel**, **SatNOGS client**) and the antenna; for a second antenna, add it again: the bridge proposes the next free port, for example 4534. For another Hamlib program, choose **Other bridge** with the protocol **Hamlib rotctld**.
 
 An antenna with an elevation rotator moves in azimuth and elevation; an antenna without one ignores the elevation and reports 0°.
 
@@ -77,6 +77,24 @@ SDRangel runs on Windows, Linux and macOS: on the bridge's PC, or on another com
    <ProgramShot name="sdrangel-star-tracker" alt="SDRangel Star Tracker: latitude 39.7392, longitude -104.9903, target Sun at azimuth 129°28' and elevation 8°24'" />
 
 SDRangel's Stop (■) only stops sending and closes the connection: the antenna still goes to the last target. To stop the antenna, use Nortif Control or the Drive. If SDRangel shows a "rotctld error" and stops, the target was outside the antenna's range: check **Azimuth max** and **Elevation max**. If the antenna does not turn, check **Host** and **Port**, that the entry is **Listening** and, from another computer, that its address is allowed.
+
+## SatNOGS client [#satnogs]
+
+The SatNOGS client runs a SatNOGS ground station on Linux, usually a Raspberry Pi at the antenna. It receives the observations scheduled for your station in the SatNOGS Network and follows each satellite through Hamlib's network rotator. With the bridge as that rotator, it turns your antenna through Nortif Control.
+
+1. In the bridge, choose **Add software** › **SatNOGS client** and the antenna. In [Settings › Network](/en/bridge/settings#network), allow other computers and add the address of your station.
+2. On the station, run `sudo satnogs-setup` and choose **Advanced** › **Rotator**. Set **SATNOGS_ROT_ENABLED** to **Yes** and **SATNOGS_ROT_MODEL** to `ROT_MODEL_NETROTCTL`.
+
+   <ProgramShot name="satnogs-rotator" alt="SatNOGS client configuration, Rotator settings: SATNOGS_ROT_ENABLED True, SATNOGS_ROT_MODEL ROT_MODEL_NETROTCTL, SATNOGS_ROT_PORT 192.168.1.20:4533" />
+
+3. Select **SATNOGS_ROT_PORT**, type the address of the bridge's PC and the port of the entry, for example `192.168.1.20:4533`, and choose **Save**. Leave **SATNOGS_ROT_THRESHOLD** at 4: the client sends a new target when the satellite has moved more than 4° from the antenna's position.
+
+   <ProgramShot name="satnogs-rotator-port" alt="SatNOGS client configuration, Define Hamlib rotctld port: 192.168.1.20:4533" />
+
+4. In **Advanced** › **Hamlib** › **rotctld**, leave **ROTCTLD_ENABLED** at **No**: the bridge is the station's rotctld. Go **Back** to the main menu and choose **Exit**: satnogs-setup applies the settings.
+5. Each observation of your station now turns the antenna: at its start the client connects to the bridge and points the antenna at the satellite, checks every 3 seconds until the end of the pass, then disconnects.
+
+The SatNOGS client has no stop and does not park the antenna: after a pass, the antenna stays where the satellite set. To stop or turn it, use Nortif Control or the Drive. An antenna without an elevation rotator turns in azimuth only. If observations do not turn the antenna, check **SATNOGS_ROT_PORT**, that the entry is **Listening** and that the station's address is allowed.
 
 ## Other Hamlib software
 
