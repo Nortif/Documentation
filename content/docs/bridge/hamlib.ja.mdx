@@ -1,13 +1,13 @@
 ---
 title: "Gpredict などの Hamlib ソフトウェア"
-description: "Gpredict、CQRLOG、QLog、SDRangel、SatNOGS など、Hamlib の rotctld 接続を持つソフトウェアから衛星を追尾し、アンテナを回します。"
+description: "Gpredict、CQRLOG、QLog、SDRangel、SatNOGS、SkyRoof など、Hamlib の rotctld 接続を持つソフトウェアから衛星を追尾し、アンテナを回します。"
 ---
 
-ブリッジは Hamlib の `rotctld` として応答します。これは Gpredict、CQRLOG、QLog、SDRangel、SatNOGS など多くのソフトウェアが対応しているネットワーク型のローテーターサーバーです。1 つのエントリが 1 本のアンテナに対応し、専用の TCP ポート (初期値 4533) を使います。
+ブリッジは Hamlib の `rotctld` として応答します。これは Gpredict、CQRLOG、QLog、SDRangel、SatNOGS、SkyRoof など多くのソフトウェアが対応しているネットワーク型のローテーターサーバーです。1 つのエントリが 1 本のアンテナに対応し、専用の TCP ポート (初期値 4533) を使います。
 
 ## ブリッジの設定
 
-**ソフトウェア** で、**Gpredict** (TCP 4533) のエントリが目的のアンテナに対応し、**待ち受け中** であることを確認します。追加するには **ソフトウェアを追加** › **Gpredict** (または **CQRLOG**、**QLog**、**SDRangel**、**SatNOGS client**) とアンテナを選びます。2 本目のアンテナにはもう一度追加すると、ブリッジが次の空きポート (例: 4534) を提案します。その他の Hamlib ソフトウェアには、プロトコル **Hamlib rotctld** の **その他のブリッジ** を選びます。
+**ソフトウェア** で、**Gpredict** (TCP 4533) のエントリが目的のアンテナに対応し、**待ち受け中** であることを確認します。追加するには **ソフトウェアを追加** › **Gpredict** (または **CQRLOG**、**QLog**、**SDRangel**、**SatNOGS client**、**SkyRoof**) とアンテナを選びます。2 本目のアンテナにはもう一度追加すると、ブリッジが次の空きポート (例: 4534) を提案します。その他の Hamlib ソフトウェアには、プロトコル **Hamlib rotctld** の **その他のブリッジ** を選びます。
 
 仰角ローテーターのあるアンテナは方位角と仰角の両方で動きます。仰角ローテーターのないアンテナは仰角を無視し、0° を返します。
 
@@ -95,6 +95,27 @@ SatNOGS クライアントは、Linux (多くはアンテナのそばの Raspber
 5. これでステーションの観測のたびにアンテナが回ります。開始時にクライアントがブリッジにつながってアンテナを衛星に向け、パスの終わりまで 3 秒ごとに確認し、その後切断します。
 
 SatNOGS クライアントには停止がなく、アンテナをパークもしません。パスの後、アンテナは衛星が沈んだ方向に残ります。止めたり回したりするには Nortif Control か Drive を使います。仰角ローテーターのないアンテナは方位角だけ回ります。観測でアンテナが回らない場合は、**SATNOGS_ROT_PORT**、エントリが **待ち受け中** であること、ステーションのアドレスが許可されていることを確認します。
+
+## SkyRoof [#skyroof]
+
+SkyRoof は Windows 用の衛星追尾と SDR のソフトウェアです。**Rotator Control** が TCP で Hamlib の `rotctld` につながります。その代わりにブリッジを使うと、SkyRoof は Nortif Control を通して、入力した方位にアンテナを回すか、選んだ衛星を追尾します。
+
+1. ブリッジで **ソフトウェアを追加** › **SkyRoof** とアンテナを選びます。SkyRoof が別のコンピューターで動く場合は、[設定 › ネットワーク](/ja/bridge/settings#network) でそのコンピューターを許可します。
+2. SkyRoof で **Tools** › **Settings** を開き、**Rotator Control** を展開します。**Enabled** を **True** にし、**Host** を、SkyRoof がブリッジの PC で動く場合は `127.0.0.1`、それ以外はブリッジの PC のアドレス (例: `192.168.1.20`) にし、**TCP Port** をエントリのポート (4533) にします。
+3. **Maximum Azimuth** を `360`、**Maximum Elevation** を `90` (またはローテーターの範囲) にして **OK** を押します。SkyRoof 独自の最大値 (450° と 180°) のままだと、アンテナの範囲外の目標を送ることがあり、ブリッジはそれを拒否します。**Delay** は 300 ms、**Step Size** は 5° のままにします。追尾中、SkyRoof は衛星がアンテナから 5° を超えて離れるたびに新しい目標を送ります。
+
+   <ProgramShot name="skyroof-rotator-settings" alt="SkyRoof の Settings、Rotator Control: Enabled True、Host 127.0.0.1、TCP Port 4533、Maximum Azimuth 360、Maximum Elevation 90、Step Size 5" />
+
+4. 接続すると、Rotator Control パネルの衛星の方位角と仰角の下にアンテナの位置が表示されます。
+5. 手動で向けるには、Rotator Control パネルの衛星位置をクリックします。**Manual Rotator Control** で **Azimuth** と **Elevation** を入力して **Go** を押します。**Park** を押すと、設定の **Parking Azimuth** と **Parking Elevation** (既定は 0° と 0°) にアンテナが回ります。
+
+   <ProgramShot name="skyroof-manual" alt="SkyRoof の Manual Rotator Control: Azimuth 90、Elevation 30、Go・Park・Cancel ボタン" />
+
+6. 追尾するには、衛星を選んで **Track** にチェックを入れます。アンテナが衛星を追います。衛星が地平線の下にある間、SkyRoof は衛星が昇ってくる位置にアンテナを向けます。アンテナの位置が衛星から Step Size の 1.5 倍を超えて離れている間 (たとえばアンテナがまだ回っている間) は、その表示がピンクになります。
+
+   <ProgramShot name="skyroof-track" alt="Track にチェックを入れた SkyRoof の Rotator Control パネル: 衛星は方位角 243°、仰角 28°、回転中のアンテナ位置 280.5° と 12.5° がピンクで表示され、STOP ボタンがある" />
+
+**STOP** を押すと、追尾中でもアンテナがすぐに止まり、**Track** のチェックが外れます。別の衛星を選んだときも止まります。アンテナの位置が表示されない場合は、**Enabled**、**Host**、**TCP Port**、エントリが **待ち受け中** であること、別のコンピューターからの場合はそのアドレスが許可されていることを確認します。
 
 ## その他の Hamlib ソフトウェア
 

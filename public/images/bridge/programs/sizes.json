@@ -174,5 +174,17 @@
   "satnogs-rotator-port": [
     810,
     493
+  ],
+  "skyroof-rotator-settings": [
+    700,
+    565
+  ],
+  "skyroof-manual": [
+    486,
+    310
+  ],
+  "skyroof-track": [
+    398,
+    178
   ]
 }

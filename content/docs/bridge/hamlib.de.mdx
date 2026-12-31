@@ -1,13 +1,13 @@
 ---
 title: "Gpredict und andere Hamlib-Software"
-description: "Verfolgen Sie Satelliten und drehen Sie Ihre Antennen aus Gpredict, CQRLOG, QLog, SDRangel, SatNOGS und jeder Software mit einer Hamlib-rotctld-Verbindung."
+description: "Verfolgen Sie Satelliten und drehen Sie Ihre Antennen aus Gpredict, CQRLOG, QLog, SDRangel, SatNOGS, SkyRoof und jeder Software mit einer Hamlib-rotctld-Verbindung."
 ---
 
-Die Bridge antwortet wie Hamlibs `rotctld`, der Netzwerk-Rotorserver, den Gpredict, CQRLOG, QLog, SDRangel, SatNOGS und viele andere Programme kennen. Ein Eintrag bedient eine Antenne auf einem eigenen TCP-Port (standardmäßig 4533).
+Die Bridge antwortet wie Hamlibs `rotctld`, der Netzwerk-Rotorserver, den Gpredict, CQRLOG, QLog, SDRangel, SatNOGS, SkyRoof und viele andere Programme kennen. Ein Eintrag bedient eine Antenne auf einem eigenen TCP-Port (standardmäßig 4533).
 
 ## Die Bridge einrichten
 
-Prüfen Sie unter **Software**, dass der Eintrag **Gpredict** (TCP 4533) die gewünschte Antenne bedient und **Empfangsbereit** ist. Zum Hinzufügen wählen Sie **Software hinzufügen** › **Gpredict** (oder **CQRLOG**, **QLog**, **SDRangel**, **SatNOGS client**) und die Antenne; für eine zweite Antenne fügen Sie es noch einmal hinzu: Die Bridge schlägt den nächsten freien Port vor, zum Beispiel 4534. Für ein anderes Hamlib-Programm wählen Sie **Andere Bridge** mit dem Protokoll **Hamlib rotctld**.
+Prüfen Sie unter **Software**, dass der Eintrag **Gpredict** (TCP 4533) die gewünschte Antenne bedient und **Empfangsbereit** ist. Zum Hinzufügen wählen Sie **Software hinzufügen** › **Gpredict** (oder **CQRLOG**, **QLog**, **SDRangel**, **SatNOGS client**, **SkyRoof**) und die Antenne; für eine zweite Antenne fügen Sie es noch einmal hinzu: Die Bridge schlägt den nächsten freien Port vor, zum Beispiel 4534. Für ein anderes Hamlib-Programm wählen Sie **Andere Bridge** mit dem Protokoll **Hamlib rotctld**.
 
 Eine Antenne mit Elevations-Rotor bewegt sich in Azimut und Elevation; eine Antenne ohne ignoriert die Elevation und meldet 0°.
 
@@ -95,6 +95,27 @@ Der SatNOGS-Client betreibt eine SatNOGS-Bodenstation unter Linux, meist ein Ras
 5. Jede Beobachtung Ihrer Station dreht nun die Antenne: Zu Beginn verbindet sich der Client mit der Bridge und richtet die Antenne auf den Satelliten aus, prüft bis zum Ende des Überflugs alle 3 Sekunden und trennt dann die Verbindung.
 
 Der SatNOGS-Client hat keinen Stopp und parkt die Antenne nicht: Nach einem Überflug bleibt die Antenne dort, wo der Satellit unterging. Zum Anhalten oder Drehen Nortif Control oder den Drive verwenden. Eine Antenne ohne Elevationsrotor dreht nur im Azimut. Drehen Beobachtungen die Antenne nicht, **SATNOGS_ROT_PORT** prüfen, ob der Eintrag **Empfangsbereit** ist und die Adresse der Station zugelassen ist.
+
+## SkyRoof [#skyroof]
+
+SkyRoof ist ein Programm für Satellitenverfolgung und SDR unter Windows. Sein **Rotator Control** verbindet sich über TCP mit Hamlibs `rotctld`: Mit der Bridge an dessen Stelle dreht SkyRoof Ihre Antenne über Nortif Control auf die eingegebene Richtung oder folgt dem gewählten Satelliten.
+
+1. In der Bridge **Software hinzufügen** › **SkyRoof** und die Antenne wählen. Läuft SkyRoof auf einem anderen Computer, diesen unter [Einstellungen › Netzwerk](/de/bridge/settings#network) zulassen.
+2. In SkyRoof **Tools** › **Settings** öffnen und **Rotator Control** aufklappen. **Enabled** auf **True** setzen, **Host** auf `127.0.0.1`, wenn SkyRoof auf dem PC der Bridge läuft, sonst auf die Adresse des PCs der Bridge (zum Beispiel `192.168.1.20`), und **TCP Port** auf den Port des Eintrags (4533).
+3. **Maximum Azimuth** auf `360` und **Maximum Elevation** auf `90` setzen, oder auf den Bereich Ihres Rotors, dann **OK** drücken. Mit den eigenen Höchstwerten von SkyRoof (450° und 180°) kann es ein Ziel außerhalb des Bereichs der Antenne senden, das die Bridge ablehnt. **Delay** bei 300 ms und **Step Size** bei 5° lassen: Beim Verfolgen sendet SkyRoof ein neues Ziel, sobald der Satellit mehr als 5° von der Antenne entfernt ist.
+
+   <ProgramShot name="skyroof-rotator-settings" alt="SkyRoof Settings, Rotator Control: Enabled True, Host 127.0.0.1, TCP Port 4533, Maximum Azimuth 360, Maximum Elevation 90, Step Size 5" />
+
+4. Sobald SkyRoof verbunden ist, zeigt das Feld Rotator Control die Position der Antenne unter Azimut und Elevation des Satelliten.
+5. Zum Ausrichten von Hand auf die Satellitenposition im Feld Rotator Control klicken. In **Manual Rotator Control** **Azimuth** und **Elevation** eingeben und **Go** drücken. **Park** dreht die Antenne auf **Parking Azimuth** und **Parking Elevation** aus den Einstellungen (standardmäßig 0° und 0°).
+
+   <ProgramShot name="skyroof-manual" alt="SkyRoof Manual Rotator Control: Azimuth 90, Elevation 30, mit den Schaltflächen Go, Park und Cancel" />
+
+6. Zum Verfolgen den Satelliten wählen und **Track** ankreuzen: Die Antenne folgt ihm. Solange der Satellit unter dem Horizont ist, richtet SkyRoof die Antenne auf den Punkt, an dem er aufgehen wird. Die Position der Antenne wird rosa, solange sie mehr als das 1,5-Fache der Step Size vom Satelliten entfernt ist, etwa während die Antenne noch dreht.
+
+   <ProgramShot name="skyroof-track" alt="SkyRoof-Feld Rotator Control mit angekreuztem Track: Satellit bei Azimut 243° und Elevation 28°, Position der Antenne 280,5° und 12,5° rosa, während sie dreht, und die Schaltfläche STOP" />
+
+**STOP** stoppt die Antenne sofort, auch beim Verfolgen, und hebt **Track** auf; die Wahl eines anderen Satelliten stoppt sie ebenfalls. Erscheint die Position der Antenne nicht, **Enabled**, **Host** und **TCP Port** prüfen, ob der Eintrag **Empfangsbereit** ist und, von einem anderen Computer aus, ob dessen Adresse zugelassen ist.
 
 ## Andere Hamlib-Software
 
