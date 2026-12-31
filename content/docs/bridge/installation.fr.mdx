@@ -22,6 +22,26 @@ Le programme d’installation installe le pont pour votre utilisateur Windows un
 
 À la fin, le programme d’installation demande si vous allez connecter des logiciels par des ports COM (Ham Radio Deluxe, SatPC32, Logger32). **Oui** installe le pilote des ports COM du pont : Windows demande l’autorisation d’administrateur et tous les périphériques USB redémarrent un instant ; arrêtez donc d’abord les programmes et services qui utilisent un port série USB (comme uRouter) et éteignez leurs appareils. **Non** passe cette étape : vous pourrez l’installer plus tard depuis l’entrée de votre logiciel ([contrôleurs série](/fr/bridge/serial)).
 
+### Pour tous les utilisateurs d’un PC (service informatique) [#msi]
+
+Sur les PC gérés par un service informatique, le pont peut aussi s’installer avec un paquet MSI, une seule fois pour tous les utilisateurs Windows du PC. Il s’installe dans `C:\Program Files\Nortif Station Bridge` et demande des droits d’administrateur : exécutez ces lignes dans PowerShell en tant qu’administrateur. Les boîtes de dialogue du paquet sont en anglais ; le pont lui-même suit la langue de chaque utilisateur.
+
+```powershell
+$v = '0.1.3'
+$msi = "NortifStationBridge_${v}_x64_en-US.msi"
+Invoke-WebRequest "https://downloads.nortif.com/station-bridge/$v/$msi" -OutFile $msi
+Invoke-WebRequest "https://downloads.nortif.com/station-bridge/$v/SHA256SUMS" -OutFile SHA256SUMS
+(Get-FileHash $msi).Hash -eq ((Select-String -Path SHA256SUMS -Pattern $msi -SimpleMatch).Line -split ' ')[0]
+Start-Process msiexec.exe -Wait -ArgumentList '/i', $msi, '/qn', '/l*v', 'install.log'
+```
+
+La vérification doit répondre `True`. Ensuite :
+
+- **Mises à jour** : installez le MSI plus récent avec les mêmes lignes. Il remplace la version installée et conserve les paramètres et le jeton de chaque utilisateur. Le pont continue de rechercher les nouvelles versions, mais affiche **Votre administrateur installe les mises à jour sur ce PC** au lieu de **Installer et redémarrer**.
+- **Ports COM** : le MSI n’installe pas le pilote des ports COM du pont. L’utilisateur qui en a besoin l’installe depuis l’entrée de son logiciel ([contrôleurs série](/fr/bridge/serial)) ; Windows demande l’autorisation d’administrateur.
+- **Chaque utilisateur** se connecte avec son propre jeton d’API et active **Démarrer avec Windows** pour lui-même.
+- **Désinstaller** : `msiexec /x NortifStationBridge_0.1.3_x64_en-US.msi /qn`, ou depuis **Paramètres** › **Applications** de Windows (voir [Désinstaller](#uninstall)).
+
 ## 3. Premier démarrage
 
 Le premier démarrage compte trois étapes.
@@ -70,10 +90,12 @@ Fermer la fenêtre laisse le pont tourner dans la zone de notification de Window
 
 Pour démarrer le pont avec Windows, activez **Démarrer avec Windows** dans [Paramètres › Application](/fr/bridge/settings#app).
 
-## Désinstaller
+## Désinstaller [#uninstall]
 
 Dans Windows, ouvrez **Paramètres** › **Applications** › **Applications installées** et choisissez **Nortif Station Bridge** › **Désinstaller**. Le programme de désinstallation retire le pont et supprime son jeton d’API de ce PC. Vos paramètres sont conservés pour une installation ultérieure ; cochez **Supprimer les données de l'application** pour les supprimer aussi.
 
 Le jeton reste valide dans Nortif Control jusqu’à son expiration. Pour couper son accès tout de suite, révoquez-le dans Nortif Control › **Paramètres** › **API**.
 
 Les mises à jour installées depuis le pont conservent le jeton. Si vous installez une nouvelle version à la main et choisissez **Désinstaller avant d'installer**, reconnectez-vous ensuite.
+
+**Installé avec le MSI** (pour tous les utilisateurs) : la désinstallation supprime le jeton d’API de l’utilisateur Windows qui désinstalle. Les jetons des autres utilisateurs du PC restent dans leur Gestionnaire d’identification, et une désinstallation silencieuse lancée par le service informatique sous le compte système (par exemple depuis un outil de gestion) n’en supprime aucun. Pour couper leur accès, révoquez-les dans Nortif Control › **Paramètres** › **API**. Les mises à jour par un MSI plus récent conservent tous les jetons.

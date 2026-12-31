@@ -22,6 +22,26 @@ O instalador instala a ponte apenas para o seu utilizador do Windows, sem direit
 
 No fim, o instalador pergunta se vai ligar software através de portas COM (Ham Radio Deluxe, SatPC32, Logger32). **Sim** instala o controlador das portas COM da ponte: o Windows pede permissão de administrador e todos os dispositivos USB reiniciam por um momento, por isso pare antes os programas e serviços que usam uma porta série USB (como o uRouter) e desligue os respetivos dispositivos. **Não** salta este passo: pode instalá-lo mais tarde a partir da entrada do seu software ([controladores série](/pt/bridge/serial)).
 
+### Para todos os utilizadores de um PC (TI) [#msi]
+
+Nos PC geridos por um departamento de TI, a ponte também pode ser instalada com um pacote MSI, uma só vez para todos os utilizadores do Windows do PC. Instala-se em `C:\Program Files\Nortif Station Bridge` e precisa de direitos de administrador: execute estas linhas no PowerShell como administrador. As caixas de diálogo do pacote estão em inglês; a ponte segue o idioma de cada utilizador.
+
+```powershell
+$v = '0.1.3'
+$msi = "NortifStationBridge_${v}_x64_en-US.msi"
+Invoke-WebRequest "https://downloads.nortif.com/station-bridge/$v/$msi" -OutFile $msi
+Invoke-WebRequest "https://downloads.nortif.com/station-bridge/$v/SHA256SUMS" -OutFile SHA256SUMS
+(Get-FileHash $msi).Hash -eq ((Select-String -Path SHA256SUMS -Pattern $msi -SimpleMatch).Line -split ' ')[0]
+Start-Process msiexec.exe -Wait -ArgumentList '/i', $msi, '/qn', '/l*v', 'install.log'
+```
+
+A verificação deve responder `True`. Depois:
+
+- **Atualizações**: instale o MSI mais recente com as mesmas linhas. Substitui a versão instalada e mantém as definições e o token de cada utilizador. A ponte continua a procurar versões novas, mas mostra **O seu administrador instala as atualizações neste PC** em vez de **Instalar e reiniciar**.
+- **Portas COM**: o MSI não instala o controlador das portas COM da ponte. O utilizador que precisar dele instala-o a partir da entrada do seu software ([controladores série](/pt/bridge/serial)); o Windows pede permissão de administrador.
+- **Cada utilizador** inicia sessão com o seu próprio token de API e liga **Iniciar com o Windows** para si.
+- **Desinstalar**: `msiexec /x NortifStationBridge_0.1.3_x64_en-US.msi /qn`, ou a partir de **Definições** › **Aplicações** do Windows (veja [Desinstalar](#uninstall)).
+
 ## 3. Primeiro arranque
 
 O primeiro arranque tem três passos.
@@ -70,10 +90,12 @@ Fechar a janela mantém a ponte a funcionar na área de notificação do Windows
 
 Para iniciar a ponte com o Windows, ligue **Iniciar com o Windows** em [Definições › Aplicação](/pt/bridge/settings#app).
 
-## Desinstalar
+## Desinstalar [#uninstall]
 
 No Windows, abra **Definições** › **Aplicações** › **Aplicações instaladas** e escolha **Nortif Station Bridge** › **Desinstalar**. O desinstalador remove a ponte e apaga o token de API deste PC. As suas definições mantêm-se para uma instalação posterior; marque **Eliminar os dados da aplicação** para as apagar também.
 
 O token continua válido no Nortif Control até expirar. Para cortar o acesso de imediato, revogue-o no Nortif Control › **Definições** › **API**.
 
 As atualizações instaladas a partir da ponte mantêm o token. Se instalar uma nova versão manualmente e escolher **Desinstalar antes de instalar**, inicie sessão novamente depois.
+
+**Instalado com o MSI** (para todos os utilizadores): a desinstalação apaga o token de API do utilizador do Windows que desinstala. Os tokens dos outros utilizadores do PC ficam no respetivo Gestor de Credenciais, e uma desinstalação silenciosa executada pela TI com a conta de sistema (por exemplo, a partir de uma ferramenta de gestão) não apaga nenhum. Para cortar o acesso, revogue-os no Nortif Control › **Definições** › **API**. As atualizações com um MSI mais recente mantêm todos os tokens.

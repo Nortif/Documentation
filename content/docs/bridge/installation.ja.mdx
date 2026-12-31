@@ -22,6 +22,26 @@ Nortif Station Bridge のインストーラーを実行して手順に従い、�
 
 最後に、インストーラーが COM ポートでソフトウェア（Ham Radio Deluxe、SatPC32、Logger32）を接続するかどうかを尋ねます。**はい** を選ぶと、ブリッジの COM ポート用ドライバーをインストールします。Windows が管理者の許可を求め、すべての USB デバイスが一時的に再起動するため、先に USB シリアルポートを使うプログラムとサービス（uRouter など）を停止し、そのデバイスの電源を切ってください。**いいえ** を選ぶとこの手順を省略します。ドライバーは後でソフトウェアのエントリからインストールできます（[シリアルコントローラー](/ja/bridge/serial)）。
 
+### PC のすべてのユーザー向け (IT 管理) [#msi]
+
+IT 部門が管理する PC では、MSI パッケージでブリッジをインストールすることもできます。PC のすべての Windows ユーザー向けに 1 回だけインストールします。インストール先は `C:\Program Files\Nortif Station Bridge` で、管理者権限が必要です。次の行を管理者として PowerShell で実行します。パッケージの画面は英語ですが、ブリッジ自体は各ユーザーの言語で表示されます。
+
+```powershell
+$v = '0.1.3'
+$msi = "NortifStationBridge_${v}_x64_en-US.msi"
+Invoke-WebRequest "https://downloads.nortif.com/station-bridge/$v/$msi" -OutFile $msi
+Invoke-WebRequest "https://downloads.nortif.com/station-bridge/$v/SHA256SUMS" -OutFile SHA256SUMS
+(Get-FileHash $msi).Hash -eq ((Select-String -Path SHA256SUMS -Pattern $msi -SimpleMatch).Line -split ' ')[0]
+Start-Process msiexec.exe -Wait -ArgumentList '/i', $msi, '/qn', '/l*v', 'install.log'
+```
+
+確認の結果は `True` になる必要があります。その後:
+
+- **アップデート**: 新しい MSI を同じ行でインストールします。インストール済みのバージョンを置き換え、各ユーザーの設定とトークンは残ります。ブリッジは新しいバージョンの確認を続けますが、**インストールして再起動** の代わりに **この PC の更新は管理者がインストールします** と表示します。
+- **COM ポート**: MSI はブリッジの COM ポート用ドライバーをインストールしません。必要なユーザーは、ソフトウェアのエントリからインストールします ([シリアルコントローラー](/ja/bridge/serial))。Windows が管理者の許可を求めます。
+- **各ユーザー** は自分の API トークンでログインし、自分で **Windows と同時に起動** をオンにします。
+- **アンインストール**: `msiexec /x NortifStationBridge_0.1.3_x64_en-US.msi /qn`、または Windows の **設定** › **アプリ** から ([アンインストール](#uninstall) を参照)。
+
 ## 3. 初回起動
 
 初回起動は 3 つのステップです。
@@ -70,10 +90,12 @@ Nortif Station Bridge のインストーラーを実行して手順に従い、�
 
 Windows と一緒にブリッジを起動するには、[設定 › アプリ](/ja/bridge/settings#app) で **Windows と同時に起動** をオンにします。
 
-## アンインストール
+## アンインストール [#uninstall]
 
 Windows の **設定** › **アプリ** › **インストールされているアプリ** で **Nortif Station Bridge** › **アンインストール** を選びます。アンインストーラーはブリッジを削除し、この PC から API トークンを消去します。設定は次回のインストールのために残ります。設定も消すには **アプリケーションデータを削除する** にチェックを入れます。
 
 トークン自体は有効期限まで Nortif Control で有効なままです。すぐにアクセスを止めるには、Nortif Control › **設定** › **API** でトークンを失効させます。
 
 ブリッジからインストールした更新ではトークンが残ります。新しいバージョンを手動でインストールし、**インストールする前にアンインストールする** を選んだ場合は、その後もう一度ログインしてください。
+
+**MSI でインストールした場合** (すべてのユーザー向け): アンインストールすると、アンインストールした Windows ユーザーの API トークンが消去されます。PC のほかのユーザーのトークンはそれぞれの資格情報マネージャーに残ります。IT がシステムアカウントでサイレントアンインストールした場合 (管理ツールからなど) は、どのトークンも消去されません。アクセスを止めるには、Nortif Control › **設定** › **API** でトークンを失効させます。新しい MSI での更新では、すべてのトークンが残ります。

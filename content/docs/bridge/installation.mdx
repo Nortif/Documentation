@@ -22,6 +22,26 @@ The installer sets up the bridge for your Windows user only, without administrat
 
 At the end, the installer asks whether you will connect software through COM ports (Ham Radio Deluxe, SatPC32, Logger32). **Yes** installs the driver for the bridge's COM ports: Windows asks for administrator permission, and every USB device restarts for a moment, so first stop the programs and services that use a USB serial port (such as uRouter) and switch off their devices. **No** skips it: you can install it later from the entry of your software ([serial controllers](/en/bridge/serial)).
 
+### For every user of a PC (IT) [#msi]
+
+On PCs managed by an IT department, the bridge can also be installed with an MSI package, once for every Windows user of the PC. It installs in `C:\Program Files\Nortif Station Bridge` and needs administrator rights: run these lines in PowerShell as administrator. The package's dialogs are in English; the bridge itself follows each user's language.
+
+```powershell
+$v = '0.1.3'
+$msi = "NortifStationBridge_${v}_x64_en-US.msi"
+Invoke-WebRequest "https://downloads.nortif.com/station-bridge/$v/$msi" -OutFile $msi
+Invoke-WebRequest "https://downloads.nortif.com/station-bridge/$v/SHA256SUMS" -OutFile SHA256SUMS
+(Get-FileHash $msi).Hash -eq ((Select-String -Path SHA256SUMS -Pattern $msi -SimpleMatch).Line -split ' ')[0]
+Start-Process msiexec.exe -Wait -ArgumentList '/i', $msi, '/qn', '/l*v', 'install.log'
+```
+
+The check must answer `True`. Then:
+
+- **Updates**: install the newer MSI with the same lines. It replaces the installed version and keeps every user's settings and token. The bridge still checks for new versions, but shows **Your administrator installs updates on this PC** instead of **Install and restart**.
+- **COM ports**: the MSI does not install the driver for the bridge's COM ports. A user who needs it installs it from the entry of their software ([serial controllers](/en/bridge/serial)); Windows asks for administrator permission.
+- **Each user** signs in with their own API token and switches on **Start with Windows** for themselves.
+- **Uninstall**: `msiexec /x NortifStationBridge_0.1.3_x64_en-US.msi /qn`, or from Windows **Settings** › **Apps** (see [Uninstall](#uninstall)).
+
 ## 3. First start
 
 The first start takes three steps.
@@ -70,10 +90,12 @@ Closing the window keeps the bridge running in the Windows notification area. It
 
 To start the bridge with Windows, switch on **Start with Windows** in [Settings › App](/en/bridge/settings#app).
 
-## Uninstall
+## Uninstall [#uninstall]
 
 In Windows **Settings** › **Apps** › **Installed apps**, choose **Nortif Station Bridge** › **Uninstall**. The uninstaller removes the bridge and deletes its API token from this PC. Your settings stay for a later installation; tick **Delete the application data** to remove them too.
 
 The token itself stays valid in Nortif Control until it expires. To end its access at once, revoke it in Nortif Control › **Settings** › **API**.
 
 Updates installed from the bridge keep the token. If you install a new version by hand and choose **Uninstall before installing**, sign in again afterwards.
+
+**Installed with the MSI** (for every user): uninstalling deletes the API token of the Windows user who uninstalls. The tokens of the PC's other users stay in their Credential Manager, and a silent uninstall that IT runs as the system account (for example from a management tool) deletes none. To end their access, revoke them in Nortif Control › **Settings** › **API**. Updates with a newer MSI keep every token.
