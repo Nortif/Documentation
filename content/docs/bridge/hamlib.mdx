@@ -1,13 +1,13 @@
 ---
 title: "Gpredict and other Hamlib software"
-description: "Track satellites and turn your antennas from Gpredict, CQRLOG, QLog and any software with a Hamlib rotctld connection."
+description: "Track satellites and turn your antennas from Gpredict, CQRLOG, QLog, SDRangel and any software with a Hamlib rotctld connection."
 ---
 
-The bridge answers like Hamlib's `rotctld`, the network rotator server that Gpredict, CQRLOG, QLog and many other programs know. One entry serves one antenna, on its own TCP port (4533 by default).
+The bridge answers like Hamlib's `rotctld`, the network rotator server that Gpredict, CQRLOG, QLog, SDRangel and many other programs know. One entry serves one antenna, on its own TCP port (4533 by default).
 
 ## Set up the bridge
 
-In **Software**, check that the **Gpredict** entry (TCP 4533) serves the antenna you want and is **Listening**. To add one, choose **Add software** › **Gpredict** (or **CQRLOG**, **QLog**) and the antenna; for a second antenna, add it again: the bridge proposes the next free port, for example 4534. For another Hamlib program, choose **Other bridge** with the protocol **Hamlib rotctld**.
+In **Software**, check that the **Gpredict** entry (TCP 4533) serves the antenna you want and is **Listening**. To add one, choose **Add software** › **Gpredict** (or **CQRLOG**, **QLog**, **SDRangel**) and the antenna; for a second antenna, add it again: the bridge proposes the next free port, for example 4534. For another Hamlib program, choose **Other bridge** with the protocol **Hamlib rotctld**.
 
 An antenna with an elevation rotator moves in azimuth and elevation; an antenna without one ignores the elevation and reports 0°.
 
@@ -59,6 +59,24 @@ QLog runs on Windows, Linux and macOS: on the bridge's PC, or on another compute
    <ProgramShot name="qlog-rotator-widget" alt="QLog Rotator: connected, profile Bridge, user buttons EU and JA, Goto, QSO LP and the globe" />
 
 QLog has no **Stop** button: to stop the antenna, use Nortif Control or the Drive. If the power button does not turn green, QLog is not connected: check **Host Name** and **Port**, that the entry is **Listening** and, from another computer, that its address is allowed.
+
+## SDRangel [#sdrangel]
+
+SDRangel runs on Windows, Linux and macOS: on the bridge's PC, or on another computer of your network. Its **Rotator Controller** reaches the bridge as Hamlib's `rotctld` over TCP: it turns to the azimuth and elevation you type, or follows a satellite, the Sun, the Moon or a star from SDRangel's trackers.
+
+1. In the bridge, choose **Add software** › **SDRangel** and the antenna. If SDRangel runs on another computer, allow it in [Settings › Network](/en/bridge/settings#network).
+2. In SDRangel, open **Available features** with the add-feature button of the workspace toolbar, choose **Rotator Controller** and press **Apply**.
+3. Under the Rotator Controller's **Settings**, choose **Protocol** **rotctld** and **Connection** **TCP**. Set **Host** to `127.0.0.1` when SDRangel runs on the bridge's PC, or to the address of the bridge's PC (for example `192.168.1.20`), and **Port** to the port of the entry (4533).
+4. Set **Azimuth min** to `0`, **Azimuth max** to `360`, **Elevation min** to `0` and **Elevation max** to `90`. With SDRangel's own maximums (450° and 180°) it can send a target outside the antenna's range: the bridge refuses it, and SDRangel shows a "rotctld error" and stops.
+
+   <ProgramShot name="sdrangel-rotator" alt="SDRangel Rotator Controller: Protocol rotctld, Connection TCP, Host 192.168.1.20, Port 4533, Azimuth max 360, Elevation max 90, Track on with a Star Tracker following the Sun" />
+
+5. To point by hand, set **Azimuth** and **Elevation** first, then press Start (▶): the antenna turns, and the numbers next to Azimuth and Elevation show its position. While it runs, each number you type is sent at once: typing `200` turns to 2°, then 20°, then 200°. Stop, set the new target, then start again.
+6. To track, add a **Satellite Tracker** or a **Star Tracker** in the same way, set your location (for example Denver, 39.7392, −104.9903) and the target (a satellite, or the Sun), and start it. In the Rotator Controller, tick **Track** and choose that tracker (for example `F:2 StarTracker`), then press Start: the antenna follows the target, each time it moves by more than **Tolerance** (1°).
+
+   <ProgramShot name="sdrangel-star-tracker" alt="SDRangel Star Tracker: latitude 39.7392, longitude -104.9903, target Sun at azimuth 129°28' and elevation 8°24'" />
+
+SDRangel's Stop (■) only stops sending and closes the connection: the antenna still goes to the last target. To stop the antenna, use Nortif Control or the Drive. If SDRangel shows a "rotctld error" and stops, the target was outside the antenna's range: check **Azimuth max** and **Elevation max**. If the antenna does not turn, check **Host** and **Port**, that the entry is **Listening** and, from another computer, that its address is allowed.
 
 ## Other Hamlib software
 

@@ -1,13 +1,13 @@
 ---
 title: "Gpredict などの Hamlib ソフトウェア"
-description: "Gpredict、CQRLOG、QLog など、Hamlib の rotctld 接続を持つソフトウェアから衛星を追尾し、アンテナを回します。"
+description: "Gpredict、CQRLOG、QLog、SDRangel など、Hamlib の rotctld 接続を持つソフトウェアから衛星を追尾し、アンテナを回します。"
 ---
 
-ブリッジは Hamlib の `rotctld` として応答します。これは Gpredict、CQRLOG、QLog など多くのソフトウェアが対応しているネットワーク型のローテーターサーバーです。1 つのエントリが 1 本のアンテナに対応し、専用の TCP ポート (初期値 4533) を使います。
+ブリッジは Hamlib の `rotctld` として応答します。これは Gpredict、CQRLOG、QLog、SDRangel など多くのソフトウェアが対応しているネットワーク型のローテーターサーバーです。1 つのエントリが 1 本のアンテナに対応し、専用の TCP ポート (初期値 4533) を使います。
 
 ## ブリッジの設定
 
-**ソフトウェア** で、**Gpredict** (TCP 4533) のエントリが目的のアンテナに対応し、**待ち受け中** であることを確認します。追加するには **ソフトウェアを追加** › **Gpredict** (または **CQRLOG**、**QLog**) とアンテナを選びます。2 本目のアンテナにはもう一度追加すると、ブリッジが次の空きポート (例: 4534) を提案します。その他の Hamlib ソフトウェアには、プロトコル **Hamlib rotctld** の **その他のブリッジ** を選びます。
+**ソフトウェア** で、**Gpredict** (TCP 4533) のエントリが目的のアンテナに対応し、**待ち受け中** であることを確認します。追加するには **ソフトウェアを追加** › **Gpredict** (または **CQRLOG**、**QLog**、**SDRangel**) とアンテナを選びます。2 本目のアンテナにはもう一度追加すると、ブリッジが次の空きポート (例: 4534) を提案します。その他の Hamlib ソフトウェアには、プロトコル **Hamlib rotctld** の **その他のブリッジ** を選びます。
 
 仰角ローテーターのあるアンテナは方位角と仰角の両方で動きます。仰角ローテーターのないアンテナは仰角を無視し、0° を返します。
 
@@ -59,6 +59,24 @@ QLog は Windows、Linux、macOS で動きます。ブリッジの PC でも、�
    <ProgramShot name="qlog-rotator-widget" alt="QLog の Rotator: 接続中、プロファイル Bridge、ユーザーボタン EU と JA、Goto、QSO LP と地球儀" />
 
 QLog には **Stop** ボタンがありません。アンテナを止めるには Nortif Control か Drive を使います。電源ボタンが緑にならない場合、QLog はつながっていません。**Host Name** と **Port**、エントリが **待ち受け中** であること、別のコンピューターからならそのアドレスが許可されていることを確認します。
+
+## SDRangel [#sdrangel]
+
+SDRangel は Windows、Linux、macOS で動きます。ブリッジの PC でも、ネットワーク上の別のコンピューターでも使えます。**Rotator Controller** が TCP で Hamlib の `rotctld` としてブリッジにつながり、入力した方位角と仰角に回すか、SDRangel のトラッカーで衛星、太陽、月、恒星を追尾します。
+
+1. ブリッジで **ソフトウェアを追加** › **SDRangel** とアンテナを選びます。SDRangel が別のコンピューターで動く場合は、[設定 › ネットワーク](/ja/bridge/settings#network) でそのコンピューターを許可します。
+2. SDRangel で、ワークスペースのツールバーにある機能追加ボタンで **Available features** を開き、**Rotator Controller** を選んで **Apply** を押します。
+3. Rotator Controller の **Settings** で **Protocol** に **rotctld**、**Connection** に **TCP** を選びます。SDRangel がブリッジの PC で動く場合は **Host** を `127.0.0.1`、それ以外はブリッジの PC のアドレス (例: `192.168.1.20`) にし、**Port** をエントリのポート (4533) にします。
+4. **Azimuth min** を `0`、**Azimuth max** を `360`、**Elevation min** を `0`、**Elevation max** を `90` にします。SDRangel 自身の最大値 (450° と 180°) のままだと、アンテナの範囲外の目標を送ることがあります。ブリッジはそれを拒否し、SDRangel は「rotctld error」を表示して停止します。
+
+   <ProgramShot name="sdrangel-rotator" alt="SDRangel の Rotator Controller: Protocol rotctld、Connection TCP、Host 192.168.1.20、Port 4533、Azimuth max 360、Elevation max 90、Star Tracker で太陽を追尾する Track がオン" />
+
+5. 手動で向けるには、先に **Azimuth** と **Elevation** を設定してから Start (▶) を押します。アンテナが回り、Azimuth と Elevation の横の数字が現在の位置を示します。動作中は入力した数字がすぐに送られます。`200` と入力すると 2°、20°、200° の順に回ります。止めてから新しい目標を設定し、もう一度開始します。
+6. 追尾するには、同じ方法で **Satellite Tracker** か **Star Tracker** を追加し、場所 (例: Denver、39.7392、−104.9903) と目標 (衛星や太陽) を設定して開始します。Rotator Controller で **Track** にチェックを入れ、そのトラッカー (例: `F:2 StarTracker`) を選んで Start を押すと、目標が **Tolerance** (1°) より大きく動くたびにアンテナが追従します。
+
+   <ProgramShot name="sdrangel-star-tracker" alt="SDRangel の Star Tracker: 緯度 39.7392、経度 -104.9903、目標は方位角 129°28'、仰角 8°24' の太陽" />
+
+SDRangel の Stop (■) は送信をやめて接続を閉じるだけで、アンテナは最後の目標まで動き続けます。アンテナを止めるには Nortif Control か Drive を使います。SDRangel が「rotctld error」を表示して停止した場合、目標がアンテナの範囲外でした。**Azimuth max** と **Elevation max** を確認します。アンテナが回らない場合は、**Host** と **Port**、エントリが **待ち受け中** であること、別のコンピューターからならそのアドレスが許可されていることを確認します。
 
 ## その他の Hamlib ソフトウェア
 

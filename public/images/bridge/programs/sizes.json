@@ -158,5 +158,13 @@
   "qlog-rotator-widget": [
     410,
     220
+  ],
+  "sdrangel-rotator": [
+    364,
+    352
+  ],
+  "sdrangel-star-tracker": [
+    637,
+    330
   ]
 }
