@@ -1,15 +1,21 @@
 ---
 title: "Stream Deck"
-description: "Turn your antenna from an Elgato Stream Deck: one key per preset, a bearing or Stop, with the live position drawn on the keys."
+description: "Turn your antenna from an Elgato Stream Deck: presets, bearings, Turn, Stop, Parking and a keypad, with big numbers you can read from across the room."
 ---
 
-The Antenna Rotator plugin for the [Elgato Stream Deck](https://www.elgato.com/stream-deck) turns your antenna with one press: a key for each preset, a key for a bearing you choose and a Stop key. Each key draws where the antenna points, live. The plugin uses the [Nortif Control REST API](/en/interfaces/control-api) with your API token; no programming is needed.
+The Antenna Rotator plugin for the [Elgato Stream Deck](https://www.elgato.com/stream-deck) turns your antenna with one press. The keys show big numbers and words, so you can read them from across the room: what each key does, and where the antenna points, live. The plugin uses the [Nortif Control REST API](/en/interfaces/control-api) with your API token; no programming is needed.
 
 | Action | What the key does |
 |---|---|
 | **Preset** | Sends the antenna to one of the Drive's presets. |
-| **Bearing** | Sends the antenna to an azimuth and an elevation you choose. |
+| **Bearing** | Sends the antenna to 0, 45, 90, 135, 180, 225, 270 or 315°, or to an azimuth and an elevation you type. |
+| **Turn** | Turns left, right, up or down: one step per press, on and on while you hold it. |
 | **Stop** | Stops every rotator of the Drive at once. |
+| **Parking** | Sends the antenna to the Drive's parking preset. |
+| **Keypad** | One key of a keypad: a digit, the decimal separator, Delete, or **Go**, which sends the bearing you typed. |
+| **Position** | Shows the antenna's azimuth and elevation. |
+
+<StreamDeckShot name="keys-target.en" alt="Fifteen keys: the presets Europe, Japan and USA, Parking and Stop; the bearings 0° to 315°, the position 45° and 10°, and Turn right. The antenna is at Europe and 45°: those two keys are lighter, with a blue outline." />
 
 ## Install
 
@@ -26,47 +32,84 @@ In Nortif Control, open your avatar menu › **Settings** › **API** and choose
 ## 2. Place a key
 
 1. In Stream Deck, open **Actions** and type `Rotator` in the search field.
-2. Drag **Preset**, **Bearing** or **Stop** onto a key. Its settings open under the keys.
+2. Drag an action onto a key. Its settings open under the keys.
 3. Paste the token in **API token**. Under it, **Account** shows **Signed in as** with your name and callsign.
 4. Choose the **Station** and the **Drive** the key moves.
 
 You paste the token once: every key of the plugin uses it. Stream Deck keeps it on this computer, apart from the key settings, so it is not in the profiles you export or share.
 
-<StreamDeckShot name="overview.en" alt="Stream Deck with the keys Europe, 200° · 30° and Tower, the settings of the Preset key and the Antenna Rotator actions" />
+<StreamDeckShot name="overview.en" alt="Stream Deck with fifteen Antenna Rotator keys, the settings of the Preset key Europe and the seven Antenna Rotator actions" />
+
+A Stream Deck with 15 keys holds, for example, three presets, Parking and Stop in the top row, then the eight bearings, the position and a Turn key, as in the picture. A second page can hold a keypad.
 
 ## 3. Set up the keys
 
 ### Preset
 
-Choose the **Preset**. The list shows the Drive's presets; you create and edit them in Nortif Control. The key shows the preset's name.
+Choose the **Preset**. The list shows the Drive's presets; you create and edit them in Nortif Control. The key shows the preset's icon, its name, its targets and the rotators it moves (**AZ**, **EL**).
+
+<StreamDeckShot name="preset.en" alt="The settings of a Preset key: API token, account, Station Home, Drive Tower and Preset Europe" />
 
 ### Bearing
 
-Enter the **Azimuth** (0 to 360°) and the **Elevation** (0 to 180°). Leave a field empty to move only the other axis: an empty elevation turns only the azimuth. The key shows the bearing, for example **200° · 30°**.
+Choose the **Bearing**: 0° (N), 45° (NE) and so on to 315° (NW). To send another azimuth, choose **Other…** and type it in **Azimuth** (0 to 360°). Type an **Elevation** (0 to 180°) to move the elevation too; leave it empty to turn only the azimuth.
+
+The key shows the bearing in big numbers, the compass point under it and a small arrow pointing that way.
 
 **Elevation** appears only for a Drive with an elevation rotator. On a Drive with two azimuth rotators, choose the **Rotator** the key turns.
 
-<StreamDeckShot name="bearing.en" alt="The settings of a Bearing key: API token, account, Station Home, Drive Tower, Azimuth 200 and Elevation 30" />
+<StreamDeckShot name="bearing.en" alt="The settings of a Bearing key: API token, account, Station Home, Drive Tower, Bearing 45° NE and an empty Elevation" />
+
+### Turn
+
+Choose the **Direction** (**Left**, **Right**, **Up** or **Down**) and the **Step** (1 to 45°, 10° by default).
+
+- **Press** the key: the antenna turns one step from where it is.
+- **Hold** the key: the antenna turns until you let go, then stops.
+
+The key shows the live azimuth (Left and Right) or elevation (Up and Down). The antenna stops at the end of the rotator's operational range. **Up** and **Down** need an elevation rotator: without one, the key shows **No elevation**.
+
+<StreamDeckShot name="turn.en" alt="The settings of a Turn key: API token, account, Station Home, Drive Tower, Direction Right and Step 10°" />
 
 ### Stop
 
-Stop needs only the **Station** and the **Drive**. The key shows the Drive's name.
+Stop needs only the **Station** and the **Drive**. It stops every rotator of the Drive.
 
 <StreamDeckShot name="stop.en" alt="The settings of a Stop key: API token, account, Station Home and Drive Tower" />
 
+### Parking
+
+Parking sends the antenna to the Drive's parking preset: the preset with **Parking** switched on in Nortif Control (see [set a parking preset](/en/control/drive-settings#parking)). In **Rotators**, keep **All rotators**, or choose one rotator when the Drive has a parking preset for each. Without a parking preset, the key shows **No Parking preset**.
+
+<StreamDeckShot name="parking.en" alt="The settings of a Parking key: API token, account, Station Home, Drive Tower and Rotators All rotators" />
+
+### Keypad
+
+A keypad is made of several Keypad keys: for each one, choose the **Key**.
+
+- **0** to **9** and the **Decimal separator** type a bearing: up to three digits and one decimal, for example `123.5`.
+- **Delete** removes the last character.
+- **Go** shows what you typed and sends it. Choose its **Station**, **Drive** and **Axis** (**Azimuth** or **Elevation**). Each axis needs its own Go key.
+
+The keypad keys of one Stream Deck type one value, whatever page they are on. The value is cleared after 15 seconds without a press. After a press of **Go**, the key shows **Sent** for 2 seconds. A value outside the axis's range (0 to 360° for the azimuth, up to the elevation rotator's top limit) turns the Go key red and shows the range; **Go** does not send it.
+
+<StreamDeckShot name="keys-keypad.en" alt="A keypad page: the digits 7, 8 and 9, Delete and Stop; 4, 5, 6, the decimal separator and the Go key for the azimuth; 1, 2, 3, 0 and the position" />
+
+<StreamDeckShot name="keypad.en" alt="The settings of a Go key: API token, account, Key Go, Station Home, Drive Tower and Axis Azimuth" />
+
+### Position
+
+Position shows where the antenna points: the azimuth, and the elevation under it on a Drive with an elevation rotator. While the antenna turns, the numbers turn blue. Pressing the key does nothing.
+
+<StreamDeckShot name="position.en" alt="The settings of a Position key: API token, account, Station Home and Drive Tower" />
+
 ## What the keys show
 
-Preset and Bearing keys draw a small compass rose, with north up:
+- While a key's move runs, the key has a thick blue outline, and a **Turn** key turns blue. **Stop** has a white outline while any rotator of the Drive turns.
+- When the antenna is at a Preset's or a Bearing's target, the key turns lighter, with a thin blue outline.
+- **Turn** and **Position** keys show the live position; **Go** shows the value you typed.
 
-- the antenna's azimuth as a blue needle, and its elevation in degrees under the centre;
-- the key's own target as a green mark outside the ring;
-- when the antenna is at the key's target, the ring turns blue.
-
-The Stop key is a red square. While a rotator turns, the square has a white outline.
-
-<StreamDeckShot name="keys-moving.en" alt="The keys while the antenna turns towards Europe: the needle on its way to the green mark, and the Stop key with a white outline" />
-
-<StreamDeckShot name="keys-target.en" alt="The keys with the antenna at Europe: the needle on the green mark and the ring of the Europe key blue" />
+<StreamDeckShot name="keys-moving.en" alt="The keys while the antenna turns towards Europe: Europe and 45° with a blue outline, the position in blue and Stop with a white outline" />
 
 The keys follow the Drive as soon as it reports a change, with no polling. When a key cannot show the antenna, it says why:
 
@@ -81,13 +124,16 @@ The keys follow the Drive as soon as it reports a change, with no polling. When 
 | **Not found** | The station or the Drive no longer exists. Choose another one. |
 | **Drive offline** | The Drive is not connected to Nortif Control. |
 | **Fault** | A rotator of the Drive reports a fault. Clear it in Nortif Control. |
+| **No Parking preset** | The Drive has no preset with **Parking** switched on. |
+| **No elevation** | An **Up** or **Down** key on a Drive without an elevation rotator. |
 
 When you press a key and the move cannot be sent, the key shows Stream Deck's warning triangle.
 
 ### How moves are sent
 
-- **Preset** and **Stop** are sent at once. **Stop** always goes first.
-- **Bearing**: at most one move every 2 seconds per Drive; when the time comes, the latest bearing goes out. A move closer than 1° to the last one is not sent again, and a move that cannot leave within 10 seconds is dropped, never sent late.
+- **Preset**, **Parking** and **Stop** are sent at once. **Stop** always goes first.
+- **Bearing**, **Turn** and **Go**: at most one move every 2 seconds per Drive; when the time comes, the latest target goes out. A move closer than 1° to the last one is not sent again, and a move that cannot leave within 10 seconds is dropped, never sent late.
+- A held **Turn** key keeps its target a little ahead of the antenna and sends **Stop** when you let go. If the rotator moves the other way, for example because it has to go round past an end, the key stops it at once and shows the warning triangle.
 - When Nortif Control answers "too many requests", the plugin waits the time it asks for and tries again.
 
 ## Limits
@@ -104,4 +150,5 @@ Each token may send 120 requests and 60 commands a minute and keep two live conn
 | "Station or Drive not found" | The station or the Drive was removed. Choose **Refresh**, then another station or Drive. |
 | "Too many requests, try again in a moment" | The token's limits are reached, often because other programs use it too. Wait a moment, or give each program its own token. |
 | A new preset or Drive is missing from the list | Choose **Refresh**: the lists are read again from Nortif Control. |
+| **Go** does not send the value | The value is outside the axis's range, or more than 15 seconds passed since the last key: type it again. |
 | The key shows the warning triangle when pressed | The move was not sent or the Drive refused it: the key's text usually says why. The [errors](/en/interfaces/control-api/errors) page explains Nortif Control's codes. |

@@ -1,15 +1,21 @@
 ---
 title: "Stream Deck"
-description: "Tournez votre antenne depuis un Elgato Stream Deck : une touche par préréglage, une direction ou Stop, avec la position en direct dessinée sur les touches."
+description: "Tournez votre antenne depuis un Elgato Stream Deck : préréglages, directions, Tourner, Stop, Parking et un pavé numérique, avec de grands chiffres lisibles depuis l’autre bout de la pièce."
 ---
 
-Le plugin Antenna Rotator pour l’[Elgato Stream Deck](https://www.elgato.com/stream-deck) tourne votre antenne d’une simple pression : une touche pour chaque préréglage, une touche pour la direction de votre choix et une touche Stop. Chaque touche dessine où pointe l’antenne, en direct. Le plugin utilise l’[API REST de Nortif Control](/fr/interfaces/control-api) avec votre jeton d’API ; aucune programmation n’est nécessaire.
+Le plugin Antenna Rotator pour l’[Elgato Stream Deck](https://www.elgato.com/stream-deck) tourne votre antenne d’une simple pression. Les touches affichent de grands chiffres et de grands mots, lisibles depuis l’autre bout de la pièce : ce que fait chaque touche, et où pointe l’antenne, en direct. Le plugin utilise l’[API REST de Nortif Control](/fr/interfaces/control-api) avec votre jeton d’API ; aucune programmation n’est nécessaire.
 
 | Action | Ce que fait la touche |
 |---|---|
 | **Préréglage** | Envoie l’antenne vers l’un des préréglages du Drive. |
-| **Direction** | Envoie l’antenne vers l’azimut et l’élévation de votre choix. |
+| **Direction** | Envoie l’antenne à 0, 45, 90, 135, 180, 225, 270 ou 315°, ou vers un azimut et une élévation que vous saisissez. |
+| **Tourner** | Tourne à gauche, à droite, vers le haut ou vers le bas : un pas par pression, en continu tant que vous la maintenez. |
 | **Stop** | Arrête d’un coup tous les rotors du Drive. |
+| **Parking** | Envoie l’antenne vers le préréglage de parking du Drive. |
+| **Pavé numérique** | Une touche d’un pavé numérique : un chiffre, le séparateur décimal, Effacer, ou **Aller**, qui envoie la direction saisie. |
+| **Position** | Affiche l’azimut et l’élévation de l’antenne. |
+
+<StreamDeckShot name="keys-target.fr" alt="Quinze touches : les préréglages Europe, Japan et USA, Parking et Stop ; les directions de 0° à 315°, la position 45° et 10°, et Tourner à droite. L’antenne est sur Europe et 45° : ces deux touches sont plus claires, avec un contour bleu." />
 
 ## Installation
 
@@ -26,47 +32,84 @@ Dans Nortif Control, ouvrez le menu de votre avatar › **Paramètres** › **AP
 ## 2. Placer une touche
 
 1. Dans Stream Deck, ouvrez **Actions** et tapez `Rotator` dans le champ de recherche.
-2. Faites glisser **Préréglage**, **Direction** ou **Stop** sur une touche. Ses réglages s’ouvrent sous les touches.
+2. Faites glisser une action sur une touche. Ses réglages s’ouvrent sous les touches.
 3. Collez le jeton dans **Jeton d’API**. En dessous, **Compte** affiche **Connecté en tant que** avec votre nom et votre indicatif.
 4. Choisissez la **Station** et le **Drive** que la touche fait tourner.
 
 Vous collez le jeton une seule fois : toutes les touches du plugin l’utilisent. Stream Deck le garde sur cet ordinateur, à part des réglages des touches : il ne figure donc pas dans les profils que vous exportez ou partagez.
 
-<StreamDeckShot name="overview.fr" alt="Stream Deck avec les touches Europe, 200° · 30° et Tower, les réglages de la touche Préréglage et les actions d’Antenna Rotator" />
+<StreamDeckShot name="overview.fr" alt="Stream Deck avec quinze touches d’Antenna Rotator, les réglages de la touche Préréglage Europe et les sept actions d’Antenna Rotator" />
+
+Un Stream Deck de 15 touches accueille par exemple trois préréglages, Parking et Stop sur la rangée du haut, puis les huit directions, la position et une touche Tourner, comme sur l’image. Une deuxième page peut accueillir un pavé numérique.
 
 ## 3. Régler les touches
 
 ### Préréglage
 
-Choisissez le **Préréglage**. La liste montre les préréglages du Drive ; vous les créez et les modifiez dans Nortif Control. La touche affiche le nom du préréglage.
+Choisissez le **Préréglage**. La liste montre les préréglages du Drive ; vous les créez et les modifiez dans Nortif Control. La touche affiche l’icône du préréglage, son nom, ses cibles et les rotors qu’il déplace (**AZ**, **EL**).
+
+<StreamDeckShot name="preset.fr" alt="Les réglages d’une touche Préréglage : jeton d’API, compte, station Home, Drive Tower et préréglage Europe" />
 
 ### Direction
 
-Saisissez l’**Azimut** (0 à 360°) et l’**Élévation** (0 à 180°). Laissez un champ vide pour ne déplacer que l’autre axe : sans élévation, seul l’azimut tourne. La touche affiche la direction, par exemple **200° · 30°**.
+Choisissez la **Direction** : 0° (N), 45° (NE) et ainsi de suite jusqu’à 315° (NO). Pour envoyer un autre azimut, choisissez **Autre…** et saisissez-le dans **Azimut** (0 à 360°). Saisissez une **Élévation** (0 à 180°) pour déplacer aussi l’élévation ; laissez-la vide pour ne tourner que l’azimut.
+
+La touche affiche la direction en grands chiffres, le point cardinal en dessous et une petite flèche qui pointe dans ce sens.
 
 **Élévation** n’apparaît que pour un Drive avec un rotor d’élévation. Sur un Drive avec deux rotors d’azimut, choisissez le **Rotor** que la touche fait tourner.
 
-<StreamDeckShot name="bearing.fr" alt="Les réglages d’une touche Direction : jeton d’API, compte, station Home, Drive Tower, azimut 200 et élévation 30" />
+<StreamDeckShot name="bearing.fr" alt="Les réglages d’une touche Direction : jeton d’API, compte, station Home, Drive Tower, direction 45° NE et élévation vide" />
+
+### Tourner
+
+Choisissez le **Sens** (**Gauche**, **Droite**, **Haut** ou **Bas**) et le **Pas** (1 à 45°, 10° par défaut).
+
+- **Appuyez** sur la touche : l’antenne tourne d’un pas depuis sa position.
+- **Maintenez** la touche : l’antenne tourne jusqu’à ce que vous la relâchiez, puis s’arrête.
+
+La touche affiche l’azimut en direct (Gauche et Droite) ou l’élévation (Haut et Bas). L’antenne s’arrête au bout de la plage utile du rotor. **Haut** et **Bas** demandent un rotor d’élévation : sans lui, la touche affiche **Pas d’élévation**.
+
+<StreamDeckShot name="turn.fr" alt="Les réglages d’une touche Tourner : jeton d’API, compte, station Home, Drive Tower, sens Droite et pas 10°" />
 
 ### Stop
 
-Stop n’a besoin que de la **Station** et du **Drive**. La touche affiche le nom du Drive.
+Stop n’a besoin que de la **Station** et du **Drive**. La touche arrête tous les rotors du Drive.
 
 <StreamDeckShot name="stop.fr" alt="Les réglages d’une touche Stop : jeton d’API, compte, station Home et Drive Tower" />
 
+### Parking
+
+Parking envoie l’antenne vers le préréglage de parking du Drive : le préréglage où **Parking** est activé dans Nortif Control (voir [créer un préréglage de parking](/fr/control/drive-settings#parking)). Dans **Rotors**, gardez **Tous les rotors**, ou choisissez un rotor quand le Drive a un préréglage de parking pour chacun. Sans préréglage de parking, la touche affiche **Aucun préréglage Parking**.
+
+<StreamDeckShot name="parking.fr" alt="Les réglages d’une touche Parking : jeton d’API, compte, station Home, Drive Tower et rotors Tous les rotors" />
+
+### Pavé numérique
+
+Un pavé numérique se compose de plusieurs touches Pavé numérique : pour chacune, choisissez la **Touche**.
+
+- **0** à **9** et le **Séparateur décimal** saisissent une direction : jusqu’à trois chiffres et une décimale, par exemple `123,5`.
+- **Effacer** retire le dernier caractère.
+- **Aller** affiche ce que vous avez saisi et l’envoie. Choisissez sa **Station**, son **Drive** et son **Axe** (**Azimut** ou **Élévation**). Chaque axe a besoin de sa propre touche Aller.
+
+Les touches du pavé numérique d’un même Stream Deck saisissent une seule valeur, quelle que soit leur page. La valeur s’efface après 15 secondes sans pression. Après une pression sur **Aller**, la touche affiche **Envoyé** pendant 2 secondes. Une valeur hors de la plage de l’axe (0 à 360° pour l’azimut, jusqu’à la limite haute du rotor d’élévation) met la touche Aller en rouge et affiche la plage ; **Aller** ne l’envoie pas.
+
+<StreamDeckShot name="keys-keypad.fr" alt="Une page de pavé numérique : les chiffres 7, 8 et 9, Effacer et Stop ; 4, 5, 6, le séparateur décimal et la touche Aller pour l’azimut ; 1, 2, 3, 0 et la position" />
+
+<StreamDeckShot name="keypad.fr" alt="Les réglages d’une touche Aller : jeton d’API, compte, touche Aller, station Home, Drive Tower et axe Azimut" />
+
+### Position
+
+Position affiche où pointe l’antenne : l’azimut et, sur un Drive avec un rotor d’élévation, l’élévation en dessous. Pendant que l’antenne tourne, les chiffres deviennent bleus. Appuyer sur la touche ne fait rien.
+
+<StreamDeckShot name="position.fr" alt="Les réglages d’une touche Position : jeton d’API, compte, station Home et Drive Tower" />
+
 ## Ce que montrent les touches
 
-Les touches Préréglage et Direction dessinent une petite rose des vents, nord en haut :
+- Tant que le déplacement d’une touche est en cours, la touche a un contour bleu épais, et une touche **Tourner** devient bleue. **Stop** a un contour blanc tant qu’un rotor du Drive tourne.
+- Quand l’antenne est sur la cible d’un Préréglage ou d’une Direction, la touche s’éclaircit, avec un contour bleu fin.
+- Les touches **Tourner** et **Position** affichent la position en direct ; **Aller** affiche la valeur saisie.
 
-- l’azimut de l’antenne en aiguille bleue, et son élévation en degrés sous le centre ;
-- la cible de la touche en repère vert à l’extérieur de l’anneau ;
-- quand l’antenne est sur la cible de la touche, l’anneau devient bleu.
-
-La touche Stop est un carré rouge. Tant qu’un rotor tourne, le carré a un contour blanc.
-
-<StreamDeckShot name="keys-moving.fr" alt="Les touches pendant que l’antenne tourne vers Europe : l’aiguille en route vers le repère vert et la touche Stop avec un contour blanc" />
-
-<StreamDeckShot name="keys-target.fr" alt="Les touches avec l’antenne sur Europe : l’aiguille sur le repère vert et l’anneau de la touche Europe en bleu" />
+<StreamDeckShot name="keys-moving.fr" alt="Les touches pendant que l’antenne tourne vers Europe : Europe et 45° avec un contour bleu, la position en bleu et Stop avec un contour blanc" />
 
 Les touches suivent le Drive dès qu’il signale un changement, sans interrogation. Quand une touche ne peut pas montrer l’antenne, elle dit pourquoi :
 
@@ -81,13 +124,16 @@ Les touches suivent le Drive dès qu’il signale un changement, sans interrogat
 | **Introuvable** | La station ou le Drive n’existe plus. Choisissez-en un autre. |
 | **Drive hors ligne** | Le Drive n’est pas connecté à Nortif Control. |
 | **Défaut** | Un rotor du Drive signale un défaut. Effacez-le dans Nortif Control. |
+| **Aucun préréglage Parking** | Le Drive n’a aucun préréglage où **Parking** est activé. |
+| **Pas d’élévation** | Une touche **Haut** ou **Bas** sur un Drive sans rotor d’élévation. |
 
 Quand vous appuyez sur une touche et que le déplacement ne peut pas être envoyé, la touche affiche le triangle d’avertissement de Stream Deck.
 
 ### Comment les déplacements sont envoyés
 
-- **Préréglage** et **Stop** partent tout de suite. **Stop** passe toujours en premier.
-- **Direction** : au plus un déplacement toutes les 2 secondes par Drive ; le moment venu, la dernière direction part. Un déplacement à moins de 1° du précédent n’est pas renvoyé, et un déplacement qui ne peut pas partir dans les 10 secondes est abandonné, jamais envoyé en retard.
+- **Préréglage**, **Parking** et **Stop** partent tout de suite. **Stop** passe toujours en premier.
+- **Direction**, **Tourner** et **Aller** : au plus un déplacement toutes les 2 secondes par Drive ; le moment venu, la dernière cible part. Un déplacement à moins de 1° du précédent n’est pas renvoyé, et un déplacement qui ne peut pas partir dans les 10 secondes est abandonné, jamais envoyé en retard.
+- Une touche **Tourner** maintenue garde sa cible un peu en avant de l’antenne et envoie **Stop** quand vous la relâchez. Si le rotor tourne dans l’autre sens, par exemple parce qu’il doit faire le tour en passant par une extrémité, la touche l’arrête aussitôt et affiche le triangle d’avertissement.
 - Quand Nortif Control répond « trop de requêtes », le plugin attend le temps demandé et réessaie.
 
 ## Limites
@@ -104,4 +150,5 @@ Chaque jeton peut envoyer 120 requêtes et 60 commandes par minute et garder deu
 | « Station ou Drive introuvable » | La station ou le Drive a été supprimé. Choisissez **Actualiser**, puis une autre station ou un autre Drive. |
 | « Trop de requêtes, réessayez dans un instant » | Les limites du jeton sont atteintes, souvent parce que d’autres programmes l’utilisent aussi. Attendez un instant, ou donnez à chaque programme son propre jeton. |
 | Un nouveau préréglage ou Drive manque dans la liste | Choisissez **Actualiser** : les listes sont relues dans Nortif Control. |
+| **Aller** n’envoie pas la valeur | La valeur est hors de la plage de l’axe, ou plus de 15 secondes se sont écoulées depuis la dernière touche : saisissez-la à nouveau. |
 | La touche affiche le triangle d’avertissement quand on appuie | Le déplacement n’a pas été envoyé ou le Drive l’a refusé : le texte de la touche dit en général pourquoi. La page [Erreurs](/fr/interfaces/control-api/errors) explique les codes de Nortif Control. |

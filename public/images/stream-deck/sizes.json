@@ -5,7 +5,7 @@
   ],
   "bearing.en": [
     517,
-    427
+    425
   ],
   "bearing.es": [
     517,
@@ -13,90 +13,210 @@
   ],
   "bearing.fr": [
     517,
-    427
+    425
   ],
   "bearing.ja": [
     517,
+    429
+  ],
+  "keypad.de": [
+    517,
     427
   ],
+  "keypad.en": [
+    517,
+    425
+  ],
+  "keypad.es": [
+    517,
+    425
+  ],
+  "keypad.fr": [
+    517,
+    425
+  ],
+  "keypad.ja": [
+    517,
+    429
+  ],
+  "keys-keypad.de": [
+    473,
+    283
+  ],
+  "keys-keypad.en": [
+    473,
+    283
+  ],
+  "keys-keypad.es": [
+    473,
+    283
+  ],
+  "keys-keypad.fr": [
+    473,
+    283
+  ],
+  "keys-keypad.ja": [
+    473,
+    283
+  ],
   "keys-moving.de": [
-    285,
-    95
+    473,
+    283
   ],
   "keys-moving.en": [
-    285,
-    95
+    473,
+    283
   ],
   "keys-moving.es": [
-    285,
-    95
+    473,
+    283
   ],
   "keys-moving.fr": [
-    285,
-    95
+    473,
+    283
   ],
   "keys-moving.ja": [
-    285,
-    95
+    473,
+    283
   ],
   "keys-target.de": [
-    285,
-    95
+    473,
+    283
   ],
   "keys-target.en": [
-    285,
-    95
+    473,
+    283
   ],
   "keys-target.es": [
-    285,
-    95
+    473,
+    283
   ],
   "keys-target.fr": [
-    285,
-    95
+    473,
+    283
   ],
   "keys-target.ja": [
-    285,
-    95
+    473,
+    283
   ],
   "overview.de": [
     1707,
-    1018
+    928
   ],
   "overview.en": [
     1707,
-    1018
+    928
   ],
   "overview.es": [
     1707,
-    1018
+    928
   ],
   "overview.fr": [
     1707,
-    1018
+    928
   ],
   "overview.ja": [
     1707,
-    1018
+    928
+  ],
+  "parking.de": [
+    517,
+    387
+  ],
+  "parking.en": [
+    517,
+    371
+  ],
+  "parking.es": [
+    517,
+    385
+  ],
+  "parking.fr": [
+    517,
+    385
+  ],
+  "parking.ja": [
+    517,
+    389
+  ],
+  "position.de": [
+    517,
+    345
+  ],
+  "position.en": [
+    517,
+    348
+  ],
+  "position.es": [
+    517,
+    345
+  ],
+  "position.fr": [
+    517,
+    345
+  ],
+  "position.ja": [
+    517,
+    350
+  ],
+  "preset.de": [
+    517,
+    371
+  ],
+  "preset.en": [
+    517,
+    371
+  ],
+  "preset.es": [
+    517,
+    371
+  ],
+  "preset.fr": [
+    517,
+    385
+  ],
+  "preset.ja": [
+    517,
+    373
   ],
   "stop.de": [
     517,
-    350
+    331
   ],
   "stop.en": [
     517,
-    350
+    331
   ],
   "stop.es": [
     517,
-    350
+    329
   ],
   "stop.fr": [
     517,
-    350
+    329
   ],
   "stop.ja": [
     517,
     350
+  ],
+  "turn.de": [
+    517,
+    445
+  ],
+  "turn.en": [
+    517,
+    427
+  ],
+  "turn.es": [
+    517,
+    445
+  ],
+  "turn.fr": [
+    517,
+    445
+  ],
+  "turn.ja": [
+    517,
+    445
   ]
 }

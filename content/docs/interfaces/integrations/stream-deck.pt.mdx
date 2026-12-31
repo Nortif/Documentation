@@ -1,17 +1,23 @@
 ---
 title: "Stream Deck"
-description: "Rodar a antena a partir de um Elgato Stream Deck: uma tecla por predefinição, uma direção ou Stop, com a posição em tempo real desenhada nas teclas."
+description: "Rodar a antena a partir de um Elgato Stream Deck: predefinições, direções, rotação, Stop, estacionamento e um teclado, com números grandes que se leem do outro lado da sala."
 ---
 
-O plugin Antenna Rotator para o [Elgato Stream Deck](https://www.elgato.com/stream-deck) roda a antena com um toque: uma tecla para cada predefinição, uma tecla para a direção escolhida e uma tecla Stop. Cada tecla desenha para onde a antena aponta, em tempo real. O plugin usa a [API REST do Nortif Control](/pt/interfaces/control-api) com o seu token de API; não é preciso programar.
+O plugin Antenna Rotator para o [Elgato Stream Deck](https://www.elgato.com/stream-deck) roda a antena com um toque. As teclas mostram números e palavras grandes, que se leem do outro lado da sala: o que faz cada tecla e para onde a antena aponta, em tempo real. O plugin usa a [API REST do Nortif Control](/pt/interfaces/control-api) com o seu token de API; não é preciso programar.
 
 A aplicação Stream Deck e o plugin não estão disponíveis em português: aparecem em inglês, e esta página usa os seus nomes em inglês.
 
 | Ação | O que a tecla faz |
 |---|---|
 | **Preset** (predefinição) | Envia a antena para uma das predefinições do Drive. |
-| **Bearing** (direção) | Envia a antena para o azimute e a elevação escolhidos. |
+| **Bearing** (direção) | Envia a antena para 0, 45, 90, 135, 180, 225, 270 ou 315°, ou para o azimute e a elevação que escrever. |
+| **Turn** (rodar) | Roda para a esquerda, para a direita, para cima ou para baixo: um passo por toque, sem parar enquanto a mantiver premida. |
 | **Stop** | Para de uma vez todos os rotores do Drive. |
+| **Parking** (estacionamento) | Envia a antena para a predefinição de estacionamento do Drive. |
+| **Keypad** (teclado) | Uma tecla de um teclado: um algarismo, o separador decimal, Delete (apagar) ou **Go**, que envia a direção escrita. |
+| **Position** (posição) | Mostra o azimute e a elevação da antena. |
+
+<StreamDeckShot name="keys-target.en" alt="Quinze teclas: as predefinições Europe, Japan e USA, Parking e Stop; as direções de 0° a 315°, a posição 45° e 10°, e Turn para a direita. A antena está em Europe e 45°: essas duas teclas ficam mais claras, com contorno azul." />
 
 ## Instalação
 
@@ -28,47 +34,84 @@ No Nortif Control, abra o menu do seu avatar › **Definições** › **API** e 
 ## 2. Colocar uma tecla
 
 1. No Stream Deck, abra **Actions** e escreva `Rotator` no campo de pesquisa.
-2. Arraste **Preset**, **Bearing** ou **Stop** para uma tecla. As suas definições abrem-se por baixo das teclas.
+2. Arraste uma ação para uma tecla. As suas definições abrem-se por baixo das teclas.
 3. Cole o token em **API token**. Por baixo, **Account** mostra **Signed in as** com o seu nome e indicativo.
 4. Escolha a **Station** (estação) e o **Drive** que a tecla move.
 
 O token cola-se uma só vez: todas as teclas do plugin o usam. O Stream Deck guarda-o neste computador, à parte das definições das teclas, por isso não vai nos perfis que exporta ou partilha.
 
-<StreamDeckShot name="overview.en" alt="O Stream Deck com as teclas Europe, 200° · 30° e Tower, as definições da tecla Preset e as ações do Antenna Rotator" />
+<StreamDeckShot name="overview.en" alt="O Stream Deck com quinze teclas do Antenna Rotator, as definições da tecla Preset Europe e as sete ações do Antenna Rotator" />
+
+Um Stream Deck de 15 teclas leva, por exemplo, três predefinições, Parking e Stop na fila de cima, depois as oito direções, a posição e uma tecla Turn, como na imagem. Uma segunda página pode levar um teclado.
 
 ## 3. Configurar as teclas
 
 ### Preset
 
-Escolha o **Preset** (predefinição). A lista mostra as predefinições do Drive; criam-se e editam-se no Nortif Control. A tecla mostra o nome da predefinição.
+Escolha o **Preset** (predefinição). A lista mostra as predefinições do Drive; criam-se e editam-se no Nortif Control. A tecla mostra o ícone da predefinição, o seu nome, os seus alvos e os rotores que move (**AZ**, **EL**).
+
+<StreamDeckShot name="preset.en" alt="As definições de uma tecla Preset: API token, conta, estação Home, Drive Tower e predefinição Europe" />
 
 ### Bearing
 
-Introduza o **Azimuth** (azimute, de 0 a 360°) e a **Elevation** (elevação, de 0 a 180°). Deixe um campo vazio para mover só o outro eixo: sem elevação, roda só o azimute. A tecla mostra a direção, por exemplo **200° · 30°**.
+Escolha o **Bearing** (direção): 0° (N), 45° (NE) e assim por diante até 315° (NW, noroeste). Para enviar outro azimute, escolha **Other…** (outro) e escreva-o em **Azimuth** (azimute, de 0 a 360°). Escreva uma **Elevation** (elevação, de 0 a 180°) para mover também a elevação; deixe-a vazia para rodar só o azimute.
+
+A tecla mostra a direção em números grandes, por baixo o ponto cardeal e uma pequena seta que aponta nesse sentido.
 
 **Elevation** só aparece num Drive com rotor de elevação. Num Drive com dois rotores de azimute, escolha o **Rotator** (rotor) que a tecla roda.
 
-<StreamDeckShot name="bearing.en" alt="As definições de uma tecla Bearing: API token, conta, estação Home, Drive Tower, azimute 200 e elevação 30" />
+<StreamDeckShot name="bearing.en" alt="As definições de uma tecla Bearing: API token, conta, estação Home, Drive Tower, direção 45° NE e elevação vazia" />
+
+### Turn
+
+Escolha a **Direction** (sentido: **Left** esquerda, **Right** direita, **Up** cima ou **Down** baixo) e o **Step** (passo, de 1 a 45°, 10° por omissão).
+
+- **Toque** na tecla: a antena roda um passo a partir de onde está.
+- **Mantenha** a tecla premida: a antena roda até a largar e depois para.
+
+A tecla mostra o azimute em tempo real (Left e Right) ou a elevação (Up e Down). A antena para no fim da amplitude operacional do rotor. **Up** e **Down** precisam de um rotor de elevação: sem ele, a tecla mostra **No elevation** (sem elevação).
+
+<StreamDeckShot name="turn.en" alt="As definições de uma tecla Turn: API token, conta, estação Home, Drive Tower, sentido Right e passo 10°" />
 
 ### Stop
 
-O Stop só precisa da **Station** e do **Drive**. A tecla mostra o nome do Drive.
+O Stop só precisa da **Station** e do **Drive**. A tecla para todos os rotores do Drive.
 
 <StreamDeckShot name="stop.en" alt="As definições de uma tecla Stop: API token, conta, estação Home e Drive Tower" />
 
+### Parking
+
+O Parking envia a antena para a predefinição de estacionamento do Drive: a predefinição com **Estacionamento** ativado no Nortif Control (veja [definir uma predefinição de estacionamento](/pt/control/drive-settings#parking)). Em **Rotators** (rotores), mantenha **All rotators** (todos os rotores), ou escolha um rotor quando o Drive tiver uma predefinição de estacionamento para cada um. Sem predefinição de estacionamento, a tecla mostra **No Parking preset** (sem predefinição de estacionamento).
+
+<StreamDeckShot name="parking.en" alt="As definições de uma tecla Parking: API token, conta, estação Home, Drive Tower e rotores All rotators" />
+
+### Keypad
+
+Um teclado é feito de várias teclas Keypad: em cada uma, escolha a **Key** (tecla).
+
+- **0** a **9** e o **Decimal separator** (separador decimal) escrevem uma direção: até três algarismos e uma casa decimal, por exemplo `123.5`.
+- **Delete** apaga o último carácter.
+- **Go** mostra o que escreveu e envia-o. Escolha a sua **Station**, o seu **Drive** e o seu **Axis** (eixo: **Azimuth** ou **Elevation**). Cada eixo precisa da sua própria tecla Go.
+
+As teclas de teclado de um mesmo Stream Deck escrevem um só valor, esteja cada uma na página que estiver. O valor apaga-se após 15 segundos sem toques. Depois de um toque em **Go**, a tecla mostra **Sent** (enviado) durante 2 segundos. Um valor fora do intervalo do eixo (0 a 360° para o azimute, até ao limite superior do rotor de elevação) põe a tecla Go a vermelho e mostra o intervalo; **Go** não o envia.
+
+<StreamDeckShot name="keys-keypad.en" alt="Uma página de teclado: os algarismos 7, 8 e 9, Delete e Stop; 4, 5, 6, o separador decimal e a tecla Go do azimute; 1, 2, 3, 0 e a posição" />
+
+<StreamDeckShot name="keypad.en" alt="As definições de uma tecla Go: API token, conta, tecla Go, estação Home, Drive Tower e eixo Azimuth" />
+
+### Position
+
+O Position mostra para onde a antena aponta: o azimute e, num Drive com rotor de elevação, a elevação por baixo. Enquanto a antena roda, os números ficam azuis. Tocar na tecla não faz nada.
+
+<StreamDeckShot name="position.en" alt="As definições de uma tecla Position: API token, conta, estação Home e Drive Tower" />
+
 ## O que mostram as teclas
 
-As teclas Preset e Bearing desenham uma pequena rosa dos ventos, com o norte para cima:
+- Enquanto o movimento de uma tecla está em curso, a tecla tem um contorno azul grosso, e uma tecla **Turn** fica azul. **Stop** tem um contorno branco enquanto algum rotor do Drive roda.
+- Quando a antena está no alvo de um Preset ou de um Bearing, a tecla fica mais clara, com um contorno azul fino.
+- As teclas **Turn** e **Position** mostram a posição em tempo real; **Go** mostra o valor escrito.
 
-- o azimute da antena como uma agulha azul, e a sua elevação em graus por baixo do centro;
-- o alvo da própria tecla como uma marca verde fora do anel;
-- quando a antena está no alvo da tecla, o anel fica azul.
-
-A tecla Stop é um quadrado vermelho. Enquanto um rotor roda, o quadrado tem um contorno branco.
-
-<StreamDeckShot name="keys-moving.en" alt="As teclas enquanto a antena roda para Europe: a agulha a caminho da marca verde e a tecla Stop com contorno branco" />
-
-<StreamDeckShot name="keys-target.en" alt="As teclas com a antena em Europe: a agulha sobre a marca verde e o anel da tecla Europe azul" />
+<StreamDeckShot name="keys-moving.en" alt="As teclas enquanto a antena roda para Europe: Europe e 45° com contorno azul, a posição a azul e Stop com contorno branco" />
 
 As teclas seguem o Drive logo que este comunica uma alteração, sem consultas periódicas. Quando uma tecla não consegue mostrar a antena, diz porquê:
 
@@ -83,13 +126,16 @@ As teclas seguem o Drive logo que este comunica uma alteração, sem consultas p
 | **Not found** | A estação ou o Drive já não existe. Escolha outro. |
 | **Drive offline** | O Drive não está ligado ao Nortif Control. |
 | **Fault** | Um rotor do Drive comunica uma falha. Limpe-a no Nortif Control. |
+| **No Parking preset** | O Drive não tem nenhuma predefinição com **Estacionamento** ativado. |
+| **No elevation** | Uma tecla **Up** ou **Down** num Drive sem rotor de elevação. |
 
 Quando carrega numa tecla e o movimento não pode ser enviado, a tecla mostra o triângulo de aviso do Stream Deck.
 
 ### Como são enviados os movimentos
 
-- **Preset** e **Stop** são enviados de imediato. **Stop** passa sempre à frente.
-- **Bearing**: no máximo um movimento a cada 2 segundos por Drive; quando chega a altura, sai a direção mais recente. Um movimento a menos de 1° do anterior não é reenviado, e um movimento que não possa sair em 10 segundos é descartado, nunca enviado tarde.
+- **Preset**, **Parking** e **Stop** são enviados de imediato. **Stop** passa sempre à frente.
+- **Bearing**, **Turn** e **Go**: no máximo um movimento a cada 2 segundos por Drive; quando chega a altura, sai o alvo mais recente. Um movimento a menos de 1° do anterior não é reenviado, e um movimento que não possa sair em 10 segundos é descartado, nunca enviado tarde.
+- Uma tecla **Turn** mantida premida põe o seu alvo um pouco à frente da antena e envia **Stop** quando a larga. Se o rotor rodar no sentido contrário, por exemplo porque tem de dar a volta passando por um extremo, a tecla para-o de imediato e mostra o triângulo de aviso.
 - Quando o Nortif Control responde «demasiados pedidos», o plugin espera o tempo indicado e tenta de novo.
 
 ## Limites
@@ -106,4 +152,5 @@ Cada token pode enviar 120 pedidos e 60 comandos por minuto e manter duas ligaç
 | "Station or Drive not found" | A estação ou o Drive foi removido. Escolha **Refresh** e depois outra estação ou outro Drive. |
 | "Too many requests, try again in a moment" | Os limites do token foram atingidos, muitas vezes porque outros programas também o usam. Espere um momento, ou dê a cada programa o seu próprio token. |
 | Falta uma predefinição ou um Drive novo na lista | Escolha **Refresh**: as listas são lidas de novo a partir do Nortif Control. |
+| **Go** não envia o valor | O valor está fora do intervalo do eixo, ou passaram mais de 15 segundos desde a última tecla: escreva-o de novo. |
 | A tecla mostra o triângulo de aviso ao carregar | O movimento não foi enviado ou o Drive recusou-o: normalmente o texto da tecla diz porquê. A página de [erros](/pt/interfaces/control-api/errors) explica os códigos do Nortif Control. |
