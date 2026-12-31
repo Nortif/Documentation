@@ -70,7 +70,8 @@
       "pot_cal": { "1": "2026-11-12T09:20:00.000Z", "2": null },
       "limits_cal": { "1": "2026-12-20T10:15:00.000Z", "2": null },
       "temp_cal": null
-    }
+    },
+    "screen_languages": ["en", "es", "de", "fr", "it", "pt", "ja"]
   },
   "DeviceState": {
     "device_id": "019a8b00-0000-7000-8000-0000000000d1",

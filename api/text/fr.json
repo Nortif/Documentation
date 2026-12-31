@@ -158,8 +158,8 @@
       "text": "Envoyer une commande à un Drive"
     },
     "op.streamStation.description": {
-      "source": "Viewer or above. API tokens keep at most 2 streams open. A `text/event-stream` with the events `state` (telemetry), `status` (online, firmware), `command` (lifecycle), `event` (Drive events), `config` (revisions), `proc` (progress of a remote procedure) and `removed` (the Drive left the station); each `data` is JSON. The stream starts with a `status` and `state` snapshot of every Drive (and `proc` while a procedure runs), also after a reconnect (Last-Event-ID is accepted, the snapshot replaces replay). A comment line every 20 s keeps proxies open.",
-      "text": "Lecteur ou plus. Les jetons d’API gardent au plus 2 flux ouverts. Un `text/event-stream` avec les événements `state` (télémétrie), `status` (en ligne, firmware), `command` (cycle de vie), `event` (événements du Drive), `config` (révisions), `proc` (progression d’une procédure à distance) et `removed` (le Drive a quitté la station) ; chaque `data` est du JSON. Le flux commence par un instantané `status` et `state` de chaque Drive (et `proc` pendant qu’une procédure s’exécute), aussi après une reconnexion (Last-Event-ID est accepté, l’instantané remplace la relecture). Une ligne de commentaire toutes les 20 s garde les proxys ouverts."
+      "source": "Viewer or above. API tokens keep at most 2 streams open; a stream that ends without closing (a lost connection, a server restart) frees its place within a minute. A `text/event-stream` with the events `state` (telemetry), `status` (online, firmware), `command` (lifecycle), `event` (Drive events), `config` (revisions), `proc` (progress of a remote procedure) and `removed` (the Drive left the station); each `data` is JSON. The stream starts with a `status` and `state` snapshot of every Drive (and `proc` while a procedure runs), also after a reconnect (Last-Event-ID is accepted, the snapshot replaces replay). A comment line every 20 s keeps proxies open.",
+      "text": "Lecteur ou plus. Les jetons d’API gardent au plus 2 flux ouverts ; un flux qui se termine sans être fermé (une connexion perdue, un redémarrage du serveur) libère sa place en moins d’une minute. Un `text/event-stream` avec les événements `state` (télémétrie), `status` (en ligne, firmware), `command` (cycle de vie), `event` (événements du Drive), `config` (révisions), `proc` (progression d’une procédure à distance) et `removed` (le Drive a quitté la station) ; chaque `data` est du JSON. Le flux commence par un instantané `status` et `state` de chaque Drive (et `proc` pendant qu’une procédure s’exécute), aussi après une reconnexion (Last-Event-ID est accepté, l’instantané remplace la relecture). Une ligne de commentaire toutes les 20 s garde les proxys ouverts."
     },
     "op.streamStation.response": {
       "source": "Event stream",
@@ -844,6 +844,10 @@
     "schema.DeviceState.usb_control": {
       "source": "USB control is on at the Drive: a program on a computer connected to its USB port turns the antennas, and the Drive refuses moves from Nortif Control (code usb_control) until it is turned off on the Drive. Stop always works",
       "text": "La commande par USB est activée sur le Drive : un programme sur un ordinateur connecté à son port USB oriente les antennes, et le Drive refuse les déplacements de Nortif Control (code usb_control) jusqu’à ce qu’elle soit désactivée sur le Drive. L’arrêt fonctionne toujours"
+    },
+    "schema.DeviceDetail.screen_languages": {
+      "source": "The languages the Drive's screens offer: English and those of its language data, which updates by itself (current firmware), or the four built into older firmware",
+      "text": "Les langues des écrans du Drive : l’anglais et celles de ses données de langue, qui se mettent à jour d’elles-mêmes (firmware actuel), ou les quatre intégrées à un firmware plus ancien"
     }
   }
 }

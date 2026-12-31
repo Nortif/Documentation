@@ -158,8 +158,8 @@
       "text": "Drive にコマンドを送る"
     },
     "op.streamStation.description": {
-      "source": "Viewer or above. API tokens keep at most 2 streams open. A `text/event-stream` with the events `state` (telemetry), `status` (online, firmware), `command` (lifecycle), `event` (Drive events), `config` (revisions), `proc` (progress of a remote procedure) and `removed` (the Drive left the station); each `data` is JSON. The stream starts with a `status` and `state` snapshot of every Drive (and `proc` while a procedure runs), also after a reconnect (Last-Event-ID is accepted, the snapshot replaces replay). A comment line every 20 s keeps proxies open.",
-      "text": "閲覧者以上。API トークンで同時に開けるストリームは最大 2 つです。`state` (テレメトリー)、`status` (オンライン、ファームウェア)、`command` (状態の推移)、`event` (Drive のイベント)、`config` (リビジョン)、`proc` (リモート手順の進捗)、`removed` (Drive がステーションから外れた) のイベントを送る `text/event-stream` で、各 `data` は JSON です。ストリームは、各 Drive の `status` と `state` のスナップショット (手順の実行中は `proc` も) から始まります。再接続後も同様です (Last-Event-ID は受け付けますが、再送の代わりにスナップショットを送ります)。20 秒ごとのコメント行で、プロキシの接続を保ちます。"
+      "source": "Viewer or above. API tokens keep at most 2 streams open; a stream that ends without closing (a lost connection, a server restart) frees its place within a minute. A `text/event-stream` with the events `state` (telemetry), `status` (online, firmware), `command` (lifecycle), `event` (Drive events), `config` (revisions), `proc` (progress of a remote procedure) and `removed` (the Drive left the station); each `data` is JSON. The stream starts with a `status` and `state` snapshot of every Drive (and `proc` while a procedure runs), also after a reconnect (Last-Event-ID is accepted, the snapshot replaces replay). A comment line every 20 s keeps proxies open.",
+      "text": "閲覧者以上。API トークンで同時に開けるストリームは最大 2 つです。閉じられずに終わったストリーム (接続が切れた、サーバーが再起動した場合など) の枠は、1 分以内に空きます。`state` (テレメトリー)、`status` (オンライン、ファームウェア)、`command` (状態の推移)、`event` (Drive のイベント)、`config` (リビジョン)、`proc` (リモート手順の進捗)、`removed` (Drive がステーションから外れた) のイベントを送る `text/event-stream` で、各 `data` は JSON です。ストリームは、各 Drive の `status` と `state` のスナップショット (手順の実行中は `proc` も) から始まります。再接続後も同様です (Last-Event-ID は受け付けますが、再送の代わりにスナップショットを送ります)。20 秒ごとのコメント行で、プロキシの接続を保ちます。"
     },
     "op.streamStation.response": {
       "source": "Event stream",
@@ -844,6 +844,10 @@
     "schema.DeviceState.usb_control": {
       "source": "USB control is on at the Drive: a program on a computer connected to its USB port turns the antennas, and the Drive refuses moves from Nortif Control (code usb_control) until it is turned off on the Drive. Stop always works",
       "text": "Drive で USB 制御がオンになっています。USB ポートに接続されたコンピューターのプログラムがアンテナを回し、Drive 本体でオフにするまで Nortif Control からの移動を拒否します（コード usb_control）。停止は常に使えます"
+    },
+    "schema.DeviceDetail.screen_languages": {
+      "source": "The languages the Drive's screens offer: English and those of its language data, which updates by itself (current firmware), or the four built into older firmware",
+      "text": "Drive の画面で選べる言語: 英語と、自動で更新される言語データの言語 (最新のファームウェア)、または古いファームウェアに組み込まれた 4 つの言語"
     }
   }
 }

@@ -1068,6 +1068,22 @@
             "type": "boolean",
             "description": "The Drive firmware supports display, language, time and cold-start in the configuration, the raw Sense vectors and the procedures"
           },
+          "screen_languages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "en",
+                "es",
+                "de",
+                "fr",
+                "it",
+                "pt",
+                "ja"
+              ]
+            },
+            "description": "The languages the Drive's screens offer: English and those of its language data, which updates by itself (current firmware), or the four built into older firmware"
+          },
           "alarm_clear_supported": {
             "type": "boolean",
             "description": "An alarm closed in Nortif Control also closes on the Drive, and the other way round"
@@ -1410,6 +1426,7 @@
           "antennas",
           "wind_face",
           "settings_supported",
+          "screen_languages",
           "alarm_clear_supported",
           "settings_v6_supported",
           "settings_v7_supported",
@@ -3183,7 +3200,7 @@
       "get": {
         "operationId": "streamStation",
         "summary": "Live updates of a station (Server-Sent Events)",
-        "description": "Viewer or above. API tokens keep at most 2 streams open. A `text/event-stream` with the events `state` (telemetry), `status` (online, firmware), `command` (lifecycle), `event` (Drive events), `config` (revisions), `proc` (progress of a remote procedure) and `removed` (the Drive left the station); each `data` is JSON. The stream starts with a `status` and `state` snapshot of every Drive (and `proc` while a procedure runs), also after a reconnect (Last-Event-ID is accepted, the snapshot replaces replay). A comment line every 20 s keeps proxies open.",
+        "description": "Viewer or above. API tokens keep at most 2 streams open; a stream that ends without closing (a lost connection, a server restart) frees its place within a minute. A `text/event-stream` with the events `state` (telemetry), `status` (online, firmware), `command` (lifecycle), `event` (Drive events), `config` (revisions), `proc` (progress of a remote procedure) and `removed` (the Drive left the station); each `data` is JSON. The stream starts with a `status` and `state` snapshot of every Drive (and `proc` while a procedure runs), also after a reconnect (Last-Event-ID is accepted, the snapshot replaces replay). A comment line every 20 s keeps proxies open.",
         "tags": [
           "Devices"
         ],
