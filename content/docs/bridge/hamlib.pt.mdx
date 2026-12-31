@@ -24,6 +24,22 @@ Uma antena com rotor de elevação move-se em azimute e elevação; uma antena s
 
 O Gpredict repete o alvo a cada segundo até a antena estar dentro do seu limiar (5° por predefinição); a ponte agrupa as repetições e volta a enviar o movimento se o rotor não tiver chegado quando o prazo do movimento termina. **Disengage** para o rotor.
 
+## CQRLOG [#cqrlog]
+
+O CQRLOG funciona em Linux, por isso chega à ponte pela sua rede. Fala diretamente com a ponte, sem um rotctld próprio.
+
+1. Na ponte, escolha **Adicionar software** › **CQRLOG** e a antena. Em [Definições › Rede](/pt/bridge/settings#network), permita outros computadores e adicione o endereço do seu computador Linux.
+2. No CQRLOG, **File › Preferences › ROT control**, separador **Rotor one**: ponha em **Host** o endereço do PC da ponte (por exemplo `192.168.1.20`) e em **Port number** a porta da entrada (4533). Deixe **Run rotctld when program starts** por marcar; assim o **ROT ID model** não importa. Prima **OK**.
+
+   <ProgramShot name="cqrlog-rotator" alt="Preferences do CQRLOG, ROT control, Rotor one: host 192.168.1.20, porta 4533, Run rotctld when program starts por marcar" />
+
+3. Escolha **File › Refresh TRX/ROT control** e depois **Window › Rotor Control**: **Azimuth** mostra o rumo da antena.
+4. Escreva um indicativo na janela New QSO: **Short Path** e **LongPath** rodam a antena para o seu rumo. Para ter um botão **Stop**, escolha **Preferences › Show Stop btn** na janela Rotor control.
+
+   <ProgramShot name="cqrlog-rotor-control" alt="Rotor control do CQRLOG: azimute 280.5, Short Path, LongPath, Turn Left, Turn Right e Stop" />
+
+**Turn Left** e **Turn Right** não rodam a antena: a ponte responde que não estão disponíveis. Se **Azimuth** ficar em 0, o CQRLOG não está ligado: verifique **Host** e **Port number**, se a entrada está **À escuta** e se o endereço do seu computador Linux está permitido, e escolha de novo **File › Refresh TRX/ROT control**.
+
 ## Outro software Hamlib
 
 Escolha o modelo de rotor **Hamlib NET rotctl** (modelo 2), ou a opção de rede «rotctld», com o endereço `127.0.0.1` e a porta da entrada (4533). A ponte suporta ler a posição, rodar, parar e estacionar:

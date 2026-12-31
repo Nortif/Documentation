@@ -24,6 +24,22 @@ description: "Gpredict、CQRLOG など、Hamlib の rotctld 接続を持つソ�
 
 Gpredict はアンテナがしきい値 (初期値 5°) に入るまで毎秒目標を送り直します。ブリッジは繰り返しをまとめ、動作の期限が切れてもローテーターが到着していなければ動作を再送します。**Disengage** でローテーターが停止します。
 
+## CQRLOG [#cqrlog]
+
+CQRLOG は Linux で動くため、ネットワーク経由でブリッジにつながります。自分の rotctld を使わず、ブリッジと直接やり取りします。
+
+1. ブリッジで **ソフトウェアを追加** › **CQRLOG** とアンテナを選びます。[設定 › ネットワーク](/ja/bridge/settings#network) で他のコンピューターを許可し、Linux コンピューターのアドレスを追加します。
+2. CQRLOG の **File › Preferences › ROT control** の **Rotor one** タブで、**Host** にブリッジの PC のアドレス (例: `192.168.1.20`)、**Port number** にエントリのポート (4533) を入力します。**Run rotctld when program starts** はチェックしないでください。この場合 **ROT ID model** は関係ありません。**OK** を押します。
+
+   <ProgramShot name="cqrlog-rotator" alt="CQRLOG の Preferences、ROT control、Rotor one: ホスト 192.168.1.20、ポート 4533、Run rotctld when program starts はチェックなし" />
+
+3. **File › Refresh TRX/ROT control** を選び、続いて **Window › Rotor Control** を開きます。**Azimuth** にアンテナの方位が表示されます。
+4. New QSO ウィンドウでコールサインを入力すると、**Short Path** と **LongPath** でアンテナがその方位に回ります。**Stop** ボタンを出すには、Rotor control ウィンドウで **Preferences › Show Stop btn** を選びます。
+
+   <ProgramShot name="cqrlog-rotor-control" alt="CQRLOG の Rotor control: 方位 280.5、Short Path、LongPath、Turn Left、Turn Right、Stop" />
+
+**Turn Left** と **Turn Right** ではアンテナは回りません。ブリッジは「使用できません」と応答します。**Azimuth** が 0 のままなら CQRLOG はつながっていません。**Host** と **Port number**、エントリが **待ち受け中** であること、Linux コンピューターのアドレスが許可されていることを確認し、もう一度 **File › Refresh TRX/ROT control** を選びます。
+
 ## その他の Hamlib ソフトウェア
 
 ローテーターのモデルに **Hamlib NET rotctl** (モデル 2)、またはネットワークの「rotctld」オプションを選び、アドレス `127.0.0.1` とエントリのポート (4533) を指定します。ブリッジは位置の読み取り、回転、停止、パークに対応します。

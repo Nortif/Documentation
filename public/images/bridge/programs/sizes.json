@@ -138,5 +138,13 @@
   "dxview-info": [
     1011,
     413
+  ],
+  "cqrlog-rotator": [
+    668,
+    542
+  ],
+  "cqrlog-rotor-control": [
+    192,
+    300
   ]
 }

@@ -24,6 +24,22 @@ An antenna with an elevation rotator moves in azimuth and elevation; an antenna 
 
 Gpredict repeats the target every second until the antenna gets within its threshold (5° by default); the bridge merges the repeats and sends the move again if the rotator has not arrived when the move's time runs out. **Disengage** stops the rotator.
 
+## CQRLOG [#cqrlog]
+
+CQRLOG runs on Linux, so it reaches the bridge over your network. It talks to the bridge directly, without a rotctld of its own.
+
+1. In the bridge, choose **Add software** › **CQRLOG** and the antenna. In [Settings › Network](/en/bridge/settings#network), allow other computers and add the address of your Linux computer.
+2. In CQRLOG, **File › Preferences › ROT control**, tab **Rotor one**: set **Host** to the address of the bridge's PC (for example `192.168.1.20`) and **Port number** to the port of the entry (4533). Leave **Run rotctld when program starts** unticked; the **ROT ID model** then does not matter. Press **OK**.
+
+   <ProgramShot name="cqrlog-rotator" alt="CQRLOG Preferences, ROT control, Rotor one: host 192.168.1.20, port 4533, Run rotctld when program starts unticked" />
+
+3. Choose **File › Refresh TRX/ROT control**, then **Window › Rotor Control**: **Azimuth** shows the antenna's heading.
+4. Type a callsign in the New QSO window: **Short Path** and **LongPath** turn the antenna to its bearing. For a **Stop** button, choose **Preferences › Show Stop btn** in the Rotor control window.
+
+   <ProgramShot name="cqrlog-rotor-control" alt="CQRLOG Rotor control: azimuth 280.5, Short Path, LongPath, Turn Left, Turn Right and Stop" />
+
+**Turn Left** and **Turn Right** do not turn the antenna: the bridge answers them "not available". If **Azimuth** stays at 0, CQRLOG is not connected: check **Host** and **Port number**, that the entry is **Listening** and that your Linux computer's address is allowed, then choose **File › Refresh TRX/ROT control** again.
+
 ## Other Hamlib software
 
 Choose the rotator model **Hamlib NET rotctl** (model 2), or the "rotctld" network option, with the address `127.0.0.1` and the port of the entry (4533). The bridge supports reading the position, turning, stop and park:

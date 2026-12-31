@@ -24,6 +24,22 @@ Una antena con rotor de elevación se mueve en acimut y elevación; una antena s
 
 Gpredict repite el objetivo cada segundo hasta que la antena queda dentro de su umbral (5° por defecto); el puente agrupa las repeticiones y vuelve a enviar el movimiento si el rotor no ha llegado cuando se agota el tiempo del movimiento. **Disengage** para el rotor.
 
+## CQRLOG [#cqrlog]
+
+CQRLOG funciona en Linux, así que llega al puente por tu red. Habla con el puente directamente, sin un rotctld propio.
+
+1. En el puente, elige **Añadir software** › **CQRLOG** y la antena. En [Ajustes › Red](/es/bridge/settings#network), permite otros ordenadores y añade la dirección de tu ordenador Linux.
+2. En CQRLOG, **File › Preferences › ROT control**, pestaña **Rotor one**: pon en **Host** la dirección del PC del puente (por ejemplo `192.168.1.20`) y en **Port number** el puerto de la entrada (4533). Deja sin marcar **Run rotctld when program starts**; así el **ROT ID model** no importa. Pulsa **OK**.
+
+   <ProgramShot name="cqrlog-rotator" alt="Preferences de CQRLOG, ROT control, Rotor one: host 192.168.1.20, puerto 4533, Run rotctld when program starts sin marcar" />
+
+3. Elige **File › Refresh TRX/ROT control** y luego **Window › Rotor Control**: **Azimuth** muestra el rumbo de la antena.
+4. Escribe un indicativo en la ventana New QSO: **Short Path** y **LongPath** giran la antena a su rumbo. Para tener un botón **Stop**, elige **Preferences › Show Stop btn** en la ventana Rotor control.
+
+   <ProgramShot name="cqrlog-rotor-control" alt="Rotor control de CQRLOG: azimut 280.5, Short Path, LongPath, Turn Left, Turn Right y Stop" />
+
+**Turn Left** y **Turn Right** no giran la antena: el puente responde que no están disponibles. Si **Azimuth** se queda en 0, CQRLOG no está conectado: comprueba **Host** y **Port number**, que la entrada está **Escuchando** y que la dirección de tu ordenador Linux está permitida, y vuelve a elegir **File › Refresh TRX/ROT control**.
+
 ## Otro software Hamlib
 
 Elige el modelo de rotor **Hamlib NET rotctl** (modelo 2), o la opción de red "rotctld", con la dirección `127.0.0.1` y el puerto de la entrada (4533). El puente admite leer la posición, girar, parar y aparcar:

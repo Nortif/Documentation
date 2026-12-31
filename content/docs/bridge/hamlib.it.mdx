@@ -24,6 +24,22 @@ Un’antenna con rotore di elevazione si muove in azimut ed elevazione; un’ant
 
 Gpredict ripete l’obiettivo ogni secondo finché l’antenna non è entro la sua soglia (5° per impostazione predefinita); il bridge unisce le ripetizioni e invia di nuovo il movimento se il rotore non è arrivato quando scade il tempo del movimento. **Disengage** ferma il rotore.
 
+## CQRLOG [#cqrlog]
+
+CQRLOG funziona su Linux, quindi raggiunge il bridge attraverso la tua rete. Parla direttamente con il bridge, senza un rotctld proprio.
+
+1. Nel bridge, scegli **Aggiungi software** › **CQRLOG** e l’antenna. In [Impostazioni › Rete](/it/bridge/settings#network), consenti altri computer e aggiungi l’indirizzo del tuo computer Linux.
+2. In CQRLOG, **File › Preferences › ROT control**, scheda **Rotor one**: imposta **Host** sull’indirizzo del PC del bridge (per esempio `192.168.1.20`) e **Port number** sulla porta della voce (4533). Lascia **Run rotctld when program starts** senza spunta; il **ROT ID model** allora non conta. Premi **OK**.
+
+   <ProgramShot name="cqrlog-rotator" alt="Preferences di CQRLOG, ROT control, Rotor one: host 192.168.1.20, porta 4533, Run rotctld when program starts senza spunta" />
+
+3. Scegli **File › Refresh TRX/ROT control**, poi **Window › Rotor Control**: **Azimuth** mostra l’azimut dell’antenna.
+4. Scrivi un nominativo nella finestra New QSO: **Short Path** e **LongPath** ruotano l’antenna sul suo azimut. Per avere un pulsante **Stop**, scegli **Preferences › Show Stop btn** nella finestra Rotor control.
+
+   <ProgramShot name="cqrlog-rotor-control" alt="Rotor control di CQRLOG: azimut 280.5, Short Path, LongPath, Turn Left, Turn Right e Stop" />
+
+**Turn Left** e **Turn Right** non ruotano l’antenna: il bridge risponde che non sono disponibili. Se **Azimuth** resta a 0, CQRLOG non è collegato: controlla **Host** e **Port number**, che la voce sia **In ascolto** e che l’indirizzo del tuo computer Linux sia consentito, poi scegli di nuovo **File › Refresh TRX/ROT control**.
+
 ## Altri software Hamlib
 
 Scegli il modello di rotore **Hamlib NET rotctl** (modello 2), o l’opzione di rete «rotctld», con indirizzo `127.0.0.1` e la porta della voce (4533). Il bridge supporta lettura della posizione, rotazione, stop e parcheggio:

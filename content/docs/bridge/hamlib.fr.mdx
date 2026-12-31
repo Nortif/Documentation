@@ -24,6 +24,22 @@ Une antenne avec rotor d’élévation bouge en azimut et en élévation ; une a
 
 Gpredict répète la cible chaque seconde jusqu’à ce que l’antenne soit dans son seuil (5° par défaut) ; le pont regroupe les répétitions et renvoie le mouvement si le rotor n’est pas arrivé quand le délai du mouvement expire. **Disengage** arrête le rotor.
 
+## CQRLOG [#cqrlog]
+
+CQRLOG fonctionne sous Linux : il rejoint donc le pont par votre réseau. Il parle directement au pont, sans rotctld à lui.
+
+1. Dans le pont, choisissez **Ajouter un logiciel** › **CQRLOG** et l’antenne. Dans [Paramètres › Réseau](/fr/bridge/settings#network), autorisez les autres ordinateurs et ajoutez l’adresse de votre ordinateur Linux.
+2. Dans CQRLOG, **File › Preferences › ROT control**, onglet **Rotor one** : mettez dans **Host** l’adresse du PC du pont (par exemple `192.168.1.20`) et dans **Port number** le port de l’entrée (4533). Laissez **Run rotctld when program starts** décoché ; le **ROT ID model** n’a alors pas d’importance. Appuyez sur **OK**.
+
+   <ProgramShot name="cqrlog-rotator" alt="Preferences de CQRLOG, ROT control, Rotor one : hôte 192.168.1.20, port 4533, Run rotctld when program starts décoché" />
+
+3. Choisissez **File › Refresh TRX/ROT control**, puis **Window › Rotor Control** : **Azimuth** affiche l’azimut de l’antenne.
+4. Saisissez un indicatif dans la fenêtre New QSO : **Short Path** et **LongPath** tournent l’antenne vers son azimut. Pour un bouton **Stop**, choisissez **Preferences › Show Stop btn** dans la fenêtre Rotor control.
+
+   <ProgramShot name="cqrlog-rotor-control" alt="Rotor control de CQRLOG : azimut 280.5, Short Path, LongPath, Turn Left, Turn Right et Stop" />
+
+**Turn Left** et **Turn Right** ne tournent pas l’antenne : le pont répond qu’ils ne sont pas disponibles. Si **Azimuth** reste à 0, CQRLOG n’est pas connecté : vérifiez **Host** et **Port number**, que l’entrée est **En écoute** et que l’adresse de votre ordinateur Linux est autorisée, puis choisissez de nouveau **File › Refresh TRX/ROT control**.
+
 ## Autres logiciels Hamlib
 
 Choisissez le modèle de rotor **Hamlib NET rotctl** (modèle 2), ou l’option réseau « rotctld », avec l’adresse `127.0.0.1` et le port de l’entrée (4533). Le pont prend en charge la lecture de la position, la rotation, l’arrêt et le parcage :
