@@ -119,7 +119,7 @@ export function NodeRedShot({ name, alt }: { name: keyof typeof nodeRedShots; al
 }
 
 /**
- * A screenshot of the Antenna Rotator plugin in the Stream Deck app (public/images/stream-deck/<name>.webp, 1.5x,
+ * A screenshot of the Nortif plugin in the Stream Deck app (public/images/stream-deck/<name>.webp, 1.5x,
  * dark as Stream Deck is, placeholder data from a test Nortif Control: station Home, N0CALL, Drive Tower), where the
  * name ends in the page's language ("overview.es"; Italian and Portuguese pages use the English pictures), or has no
  * language for pictures without words ("keys-moving"). A click shows it full size.

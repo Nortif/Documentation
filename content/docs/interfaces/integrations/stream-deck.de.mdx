@@ -1,27 +1,20 @@
 ---
 title: "Stream Deck"
-description: "Drehen Sie Ihre Antenne mit einem Elgato Stream Deck: Presets, Richtungen, Drehen, Stopp, Parken und ein Tastenfeld, mit großen Zahlen, die Sie quer durch den Raum lesen."
+description: "Drehen Sie Ihre Antenne mit einem Elgato Stream Deck: fertige Seiten mit Richtungen, Drehen, Presets, Parken, einem Tastenfeld und Stopp, mit großen Zahlen, die Sie quer durch den Raum lesen."
 ---
 
-Das Plugin Antenna Rotator für das [Elgato Stream Deck](https://www.elgato.com/stream-deck) dreht Ihre Antenne mit einem Tastendruck. Die Tasten zeigen große Zahlen und Wörter, die Sie quer durch den Raum lesen: was jede Taste tut und wohin die Antenne gerade zeigt. Das Plugin nutzt die [REST-API von Nortif Control](/de/interfaces/control-api) mit Ihrem API-Token; Programmieren ist nicht nötig.
+Das Plugin Nortif für das [Elgato Stream Deck](https://www.elgato.com/stream-deck) dreht Ihre Antenne mit einem Tastendruck. Es bringt fertige Seiten mit: die acht Richtungen rund um eine Stopp-Taste, die Pfeile, Ihre Presets und ein Tastenfeld. Die Tasten zeigen große Zahlen und Wörter, die Sie quer durch den Raum lesen: was jede Taste tut und wohin die Antenne gerade zeigt. Das Plugin nutzt die [REST-API von Nortif Control](/de/interfaces/control-api) mit Ihrem API-Token; Programmieren ist nicht nötig.
 
-| Aktion | Was die Taste tut |
-|---|---|
-| **Preset** | Schickt die Antenne zu einem der Presets des Drive. |
-| **Richtung** | Schickt die Antenne auf 0, 45, 90, 135, 180, 225, 270 oder 315° oder auf einen Azimut und eine Elevation, die Sie eingeben. |
-| **Drehen** | Dreht nach links, rechts, oben oder unten: ein Schritt pro Druck, weiter und weiter, solange Sie sie halten. |
-| **Stopp** | Stoppt alle Rotoren des Drive auf einmal. |
-| **Parken** | Schickt die Antenne zum Parken-Preset des Drive. |
-| **Tastenfeld** | Eine Taste eines Tastenfelds: eine Ziffer, das Dezimaltrennzeichen, Löschen oder **Los**, das die eingegebene Richtung sendet und die Antenne stoppt, wenn Sie es während der Drehung erneut drücken. |
-| **Position** | Zeigt Azimut und Elevation der Antenne. |
-
-<StreamDeckShot name="keys-target.de" alt="Fünfzehn Tasten: die Presets Europe, Japan und USA, Parken und Stopp; die Richtungen 0° bis 315°, die Position 45° und 10° und Drehen nach rechts. Die Antenne steht bei Europe und 45°: Diese beiden Tasten sind heller, mit blauem Rand." />
+<StreamDeckShot name="keys-target.de" alt="Die Seite Übersicht: die Richtungen 315°, 0° und 45° in der oberen Reihe, 270°, Stopp und 90° in der Mitte, 225°, 180° und 135° unten; die Position 45° und 10°, die Taste Nächste Seite mit einem Stern und die Pfeile hoch, runter, links und rechts. Die Antenne steht bei 45°: Diese Taste ist heller, mit blauem Rand." />
 
 ## Installation
 
 Das Plugin braucht die Stream Deck-App 7.1 oder neuer unter Windows 10 oder neuer oder macOS 12 oder neuer und ein Stream Deck, das am Computer angeschlossen ist.
 
-Öffnen Sie in Stream Deck den **Marketplace**, suchen Sie **Antenna Rotator** und installieren Sie es. Die Aktionen erscheinen in der Aktionsliste in der Gruppe **Antenna Rotator**.
+1. Öffnen Sie in Stream Deck den **Marketplace**, suchen Sie **Nortif** und installieren Sie es.
+2. Stream Deck fragt, ob das vorkonfigurierte Profil des Plugins installiert werden soll. Bestätigen Sie: Das Profil **Nortif** erscheint in der Profilliste, sofort einsatzbereit.
+
+Die Aktionen erscheinen außerdem in der Aktionsliste in der Gruppe **Nortif Components**, für Ihre eigenen Seiten.
 
 ## 1. Einen Token erstellen
 
@@ -29,26 +22,58 @@ Das Plugin braucht die Stream Deck-App 7.1 oder neuer unter Windows 10 oder neue
 
 <Shot name="account-api.de" alt="Die API-Einstellungen mit der Schaltfläche Token erstellen" />
 
-## 2. Eine Taste belegen
+## 2. Den Token einfügen
 
-1. Öffnen Sie in Stream Deck **Aktionen** und geben Sie `Rotator` in das Suchfeld ein.
-2. Ziehen Sie eine Aktion auf eine Taste. Ihre Einstellungen öffnen sich unter den Tasten.
-3. Fügen Sie den Token bei **API-Token** ein. Darunter zeigt **Konto** **Angemeldet als** mit Ihrem Namen und Rufzeichen.
-4. Wählen Sie die **Station** und den **Drive**, den die Taste bewegt.
+1. Wählen Sie in Stream Deck das Profil **Nortif** und klicken Sie auf eine seiner Tasten. Ihre Einstellungen öffnen sich unter den Tasten.
+2. Fügen Sie den Token bei **API-Token** ein. Darunter zeigt **Konto** **Angemeldet als** mit Ihrem Namen und Rufzeichen.
+3. **Alle Tasten** zeigt den Drive, den alle Tasten nutzen. Mit einem Drive in Ihrem Konto ist er schon gewählt. Mit mehreren wählen Sie einen: **Home (N0CALL) · Tower** ist der Drive Tower der Station Home.
 
-Sie fügen den Token nur einmal ein: Alle Tasten des Plugins nutzen ihn. Stream Deck speichert ihn auf diesem Computer, getrennt von den Tasteneinstellungen; er steckt also nicht in Profilen, die Sie exportieren oder teilen.
+Das machen Sie nur einmal: Alle Tasten des Plugins nutzen den Token und den Drive. Stream Deck speichert beides auf diesem Computer, getrennt von den Tasteneinstellungen; es steckt also nicht in Profilen, die Sie exportieren oder teilen.
 
-<StreamDeckShot name="overview.de" alt="Stream Deck mit fünfzehn Tasten von Antenna Rotator, den Einstellungen der Preset-Taste Europe und den sieben Aktionen von Antenna Rotator" />
+<StreamDeckShot name="page.de" alt="Die Einstellungen der Taste Nächste Seite: API-Token, Konto Angemeldet als Alex Smith (N0CALL), Alle Tasten Home (N0CALL) · Tower und Aktualisieren" />
 
-Ein Stream Deck mit 15 Tasten fasst zum Beispiel drei Presets, Parken und Stopp in der oberen Reihe, darunter die acht Richtungen, die Position und eine Drehen-Taste, wie im Bild. Eine zweite Seite kann ein Tastenfeld aufnehmen, mit einer Seitentaste zum Wechseln zwischen beiden (siehe Tastenfeld).
+## 3. Das Profil Nortif
 
-## 3. Die Tasten einrichten
+Das Profil hat drei Seiten. Die Taste oben rechts ist die Taste **Nächste Seite**: Sie zeigt das Symbol der Seite, zu der sie wechselt, und von der letzten Seite geht es zurück zur ersten.
+
+| Seite | Taste Nächste Seite | Tasten |
+|---|---|---|
+| **Übersicht** | Stern (zu Presets) | Links die acht Richtungen rund um **Stopp**; oben die Position; unten rechts die Pfeile hoch, runter, links und rechts. |
+| **Presets** | Tastenfeld (zu Tastenfeld) | Oben **Stopp** und **Parken**; in der Mitte die Pfeile und die Position; in der unteren Reihe die Presets 1 bis 5 des Drive. |
+| **Tastenfeld** | Kompass (zu Übersicht) | Die Ziffern, das Dezimaltrennzeichen und Löschen; **Los** für den Azimut und **Los** für die Elevation. |
+
+<StreamDeckShot name="keys-presets.de" alt="Die Seite Presets: Stopp, Parken und zwei freie Tasten, dann das Tastenfeld-Symbol der Taste Nächste Seite; die Pfeile links und rechts, die Position, die Pfeile hoch und runter; die Presets Europe, USA, Japan, Horizon und Summit" />
+
+<StreamDeckShot name="keys-keypad.de" alt="Die Seite Tastenfeld: die Ziffern 7, 8, 9, Löschen und die Taste Nächste Seite mit einem Kompass; 4, 5, 6, das Dezimaltrennzeichen und Los für den Azimut; 1, 2, 3, 0 und Los für die Elevation" />
+
+Das Profil passt sich Ihrem Stream-Deck-Modell an:
+
+| Modell | Seiten |
+|---|---|
+| Stream Deck (15 Tasten) | Übersicht, Presets, Tastenfeld, wie oben. |
+| Stream Deck XL (32 Tasten) | Übersicht mit den Presets, Parken und Stopp; Tastenfeld mit Stopp und der Position. |
+| Stream Deck Neo und Stream Deck + (8 Tasten) | Übersicht (0, 90, 180 und 270°), Drehen (die vier Pfeile), Presets (1 bis 5 und Parken). |
+| Stream Deck Mini (6 Tasten) | Übersicht (0, 90, 180 und 270°), Drehen, Presets (1 bis 4). |
+
+Die Modelle mit 6 und 8 Tasten haben keine Tastenfeld-Seite: Ein Tastenfeld braucht 12 Tasten.
+
+Freie Tasten bleiben frei für Ihre eigenen Aktionen. Sie können Tasten auch verschieben, ändern oder entfernen: Das Profil gehört Ihnen. Um es wieder wie geliefert zu bekommen, entfernen Sie das Profil **Nortif**, deinstallieren das Plugin und installieren es neu.
+
+## 4. Tasten einrichten
+
+Die Tasten des Profils brauchen keine Einrichtung. Um eine Taste auf eine andere Seite zu legen, ziehen Sie eine Aktion aus **Nortif Components** auf eine Taste. Ihre Einstellungen öffnen sich unter den Tasten.
+
+Jede Taste nutzt den Drive von **Alle Tasten**. Soll eine Taste einen anderen Drive bewegen, wählen Sie in ihren Einstellungen dessen **Station** und **Drive**; die Taste behält sie. **Station** › **Alle Tasten** stellt wieder den Drive aller Tasten ein.
+
+<StreamDeckShot name="overview.de" alt="Stream Deck mit der Seite Übersicht, den Einstellungen der Richtung-Taste 45° und den Aktionen von Nortif Components" />
 
 ### Preset
 
-Wählen Sie das **Preset**. Die Liste zeigt die Presets des Drive; Sie legen sie in Nortif Control an und bearbeiten sie dort. Die Taste zeigt das Symbol des Presets, seinen Namen, seine Ziele und die Rotoren, die es bewegt (**AZ**, **EL**).
+Wählen Sie das **Preset**. **Preset 1 des Drive** bis **Preset 5 des Drive** nehmen die Presets des Drive nach ihrem Platz in Nortif Control: Die Taste funktioniert weiter, wenn Sie ein Preset umbenennen oder ändern. Darunter zeigt die Liste jedes Preset mit Namen. Sie legen Presets in Nortif Control an und bearbeiten sie dort. Die Taste zeigt das Symbol des Presets, seinen Namen, seine Ziele und die Rotoren, die es bewegt (**AZ**, **EL**).
 
-<StreamDeckShot name="preset.de" alt="Die Einstellungen einer Preset-Taste: API-Token, Konto, Station Home, Drive Tower und Preset Europe" />
+Nach Platz zählen nur feste Presets: Parken hat eine eigene Taste, und ein Preset, das einem Satelliten oder dem Mond folgt, startet nur in Nortif Control (eine Taste damit zeigt **Nur in Nortif Control**). Hat der Drive weniger Presets, zeigt die Taste **Kein solches Preset**.
+
+<StreamDeckShot name="preset.de" alt="Die Einstellungen einer Preset-Taste: API-Token, Konto, Alle Tasten, Station Alle Tasten (Tower) und Preset 1 des Drive" />
 
 ### Richtung
 
@@ -58,7 +83,7 @@ Die Taste zeigt die Richtung in großen Zahlen, darunter die Himmelsrichtung und
 
 **Elevation** erscheint nur bei einem Drive mit Elevationsrotor. Bei einem Drive mit zwei Azimutrotoren wählen Sie den **Rotor**, den die Taste dreht.
 
-<StreamDeckShot name="bearing.de" alt="Die Einstellungen einer Richtung-Taste: API-Token, Konto, Station Home, Drive Tower, Richtung 45° NO und leere Elevation" />
+<StreamDeckShot name="bearing.de" alt="Die Einstellungen einer Richtung-Taste: API-Token, Konto, Alle Tasten, Station Alle Tasten (Tower), Richtung 45° NO und leere Elevation" />
 
 ### Drehen
 
@@ -69,19 +94,19 @@ Wählen Sie die **Drehrichtung** (**Links**, **Rechts**, **Hoch** oder **Runter*
 
 Die Taste zeigt den aktuellen Azimut (Links und Rechts) oder die Elevation (Hoch und Runter). Die Antenne hält am Ende des Betriebsbereichs des Rotors an. **Hoch** und **Runter** brauchen einen Elevationsrotor: Ohne ihn zeigt die Taste **Keine Elevation**.
 
-<StreamDeckShot name="turn.de" alt="Die Einstellungen einer Drehen-Taste: API-Token, Konto, Station Home, Drive Tower, Drehrichtung Rechts und Schritt 10°" />
+<StreamDeckShot name="turn.de" alt="Die Einstellungen einer Drehen-Taste: API-Token, Konto, Alle Tasten, Station Alle Tasten (Tower), Drehrichtung Rechts und Schritt 10°" />
 
 ### Stopp
 
-Stopp braucht nur die **Station** und den **Drive**. Die Taste stoppt alle Rotoren des Drive.
+Stopp stoppt alle Rotoren des Drive auf einmal.
 
-<StreamDeckShot name="stop.de" alt="Die Einstellungen einer Stopp-Taste: API-Token, Konto, Station Home und Drive Tower" />
+<StreamDeckShot name="stop.de" alt="Die Einstellungen einer Stopp-Taste: API-Token, Konto, Alle Tasten und Station Alle Tasten (Tower)" />
 
 ### Parken
 
 Parken schickt die Antenne zum Parken-Preset des Drive: dem Preset, bei dem in Nortif Control **Parken** eingeschaltet ist (siehe [ein Parken-Preset anlegen](/de/control/drive-settings#parking)). Lassen Sie bei **Rotoren** **Alle Rotoren** stehen oder wählen Sie einen Rotor, wenn der Drive für jeden ein Parken-Preset hat. Ohne Parken-Preset zeigt die Taste **Kein Preset Parken**.
 
-<StreamDeckShot name="parking.de" alt="Die Einstellungen einer Parken-Taste: API-Token, Konto, Station Home, Drive Tower und Rotoren Alle Rotoren" />
+<StreamDeckShot name="parking.de" alt="Die Einstellungen einer Parken-Taste: API-Token, Konto, Alle Tasten, Station Alle Tasten (Tower) und Rotoren Alle Rotoren" />
 
 ### Tastenfeld
 
@@ -89,21 +114,21 @@ Ein Tastenfeld besteht aus mehreren Tastenfeld-Tasten: Wählen Sie für jede die
 
 - **0** bis **9** und das **Dezimaltrennzeichen** geben eine Richtung ein: bis zu drei Ziffern und eine Nachkommastelle, zum Beispiel `123,5`.
 - **Löschen** entfernt das letzte Zeichen.
-- **Los** zeigt, was Sie eingegeben haben, und sendet es. Wählen Sie dafür **Station**, **Drive** und **Achse** (**Azimut** oder **Elevation**). Jede Achse braucht ihre eigene Los-Taste.
+- **Los** zeigt, was Sie eingegeben haben, und sendet es. Wählen Sie dafür die **Achse** (**Azimut** oder **Elevation**). Jede Achse braucht ihre eigene Los-Taste.
 
-Die Tastenfeld-Tasten eines Stream Deck geben einen gemeinsamen Wert ein, egal auf welcher Seite sie liegen. Der Wert wird nach 15 Sekunden ohne Tastendruck gelöscht. Nach einem Druck auf **Los** wird die Taste rot und zeigt **STOPP** und das Ziel, während sich die Antenne dorthin dreht: Drücken Sie sie erneut, um die Antenne zu stoppen. Sie zeigt wieder **Los**, sobald die Antenne ankommt oder stehen bleibt oder Sie einen neuen Wert eingeben: **Los** sendet dann den neuen. Ein Wert außerhalb des Bereichs der Achse (0 bis 360° für den Azimut, bis zur oberen Grenze des Elevationsrotors) färbt die Los-Taste rot und zeigt den Bereich; **Los** sendet ihn nicht.
+Die Tastenfeld-Tasten eines Stream Deck geben einen gemeinsamen Wert ein, egal auf welcher Seite sie liegen. Der Wert wird nach 15 Sekunden ohne Tastendruck gelöscht. Nach einem Druck auf **Los** wird die Taste rot und zeigt **STOPP** und das Ziel, während sich die Antenne dorthin dreht: Drücken Sie sie erneut, um die Antenne zu stoppen. Sie zeigt wieder **Los**, sobald die Antenne ankommt oder stehen bleibt oder Sie einen neuen Wert eingeben: **Los** sendet dann den neuen. Ein Wert außerhalb des Bereichs der Achse (0 bis 360° für den Azimut, bis zur oberen Grenze des Elevationsrotors) färbt die Los-Taste rot und zeigt den Bereich; **Los** sendet ihn nicht. Eine Los-Taste für die Elevation an einem Drive ohne Elevationsrotor zeigt **Keine Elevation**.
 
-Die Tastenfeld-Seite braucht keine Stopp-Taste: Legen Sie dort die Stream-Deck-eigene Taste **Vorige Seite** ab und die Taste **Nächste Seite** an dieselbe Stelle der Hauptseite. Diese Taste wechselt dann zwischen den beiden Seiten.
-
-<StreamDeckShot name="keys-keypad.de" alt="Eine Tastenfeld-Seite: die Ziffern 7, 8 und 9, Löschen und die Stream-Deck-Taste Vorige Seite; 4, 5, 6, das Dezimaltrennzeichen und die Los-Taste für den Azimut; 1, 2, 3, 0 und die Position" />
-
-<StreamDeckShot name="keypad.de" alt="Die Einstellungen einer Los-Taste: API-Token, Konto, Taste Los, Station Home, Drive Tower und Achse Azimut" />
+<StreamDeckShot name="keypad.de" alt="Die Einstellungen einer Los-Taste: API-Token, Konto, Alle Tasten, Taste Los, Station Alle Tasten (Tower) und Achse Azimut" />
 
 ### Position
 
 Position zeigt, wohin die Antenne zeigt: den Azimut und, bei einem Drive mit Elevationsrotor, darunter die Elevation. Während sich die Antenne dreht, werden die Zahlen blau. Ein Druck auf die Taste bewirkt nichts.
 
-<StreamDeckShot name="position.de" alt="Die Einstellungen einer Positionstaste: API-Token, Konto, Station Home und Drive Tower" />
+<StreamDeckShot name="position.de" alt="Die Einstellungen einer Positionstaste: API-Token, Konto, Alle Tasten und Station Alle Tasten (Tower)" />
+
+### Ihre eigenen Seiten
+
+Die Taste **Nächste Seite** des Plugins funktioniert nur im Profil Nortif und steht deshalb nicht in der Aktionsliste. Auf Ihren eigenen Seiten wechseln Sie mit den Stream-Deck-eigenen Tasten **Nächste Seite** und **Vorige Seite**.
 
 ## Was die Tasten zeigen
 
@@ -111,14 +136,14 @@ Position zeigt, wohin die Antenne zeigt: den Azimut und, bei einem Drive mit Ele
 - Steht die Antenne am Ziel eines Presets oder einer Richtung, wird die Taste heller, mit dünnem blauem Rand.
 - **Drehen**- und **Position**-Tasten zeigen die aktuelle Position; **Los** zeigt den eingegebenen Wert, dann **STOPP** und das Ziel, während sich die Antenne dreht.
 
-<StreamDeckShot name="keys-moving.de" alt="Die Tasten, während sich die Antenne nach Europe dreht: Europe und 45° mit blauem Rand, die Position in Blau und Stopp mit weißem Rand" />
+<StreamDeckShot name="keys-moving.de" alt="Die Seite Übersicht, während sich die Antenne nach 45° dreht: die Taste 45° und die Position mit blauem Rand, die Taste Links blau und Stopp mit weißem Rand" />
 
 Die Tasten folgen dem Drive, sobald er eine Änderung meldet, ohne Abfragen. Kann eine Taste die Antenne nicht zeigen, nennt sie den Grund:
 
 | Text der Taste | Bedeutung |
 |---|---|
-| **Kein Token** | Noch kein API-Token. Fügen Sie einen in den Einstellungen der Taste ein. |
-| **Einrichten** | Der Taste fehlt noch Station, Drive, Preset oder Richtung, oder ihr Preset gibt es nicht mehr. |
+| **Kein Token** | Noch kein API-Token. Fügen Sie einen in den Einstellungen einer Taste ein. |
+| **Einrichten** | Bei **Alle Tasten** ist kein Drive gewählt, oder der Taste fehlt noch Preset oder Richtung, oder ihr Preset gibt es nicht mehr. |
 | **Verbinde…** | Die Taste liest den Drive aus Nortif Control. |
 | **Token abgelehnt** | Nortif Control hat den Token abgelehnt: Er ist falsch, abgelaufen oder widerrufen. |
 | **Keine Verbindung** | Nortif Control ist nicht erreichbar. Die Taste verbindet sich von selbst neu. |
@@ -126,8 +151,10 @@ Die Tasten folgen dem Drive, sobald er eine Änderung meldet, ohne Abfragen. Kan
 | **Nicht gefunden** | Die Station oder der Drive existiert nicht mehr. Wählen Sie eine andere bzw. einen anderen. |
 | **Drive offline** | Der Drive ist nicht mit Nortif Control verbunden. |
 | **Fehler** | Ein Rotor des Drive meldet einen Fehler. Löschen Sie ihn in Nortif Control. |
+| **Kein solches Preset** | Der Drive hat weniger feste Presets, als der Platz der Taste verlangt (zum Beispiel **Preset 5 des Drive** bei drei Presets). |
+| **Nur in Nortif Control** | Das Preset folgt einem Satelliten oder dem Mond: Starten Sie es in Nortif Control. |
 | **Kein Preset Parken** | Der Drive hat kein Preset, bei dem **Parken** eingeschaltet ist. |
-| **Keine Elevation** | Eine Taste **Hoch** oder **Runter** an einem Drive ohne Elevationsrotor. |
+| **Keine Elevation** | Eine Taste **Hoch**, **Runter** oder Los für die Elevation an einem Drive ohne Elevationsrotor. |
 
 Wenn Sie eine Taste drücken und die Bewegung nicht gesendet werden kann, zeigt die Taste das Warndreieck von Stream Deck.
 
@@ -146,10 +173,12 @@ Jeder Token darf 120 Anfragen und 60 Befehle pro Minute senden und zwei Live-Ver
 
 | Meldung oder Problem | Was tun |
 |---|---|
+| Stream Deck hat das Profil nicht angeboten, oder Sie haben abgebrochen | Deinstallieren Sie das Plugin in Stream Deck, installieren Sie es erneut aus dem **Marketplace** und bestätigen Sie die Installation des Profils. |
 | **Konto** zeigt „Nortif Control hat den Token abgelehnt: Er ist falsch, abgelaufen oder widerrufen“ | Kopieren Sie den ganzen Token erneut oder erstellen Sie in Nortif Control einen neuen. |
 | **Konto** zeigt „Nortif Control nicht erreichbar“ | Der Computer hat keine Antwort von Nortif Control erhalten. Prüfen Sie seine Internetverbindung und wählen Sie **Aktualisieren**. |
+| Alle Tasten zeigen **Einrichten** | Wählen Sie den Drive bei **Alle Tasten**. |
 | „Für diesen Token nicht erlaubt“ | Der Token hat keinen Zugriff auf diese Station oder nur **Nur lesen**. Erstellen Sie einen Token mit **Lesen und steuern**. |
-| „Station oder Drive nicht gefunden“ | Die Station oder der Drive wurde entfernt. Wählen Sie **Aktualisieren** und dann eine andere Station oder einen anderen Drive. |
+| „Station oder Drive nicht gefunden“ | Die Station oder der Drive wurde entfernt. Wählen Sie **Aktualisieren** und dann einen anderen Drive. |
 | „Zu viele Anfragen, versuchen Sie es gleich noch einmal“ | Die Grenzen des Tokens sind erreicht, oft weil andere Programme ihn ebenfalls nutzen. Warten Sie einen Moment oder geben Sie jedem Programm einen eigenen Token. |
 | Ein neues Preset oder ein neuer Drive fehlt in der Liste | Wählen Sie **Aktualisieren**: Die Listen werden neu aus Nortif Control gelesen. |
 | **Los** sendet den Wert nicht | Der Wert liegt außerhalb des Bereichs der Achse, oder seit der letzten Taste sind mehr als 15 Sekunden vergangen: Geben Sie ihn erneut ein. |

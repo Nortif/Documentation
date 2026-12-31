@@ -1,27 +1,20 @@
 ---
 title: "Stream Deck"
-description: "Mueve tu antena desde un Elgato Stream Deck: presets, rumbos, Girar, Parar, Parking y un teclado, con números grandes que se leen desde el otro lado de la habitación."
+description: "Mueve tu antena desde un Elgato Stream Deck: páginas listas con rumbos, Girar, presets, Parking, un teclado y Parar, con números grandes que se leen desde el otro lado de la habitación."
 ---
 
-El plugin Antenna Rotator para el [Elgato Stream Deck](https://www.elgato.com/stream-deck) mueve tu antena con una pulsación. Las teclas muestran números y palabras grandes, que se leen desde el otro lado de la habitación: qué hace cada tecla y hacia dónde apunta la antena, en directo. El plugin usa la [API REST de Nortif Control](/es/interfaces/control-api) con tu token de API; no hace falta programar.
+El plugin Nortif para el [Elgato Stream Deck](https://www.elgato.com/stream-deck) mueve tu antena con una pulsación. Trae páginas listas: los ocho rumbos alrededor de una tecla Parar, las flechas, tus presets y un teclado. Las teclas muestran números y palabras grandes, que se leen desde el otro lado de la habitación: qué hace cada tecla y hacia dónde apunta la antena, en directo. El plugin usa la [API REST de Nortif Control](/es/interfaces/control-api) con tu token de API; no hace falta programar.
 
-| Acción | Qué hace la tecla |
-|---|---|
-| **Preset** | Lleva la antena a uno de los presets del Drive. |
-| **Rumbo** | Lleva la antena a 0, 45, 90, 135, 180, 225, 270 o 315°, o al acimut y la elevación que escribas. |
-| **Girar** | Gira a la izquierda, a la derecha, arriba o abajo: un paso por pulsación, sin parar mientras la mantienes. |
-| **Parar** | Detiene a la vez todos los rotores del Drive. |
-| **Parking** | Lleva la antena al preset de parking del Drive. |
-| **Teclado** | Una tecla de un teclado: una cifra, el separador decimal, Borrar o **Ir**, que envía el rumbo que has escrito y detiene la antena si lo vuelves a pulsar mientras gira. |
-| **Posición** | Muestra el acimut y la elevación de la antena. |
-
-<StreamDeckShot name="keys-target.es" alt="Quince teclas: los presets Europe, Japan y USA, Parking y Parar; los rumbos de 0° a 315°, la posición 45° y 10°, y Girar a la derecha. La antena está en Europe y 45°: esas dos teclas se ven más claras, con borde azul." />
+<StreamDeckShot name="keys-target.es" alt="La página Resumen: los rumbos 315°, 0° y 45° en la fila de arriba, 270°, Parar y 90° en el centro, 225°, 180° y 135° abajo; la posición 45° y 10°, la tecla Página siguiente con una estrella y las flechas arriba, abajo, izquierda y derecha. La antena está en 45°: esa tecla se ve más clara, con borde azul." />
 
 ## Instalación
 
 El plugin necesita la aplicación Stream Deck 7.1 o posterior, en Windows 10 o posterior o en macOS 12 o posterior, y un Stream Deck conectado al ordenador.
 
-En Stream Deck, abre **Marketplace**, busca **Antenna Rotator** e instálalo. Las acciones aparecen en la lista de acciones, en el grupo **Antenna Rotator**.
+1. En Stream Deck, abre **Marketplace**, busca **Nortif** e instálalo.
+2. Stream Deck pregunta si quieres instalar el perfil preconfigurado del plugin. Acepta: el perfil **Nortif** aparece en la lista de perfiles, listo para usar.
+
+Las acciones aparecen también en la lista de acciones, en el grupo **Nortif Components**, para ponerlas en tus propias páginas.
 
 ## 1. Crea un token
 
@@ -29,26 +22,58 @@ En Nortif Control, abre el menú de tu avatar › **Ajustes** › **API** y elig
 
 <Shot name="account-api.es" alt="Los ajustes de API con el botón Crear token" />
 
-## 2. Coloca una tecla
+## 2. Pega el token
 
-1. En Stream Deck, abre **Acciones** y escribe `Rotator` en el campo de búsqueda.
-2. Arrastra una acción a una tecla. Sus ajustes se abren bajo las teclas.
-3. Pega el token en **Token de API**. Debajo, **Cuenta** muestra **Sesión iniciada como** con tu nombre e indicativo.
-4. Elige la **Estación** y el **Drive** que mueve la tecla.
+1. En Stream Deck, elige el perfil **Nortif** y haz clic en cualquiera de sus teclas. Sus ajustes se abren bajo las teclas.
+2. Pega el token en **Token de API**. Debajo, **Cuenta** muestra **Sesión iniciada como** con tu nombre e indicativo.
+3. **Todas las teclas** muestra el Drive que usan todas las teclas. Con un solo Drive en tu cuenta, ya está elegido. Con varios, elige uno: **Home (N0CALL) · Tower** es el Drive Tower de la estación Home.
 
-El token se pega una sola vez: todas las teclas del plugin lo usan. Stream Deck lo guarda en este ordenador, aparte de los ajustes de las teclas, así que no va en los perfiles que exportas o compartes.
+Esto se hace una sola vez: todas las teclas del plugin usan el token y el Drive. Stream Deck los guarda en este ordenador, aparte de los ajustes de las teclas, así que no van en los perfiles que exportas o compartes.
 
-<StreamDeckShot name="overview.es" alt="Stream Deck con quince teclas de Antenna Rotator, los ajustes de la tecla Preset Europe y las siete acciones de Antenna Rotator" />
+<StreamDeckShot name="page.es" alt="Los ajustes de la tecla Página siguiente: token de API, cuenta Sesión iniciada como Alex Smith (N0CALL), Todas las teclas Home (N0CALL) · Tower y Actualizar" />
 
-Un Stream Deck de 15 teclas admite, por ejemplo, tres presets, Parking y Parar en la fila de arriba, y debajo los ocho rumbos, la posición y una tecla Girar, como en la imagen. Una segunda página puede llevar un teclado, con una tecla de página para pasar de una a otra (ver Teclado).
+## 3. El perfil Nortif
 
-## 3. Configura las teclas
+El perfil tiene tres páginas. La tecla de arriba a la derecha es la tecla **Página siguiente**: muestra el icono de la página a la que lleva y pasa a ella; desde la última vuelve a la primera.
+
+| Página | Tecla Página siguiente | Teclas |
+|---|---|---|
+| **Resumen** | Estrella (a Presets) | A la izquierda, los ocho rumbos alrededor de **Parar**; arriba, la posición; abajo a la derecha, las flechas arriba, abajo, izquierda y derecha. |
+| **Presets** | Teclado (a Teclado) | Arriba, **Parar** y **Parking**; en el centro, las flechas y la posición; en la fila de abajo, los presets 1 a 5 del Drive. |
+| **Teclado** | Brújula (a Resumen) | Las cifras, el separador decimal y Borrar; **Ir** para el acimut e **Ir** para la elevación. |
+
+<StreamDeckShot name="keys-presets.es" alt="La página Presets: Parar, Parking y dos teclas libres, y el icono de teclado de la tecla Página siguiente; las flechas izquierda y derecha, la posición, las flechas arriba y abajo; los presets Europe, USA, Japan, Horizon y Summit" />
+
+<StreamDeckShot name="keys-keypad.es" alt="La página Teclado: las cifras 7, 8, 9, Borrar y la tecla Página siguiente con una brújula; 4, 5, 6, el separador decimal e Ir para el acimut; 1, 2, 3, 0 e Ir para la elevación" />
+
+El perfil se adapta a tu modelo de Stream Deck:
+
+| Modelo | Páginas |
+|---|---|
+| Stream Deck (15 teclas) | Resumen, Presets, Teclado, como arriba. |
+| Stream Deck XL (32 teclas) | Resumen con los presets, Parking y Parar; Teclado con Parar y la posición. |
+| Stream Deck Neo y Stream Deck + (8 teclas) | Resumen (0, 90, 180 y 270°), Girar (las cuatro flechas), Presets (1 a 5 y Parking). |
+| Stream Deck Mini (6 teclas) | Resumen (0, 90, 180 y 270°), Girar, Presets (1 a 4). |
+
+Los modelos de 6 y 8 teclas no tienen página de teclado: un teclado necesita 12 teclas.
+
+Las teclas libres quedan libres para tus propias acciones. También puedes mover, cambiar o quitar teclas: el perfil es tuyo. Para recuperarlo tal como venía, elimina el perfil **Nortif**, desinstala el plugin y vuelve a instalarlo.
+
+## 4. Configura teclas
+
+Las teclas del perfil no necesitan configuración. Para poner una tecla en otra página, arrastra una acción de **Nortif Components** a una tecla. Sus ajustes se abren bajo las teclas.
+
+Cada tecla usa el Drive de **Todas las teclas**. Para mover otro Drive con una tecla, elige su **Estación** y su **Drive** en los ajustes de la tecla; la tecla los guarda. **Estación** › **Todas las teclas** la devuelve al Drive de todas las teclas.
+
+<StreamDeckShot name="overview.es" alt="Stream Deck con la página Resumen, los ajustes de la tecla Rumbo 45° y las acciones de Nortif Components" />
 
 ### Preset
 
-Elige el **Preset**. La lista muestra los presets del Drive; se crean y se editan en Nortif Control. La tecla muestra el icono del preset, su nombre, sus objetivos y los rotores que mueve (**AZ**, **EL**).
+Elige el **Preset**. **Preset 1 del Drive** a **Preset 5 del Drive** toman los presets del Drive por su lugar en Nortif Control: la tecla sigue funcionando si cambias el nombre o los datos de un preset. Debajo, la lista muestra cada preset por su nombre. Los presets se crean y se editan en Nortif Control. La tecla muestra el icono del preset, su nombre, sus objetivos y los rotores que mueve (**AZ**, **EL**).
 
-<StreamDeckShot name="preset.es" alt="Los ajustes de una tecla Preset: token de API, cuenta, estación Home, Drive Tower y preset Europe" />
+Por lugar solo cuentan los presets fijos: Parking tiene su propia tecla, y un preset que sigue a un satélite o a la Luna solo se inicia en Nortif Control (una tecla con uno muestra **Solo en Nortif Control**). Si el Drive tiene menos presets, la tecla muestra **No existe ese preset**.
+
+<StreamDeckShot name="preset.es" alt="Los ajustes de una tecla Preset: token de API, cuenta, Todas las teclas, estación Todas las teclas (Tower) y preset Preset 1 del Drive" />
 
 ### Rumbo
 
@@ -58,7 +83,7 @@ La tecla muestra el rumbo con números grandes, debajo el punto cardinal y una p
 
 **Elevación** solo aparece en un Drive con rotor de elevación. En un Drive con dos rotores de acimut, elige el **Rotor** que mueve la tecla.
 
-<StreamDeckShot name="bearing.es" alt="Los ajustes de una tecla Rumbo: token de API, cuenta, estación Home, Drive Tower, rumbo 45° NE y elevación vacía" />
+<StreamDeckShot name="bearing.es" alt="Los ajustes de una tecla Rumbo: token de API, cuenta, Todas las teclas, estación Todas las teclas (Tower), rumbo 45° NE y elevación vacía" />
 
 ### Girar
 
@@ -69,11 +94,11 @@ Elige el **Sentido** (**Izquierda**, **Derecha**, **Arriba** o **Abajo**) y el *
 
 La tecla muestra el acimut en directo (Izquierda y Derecha) o la elevación (Arriba y Abajo). La antena se para al final del recorrido operativo del rotor. **Arriba** y **Abajo** necesitan un rotor de elevación: sin él, la tecla muestra **Sin elevación**.
 
-<StreamDeckShot name="turn.es" alt="Los ajustes de una tecla Girar: token de API, cuenta, estación Home, Drive Tower, sentido Derecha y paso 10°" />
+<StreamDeckShot name="turn.es" alt="Los ajustes de una tecla Girar: token de API, cuenta, Todas las teclas, estación Todas las teclas (Tower), sentido Derecha y paso 10°" />
 
 ### Parar
 
-Parar solo necesita la **Estación** y el **Drive**. Detiene todos los rotores del Drive.
+Parar detiene a la vez todos los rotores del Drive.
 
 <StreamDeckShot name="stop.es" alt="Los ajustes de una tecla Parar: token de API, cuenta, estación Home y Drive Tower" />
 
@@ -81,7 +106,7 @@ Parar solo necesita la **Estación** y el **Drive**. Detiene todos los rotores d
 
 Parking lleva la antena al preset de parking del Drive: el preset con **Parking** activado en Nortif Control (consulta [crear un preset de aparcado](/es/control/drive-settings#parking)). En **Rotores**, deja **Todos los rotores**, o elige un rotor cuando el Drive tenga un preset de parking para cada uno. Sin preset de parking, la tecla muestra **Sin preset Parking**.
 
-<StreamDeckShot name="parking.es" alt="Los ajustes de una tecla Parking: token de API, cuenta, estación Home, Drive Tower y rotores Todos los rotores" />
+<StreamDeckShot name="parking.es" alt="Los ajustes de una tecla Parking: token de API, cuenta, Todas las teclas, estación Todas las teclas (Tower) y rotores Todos los rotores" />
 
 ### Teclado
 
@@ -89,15 +114,11 @@ Un teclado se forma con varias teclas Teclado: en cada una, elige la **Tecla**.
 
 - **0** a **9** y el **Separador decimal** escriben un rumbo: hasta tres cifras y un decimal, por ejemplo `123,5`.
 - **Borrar** quita el último carácter.
-- **Ir** muestra lo que has escrito y lo envía. Elige su **Estación**, su **Drive** y su **Eje** (**Acimut** o **Elevación**). Cada eje necesita su propia tecla Ir.
+- **Ir** muestra lo que has escrito y lo envía. Elige su **Eje** (**Acimut** o **Elevación**). Cada eje necesita su propia tecla Ir.
 
-Las teclas de teclado de un mismo Stream Deck escriben un solo valor, estén en la página que estén. El valor se borra tras 15 segundos sin pulsar ninguna. Tras pulsar **Ir**, la tecla se pone roja y muestra **PARAR** y el destino mientras la antena gira hacia él: vuelve a pulsarla para detener la antena. Vuelve a mostrar **Ir** cuando la antena llega o se detiene, o en cuanto escribes un valor nuevo: **Ir** envía entonces el nuevo. Un valor fuera del rango del eje (0 a 360° para el acimut, hasta el límite superior del rotor de elevación) pone la tecla Ir en rojo y muestra el rango; **Ir** no lo envía.
+Las teclas de teclado de un mismo Stream Deck escriben un solo valor, estén en la página que estén. El valor se borra tras 15 segundos sin pulsar ninguna. Tras pulsar **Ir**, la tecla se pone roja y muestra **PARAR** y el destino mientras la antena gira hacia él: vuelve a pulsarla para detener la antena. Vuelve a mostrar **Ir** cuando la antena llega o se detiene, o en cuanto escribes un valor nuevo: **Ir** envía entonces el nuevo. Un valor fuera del rango del eje (0 a 360° para el acimut, hasta el límite superior del rotor de elevación) pone la tecla Ir en rojo y muestra el rango; **Ir** no lo envía. Una tecla **Ir** de elevación en un Drive sin rotor de elevación muestra **Sin elevación**.
 
-La página del teclado no necesita tecla Parar: pon ahí la tecla **Página anterior** del propio Stream Deck, y su tecla **Página siguiente** en el mismo sitio de la página principal. Esa tecla pasa entonces de una página a otra.
-
-<StreamDeckShot name="keys-keypad.es" alt="Una página de teclado: las cifras 7, 8 y 9, Borrar y la tecla Página anterior de Stream Deck; 4, 5, 6, el separador decimal y la tecla Ir del acimut; 1, 2, 3, 0 y la posición" />
-
-<StreamDeckShot name="keypad.es" alt="Los ajustes de una tecla Ir: token de API, cuenta, tecla Ir, estación Home, Drive Tower y eje Acimut" />
+<StreamDeckShot name="keypad.es" alt="Los ajustes de una tecla Ir: token de API, cuenta, tecla Ir, Todas las teclas, estación Todas las teclas (Tower) y eje Acimut" />
 
 ### Posición
 
@@ -105,20 +126,24 @@ Posición muestra hacia dónde apunta la antena: el acimut y, en un Drive con ro
 
 <StreamDeckShot name="position.es" alt="Los ajustes de una tecla Posición: token de API, cuenta, estación Home y Drive Tower" />
 
+### Tus propias páginas
+
+La tecla **Página siguiente** del plugin solo funciona en el perfil Nortif, por eso no está en la lista de acciones. En tus propias páginas, cambia de página con las teclas **Página siguiente** y **Página anterior** del propio Stream Deck.
+
 ## Qué muestran las teclas
 
 - Mientras el movimiento de una tecla está en marcha, la tecla tiene un borde azul grueso, y una tecla **Girar** se vuelve azul. **Parar** tiene un borde blanco mientras gira cualquier rotor del Drive.
 - Cuando la antena está en el objetivo de un Preset o de un Rumbo, la tecla se aclara, con un borde azul fino.
 - Las teclas **Girar** y **Posición** muestran la posición en directo; **Ir** muestra el valor que has escrito y, mientras la antena gira, **PARAR** y el destino.
 
-<StreamDeckShot name="keys-moving.es" alt="Las teclas mientras la antena gira hacia Europe: Europe y 45° con borde azul, la posición en azul y Parar con borde blanco" />
+<StreamDeckShot name="keys-moving.es" alt="La página Resumen mientras la antena gira hacia 45°: la tecla 45° y la posición con borde azul, la tecla Izquierda en azul y Parar con borde blanco" />
 
 Las teclas siguen al Drive en cuanto informa de un cambio, sin sondeos. Cuando una tecla no puede mostrar la antena, dice por qué:
 
 | Texto de la tecla | Significado |
 |---|---|
-| **Sin token** | Aún no hay token de API. Pega uno en los ajustes de la tecla. |
-| **Configurar** | La tecla aún no tiene estación, Drive, preset o rumbo, o su preset ya no existe. |
+| **Sin token** | Aún no hay token de API. Pega uno en los ajustes de una tecla. |
+| **Configurar** | No hay Drive elegido en **Todas las teclas**, o la tecla aún no tiene preset o rumbo, o su preset ya no existe. |
 | **Conectando…** | La tecla está leyendo el Drive desde Nortif Control. |
 | **Token rechazado** | Nortif Control rechazó el token: es incorrecto, ha caducado o fue revocado. |
 | **Sin conexión** | No se puede llegar a Nortif Control. La tecla vuelve a conectarse sola. |
@@ -126,8 +151,10 @@ Las teclas siguen al Drive en cuanto informa de un cambio, sin sondeos. Cuando u
 | **No encontrado** | La estación o el Drive ya no existe. Elige otro. |
 | **Drive desconectado** | El Drive no está conectado a Nortif Control. |
 | **Fallo** | Un rotor del Drive informa de un fallo. Bórralo en Nortif Control. |
+| **No existe ese preset** | El Drive tiene menos presets fijos que el lugar de la tecla (por ejemplo **Preset 5 del Drive** con tres presets). |
+| **Solo en Nortif Control** | El preset sigue a un satélite o a la Luna: inícialo en Nortif Control. |
 | **Sin preset Parking** | El Drive no tiene ningún preset con **Parking** activado. |
-| **Sin elevación** | Una tecla **Arriba** o **Abajo** en un Drive sin rotor de elevación. |
+| **Sin elevación** | Una tecla **Arriba**, **Abajo** o **Ir** de elevación en un Drive sin rotor de elevación. |
 
 Cuando pulsas una tecla y el movimiento no se puede enviar, la tecla muestra el triángulo de aviso de Stream Deck.
 
@@ -146,10 +173,12 @@ Cada token puede enviar 120 solicitudes y 60 comandos por minuto y mantener dos 
 
 | Mensaje o problema | Qué hacer |
 |---|---|
+| Stream Deck no ofreció el perfil, o lo cancelaste | Desinstala el plugin en Stream Deck, vuelve a instalarlo desde **Marketplace** y acepta la instalación del perfil. |
 | **Cuenta** dice «Nortif Control rechazó el token: es incorrecto, ha caducado o fue revocado» | Vuelve a copiar el token completo, o crea uno nuevo en Nortif Control. |
 | **Cuenta** dice «Nortif Control no responde» | El ordenador no recibió respuesta de Nortif Control. Comprueba su conexión a internet y elige **Actualizar**. |
+| Todas las teclas muestran **Configurar** | Elige el Drive en **Todas las teclas**. |
 | «No permitido con este token» | El token no tiene acceso a esta estación, o tiene acceso **Solo lectura**. Crea un token con **Lectura y control**. |
-| «Estación o Drive no encontrado» | La estación o el Drive se eliminó. Elige **Actualizar** y luego otra estación u otro Drive. |
+| «Estación o Drive no encontrado» | La estación o el Drive se eliminó. Elige **Actualizar** y luego otro Drive. |
 | «Demasiadas solicitudes, vuelve a intentarlo en un momento» | Se alcanzaron los límites del token, a menudo porque otros programas también lo usan. Espera un momento, o da a cada programa su propio token. |
 | Falta un preset o un Drive nuevo en la lista | Elige **Actualizar**: las listas se vuelven a leer de Nortif Control. |
 | **Ir** no envía el valor | El valor está fuera del rango del eje, o han pasado más de 15 segundos desde la última tecla: vuelve a escribirlo. |

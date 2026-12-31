@@ -1,29 +1,22 @@
 ---
 title: "Stream Deck"
-description: "Ruota la tua antenna da un Elgato Stream Deck: preset, direzioni, rotazione, Stop, parcheggio e un tastierino, con numeri grandi che si leggono dall’altra parte della stanza."
+description: "Ruota la tua antenna da un Elgato Stream Deck: pagine pronte con direzioni, rotazione, preset, parcheggio, un tastierino e Stop, con numeri grandi che si leggono dall’altra parte della stanza."
 ---
 
-Il plugin Antenna Rotator per l’[Elgato Stream Deck](https://www.elgato.com/stream-deck) ruota la tua antenna con una pressione. I tasti mostrano numeri e parole grandi, che si leggono dall’altra parte della stanza: cosa fa ogni tasto e dove punta l’antenna, in tempo reale. Il plugin usa l’[API REST di Nortif Control](/it/interfaces/control-api) con il tuo token API; non serve programmare.
+Il plugin Nortif per l’[Elgato Stream Deck](https://www.elgato.com/stream-deck) ruota la tua antenna con una pressione. Porta con sé pagine pronte: le otto direzioni attorno a un tasto Stop, le frecce, i tuoi preset e un tastierino. I tasti mostrano numeri e parole grandi, che si leggono dall’altra parte della stanza: cosa fa ogni tasto e dove punta l’antenna, in tempo reale. Il plugin usa l’[API REST di Nortif Control](/it/interfaces/control-api) con il tuo token API; non serve programmare.
 
 L’app Stream Deck e il plugin non sono disponibili in italiano: li vedi in inglese, e questa pagina usa i loro nomi inglesi.
 
-| Azione | Cosa fa il tasto |
-|---|---|
-| **Preset** | Porta l’antenna su uno dei preset del Drive. |
-| **Bearing** (direzione) | Porta l’antenna a 0, 45, 90, 135, 180, 225, 270 o 315°, o all’azimut e all’elevazione che scrivi. |
-| **Turn** (ruota) | Ruota a sinistra, a destra, in alto o in basso: un passo per pressione, di continuo finché lo tieni premuto. |
-| **Stop** | Ferma insieme tutti i rotori del Drive. |
-| **Parking** (parcheggio) | Porta l’antenna sul preset di parcheggio del Drive. |
-| **Keypad** (tastierino) | Un tasto di un tastierino: una cifra, il separatore decimale, Delete (cancella) o **Go**, che invia la direzione scritta e ferma l’antenna se lo premi di nuovo mentre gira. |
-| **Position** (posizione) | Mostra l’azimut e l’elevazione dell’antenna. |
-
-<StreamDeckShot name="keys-target.en" alt="Quindici tasti: i preset Europe, Japan e USA, Parking e Stop; le direzioni da 0° a 315°, la posizione 45° e 10°, e Turn a destra. L’antenna è su Europe e 45°: quei due tasti sono più chiari, con un bordo blu." />
+<StreamDeckShot name="keys-target.en" alt="La pagina Overview: le direzioni 315°, 0° e 45° nella fila in alto, 270°, Stop e 90° al centro, 225°, 180° e 135° in basso; la posizione 45° e 10°, il tasto Next page con una stella e le frecce su, giù, sinistra e destra. L’antenna è a 45°: quel tasto è più chiaro, con un bordo blu." />
 
 ## Installazione
 
 Il plugin richiede l’app Stream Deck 7.1 o successiva, su Windows 10 o successivo o su macOS 12 o successivo, e uno Stream Deck collegato al computer.
 
-In Stream Deck, apri **Marketplace**, cerca **Antenna Rotator** e installalo. Le azioni compaiono nell’elenco delle azioni, nel gruppo **Antenna Rotator**.
+1. In Stream Deck, apri **Marketplace**, cerca **Nortif** e installalo.
+2. Stream Deck chiede se installare il profilo preconfigurato del plugin. Scegli **Install Profile(s)** (installa i profili): il profilo **Nortif** compare nell’elenco dei profili, pronto all’uso.
+
+Le azioni compaiono anche nell’elenco delle azioni, nel gruppo **Nortif Components**, per le tue pagine.
 
 ## 1. Crea un token
 
@@ -31,26 +24,58 @@ In Nortif Control, apri il menu del tuo avatar › **Impostazioni** › **API** 
 
 <Shot name="account-api.it" alt="Le impostazioni API con il pulsante Crea token" />
 
-## 2. Posiziona un tasto
+## 2. Incolla il token
 
-1. In Stream Deck, apri **Actions** e scrivi `Rotator` nel campo di ricerca.
-2. Trascina un’azione su un tasto. Le sue impostazioni si aprono sotto i tasti.
-3. Incolla il token in **API token**. Sotto, **Account** mostra **Signed in as** con il tuo nome e il tuo nominativo.
-4. Scegli la **Station** (stazione) e il **Drive** che il tasto muove.
+1. In Stream Deck, scegli il profilo **Nortif** e fai clic su uno dei suoi tasti. Le sue impostazioni si aprono sotto i tasti.
+2. Incolla il token in **API token**. Sotto, **Account** mostra **Signed in as** con il tuo nome e il tuo nominativo.
+3. **All keys** (tutti i tasti) mostra il Drive che usano tutti i tasti. Con un solo Drive nel tuo account, è già scelto. Con più Drive, scegline uno: **Home (N0CALL) · Tower** è il Drive Tower della stazione Home.
 
-Il token si incolla una sola volta: tutti i tasti del plugin lo usano. Stream Deck lo conserva su questo computer, separato dalle impostazioni dei tasti, quindi non finisce nei profili che esporti o condividi.
+Lo fai una sola volta: tutti i tasti del plugin usano il token e il Drive. Stream Deck li conserva su questo computer, separati dalle impostazioni dei tasti, quindi non finiscono nei profili che esporti o condividi.
 
-<StreamDeckShot name="overview.en" alt="Stream Deck con quindici tasti di Antenna Rotator, le impostazioni del tasto Preset Europe e le sette azioni di Antenna Rotator" />
+<StreamDeckShot name="page.en" alt="Le impostazioni del tasto Next page: API token, Account Signed in as Alex Smith (N0CALL), All keys Home (N0CALL) · Tower e Refresh" />
 
-Uno Stream Deck da 15 tasti accoglie per esempio tre preset, Parking e Stop nella fila in alto, poi le otto direzioni, la posizione e un tasto Turn, come nell’immagine. Una seconda pagina può accogliere un tastierino, con un tasto pagina per passare dall’una all’altra (vedi Keypad).
+## 3. Il profilo Nortif
 
-## 3. Imposta i tasti
+Il profilo ha tre pagine. Il tasto in alto a destra è il tasto **Next page** (pagina successiva): mostra l’icona della pagina a cui porta e passa a quella; dall’ultima torna alla prima.
+
+| Pagina | Tasto Next page | Tasti |
+|---|---|---|
+| **Overview** (panoramica) | Stella (verso Presets) | A sinistra, le otto direzioni attorno a **Stop**; in alto, la posizione; in basso a destra, le frecce su, giù, sinistra e destra. |
+| **Presets** | Tastierino (verso Keypad) | In alto, **Stop** e **Parking**; al centro, le frecce e la posizione; nella fila in basso, i preset da 1 a 5 del Drive. |
+| **Keypad** (tastierino) | Bussola (verso Overview) | Le cifre, il separatore decimale e Delete; **Go** per l’azimut e **Go** per l’elevazione. |
+
+<StreamDeckShot name="keys-presets.en" alt="La pagina Presets: Stop, Parking e due tasti liberi, poi l’icona del tastierino del tasto Next page; le frecce sinistra e destra, la posizione, le frecce su e giù; i preset Europe, USA, Japan, Horizon e Summit" />
+
+<StreamDeckShot name="keys-keypad.en" alt="La pagina Keypad: le cifre 7, 8, 9, Delete e il tasto Next page con una bussola; 4, 5, 6, il separatore decimale e Go per l’azimut; 1, 2, 3, 0 e Go per l’elevazione" />
+
+Il profilo segue il tuo modello di Stream Deck:
+
+| Modello | Pagine |
+|---|---|
+| Stream Deck (15 tasti) | Overview, Presets, Keypad, come sopra. |
+| Stream Deck XL (32 tasti) | Overview con i preset, Parking e Stop; Keypad con Stop e la posizione. |
+| Stream Deck Neo e Stream Deck + (8 tasti) | Overview (0, 90, 180 e 270°), Turn (le quattro frecce), Presets (da 1 a 5 e Parking). |
+| Stream Deck Mini (6 tasti) | Overview (0, 90, 180 e 270°), Turn, Presets (da 1 a 4). |
+
+I modelli da 6 e 8 tasti non hanno la pagina Keypad: un tastierino richiede 12 tasti.
+
+I tasti liberi restano liberi per le tue azioni. Puoi anche spostare, modificare o togliere tasti: il profilo è tuo. Per riaverlo com’era, elimina il profilo **Nortif**, disinstalla il plugin e installalo di nuovo.
+
+## 4. Imposta i tasti
+
+I tasti del profilo non hanno bisogno di impostazioni. Per mettere un tasto su un’altra pagina, trascina un’azione di **Nortif Components** su un tasto. Le sue impostazioni si aprono sotto i tasti.
+
+Ogni tasto usa il Drive di **All keys**. Per muovere un altro Drive con un tasto, scegli la sua **Station** (stazione) e il suo **Drive** nelle impostazioni del tasto; il tasto li conserva. **Station** › **All keys** lo riporta al Drive di tutti i tasti.
+
+<StreamDeckShot name="overview.en" alt="Stream Deck con la pagina Overview, le impostazioni del tasto Bearing 45° e le azioni di Nortif Components" />
 
 ### Preset
 
-Scegli il **Preset**. L’elenco mostra i preset del Drive; li crei e li modifichi in Nortif Control. Il tasto mostra l’icona del preset, il suo nome, i suoi obiettivi e i rotori che muove (**AZ**, **EL**).
+Scegli il **Preset**. Da **Preset 1 of the Drive** a **Preset 5 of the Drive** (preset 1 a 5 del Drive) prendono i preset del Drive secondo il loro posto in Nortif Control: il tasto continua a funzionare se rinomini o modifichi un preset. Sotto, l’elenco mostra ogni preset per nome. Crei e modifichi i preset in Nortif Control. Il tasto mostra l’icona del preset, il suo nome, i suoi obiettivi e i rotori che muove (**AZ**, **EL**).
 
-<StreamDeckShot name="preset.en" alt="Le impostazioni di un tasto Preset: API token, account, stazione Home, Drive Tower e preset Europe" />
+Per posto contano solo i preset fissi: il parcheggio ha il suo tasto, e un preset che segue un satellite o la Luna si avvia solo in Nortif Control (un tasto con uno di questi mostra **Only in Nortif Control**, solo in Nortif Control). Se il Drive ha meno preset, il tasto mostra **No such preset** (preset inesistente).
+
+<StreamDeckShot name="preset.en" alt="Le impostazioni di un tasto Preset: API token, account, All keys, stazione All keys (Tower) e preset Preset 1 of the Drive" />
 
 ### Bearing
 
@@ -60,7 +85,7 @@ Il tasto mostra la direzione in numeri grandi, sotto il punto cardinale e una pi
 
 **Elevation** compare solo per un Drive con un rotore di elevazione. Su un Drive con due rotori di azimut, scegli il **Rotator** (rotore) che il tasto ruota.
 
-<StreamDeckShot name="bearing.en" alt="Le impostazioni di un tasto Bearing: API token, account, stazione Home, Drive Tower, direzione 45° NE ed elevazione vuota" />
+<StreamDeckShot name="bearing.en" alt="Le impostazioni di un tasto Bearing: API token, account, All keys, stazione All keys (Tower), direzione 45° NE ed elevazione vuota" />
 
 ### Turn
 
@@ -71,11 +96,11 @@ Scegli la **Direction** (verso: **Left** sinistra, **Right** destra, **Up** su o
 
 Il tasto mostra l’azimut in tempo reale (Left e Right) o l’elevazione (Up e Down). L’antenna si ferma alla fine dell’escursione operativa del rotore. **Up** e **Down** richiedono un rotore di elevazione: senza, il tasto mostra **No elevation** (nessuna elevazione).
 
-<StreamDeckShot name="turn.en" alt="Le impostazioni di un tasto Turn: API token, account, stazione Home, Drive Tower, verso Right e passo 10°" />
+<StreamDeckShot name="turn.en" alt="Le impostazioni di un tasto Turn: API token, account, All keys, stazione All keys (Tower), verso Right e passo 10°" />
 
 ### Stop
 
-Stop richiede solo la **Station** e il **Drive**. Il tasto ferma tutti i rotori del Drive.
+Stop ferma insieme tutti i rotori del Drive.
 
 <StreamDeckShot name="stop.en" alt="Le impostazioni di un tasto Stop: API token, account, stazione Home e Drive Tower" />
 
@@ -83,7 +108,7 @@ Stop richiede solo la **Station** e il **Drive**. Il tasto ferma tutti i rotori 
 
 Parking porta l’antenna sul preset di parcheggio del Drive: il preset con **Parcheggio** attivato in Nortif Control (vedi [impostare un preset di parcheggio](/it/control/drive-settings#parking)). In **Rotators** (rotori), lascia **All rotators** (tutti i rotori), o scegli un rotore quando il Drive ha un preset di parcheggio per ciascuno. Senza preset di parcheggio, il tasto mostra **No Parking preset** (nessun preset di parcheggio).
 
-<StreamDeckShot name="parking.en" alt="Le impostazioni di un tasto Parking: API token, account, stazione Home, Drive Tower e rotori All rotators" />
+<StreamDeckShot name="parking.en" alt="Le impostazioni di un tasto Parking: API token, account, All keys, stazione All keys (Tower) e rotori All rotators" />
 
 ### Keypad
 
@@ -91,15 +116,11 @@ Un tastierino è fatto di più tasti Keypad: per ciascuno, scegli il **Key** (ta
 
 - Da **0** a **9** e il **Decimal separator** (separatore decimale) scrivono una direzione: fino a tre cifre e un decimale, per esempio `123.5`.
 - **Delete** cancella l’ultimo carattere.
-- **Go** mostra ciò che hai scritto e lo invia. Scegli la sua **Station**, il suo **Drive** e il suo **Axis** (asse: **Azimuth** o **Elevation**). Ogni asse richiede il proprio tasto Go.
+- **Go** mostra ciò che hai scritto e lo invia. Scegli il suo **Axis** (asse: **Azimuth** o **Elevation**). Ogni asse richiede il proprio tasto Go.
 
-I tasti del tastierino di uno stesso Stream Deck scrivono un solo valore, in qualunque pagina si trovino. Il valore si cancella dopo 15 secondi senza pressioni. Dopo una pressione di **Go**, il tasto diventa rosso e mostra **STOP** e la destinazione mentre l’antenna gira verso di essa: premilo di nuovo per fermare l’antenna. Torna a mostrare **Go** quando l’antenna arriva o si ferma, o appena scrivi un nuovo valore: **Go** invia allora quello nuovo. Un valore fuori dall’intervallo dell’asse (da 0 a 360° per l’azimut, fino al limite superiore del rotore di elevazione) colora di rosso il tasto Go e mostra l’intervallo; **Go** non lo invia.
+I tasti del tastierino di uno stesso Stream Deck scrivono un solo valore, in qualunque pagina si trovino. Il valore si cancella dopo 15 secondi senza pressioni. Dopo una pressione di **Go**, il tasto diventa rosso e mostra **STOP** e la destinazione mentre l’antenna gira verso di essa: premilo di nuovo per fermare l’antenna. Torna a mostrare **Go** quando l’antenna arriva o si ferma, o appena scrivi un nuovo valore: **Go** invia allora quello nuovo. Un valore fuori dall’intervallo dell’asse (da 0 a 360° per l’azimut, fino al limite superiore del rotore di elevazione) colora di rosso il tasto Go e mostra l’intervallo; **Go** non lo invia. Un tasto **Go** per l’elevazione su un Drive senza rotore di elevazione mostra **No elevation**.
 
-La pagina del tastierino non ha bisogno di un tasto Stop: mettici il tasto **Previous Page** (pagina precedente) di Stream Deck, e il suo tasto **Next Page** (pagina successiva) nello stesso punto della pagina principale. Quel tasto passa allora da una pagina all’altra.
-
-<StreamDeckShot name="keys-keypad.en" alt="Una pagina di tastierino: le cifre 7, 8 e 9, Delete e il tasto Previous Page di Stream Deck; 4, 5, 6, il separatore decimale e il tasto Go per l’azimut; 1, 2, 3, 0 e la posizione" />
-
-<StreamDeckShot name="keypad.en" alt="Le impostazioni di un tasto Go: API token, account, tasto Go, stazione Home, Drive Tower e asse Azimuth" />
+<StreamDeckShot name="keypad.en" alt="Le impostazioni di un tasto Go: API token, account, tasto Go, All keys, stazione All keys (Tower) e asse Azimuth" />
 
 ### Position
 
@@ -107,20 +128,24 @@ Position mostra dove punta l’antenna: l’azimut e, su un Drive con un rotore 
 
 <StreamDeckShot name="position.en" alt="Le impostazioni di un tasto Position: API token, account, stazione Home e Drive Tower" />
 
+### Le tue pagine
+
+Il tasto **Next page** del plugin funziona solo nel profilo Nortif, perciò non è nell’elenco delle azioni. Sulle tue pagine, cambia pagina con i tasti **Next Page** e **Previous Page** di Stream Deck (in **Navigation**).
+
 ## Cosa mostrano i tasti
 
 - Mentre il movimento di un tasto è in corso, il tasto ha un bordo blu spesso, e un tasto **Turn** diventa blu. **Stop** ha un bordo bianco mentre un rotore del Drive gira.
 - Quando l’antenna è sull’obiettivo di un Preset o di un Bearing, il tasto diventa più chiaro, con un bordo blu sottile.
 - I tasti **Turn** e **Position** mostrano la posizione in tempo reale; **Go** mostra il valore scritto, poi **STOP** e la destinazione mentre l’antenna gira.
 
-<StreamDeckShot name="keys-moving.en" alt="I tasti mentre l’antenna ruota verso Europe: Europe e 45° con il bordo blu, la posizione in blu e Stop con il bordo bianco" />
+<StreamDeckShot name="keys-moving.en" alt="La pagina Overview mentre l’antenna ruota verso 45°: il tasto 45° e la posizione con il bordo blu, il tasto Left blu e Stop con il bordo bianco" />
 
 I tasti seguono il Drive appena segnala una modifica, senza interrogazioni periodiche. Quando un tasto non può mostrare l’antenna, dice perché:
 
 | Testo del tasto | Significato |
 |---|---|
-| **No token** | Ancora nessun token API. Incollane uno nelle impostazioni del tasto. |
-| **Set up** | Al tasto mancano ancora stazione, Drive, preset o direzione, oppure il suo preset non esiste più. |
+| **No token** | Ancora nessun token API. Incollane uno nelle impostazioni di un tasto. |
+| **Set up** | In **All keys** non è scelto nessun Drive, oppure al tasto mancano ancora preset o direzione, oppure il suo preset non esiste più. |
 | **Connecting…** | Il tasto sta leggendo il Drive da Nortif Control. |
 | **Token refused** | Nortif Control ha rifiutato il token: è sbagliato, scaduto o revocato. |
 | **No connection** | Nortif Control non è raggiungibile. Il tasto si ricollega da solo. |
@@ -128,8 +153,10 @@ I tasti seguono il Drive appena segnala una modifica, senza interrogazioni perio
 | **Not found** | La stazione o il Drive non esiste più. Scegline un altro. |
 | **Drive offline** | Il Drive non è collegato a Nortif Control. |
 | **Fault** | Un rotore del Drive segnala un guasto. Azzeralo in Nortif Control. |
+| **No such preset** | Il Drive ha meno preset fissi di quanto chiede il posto del tasto (per esempio **Preset 5 of the Drive** con tre preset). |
+| **Only in Nortif Control** | Il preset segue un satellite o la Luna: avvialo in Nortif Control. |
 | **No Parking preset** | Il Drive non ha nessun preset con **Parcheggio** attivato. |
-| **No elevation** | Un tasto **Up** o **Down** su un Drive senza rotore di elevazione. |
+| **No elevation** | Un tasto **Up**, **Down** o **Go** per l’elevazione su un Drive senza rotore di elevazione. |
 
 Quando premi un tasto e il movimento non può essere inviato, il tasto mostra il triangolo di avviso di Stream Deck.
 
@@ -148,10 +175,12 @@ Ogni token può inviare 120 richieste e 60 comandi al minuto e mantenere due con
 
 | Messaggio o problema | Cosa fare |
 |---|---|
+| Stream Deck non ha proposto il profilo, o hai scelto **Cancel** | Disinstalla il plugin in Stream Deck, poi installalo di nuovo da **Marketplace** e scegli **Install Profile(s)**. |
 | **Account** dice "Nortif Control refused the token: it is wrong, expired or revoked" | Il token è sbagliato, scaduto o revocato. Copia di nuovo tutto il token, o creane uno nuovo in Nortif Control. |
 | **Account** dice "Nortif Control unreachable" | Il computer non ha ricevuto risposta da Nortif Control. Controlla la sua connessione a internet e scegli **Refresh**. |
+| Tutti i tasti mostrano **Set up** | Scegli il Drive in **All keys**. |
 | "Not allowed for this token" | Il token non ha accesso a questa stazione, o ha accesso **Sola lettura**. Crea un token con **Lettura e controllo**. |
-| "Station or Drive not found" | La stazione o il Drive è stato rimosso. Scegli **Refresh**, poi un’altra stazione o un altro Drive. |
+| "Station or Drive not found" | La stazione o il Drive è stato rimosso. Scegli **Refresh**, poi un altro Drive. |
 | "Too many requests, try again in a moment" | I limiti del token sono raggiunti, spesso perché anche altri programmi lo usano. Attendi un momento, o dai a ogni programma il suo token. |
 | Un nuovo preset o Drive manca nell’elenco | Scegli **Refresh**: gli elenchi vengono riletti da Nortif Control. |
 | **Go** non invia il valore | Il valore è fuori dall’intervallo dell’asse, o sono passati più di 15 secondi dall’ultimo tasto: scrivilo di nuovo. |
