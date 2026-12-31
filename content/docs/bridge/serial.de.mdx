@@ -7,7 +7,7 @@ Manche Programme können nur einen Rotor-Controller an einem seriellen (COM-)Por
 
 ## 1. Den Eintrag in der Bridge hinzufügen
 
-Wählen Sie unter **Software** **Software hinzufügen** und Ihr Programm: **Ham Radio Deluxe**, **Logger32**, **SatPC32**, **QARTest**, **HAM Office** oder **UcxLog**. Die Bridge stellt für sie einen Yaesu GS-232B dar; wählen Sie den **Rotor**, die Antenne, die er bedient.
+Wählen Sie unter **Software** **Software hinzufügen** und Ihr Programm: **Ham Radio Deluxe**, **Logger32**, **SatPC32**, **QARTest** oder **HAM Office**. Die Bridge stellt für sie einen Yaesu GS-232B dar; wählen Sie den **Rotor**, die Antenne, die er bedient.
 
 Für andere Software oder einen anderen Controller wählen Sie **Andere Bridge** und das **Protokoll**: Yaesu GS-232B (am häufigsten), GS-232A oder Hy-Gain DCU-1, je nachdem, was Ihre Software anbietet.
 
@@ -115,6 +115,8 @@ HAM Office liest die Richtung etwa fünfmal pro Sekunde. Yaesu GS232B verwenden:
 
 ### UcxLog
 
+UcxLog verbindet sich über das Netzwerk: siehe [N1MM Logger+, DXView und UcxLog](/de/bridge/n1mm#ucxlog). Nutzen Sie einen COM-Port, um eine andere als die erste Antenne des N1MM-Logger+-Eintrags zu drehen: Wählen Sie **Andere Bridge** mit dem Protokoll **Yaesu GS-232B** und die Antenne, dann:
+
 UcxLog zeigt seine Menüs auf Deutsch oder Englisch; die Namen unten und die Bilder sind die englischen.
 
 1. **Settings › Station** › **Other Interfaces**: unter **Rotor** **Yaesu GS-232** und die Nummer des COM-Ports der Bridge (20 im Bild) wählen. Unter **Port Settings** 9600 lassen und **Bits / Byte** auf 8 setzen. Dann **OK**.
@@ -125,7 +127,7 @@ UcxLog zeigt seine Menüs auf Deutsch oder Englisch; die Namen unten und die Bil
 
    <ProgramShot name="ucxlog-main" alt="UcxLog-Hauptfenster: JA, 314° 9430 km (LP 134°) und die Schaltfläche Set Rotor" />
 
-UcxLog hat keinen Stopp und liest die Richtung nicht: Stoppen Sie die Antenne in Nortif Control. Seine Rotor-Option **UDP Port 12040** funktioniert nicht mit der Bridge: Yaesu GS-232 verwenden.
+UcxLog hat keinen Stopp und liest die Richtung nicht: Stoppen Sie die Antenne in Nortif Control.
 
 ### Andere Software
 

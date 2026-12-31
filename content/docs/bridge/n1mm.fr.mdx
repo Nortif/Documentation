@@ -1,6 +1,6 @@
 ---
-title: "N1MM Logger+ et DXLab DXView"
-description: "Faites tourner vos rotors Nortif depuis N1MM Logger+ ou DXLab DXView par le Station Bridge."
+title: "N1MM Logger+, DXLab DXView et UcxLog"
+description: "Faites tourner vos rotors Nortif depuis N1MM Logger+, DXLab DXView ou UcxLog par le Station Bridge."
 ---
 
 Le pont prend la place du programme N1MM Rotor : N1MM Logger+ envoie ses commandes de rotor au port UDP 12040, et le pont fait tourner l’antenne du même nom et renvoie son azimut. Une seule entrée sert toutes les antennes de la station. DXLab DXView envoie les mêmes commandes au même port : il partage donc cette entrée.
@@ -42,3 +42,20 @@ DXView désigne les rotors par un numéro plutôt que par un nom : **COM1** est 
 DXView n’envoie pas la bande : un réglage de bande tourne donc la même antenne sur toutes les bandes.
 
 DXView peut aussi piloter un contrôleur de rotor sur un port COM, comme un **Yaesu GS-232B**. La voie réseau ci-dessus n’a pas besoin de port COM et c’est celle que le pont configure. Pour utiliser plutôt un port COM, choisissez **Autre pont** avec le protocole **Yaesu GS-232B** et suivez [contrôleurs série](/fr/bridge/serial).
+
+## UcxLog [#ucxlog]
+
+UcxLog envoie ses commandes de rotor au même port UDP 12040 dans un format qui lui est propre, sans nom d’antenne : le pont tourne la **première antenne de l’entrée**, celle que DXView appelle COM1.
+
+1. Dans le pont, choisissez **Ajouter un logiciel** › **UcxLog**. Si une entrée N1MM Logger+ existe, UcxLog la rejoint ; sinon, le pont crée l’entrée sur UDP 12040. Ses étapes de configuration indiquent l’antenne que tourne UcxLog.
+2. Dans UcxLog, **Settings › Station** › **Other Interfaces** : sous **Rotor**, choisissez **UDP Port 12040**. Puis **OK**.
+
+   <ProgramShot name="ucxlog-udp" alt="Own Station d’UcxLog, Other Interfaces : Rotor UDP Port 12040" />
+
+3. Avec un indicatif dans le champ indicatif, **Ctrl+O** oriente l’antenne vers l’azimut du chemin court et **Maj+Ctrl+O** vers le chemin long. **Set Rotor** dans la fenêtre principale renvoie le dernier azimut. UcxLog affiche les deux azimuts à côté du pays.
+
+   <ProgramShot name="ucxlog-main" alt="Fenêtre principale d’UcxLog : JA, 314° 9430 km (LP 134°) et le bouton Set Rotor" />
+
+UcxLog n’a pas d’arrêt et ne lit pas l’azimut : arrêtez l’antenne depuis Nortif Control. Le port est toujours 12040 : fermez N1MM Rotor et tout autre logiciel de rotor qui l’utilise.
+
+Pour tourner une autre antenne, UcxLog peut aussi piloter un **Yaesu GS-232** sur un port COM : voir [contrôleurs série](/fr/bridge/serial#ucxlog).

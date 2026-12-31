@@ -7,7 +7,7 @@ description: "COM ポート上の Yaesu GS-232 や Hy-Gain DCU-1 コントロー
 
 ## 1. ブリッジにエントリを追加する
 
-**ソフトウェア** で **ソフトウェアを追加** を選び、使うソフトウェアを選びます: **Ham Radio Deluxe**、**Logger32**、**SatPC32**、**QARTest**、**HAM Office**、**UcxLog**。ブリッジはこれらに対して Yaesu GS-232B として動作します。**ローテーター** (対象のアンテナ) を選んでください。
+**ソフトウェア** で **ソフトウェアを追加** を選び、使うソフトウェアを選びます: **Ham Radio Deluxe**、**Logger32**、**SatPC32**、**QARTest**、**HAM Office**。ブリッジはこれらに対して Yaesu GS-232B として動作します。**ローテーター** (対象のアンテナ) を選んでください。
 
 その他のソフトウェアや別のコントローラーには **その他のブリッジ** を選び、ソフトウェアの対応に合わせて **プロトコル** を Yaesu GS-232B (最も一般的)、GS-232A、Hy-Gain DCU-1 から選びます。
 
@@ -117,6 +117,8 @@ HAM Office は 1 秒に約 5 回方位を読みます。Yaesu GS232B を使っ�
 
 ### UcxLog
 
+UcxLog はネットワーク経由で接続します。[N1MM Logger+、DXView と UcxLog](/ja/bridge/n1mm#ucxlog) を参照してください。N1MM Logger+ のエントリの 1 本目以外のアンテナを回すには COM ポートを使います。プロトコル **Yaesu GS-232B** とアンテナを指定して **その他のブリッジ** を選び、次の手順に進みます。
+
 1. **Settings › Station** › **Other Interfaces** の **Rotor** で **Yaesu GS-232** とブリッジの COM ポート番号 (画像では 20) を選びます。**Port Settings** では 9600 のまま、**Bits / Byte** を 8 にします。最後に **OK** を押します。
 
    <ProgramShot name="ucxlog-rotor" alt="UcxLog の Own Station、Other Interfaces: Rotor が COM 20 の Yaesu GS-232" />
@@ -125,7 +127,7 @@ HAM Office は 1 秒に約 5 回方位を読みます。Yaesu GS232B を使っ�
 
    <ProgramShot name="ucxlog-main" alt="UcxLog のメインウィンドウ: JA、314° 9430 km (LP 134°)、Set Rotor ボタン" />
 
-UcxLog には停止がなく、方位も読みません。アンテナの停止は Nortif Control から行います。ローテーターの **UDP Port 12040** オプションはブリッジでは使えません。Yaesu GS-232 を使ってください。
+UcxLog には停止がなく、方位も読みません。アンテナの停止は Nortif Control から行います。
 
 ### その他のソフトウェア
 

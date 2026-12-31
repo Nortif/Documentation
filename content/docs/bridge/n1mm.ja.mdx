@@ -1,6 +1,6 @@
 ---
-title: "N1MM Logger+ と DXLab DXView"
-description: "Station Bridge を通して N1MM Logger+ または DXLab DXView から Nortif のローテーターを回します。"
+title: "N1MM Logger+、DXLab DXView と UcxLog"
+description: "Station Bridge を通して N1MM Logger+、DXLab DXView、UcxLog から Nortif のローテーターを回します。"
 ---
 
 ブリッジは N1MM Rotor プログラムの代わりになります。N1MM Logger+ はローテーターのコマンドを UDP ポート 12040 に送り、ブリッジは同じ名前のアンテナを回して、その方位角を返します。1 つのエントリでステーションのすべてのアンテナに対応します。DXLab DXView も同じコマンドを同じポートに送るため、このエントリを共有します。
@@ -42,3 +42,20 @@ DXView はローテーターを名前ではなく番号で指定します。**CO
 DXView はバンドを送らないため、バンドの設定ではすべてのバンドで同じアンテナが回ります。
 
 DXView は COM ポート上のローテーターコントローラー (たとえば **Yaesu GS-232B**) も制御できます。上のネットワーク経由の方法は COM ポートが不要で、ブリッジが設定するのはこちらです。COM ポートを使う場合は、プロトコル **Yaesu GS-232B** の **その他のブリッジ** を選び、[シリアルコントローラー](/ja/bridge/serial) に従ってください。
+
+## UcxLog [#ucxlog]
+
+UcxLog は独自の形式でローテーターのコマンドを同じ UDP ポート 12040 に送り、アンテナ名を含みません。ブリッジは **エントリの 1 本目のアンテナ** (DXView が COM1 と呼ぶもの) を回します。
+
+1. ブリッジで **ソフトウェアを追加** › **UcxLog** を選びます。N1MM Logger+ のエントリがあれば UcxLog はそれに加わり、なければブリッジが UDP 12040 にエントリを作成します。設定手順に UcxLog が回すアンテナが表示されます。
+2. UcxLog の **Settings › Station** › **Other Interfaces** の **Rotor** で **UDP Port 12040** を選び、**OK** を押します。
+
+   <ProgramShot name="ucxlog-udp" alt="UcxLog の Own Station、Other Interfaces: Rotor が UDP Port 12040" />
+
+3. コール欄にコールサインがある状態で、**Ctrl+O** でショートパスの方位に、**Shift+Ctrl+O** でロングパスに回ります。メインウィンドウの **Set Rotor** は最後の方位をもう一度送ります。UcxLog は国名の横に両方の方位を表示します。
+
+   <ProgramShot name="ucxlog-main" alt="UcxLog のメインウィンドウ: JA、314° 9430 km (LP 134°)、Set Rotor ボタン" />
+
+UcxLog には停止がなく、方位も読みません。アンテナの停止は Nortif Control から行います。ポートは常に 12040 です。N1MM Rotor など、このポートを使う他のローテータープログラムは閉じてください。
+
+別のアンテナを回すには、UcxLog で COM ポート上の **Yaesu GS-232** を使うこともできます。[シリアルコントローラー](/ja/bridge/serial#ucxlog) を参照してください。

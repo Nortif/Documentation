@@ -7,7 +7,7 @@ Certains logiciels ne savent piloter un contrôleur de rotor que sur un port sé
 
 ## 1. Ajouter l’entrée dans le pont
 
-Dans **Logiciels**, choisissez **Ajouter un logiciel** et votre logiciel : **Ham Radio Deluxe**, **Logger32**, **SatPC32**, **QARTest**, **HAM Office** ou **UcxLog**. Le pont joue pour eux un Yaesu GS-232B ; choisissez le **Rotor**, l’antenne qu’il sert.
+Dans **Logiciels**, choisissez **Ajouter un logiciel** et votre logiciel : **Ham Radio Deluxe**, **Logger32**, **SatPC32**, **QARTest** ou **HAM Office**. Le pont joue pour eux un Yaesu GS-232B ; choisissez le **Rotor**, l’antenne qu’il sert.
 
 Pour un autre logiciel, ou un autre contrôleur, choisissez **Autre pont** et le **Protocole** : Yaesu GS-232B (le plus courant), GS-232A ou Hy-Gain DCU-1, selon ce que propose votre logiciel.
 
@@ -117,6 +117,8 @@ HAM Office lit l’azimut environ cinq fois par seconde. Utilisez Yaesu GS232B :
 
 ### UcxLog
 
+UcxLog se connecte par le réseau : voir [N1MM Logger+, DXView et UcxLog](/fr/bridge/n1mm#ucxlog). Utilisez un port COM pour tourner une autre antenne que la première de l’entrée N1MM Logger+ : choisissez **Autre pont** avec le protocole **Yaesu GS-232B** et l’antenne, puis :
+
 1. **Settings › Station** › **Other Interfaces** : sous **Rotor**, choisissez **Yaesu GS-232** et le numéro du port COM du pont (20 sur l’image). Dans **Port Settings**, gardez 9600 et réglez **Bits / Byte** sur 8. Puis **OK**.
 
    <ProgramShot name="ucxlog-rotor" alt="Own Station d’UcxLog, Other Interfaces : Rotor Yaesu GS-232 sur COM 20" />
@@ -125,7 +127,7 @@ HAM Office lit l’azimut environ cinq fois par seconde. Utilisez Yaesu GS232B :
 
    <ProgramShot name="ucxlog-main" alt="Fenêtre principale d’UcxLog : JA, 314° 9430 km (LP 134°) et le bouton Set Rotor" />
 
-UcxLog n’a pas d’arrêt et ne lit pas l’azimut : arrêtez l’antenne depuis Nortif Control. Son option de rotor **UDP Port 12040** ne fonctionne pas avec le pont : utilisez Yaesu GS-232.
+UcxLog n’a pas d’arrêt et ne lit pas l’azimut : arrêtez l’antenne depuis Nortif Control.
 
 ### Autres logiciels
 

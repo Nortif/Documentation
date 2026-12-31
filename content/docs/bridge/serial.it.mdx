@@ -7,7 +7,7 @@ Alcuni software sanno pilotare un controller di rotore solo su una porta seriale
 
 ## 1. Aggiungere la voce nel bridge
 
-In **Software**, scegli **Aggiungi software** e il tuo programma: **Ham Radio Deluxe**, **Logger32**, **SatPC32**, **QARTest**, **HAM Office** o **UcxLog**. Il bridge fa per loro da Yaesu GS-232B; scegli il **Rotore**, l’antenna che serve.
+In **Software**, scegli **Aggiungi software** e il tuo programma: **Ham Radio Deluxe**, **Logger32**, **SatPC32**, **QARTest** o **HAM Office**. Il bridge fa per loro da Yaesu GS-232B; scegli il **Rotore**, l’antenna che serve.
 
 Per un altro software, o un altro controller, scegli **Altro bridge** e il **Protocollo**: Yaesu GS-232B (il più comune), GS-232A o Hy-Gain DCU-1, secondo ciò che offre il tuo software.
 
@@ -117,6 +117,8 @@ HAM Office legge l’azimut circa cinque volte al secondo. Usa Yaesu GS232B: è 
 
 ### UcxLog
 
+UcxLog si collega tramite la rete: vedi [N1MM Logger+, DXView e UcxLog](/it/bridge/n1mm#ucxlog). Usa una porta COM per ruotare un’antenna diversa dalla prima della voce di N1MM Logger+: scegli **Altro bridge** con il protocollo **Yaesu GS-232B** e l’antenna, poi:
+
 1. **Settings › Station** › **Other Interfaces**: in **Rotor**, scegli **Yaesu GS-232** e il numero della porta COM del bridge (20 nell’immagine). In **Port Settings**, lascia 9600 e imposta **Bits / Byte** su 8. Poi **OK**.
 
    <ProgramShot name="ucxlog-rotor" alt="Own Station di UcxLog, Other Interfaces: Rotor Yaesu GS-232 su COM 20" />
@@ -125,7 +127,7 @@ HAM Office legge l’azimut circa cinque volte al secondo. Usa Yaesu GS232B: è 
 
    <ProgramShot name="ucxlog-main" alt="Finestra principale di UcxLog: JA, 314° 9430 km (LP 134°) e il pulsante Set Rotor" />
 
-UcxLog non ha uno stop e non legge l’azimut: ferma l’antenna da Nortif Control. La sua opzione di rotore **UDP Port 12040** non funziona con il bridge: usa Yaesu GS-232.
+UcxLog non ha uno stop e non legge l’azimut: ferma l’antenna da Nortif Control.
 
 ### Altri software
 

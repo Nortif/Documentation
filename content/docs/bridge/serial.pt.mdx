@@ -7,7 +7,7 @@ Algum software só sabe controlar um controlador de rotor numa porta série (COM
 
 ## 1. Adicionar a entrada na ponte
 
-Em **Software**, escolha **Adicionar software** e o seu programa: **Ham Radio Deluxe**, **Logger32**, **SatPC32**, **QARTest**, **HAM Office** ou **UcxLog**. A ponte faz de Yaesu GS-232B para eles; escolha o **Rotor**, a antena que serve.
+Em **Software**, escolha **Adicionar software** e o seu programa: **Ham Radio Deluxe**, **Logger32**, **SatPC32**, **QARTest** ou **HAM Office**. A ponte faz de Yaesu GS-232B para eles; escolha o **Rotor**, a antena que serve.
 
 Para outro software, ou outro controlador, escolha **Outra ponte** e o **Protocolo**: Yaesu GS-232B (o mais comum), GS-232A ou Hy-Gain DCU-1, conforme o que o seu software oferece.
 
@@ -117,6 +117,8 @@ O HAM Office lê o rumo cerca de cinco vezes por segundo. Use Yaesu GS232B: é o
 
 ### UcxLog
 
+O UcxLog liga-se pela rede: veja [N1MM Logger+, DXView e UcxLog](/pt/bridge/n1mm#ucxlog). Use uma porta COM para rodar uma antena diferente da primeira da entrada do N1MM Logger+: escolha **Outra ponte** com o protocolo **Yaesu GS-232B** e a antena e, depois:
+
 1. **Settings › Station** › **Other Interfaces**: em **Rotor**, escolha **Yaesu GS-232** e o número da porta COM da ponte (20 na imagem). Em **Port Settings**, mantenha 9600 e defina **Bits / Byte** como 8. Depois **OK**.
 
    <ProgramShot name="ucxlog-rotor" alt="Own Station do UcxLog, Other Interfaces: Rotor Yaesu GS-232 em COM 20" />
@@ -125,7 +127,7 @@ O HAM Office lê o rumo cerca de cinco vezes por segundo. Use Yaesu GS232B: é o
 
    <ProgramShot name="ucxlog-main" alt="Janela principal do UcxLog: JA, 314° 9430 km (LP 134°) e o botão Set Rotor" />
 
-O UcxLog não tem paragem e não lê o rumo: pare a antena a partir do Nortif Control. A sua opção de rotor **UDP Port 12040** não funciona com a ponte: use Yaesu GS-232.
+O UcxLog não tem paragem e não lê o rumo: pare a antena a partir do Nortif Control.
 
 ### Outro software
 

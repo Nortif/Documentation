@@ -1,6 +1,6 @@
 ---
-title: "N1MM Logger+ und DXLab DXView"
-description: "Drehen Sie Ihre Nortif-Rotoren aus N1MM Logger+ oder DXLab DXView über die Station Bridge."
+title: "N1MM Logger+, DXLab DXView und UcxLog"
+description: "Drehen Sie Ihre Nortif-Rotoren aus N1MM Logger+, DXLab DXView oder UcxLog über die Station Bridge."
 ---
 
 Die Bridge ersetzt das Programm N1MM Rotor: N1MM Logger+ sendet seine Rotorbefehle an UDP-Port 12040, die Bridge dreht die gleichnamige Antenne und meldet die Richtung zurück. Ein Eintrag bedient alle Antennen der Station. DXLab DXView sendet dieselben Befehle an denselben Port und teilt sich daher diesen Eintrag.
@@ -42,3 +42,22 @@ DXView bezeichnet Rotoren mit Nummern statt mit Namen: **COM1** ist die erste An
 DXView sendet das Band nicht; eine Bandeinstellung dreht daher auf allen Bändern dieselbe Antenne.
 
 DXView kann auch einen Rotor-Controller an einem COM-Port steuern, etwa einen **Yaesu GS-232B**. Der Netzwerkweg oben braucht keinen COM-Port und ist der, den die Bridge einrichtet. Um stattdessen einen COM-Port zu nutzen, wählen Sie **Andere Bridge** mit dem Protokoll **Yaesu GS-232B** und folgen Sie [serielle Controller](/de/bridge/serial).
+
+## UcxLog [#ucxlog]
+
+UcxLog sendet seine Rotorbefehle in einem eigenen Format an denselben UDP-Port 12040, ohne Antennennamen: Die Bridge dreht die **erste Antenne des Eintrags**, die DXView COM1 nennt.
+
+UcxLog zeigt seine Menüs auf Deutsch oder Englisch; die Namen unten und die Bilder sind die englischen.
+
+1. Wählen Sie in der Bridge **Software hinzufügen** › **UcxLog**. Gibt es einen Eintrag für N1MM Logger+, schließt sich UcxLog ihm an; sonst legt die Bridge den Eintrag auf UDP 12040 an. Seine Einrichtungsschritte nennen die Antenne, die UcxLog dreht.
+2. In UcxLog **Settings › Station** › **Other Interfaces**: unter **Rotor** **UDP Port 12040** wählen. Dann **OK**.
+
+   <ProgramShot name="ucxlog-udp" alt="UcxLog Own Station, Other Interfaces: Rotor UDP Port 12040" />
+
+3. Mit einem Rufzeichen im Rufzeichenfeld dreht **Strg+O** die Antenne auf die Richtung des kurzen Wegs und **Umschalt+Strg+O** auf den langen Weg. **Set Rotor** im Hauptfenster sendet die letzte Richtung erneut. UcxLog zeigt beide Richtungen neben dem Land.
+
+   <ProgramShot name="ucxlog-main" alt="UcxLog-Hauptfenster: JA, 314° 9430 km (LP 134°) und die Schaltfläche Set Rotor" />
+
+UcxLog hat keinen Stopp und liest die Richtung nicht: Stoppen Sie die Antenne in Nortif Control. Der Port ist immer 12040: Schließen Sie N1MM Rotor und jedes andere Rotorprogramm, das ihn nutzt.
+
+Um eine andere Antenne zu drehen, kann UcxLog auch einen **Yaesu GS-232** an einem COM-Port steuern: siehe [serielle Controller](/de/bridge/serial#ucxlog).
