@@ -1,13 +1,13 @@
 ---
 title: "Gpredict などの Hamlib ソフトウェア"
-description: "Gpredict、CQRLOG など、Hamlib の rotctld 接続を持つソフトウェアから衛星を追尾し、アンテナを回します。"
+description: "Gpredict、CQRLOG、QLog など、Hamlib の rotctld 接続を持つソフトウェアから衛星を追尾し、アンテナを回します。"
 ---
 
-ブリッジは Hamlib の `rotctld` として応答します。これは Gpredict、CQRLOG など多くのソフトウェアが対応しているネットワーク型のローテーターサーバーです。1 つのエントリが 1 本のアンテナに対応し、専用の TCP ポート (初期値 4533) を使います。
+ブリッジは Hamlib の `rotctld` として応答します。これは Gpredict、CQRLOG、QLog など多くのソフトウェアが対応しているネットワーク型のローテーターサーバーです。1 つのエントリが 1 本のアンテナに対応し、専用の TCP ポート (初期値 4533) を使います。
 
 ## ブリッジの設定
 
-**ソフトウェア** で、**Gpredict** (TCP 4533) のエントリが目的のアンテナに対応し、**待ち受け中** であることを確認します。追加するには **ソフトウェアを追加** › **Gpredict** (または **CQRLOG**) とアンテナを選びます。2 本目のアンテナにはもう一度追加すると、ブリッジが次の空きポート (例: 4534) を提案します。その他の Hamlib ソフトウェアには、プロトコル **Hamlib rotctld** の **その他のブリッジ** を選びます。
+**ソフトウェア** で、**Gpredict** (TCP 4533) のエントリが目的のアンテナに対応し、**待ち受け中** であることを確認します。追加するには **ソフトウェアを追加** › **Gpredict** (または **CQRLOG**、**QLog**) とアンテナを選びます。2 本目のアンテナにはもう一度追加すると、ブリッジが次の空きポート (例: 4534) を提案します。その他の Hamlib ソフトウェアには、プロトコル **Hamlib rotctld** の **その他のブリッジ** を選びます。
 
 仰角ローテーターのあるアンテナは方位角と仰角の両方で動きます。仰角ローテーターのないアンテナは仰角を無視し、0° を返します。
 
@@ -39,6 +39,26 @@ CQRLOG は Linux で動くため、ネットワーク経由でブリッジにつ
    <ProgramShot name="cqrlog-rotor-control" alt="CQRLOG の Rotor control: 方位 280.5、Short Path、LongPath、Turn Left、Turn Right、Stop" />
 
 **Turn Left** と **Turn Right** ではアンテナは回りません。ブリッジは「使用できません」と応答します。**Azimuth** が 0 のままなら CQRLOG はつながっていません。**Host** と **Port number**、エントリが **待ち受け中** であること、Linux コンピューターのアドレスが許可されていることを確認し、もう一度 **File › Refresh TRX/ROT control** を選びます。
+
+## QLog [#qlog]
+
+QLog は Windows、Linux、macOS で動きます。ブリッジの PC でも、ネットワーク上の別のコンピューターでも使えます。Hamlib のネットワークローテーターでブリッジにつながります。
+
+1. ブリッジで **ソフトウェアを追加** › **QLog** とアンテナを選びます。QLog が別のコンピューターで動く場合は、[設定 › ネットワーク](/ja/bridge/settings#network) でそのコンピューターを許可します。
+2. QLog の **Settings › Equipment › Rotators** で **Profile Name** (例: `Bridge`) を入力し、**Interface** に **Hamlib**、**Model** に **Hamlib NET rotctl** を選びます。QLog がブリッジの PC で動く場合は **Host Name** を `127.0.0.1`、それ以外はブリッジの PC のアドレス (例: `192.168.1.20`) にし、**Port** をエントリのポート (4533) にします。**Add** を押します。
+
+   <ProgramShot name="qlog-rotator" alt="QLog の Settings、Equipment、Rotators: プロファイル Bridge、Interface Hamlib、Model Hamlib NET rotctl、Host Name 192.168.1.20、Port 4533" />
+
+3. 同じタブの **User Buttons Profile** では、方位角を持つボタンを最大 4 つ作れます (例: `EU` を 45°、`JA` を 330°)。
+4. **Settings › Equipment › Antennas** でアンテナを追加 (または開き)、**Assigned Rotator** にそのプロファイルを選んで、**Add** と **Save** を押します。
+
+   <ProgramShot name="qlog-antenna" alt="QLog の Settings、Equipment、Antennas: アンテナ Yagi、Assigned Rotator は Bridge" />
+
+5. **Window › Rotator** を開き、電源ボタンを押します。ボタンが緑になり、**Az** にアンテナの方位が表示されます。方位角を入力して **Goto** を押すか、ユーザーボタンを押すか、向けたい場所の地球儀をクリックします。QSO 入力にコールサインかグリッドロケーターがあれば、**QSO SP** でその方位に回ります。メニューの **QSO LP** はロングパスです。
+
+   <ProgramShot name="qlog-rotator-widget" alt="QLog の Rotator: 接続中、プロファイル Bridge、ユーザーボタン EU と JA、Goto、QSO LP と地球儀" />
+
+QLog には **Stop** ボタンがありません。アンテナを止めるには Nortif Control か Drive を使います。電源ボタンが緑にならない場合、QLog はつながっていません。**Host Name** と **Port**、エントリが **待ち受け中** であること、別のコンピューターからならそのアドレスが許可されていることを確認します。
 
 ## その他の Hamlib ソフトウェア
 

@@ -1,13 +1,13 @@
 ---
 title: "Gpredict et autres logiciels Hamlib"
-description: "Poursuivez les satellites et tournez vos antennes depuis Gpredict, CQRLOG et tout logiciel avec une connexion rotctld Hamlib."
+description: "Poursuivez les satellites et tournez vos antennes depuis Gpredict, CQRLOG, QLog et tout logiciel avec une connexion rotctld Hamlib."
 ---
 
-Le pont répond comme le `rotctld` de Hamlib, le serveur de rotor en réseau que connaissent Gpredict, CQRLOG et beaucoup d’autres logiciels. Une entrée sert une antenne, sur son propre port TCP (4533 par défaut).
+Le pont répond comme le `rotctld` de Hamlib, le serveur de rotor en réseau que connaissent Gpredict, CQRLOG, QLog et beaucoup d’autres logiciels. Une entrée sert une antenne, sur son propre port TCP (4533 par défaut).
 
 ## Configurer le pont
 
-Dans **Logiciels**, vérifiez que l’entrée **Gpredict** (TCP 4533) sert l’antenne voulue et est **En écoute**. Pour en ajouter une, choisissez **Ajouter un logiciel** › **Gpredict** (ou **CQRLOG**) et l’antenne ; pour une deuxième antenne, ajoutez-le de nouveau : le pont propose le port libre suivant, par exemple 4534. Pour un autre logiciel Hamlib, choisissez **Autre pont** avec le protocole **Hamlib rotctld**.
+Dans **Logiciels**, vérifiez que l’entrée **Gpredict** (TCP 4533) sert l’antenne voulue et est **En écoute**. Pour en ajouter une, choisissez **Ajouter un logiciel** › **Gpredict** (ou **CQRLOG**, **QLog**) et l’antenne ; pour une deuxième antenne, ajoutez-le de nouveau : le pont propose le port libre suivant, par exemple 4534. Pour un autre logiciel Hamlib, choisissez **Autre pont** avec le protocole **Hamlib rotctld**.
 
 Une antenne avec rotor d’élévation bouge en azimut et en élévation ; une antenne sans rotor d’élévation ignore l’élévation et indique 0°.
 
@@ -39,6 +39,26 @@ CQRLOG fonctionne sous Linux : il rejoint donc le pont par votre réseau. Il par
    <ProgramShot name="cqrlog-rotor-control" alt="Rotor control de CQRLOG : azimut 280.5, Short Path, LongPath, Turn Left, Turn Right et Stop" />
 
 **Turn Left** et **Turn Right** ne tournent pas l’antenne : le pont répond qu’ils ne sont pas disponibles. Si **Azimuth** reste à 0, CQRLOG n’est pas connecté : vérifiez **Host** et **Port number**, que l’entrée est **En écoute** et que l’adresse de votre ordinateur Linux est autorisée, puis choisissez de nouveau **File › Refresh TRX/ROT control**.
+
+## QLog [#qlog]
+
+QLog fonctionne sous Windows, Linux et macOS : sur le PC du pont ou sur un autre ordinateur de votre réseau. Il atteint le pont par le rotor réseau de Hamlib.
+
+1. Dans le pont, choisissez **Ajouter un logiciel** › **QLog** et l’antenne. Si QLog fonctionne sur un autre ordinateur, autorisez-le dans [Paramètres › Réseau](/fr/bridge/settings#network).
+2. Dans QLog, **Settings › Equipment › Rotators** : saisissez un **Profile Name** (par exemple `Bridge`), choisissez **Interface** **Hamlib** et **Model** **Hamlib NET rotctl**. Mettez dans **Host Name** `127.0.0.1` si QLog fonctionne sur le PC du pont, sinon l’adresse du PC du pont (par exemple `192.168.1.20`), et dans **Port** le port de l’entrée (4533). Appuyez sur **Add**.
+
+   <ProgramShot name="qlog-rotator" alt="QLog Settings, Equipment, Rotators : profil Bridge, Interface Hamlib, Model Hamlib NET rotctl, Host Name 192.168.1.20, Port 4533" />
+
+3. Dans le même onglet, un **User Buttons Profile** donne jusqu’à quatre boutons avec chacun un azimut, par exemple `EU` à 45° et `JA` à 330°.
+4. Dans **Settings › Equipment › Antennas**, ajoutez votre antenne (ou ouvrez-la) et choisissez le profil dans **Assigned Rotator**, puis appuyez sur **Add** et **Save**.
+
+   <ProgramShot name="qlog-antenna" alt="QLog Settings, Equipment, Antennas : antenne Yagi avec Assigned Rotator Bridge" />
+
+5. Ouvrez **Window › Rotator** et appuyez sur son bouton marche : il devient vert et **Az** affiche le cap de l’antenne. Saisissez un azimut et appuyez sur **Goto**, appuyez sur un bouton utilisateur ou cliquez sur le globe là où vous voulez pointer. Avec un indicatif ou un locator dans la saisie du QSO, **QSO SP** tourne vers son cap ; son menu a **QSO LP** pour le chemin long.
+
+   <ProgramShot name="qlog-rotator-widget" alt="QLog Rotator : connecté, profil Bridge, boutons utilisateur EU et JA, Goto, QSO LP et le globe" />
+
+QLog n’a pas de bouton **Stop** : pour arrêter l’antenne, utilisez Nortif Control ou le Drive. Si le bouton marche ne devient pas vert, QLog n’est pas connecté : vérifiez **Host Name** et **Port**, que l’entrée est **En écoute** et, depuis un autre ordinateur, que son adresse est autorisée.
 
 ## Autres logiciels Hamlib
 

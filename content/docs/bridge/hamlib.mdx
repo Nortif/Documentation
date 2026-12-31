@@ -1,13 +1,13 @@
 ---
 title: "Gpredict and other Hamlib software"
-description: "Track satellites and turn your antennas from Gpredict, CQRLOG and any software with a Hamlib rotctld connection."
+description: "Track satellites and turn your antennas from Gpredict, CQRLOG, QLog and any software with a Hamlib rotctld connection."
 ---
 
-The bridge answers like Hamlib's `rotctld`, the network rotator server that Gpredict, CQRLOG and many other programs know. One entry serves one antenna, on its own TCP port (4533 by default).
+The bridge answers like Hamlib's `rotctld`, the network rotator server that Gpredict, CQRLOG, QLog and many other programs know. One entry serves one antenna, on its own TCP port (4533 by default).
 
 ## Set up the bridge
 
-In **Software**, check that the **Gpredict** entry (TCP 4533) serves the antenna you want and is **Listening**. To add one, choose **Add software** › **Gpredict** (or **CQRLOG**) and the antenna; for a second antenna, add it again: the bridge proposes the next free port, for example 4534. For another Hamlib program, choose **Other bridge** with the protocol **Hamlib rotctld**.
+In **Software**, check that the **Gpredict** entry (TCP 4533) serves the antenna you want and is **Listening**. To add one, choose **Add software** › **Gpredict** (or **CQRLOG**, **QLog**) and the antenna; for a second antenna, add it again: the bridge proposes the next free port, for example 4534. For another Hamlib program, choose **Other bridge** with the protocol **Hamlib rotctld**.
 
 An antenna with an elevation rotator moves in azimuth and elevation; an antenna without one ignores the elevation and reports 0°.
 
@@ -39,6 +39,26 @@ CQRLOG runs on Linux, so it reaches the bridge over your network. It talks to th
    <ProgramShot name="cqrlog-rotor-control" alt="CQRLOG Rotor control: azimuth 280.5, Short Path, LongPath, Turn Left, Turn Right and Stop" />
 
 **Turn Left** and **Turn Right** do not turn the antenna: the bridge answers them "not available". If **Azimuth** stays at 0, CQRLOG is not connected: check **Host** and **Port number**, that the entry is **Listening** and that your Linux computer's address is allowed, then choose **File › Refresh TRX/ROT control** again.
+
+## QLog [#qlog]
+
+QLog runs on Windows, Linux and macOS: on the bridge's PC, or on another computer of your network. It reaches the bridge through Hamlib's network rotator.
+
+1. In the bridge, choose **Add software** › **QLog** and the antenna. If QLog runs on another computer, allow it in [Settings › Network](/en/bridge/settings#network).
+2. In QLog, **Settings › Equipment › Rotators**: type a **Profile Name** (for example `Bridge`), choose **Interface** **Hamlib** and **Model** **Hamlib NET rotctl**. Set **Host Name** to `127.0.0.1` when QLog runs on the bridge's PC, or to the address of the bridge's PC (for example `192.168.1.20`), and **Port** to the port of the entry (4533). Press **Add**.
+
+   <ProgramShot name="qlog-rotator" alt="QLog Settings, Equipment, Rotators: profile Bridge, Interface Hamlib, Model Hamlib NET rotctl, Host Name 192.168.1.20, Port 4533" />
+
+3. On the same tab, a **User Buttons Profile** gives up to four buttons with an azimuth each, for example `EU` at 45° and `JA` at 330°.
+4. In **Settings › Equipment › Antennas**, add your antenna (or open it) and set **Assigned Rotator** to the profile, then press **Add** and **Save**.
+
+   <ProgramShot name="qlog-antenna" alt="QLog Settings, Equipment, Antennas: antenna Yagi with Assigned Rotator Bridge" />
+
+5. Open **Window › Rotator** and press its power button: it turns green and **Az** shows the antenna's heading. Type an azimuth and press **Goto**, press a user button, or click the globe where you want to point. With a callsign or grid square in the QSO entry, **QSO SP** turns to its bearing; its menu has **QSO LP** for the long path.
+
+   <ProgramShot name="qlog-rotator-widget" alt="QLog Rotator: connected, profile Bridge, user buttons EU and JA, Goto, QSO LP and the globe" />
+
+QLog has no **Stop** button: to stop the antenna, use Nortif Control or the Drive. If the power button does not turn green, QLog is not connected: check **Host Name** and **Port**, that the entry is **Listening** and, from another computer, that its address is allowed.
 
 ## Other Hamlib software
 

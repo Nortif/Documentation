@@ -146,5 +146,17 @@
   "cqrlog-rotor-control": [
     192,
     300
+  ],
+  "qlog-rotator": [
+    842,
+    611
+  ],
+  "qlog-antenna": [
+    842,
+    611
+  ],
+  "qlog-rotator-widget": [
+    410,
+    220
   ]
 }
