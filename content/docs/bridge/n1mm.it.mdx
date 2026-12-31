@@ -36,10 +36,19 @@ DXView indica i rotori con un numero invece che con un nome: **COM1** è la prim
 
 1. Nel bridge, scegli **Aggiungi software** › **DXLab DXView**. Se esiste una voce di N1MM Logger+, DXView si unisce a essa; altrimenti il bridge crea la voce su UDP 12040. La voce mostra il numero di ogni antenna, per esempio `COM1 = HF Yagi, COM2 = VHF Yagi`.
 2. In DXView, **Config › Rotator Control**: spunta **Enabled**, scegli il modello **N1MM Current** e imposta **N1MM Rotor IP** a `127.0.0.1`. La porta è sempre 12040.
+
+   <ProgramShot name="dxview-rotator" alt="Config di DXView, Rotator Control: Enabled, modello N1MM Current, tutte le bande COM1, N1MM Rotor IP 127.0.0.1" />
+
 3. In **N1MM Rotator Selection by Band**, imposta tutte le bande sul numero dell’antenna da ruotare (per esempio **COM1** per `HF Yagi`).
 4. Ruota l’antenna con **SP** o **LP** nella finestra Info di DXView, oppure con un pulsante sotto **Antenna presets**.
 
+   <ProgramShot name="dxview-info" alt="Finestra Info di DXView per JA1ABC: azimut 33° sul percorso corto e 213° sul lungo, i pulsanti SP e LP e gli Antenna presets" />
+
+5. Per fermare l’antenna, tieni premuto **Ctrl** e fai clic su **SP** o **LP**.
+
 DXView non invia la banda, quindi un’impostazione di banda ruota la stessa antenna su tutte le bande.
+
+Se l’antenna non ruota, apri l’**Attività** del bridge: lì compare ogni rotazione che DXView invia a un’antenna della voce. Se non compare nulla: controlla che la voce sia **In ascolto**, che il numero COM in **N1MM Rotator Selection by Band** sia uno di quelli che la voce mostra, che **Enabled** sia spuntato e che **N1MM Rotor IP** sia `127.0.0.1`, e chiudi N1MM Rotor o qualsiasi altro programma che usi la porta UDP 12040.
 
 DXView può anche pilotare un controller di rotore su una porta COM, come uno **Yaesu GS-232B**. La via di rete sopra non richiede una porta COM ed è quella che il bridge configura. Per usare invece una porta COM, scegli **Altro bridge** con il protocollo **Yaesu GS-232B** e segui [controller seriali](/it/bridge/serial).
 

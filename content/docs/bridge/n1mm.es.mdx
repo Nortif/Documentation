@@ -36,10 +36,19 @@ DXView nombra los rotores por número en lugar de por nombre: **COM1** es la pri
 
 1. En el puente, elige **Añadir software** › **DXLab DXView**. Si existe una entrada de N1MM Logger+, DXView se une a ella; si no, el puente crea la entrada en UDP 12040. La entrada muestra el número de cada antena, por ejemplo `COM1 = HF Yagi, COM2 = VHF Yagi`.
 2. En DXView, **Config › Rotator Control**: marca **Enabled**, elige el modelo **N1MM Current** y pon `127.0.0.1` en **N1MM Rotor IP**. El puerto es siempre 12040.
+
+   <ProgramShot name="dxview-rotator" alt="Config de DXView, Rotator Control: Enabled, modelo N1MM Current, todas las bandas COM1, N1MM Rotor IP 127.0.0.1" />
+
 3. En **N1MM Rotator Selection by Band**, pon todas las bandas en el número de la antena que quieres girar (por ejemplo **COM1** para `HF Yagi`).
 4. Gira la antena con **SP** o **LP** en la ventana Info de DXView, o con un botón de **Antenna presets**.
 
+   <ProgramShot name="dxview-info" alt="Ventana Info de DXView para JA1ABC: rumbo 33° por el camino corto y 213° por el largo, los botones SP y LP y los Antenna presets" />
+
+5. Para detener la antena, mantén pulsada **Ctrl** y haz clic en **SP** o **LP**.
+
 DXView no envía la banda, así que un ajuste de banda gira una antena en todas las bandas.
+
+Si la antena no gira, abre la **Actividad** del puente: allí aparece cada giro que DXView envía a una antena de la entrada. Si no aparece nada: comprueba que la entrada está **Escuchando**, que el número COM de **N1MM Rotator Selection by Band** es uno de los que muestra la entrada, que **Enabled** está marcado y que **N1MM Rotor IP** es `127.0.0.1`, y cierra N1MM Rotor o cualquier otro programa que use el puerto UDP 12040.
 
 DXView también puede manejar un controlador de rotor en un puerto COM, como un **Yaesu GS-232B**. La vía de red de arriba no necesita puerto COM y es la que configura el puente. Para usar un puerto COM, elige **Otro puente** con el protocolo **Yaesu GS-232B** y sigue [controladores serie](/es/bridge/serial).
 

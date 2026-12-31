@@ -36,10 +36,19 @@ DXView désigne les rotors par un numéro plutôt que par un nom : **COM1** est 
 
 1. Dans le pont, choisissez **Ajouter un logiciel** › **DXLab DXView**. Si une entrée N1MM Logger+ existe, DXView la rejoint ; sinon, le pont crée l’entrée sur UDP 12040. L’entrée affiche le numéro de chaque antenne, par exemple `COM1 = HF Yagi, COM2 = VHF Yagi`.
 2. Dans DXView, **Config › Rotator Control** : cochez **Enabled**, choisissez le modèle **N1MM Current** et mettez `127.0.0.1` dans **N1MM Rotor IP**. Le port est toujours 12040.
+
+   <ProgramShot name="dxview-rotator" alt="Config de DXView, Rotator Control : Enabled, modèle N1MM Current, toutes les bandes COM1, N1MM Rotor IP 127.0.0.1" />
+
 3. Sous **N1MM Rotator Selection by Band**, réglez toutes les bandes sur le numéro de l’antenne à tourner (par exemple **COM1** pour `HF Yagi`).
 4. Tournez l’antenne avec **SP** ou **LP** dans la fenêtre Info de DXView, ou avec un bouton sous **Antenna presets**.
 
+   <ProgramShot name="dxview-info" alt="Fenêtre Info de DXView pour JA1ABC : azimut 33° par le chemin court et 213° par le chemin long, les boutons SP et LP et les Antenna presets" />
+
+5. Pour arrêter l’antenne, maintenez **Ctrl** enfoncée et cliquez sur **SP** ou **LP**.
+
 DXView n’envoie pas la bande : un réglage de bande tourne donc la même antenne sur toutes les bandes.
+
+Si l’antenne ne tourne pas, ouvrez l’**Activité** du pont : chaque rotation que DXView envoie à une antenne de l’entrée y figure. Rien n’y figure : vérifiez que l’entrée est **En écoute**, que le numéro COM sous **N1MM Rotator Selection by Band** est l’un de ceux que l’entrée affiche, que **Enabled** est coché et que **N1MM Rotor IP** vaut `127.0.0.1`, et fermez N1MM Rotor ou tout autre programme qui utilise le port UDP 12040.
 
 DXView peut aussi piloter un contrôleur de rotor sur un port COM, comme un **Yaesu GS-232B**. La voie réseau ci-dessus n’a pas besoin de port COM et c’est celle que le pont configure. Pour utiliser plutôt un port COM, choisissez **Autre pont** avec le protocole **Yaesu GS-232B** et suivez [contrôleurs série](/fr/bridge/serial).
 

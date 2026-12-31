@@ -36,10 +36,19 @@ O DXView identifica os rotores por número em vez de por nome: **COM1** é a pri
 
 1. Na ponte, escolha **Adicionar software** › **DXLab DXView**. Se existir uma entrada do N1MM Logger+, o DXView junta-se a ela; caso contrário, a ponte cria a entrada em UDP 12040. A entrada mostra o número de cada antena, por exemplo `COM1 = HF Yagi, COM2 = VHF Yagi`.
 2. No DXView, **Config › Rotator Control**: marque **Enabled**, escolha o modelo **N1MM Current** e defina **N1MM Rotor IP** como `127.0.0.1`. A porta é sempre 12040.
+
+   <ProgramShot name="dxview-rotator" alt="Config do DXView, Rotator Control: Enabled, modelo N1MM Current, todas as bandas COM1, N1MM Rotor IP 127.0.0.1" />
+
 3. Em **N1MM Rotator Selection by Band**, defina todas as bandas com o número da antena a rodar (por exemplo **COM1** para `HF Yagi`).
 4. Rode a antena com **SP** ou **LP** na janela Info do DXView, ou com um botão em **Antenna presets**.
 
+   <ProgramShot name="dxview-info" alt="Janela Info do DXView para JA1ABC: rumo 33° pelo caminho curto e 213° pelo longo, os botões SP e LP e os Antenna presets" />
+
+5. Para parar a antena, mantenha **Ctrl** premida e clique em **SP** ou **LP**.
+
 O DXView não envia a banda, por isso uma definição de banda roda a mesma antena em todas as bandas.
+
+Se a antena não rodar, abra a **Atividade** da ponte: aparece lá cada rotação que o DXView envia para uma antena da entrada. Se não aparecer nada: verifique se a entrada está **À escuta**, se o número COM em **N1MM Rotator Selection by Band** é um dos que a entrada mostra, se **Enabled** está marcado e se **N1MM Rotor IP** é `127.0.0.1`, e feche o N1MM Rotor ou qualquer outro programa que use a porta UDP 12040.
 
 O DXView também pode controlar um controlador de rotor numa porta COM, como um **Yaesu GS-232B**. A via de rede acima não precisa de porta COM e é a que a ponte configura. Para usar antes uma porta COM, escolha **Outra ponte** com o protocolo **Yaesu GS-232B** e siga [controladores série](/pt/bridge/serial).
 

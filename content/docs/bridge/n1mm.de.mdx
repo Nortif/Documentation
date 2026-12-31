@@ -36,10 +36,19 @@ DXView bezeichnet Rotoren mit Nummern statt mit Namen: **COM1** ist die erste An
 
 1. Wählen Sie in der Bridge **Software hinzufügen** › **DXLab DXView**. Gibt es einen Eintrag für N1MM Logger+, schließt sich DXView ihm an; sonst legt die Bridge den Eintrag auf UDP 12040 an. Der Eintrag zeigt die Nummer jeder Antenne, zum Beispiel `COM1 = HF Yagi, COM2 = VHF Yagi`.
 2. In DXView, **Config › Rotator Control**: Setzen Sie **Enabled**, wählen Sie das Modell **N1MM Current** und tragen Sie unter **N1MM Rotor IP** `127.0.0.1` ein. Der Port ist immer 12040.
+
+   <ProgramShot name="dxview-rotator" alt="DXView Config, Rotator Control: Enabled, Modell N1MM Current, alle Bänder COM1, N1MM Rotor IP 127.0.0.1" />
+
 3. Stellen Sie unter **N1MM Rotator Selection by Band** alle Bänder auf die Nummer der Antenne, die gedreht werden soll (zum Beispiel **COM1** für `HF Yagi`).
 4. Drehen Sie die Antenne mit **SP** oder **LP** im Info-Fenster von DXView oder mit einer Schaltfläche unter **Antenna presets**.
 
+   <ProgramShot name="dxview-info" alt="DXView-Info-Fenster für JA1ABC: Richtung 33° über den kurzen und 213° über den langen Weg, die Schaltflächen SP und LP und die Antenna presets" />
+
+5. Zum Anhalten der Antenne **Strg** gedrückt halten und auf **SP** oder **LP** klicken.
+
 DXView sendet das Band nicht; eine Bandeinstellung dreht daher auf allen Bändern dieselbe Antenne.
+
+Dreht die Antenne nicht, die **Aktivität** der Bridge öffnen: Dort steht jede Drehung, die DXView an eine Antenne des Eintrags sendet. Steht dort nichts: prüfen, ob der Eintrag **Empfangsbereit** ist, ob die COM-Nummer unter **N1MM Rotator Selection by Band** eine der Nummern ist, die der Eintrag anzeigt, ob **Enabled** angekreuzt ist und **N1MM Rotor IP** `127.0.0.1` lautet, und N1MM Rotor oder jedes andere Programm schließen, das UDP-Port 12040 verwendet.
 
 DXView kann auch einen Rotor-Controller an einem COM-Port steuern, etwa einen **Yaesu GS-232B**. Der Netzwerkweg oben braucht keinen COM-Port und ist der, den die Bridge einrichtet. Um stattdessen einen COM-Port zu nutzen, wählen Sie **Andere Bridge** mit dem Protokoll **Yaesu GS-232B** und folgen Sie [serielle Controller](/de/bridge/serial).
 
