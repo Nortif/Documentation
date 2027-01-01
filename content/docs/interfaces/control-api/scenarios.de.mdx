@@ -59,7 +59,7 @@ Um einen Rotor aus Ihrem eigenen Programm anzuhalten, senden Sie `stop`: `call("
 
 ## Ein Preset anfahren
 
-Presets sind im Drive und in Nortif Control gespeichert. Dieses Programm liest sie aus der Konfiguration des Drive und fährt eines über seinen Namen an.
+Presets sind im Drive und in Nortif Control gespeichert. Dieses Programm liest sie aus der Konfiguration des Drive und fährt eines über seinen Namen an. Ein Preset, das einem Satelliten oder einem Himmelskörper wie dem Mond folgt, startet stattdessen eine Verfolgung: Nortif Control dreht die Antenne dann Überflug für Überflug, bis sie beendet wird.
 
 Herunterladen: [preset.py](/examples/api/preset.py)
 
@@ -68,11 +68,15 @@ Herunterladen: [preset.py](/examples/api/preset.py)
 ```text
 $ python preset.py Japan
 01a27f22-5594-7492-bc6e-45c359a83ec3 sent
+$ python preset.py Moon
+tracking Moon - pass rises 2026-12-14T16:58:40.000Z at 71.3
 $ python preset.py Europe
-Europe? ['Japan', 'USA']
+Europe? ['Japan', 'Moon', 'USA']
 ```
 
 Ein Preset kann beide Rotoren bewegen; der Befehl ist `done`, wenn alle Rotoren angekommen sind.
+
+Eine Verfolgung endet mit `stop` oder mit `call("DELETE", f"/devices/{DRIVE}/tracking")`, das die Antenne stehen lässt, wo sie ist. `call("GET", f"/devices/{DRIVE}/tracking")` zeigt, was das Drive verfolgt, mit Aufgang und Untergang des Überflugs: siehe [Verfolgung](/de/interfaces/control-api/tracking).
 
 ## Zu einem Locator drehen
 

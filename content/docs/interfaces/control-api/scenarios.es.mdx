@@ -59,7 +59,7 @@ Para parar un rotor desde tu propio programa, envía `stop`: `call("POST", f"/de
 
 ## Ir a un preset
 
-Los presets se guardan en el Drive y en Nortif Control. Este programa los lee de la configuración del Drive y va a uno por su nombre.
+Los presets se guardan en el Drive y en Nortif Control. Este programa los lee de la configuración del Drive y va a uno por su nombre. Un preset que sigue un satélite o un cuerpo celeste, como la Luna, inicia en cambio un seguimiento: Nortif Control gira la antena paso a paso, hasta que se detenga.
 
 Descarga: [preset.py](/examples/api/preset.py)
 
@@ -68,11 +68,15 @@ Descarga: [preset.py](/examples/api/preset.py)
 ```text
 $ python preset.py Japan
 01a27f22-5594-7492-bc6e-45c359a83ec3 sent
+$ python preset.py Moon
+tracking Moon - pass rises 2026-12-14T16:58:40.000Z at 71.3
 $ python preset.py Europe
-Europe? ['Japan', 'USA']
+Europe? ['Japan', 'Moon', 'USA']
 ```
 
 Un preset puede mover los dos rotores; la orden está `done` cuando han llegado todos.
+
+Un seguimiento termina con `stop`, o con `call("DELETE", f"/devices/{DRIVE}/tracking")`, que deja la antena donde está. `call("GET", f"/devices/{DRIVE}/tracking")` muestra qué sigue el Drive, con la aparición y la puesta del paso: consulta [Seguimiento](/es/interfaces/control-api/tracking).
 
 ## Girar hacia un locator
 

@@ -54,5 +54,6 @@ Thumbs.db
 content/docs/interfaces/control-api/account*.mdx
 content/docs/interfaces/control-api/stations*.mdx
 content/docs/interfaces/control-api/devices*.mdx
+content/docs/interfaces/control-api/tracking*.mdx
 content/docs/interfaces/control-api/errors*.mdx
 content/docs/interfaces/control-api/rotctld*.mdx

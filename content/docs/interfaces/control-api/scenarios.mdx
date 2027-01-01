@@ -59,7 +59,7 @@ To stop a rotator from your own program, send `stop`: `call("POST", f"/devices/{
 
 ## Go to a preset
 
-Presets are stored on the Drive and in Nortif Control. This program reads them from the Drive's configuration and goes to one by its name.
+Presets are stored on the Drive and in Nortif Control. This program reads them from the Drive's configuration and goes to one by its name. A preset that follows a satellite or a celestial body, such as the Moon, starts a tracking instead: Nortif Control then turns the antenna pass after pass, until it is stopped.
 
 Download: [preset.py](/examples/api/preset.py)
 
@@ -68,11 +68,15 @@ Download: [preset.py](/examples/api/preset.py)
 ```text
 $ python preset.py Japan
 01a27f22-5594-7492-bc6e-45c359a83ec3 sent
+$ python preset.py Moon
+tracking Moon - pass rises 2026-12-14T16:58:40.000Z at 71.3
 $ python preset.py Europe
-Europe? ['Japan', 'USA']
+Europe? ['Japan', 'Moon', 'USA']
 ```
 
 A preset can move both rotators; the command is `done` when every rotator has arrived.
+
+A tracking ends with `stop`, or with `call("DELETE", f"/devices/{DRIVE}/tracking")`, which leaves the antenna where it is. `call("GET", f"/devices/{DRIVE}/tracking")` shows what the Drive is following, with the rise and set of the pass: see [Tracking](/en/interfaces/control-api/tracking).
 
 ## Turn toward a locator
 

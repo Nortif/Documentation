@@ -59,7 +59,7 @@ Pour arrêter un rotor depuis votre propre programme, envoyez `stop` : `call("PO
 
 ## Aller à un preset
 
-Les presets sont enregistrés dans le Drive et dans Nortif Control. Ce programme les lit dans la configuration du Drive et va à l’un d’eux par son nom.
+Les presets sont enregistrés dans le Drive et dans Nortif Control. Ce programme les lit dans la configuration du Drive et va à l’un d’eux par son nom. Un preset qui suit un satellite ou un corps céleste, comme la Lune, lance à la place un suivi : Nortif Control tourne alors l’antenne passage après passage, jusqu’à ce qu’on l’arrête.
 
 Télécharger : [preset.py](/examples/api/preset.py)
 
@@ -68,11 +68,15 @@ Télécharger : [preset.py](/examples/api/preset.py)
 ```text
 $ python preset.py Japan
 01a27f22-5594-7492-bc6e-45c359a83ec3 sent
+$ python preset.py Moon
+tracking Moon - pass rises 2026-12-14T16:58:40.000Z at 71.3
 $ python preset.py Europe
-Europe? ['Japan', 'USA']
+Europe? ['Japan', 'Moon', 'USA']
 ```
 
 Un preset peut déplacer les deux rotors ; la commande est `done` quand tous sont arrivés.
+
+Un suivi s’arrête avec `stop`, ou avec `call("DELETE", f"/devices/{DRIVE}/tracking")`, qui laisse l’antenne où elle est. `call("GET", f"/devices/{DRIVE}/tracking")` montre ce que le Drive suit, avec le lever et le coucher du passage : voir [Suivi](/fr/interfaces/control-api/tracking).
 
 ## Tourner vers un locator
 

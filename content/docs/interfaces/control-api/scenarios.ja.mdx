@@ -59,7 +59,7 @@ done
 
 ## プリセットへ移動する
 
-プリセットは Drive と Nortif Control に保存されています。このプログラムは Drive の設定からプリセットを読み取り、名前で指定したプリセットへ移動します。
+プリセットは Drive と Nortif Control に保存されています。このプログラムは Drive の設定からプリセットを読み取り、名前で指定したプリセットへ移動します。月などの衛星や天体を追尾するプリセットでは、代わりに追尾を開始します。Nortif Control は停止するまで、パスごとにアンテナを回します。
 
 ダウンロード: [preset.py](/examples/api/preset.py)
 
@@ -68,11 +68,15 @@ done
 ```text
 $ python preset.py Japan
 01a27f22-5594-7492-bc6e-45c359a83ec3 sent
+$ python preset.py Moon
+tracking Moon - pass rises 2026-12-14T16:58:40.000Z at 71.3
 $ python preset.py Europe
-Europe? ['Japan', 'USA']
+Europe? ['Japan', 'Moon', 'USA']
 ```
 
 プリセットは両方のローテーターを動かせます。すべてのローテーターが到着するとコマンドは `done` になります。
+
+追尾は `stop`、または `call("DELETE", f"/devices/{DRIVE}/tracking")` で終了し、後者ではアンテナはその場に留まります。`call("GET", f"/devices/{DRIVE}/tracking")` は、Drive が追尾しているものとパスの出と入りを示します。[追尾](/ja/interfaces/control-api/tracking)を参照してください。
 
 ## ロケーターの方向へ回す
 

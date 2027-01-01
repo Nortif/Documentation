@@ -29,6 +29,9 @@
     "devicesTitle": "Drives",
     "devicesDescription": "Drives und ihren Zustand abrufen, dem Live-Stream folgen und Befehle senden.",
     "devicesIntro": "Jedes Drive gehört zu einer Station. Lesende Endpunkte brauchen den Bereich `read`; Befehle brauchen den Bereich `control` und mindestens die Rolle Operator in der Station.",
+    "trackingTitle": "Verfolgung",
+    "trackingDescription": "Mit einem Drive einen Satelliten oder Himmelskörper verfolgen, die Verfolgung abrufen und beenden.",
+    "trackingIntro": "Das Drive verfolgt einen Satelliten oder Himmelskörper, etwa den Mond, Überflug für Überflug; der Server sendet die Befehle. Abrufen braucht den Bereich `read`; Starten und Beenden brauchen den Bereich `control` und mindestens die Rolle Operator in der Station, und beides zählt als Befehl.",
     "errorsTitle": "Fehler",
     "errorsDescription": "Fehlerantworten und Fehlercodes der Nortif Control API.",
     "errorsIntro": "Fehler werden als Problem Details (RFC 9457) mit dem Medientyp `application/problem+json` beantwortet. Das Feld `code` ist stabil; verwenden Sie es in Ihrer Software. Der `title` folgt dem Header `Accept-Language` (Englisch, Spanisch, Deutsch, Französisch, Italienisch, Portugiesisch oder Japanisch).",
@@ -848,6 +851,122 @@
     "schema.DeviceDetail.screen_languages": {
       "source": "The languages the Drive's screens offer: English and those of its language data, which updates by itself (current firmware), or the four built into older firmware",
       "text": "Die Sprachen der Drive-Anzeige: Englisch und die seiner Sprachdaten, die sich von selbst aktualisieren (aktuelle Firmware), oder die vier, die in ältere Firmware eingebaut sind"
+    },
+    "op.getTracking.summary": {
+      "source": "Tracking of a Drive",
+      "text": "Verfolgung eines Drives"
+    },
+    "op.getTracking.description": {
+      "source": "The pass the Drive is following; `tracking` is null when it follows none. Viewers and above.",
+      "text": "Der Überflug, den das Drive verfolgt; `tracking` ist null, wenn es keinen verfolgt. Beobachter und höher."
+    },
+    "op.getTracking.response": {
+      "source": "Tracking",
+      "text": "Verfolgung"
+    },
+    "schema.Tracking.body": {
+      "source": "The celestial body; null: a satellite",
+      "text": "Der Himmelskörper; null: ein Satellit"
+    },
+    "schema.Tracking.antenna": {
+      "source": "The antenna of the mast that follows; null: the rotator's own reference",
+      "text": "Die Antenne des Masts, die folgt; null: der eigene Bezug des Rotors"
+    },
+    "schema.Tracking.rise": {
+      "source": "Rise of the pass being tracked (now or past when it is in progress)",
+      "text": "Aufgang des verfolgten Überflugs (jetzt oder vergangen, wenn er schon läuft)"
+    },
+    "schema.Tracking.rise_az": {
+      "source": "Azimuth of the rise, degrees: before the rise the antenna waits there at 0° elevation",
+      "text": "Azimut des Aufgangs in Grad: vor dem Aufgang wartet die Antenne dort bei 0° Elevation"
+    },
+    "schema.Tracking.set": {
+      "source": "Set of the pass being tracked: with `passes` `one` tracking ends there, with `every` the next pass follows",
+      "text": "Untergang des verfolgten Überflugs: mit `passes` `one` endet die Verfolgung dort, mit `every` folgt der nächste Überflug"
+    },
+    "schema.Tracking.passes": {
+      "source": "Which passes it follows: every pass, or only this one",
+      "text": "Welche Überflüge verfolgt werden: jeder oder nur dieser"
+    },
+    "schema.Tracking.last_set": {
+      "source": "When the last pass followed set; null until one has. Only with `passes` `every`",
+      "text": "Wann der letzte verfolgte Überflug unterging; null, bis einer untergegangen ist. Nur mit `passes` `every`"
+    },
+    "op.startTracking.summary": {
+      "source": "Track a satellite or a celestial body",
+      "text": "Einen Satelliten oder Himmelskörper verfolgen"
+    },
+    "op.startTracking.description": {
+      "source": "The Drive follows the next pass of the satellite or celestial body (the one in progress, if any): it waits at the rise azimuth, then follows until the set. With `passes` `every` (the default) it then waits for the next pass and follows it too, until it is stopped; with `one` it ends at the set. The server sends the commands, so it works with nothing left open. To start a Drive preset that follows something (its `follow` entry in the Drive configuration), send its `follow.az_ch` and `follow.el_ch`, and for a `follow.id` such as `s25544` the `norad_id` 25544, for `c_moon` the `body` `moon`. A new tracking replaces the one the Drive is following. Operators and above.",
+      "text": "Das Drive verfolgt den nächsten Überflug des Satelliten oder Himmelskörpers (den laufenden, falls es einen gibt): Es wartet beim Azimut des Aufgangs und folgt dann bis zum Untergang. Mit `passes` `every` (Standard) wartet es danach auf den nächsten Überflug und verfolgt auch diesen, bis es angehalten wird; mit `one` endet es beim Untergang. Der Server sendet die Befehle, es muss also nichts geöffnet bleiben. Um ein Preset des Drives zu starten, das etwas folgt (sein Eintrag `follow` in der Drive-Konfiguration), senden Sie dessen `follow.az_ch` und `follow.el_ch`, und für eine `follow.id` wie `s25544` die `norad_id` 25544, für `c_moon` den `body` `moon`. Eine neue Verfolgung ersetzt die, der das Drive gerade folgt. Operator und höher."
+    },
+    "op.startTracking.response": {
+      "source": "Tracking",
+      "text": "Verfolgung"
+    },
+    "schema.TrackingRequest.norad_id": {
+      "source": "A satellite",
+      "text": "Ein Satellit"
+    },
+    "schema.TrackingRequest.body": {
+      "source": "A celestial body; send this or norad_id",
+      "text": "Ein Himmelskörper; senden Sie dies oder norad_id"
+    },
+    "schema.TrackingRequest.az_ch": {
+      "source": "The azimuth rotator",
+      "text": "Der Azimutrotor"
+    },
+    "schema.TrackingRequest.el_ch": {
+      "source": "The elevation rotator of an az/el antenna",
+      "text": "Der Elevationsrotor einer Az/El-Antenne"
+    },
+    "schema.TrackingRequest.antenna": {
+      "source": "The antenna of the azimuth rotator's mast that follows, by its place in the list (0: the first)",
+      "text": "Die Antenne am Mast des Azimutrotors, die folgt, nach ihrem Platz in der Liste (0: die erste)"
+    },
+    "schema.TrackingRequest.passes": {
+      "source": "Which passes to follow. `every` (the default): after each set, once the object is 5° below the horizon, the antenna turns to where it rises next and follows that pass too, until stopped. `one`: tracking ends at the set.",
+      "text": "Welche Überflüge verfolgt werden. `every` (Standard): nach jedem Untergang, sobald das Objekt 5° unter dem Horizont steht, dreht die Antenne dorthin, wo es wieder aufgeht, und verfolgt auch diesen Überflug, bis sie angehalten wird. `one`: die Verfolgung endet beim Untergang."
+    },
+    "op.stopTracking.summary": {
+      "source": "Stop tracking",
+      "text": "Verfolgung beenden"
+    },
+    "op.stopTracking.description": {
+      "source": "The Drive stops following; the antenna stays where it is (send Stop to halt a move). A `stop` or a new move of a tracked rotator also ends the tracking. Operators and above.",
+      "text": "Das Drive folgt nicht mehr; die Antenne bleibt, wo sie ist (senden Sie Stop, um eine Bewegung anzuhalten). Ein `stop` oder eine neue Bewegung eines verfolgenden Rotors beendet die Verfolgung ebenfalls. Operator und höher."
+    },
+    "op.stopTracking.response": {
+      "source": "Stopped",
+      "text": "Beendet"
+    },
+    "schema.TrackingStatus.tracking": {
+      "source": "The tracking; null when the Drive follows nothing",
+      "text": "Die Verfolgung; null, wenn das Drive nichts verfolgt"
+    },
+    "schema.Tracking.device_id": {
+      "source": "The Drive",
+      "text": "Das Drive"
+    },
+    "schema.Tracking.norad_id": {
+      "source": "The NORAD number of the satellite; null: a celestial body",
+      "text": "Die NORAD-Nummer des Satelliten; null: ein Himmelskörper"
+    },
+    "schema.Tracking.name": {
+      "source": "Name of the satellite or the celestial body",
+      "text": "Name des Satelliten oder Himmelskörpers"
+    },
+    "schema.Tracking.az_ch": {
+      "source": "The azimuth rotator that follows",
+      "text": "Der Azimutrotor, der folgt"
+    },
+    "schema.Tracking.el_ch": {
+      "source": "The elevation rotator that follows; null: the azimuth only",
+      "text": "Der Elevationsrotor, der folgt; null: nur der Azimut"
+    },
+    "schema.Tracking.started_at": {
+      "source": "When the tracking started",
+      "text": "Wann die Verfolgung begann"
     }
   }
 }

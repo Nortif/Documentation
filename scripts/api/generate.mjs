@@ -43,6 +43,7 @@ const GROUPS = [
   { tag: 'Account', slug: 'account' },
   { tag: 'Stations', slug: 'stations' },
   { tag: 'Devices', slug: 'devices' },
+  { tag: 'Satellites', slug: 'tracking' },
 ];
 
 // ---------- operations ----------
@@ -50,7 +51,7 @@ const operations = [];
 for (const [path, ops] of Object.entries(doc.paths)) {
   for (const [method, op] of Object.entries(ops)) operations.push({ path, method, op });
 }
-const ORDER = ['getMe', 'listStations', 'getStation', 'listStationDevices', 'getDevice', 'getDeviceState', 'streamStation', 'sendCommand', 'getCommand'];
+const ORDER = ['getMe', 'listStations', 'getStation', 'listStationDevices', 'getDevice', 'getDeviceState', 'streamStation', 'sendCommand', 'getCommand', 'getTracking', 'startTracking', 'stopTracking'];
 operations.sort((a, b) => {
   const ia = ORDER.indexOf(a.op.operationId);
   const ib = ORDER.indexOf(b.op.operationId);

@@ -2081,6 +2081,264 @@
           "viewer"
         ]
       },
+      "Tracking": {
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The Drive"
+          },
+          "norad_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The NORAD number of the satellite; null: a celestial body"
+          },
+          "body": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "sun",
+                  "moon",
+                  "mercury",
+                  "venus",
+                  "mars",
+                  "jupiter",
+                  "saturn",
+                  "uranus",
+                  "neptune",
+                  "cas_a",
+                  "cyg_a",
+                  "sgr_a",
+                  "tau_a",
+                  "vir_a"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The celestial body; null: a satellite"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the satellite or the celestial body",
+            "example": "Moon"
+          },
+          "az_ch": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 1
+              },
+              {
+                "type": "number",
+                "const": 2
+              }
+            ],
+            "description": "The azimuth rotator that follows"
+          },
+          "el_ch": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 1
+                  },
+                  {
+                    "type": "number",
+                    "const": 2
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The elevation rotator that follows; null: the azimuth only"
+          },
+          "antenna": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The antenna of the mast that follows; null: the rotator's own reference"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "When the tracking started"
+          },
+          "rise": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "Rise of the pass being tracked (now or past when it is in progress)"
+          },
+          "rise_az": {
+            "type": "number",
+            "description": "Azimuth of the rise, degrees: before the rise the antenna waits there at 0° elevation"
+          },
+          "set": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "Set of the pass being tracked: with `passes` `one` tracking ends there, with `every` the next pass follows"
+          },
+          "passes": {
+            "type": "string",
+            "enum": [
+              "every",
+              "one"
+            ],
+            "description": "Which passes it follows: every pass, or only this one"
+          },
+          "last_set": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the last pass followed set; null until one has. Only with `passes` `every`"
+          }
+        },
+        "required": [
+          "device_id",
+          "norad_id",
+          "body",
+          "name",
+          "az_ch",
+          "el_ch",
+          "antenna",
+          "started_at",
+          "rise",
+          "rise_az",
+          "set",
+          "passes",
+          "last_set"
+        ],
+        "additionalProperties": false
+      },
+      "TrackingRequest": {
+        "type": "object",
+        "properties": {
+          "norad_id": {
+            "description": "A satellite",
+            "example": 25544,
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "body": {
+            "description": "A celestial body; send this or norad_id",
+            "type": "string",
+            "enum": [
+              "sun",
+              "moon",
+              "mercury",
+              "venus",
+              "mars",
+              "jupiter",
+              "saturn",
+              "uranus",
+              "neptune",
+              "cas_a",
+              "cyg_a",
+              "sgr_a",
+              "tau_a",
+              "vir_a"
+            ]
+          },
+          "az_ch": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 1
+              },
+              {
+                "type": "number",
+                "const": 2
+              }
+            ],
+            "description": "The azimuth rotator"
+          },
+          "el_ch": {
+            "description": "The elevation rotator of an az/el antenna",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 1
+              },
+              {
+                "type": "number",
+                "const": 2
+              }
+            ]
+          },
+          "antenna": {
+            "description": "The antenna of the azimuth rotator's mast that follows, by its place in the list (0: the first)",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "passes": {
+            "description": "Which passes to follow. `every` (the default): after each set, once the object is 5° below the horizon, the antenna turns to where it rises next and follows that pass too, until stopped. `one`: tracking ends at the set.",
+            "example": "every",
+            "type": "string",
+            "enum": [
+              "every",
+              "one"
+            ]
+          }
+        },
+        "required": [
+          "az_ch"
+        ],
+        "additionalProperties": false
+      },
+      "TrackingStatus": {
+        "type": "object",
+        "properties": {
+          "tracking": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Tracking"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The tracking; null when the Drive follows nothing"
+          }
+        },
+        "required": [
+          "tracking"
+        ],
+        "additionalProperties": false
+      },
       "WindFace": {
         "type": "string",
         "enum": [
@@ -2684,6 +2942,329 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DeviceState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid parameters or body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached; see Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/devices/{id}/tracking": {
+      "get": {
+        "operationId": "getTracking",
+        "summary": "Tracking of a Drive",
+        "description": "The pass the Drive is following; `tracking` is null when it follows none. Viewers and above.",
+        "tags": [
+          "Satellites"
+        ],
+        "security": [
+          {
+            "apiToken": [
+              "station:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tracking",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests allowed in the window",
+                "schema": {
+                  "description": "Requests allowed in the window",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current window",
+                "schema": {
+                  "description": "Requests left in the current window",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the window resets",
+                "schema": {
+                  "description": "Seconds until the window resets",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "X-Request-Id": {
+                "required": true,
+                "description": "Request id, also in the server logs",
+                "schema": {
+                  "type": "string",
+                  "description": "Request id, also in the server logs"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrackingStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid parameters or body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached; see Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "startTracking",
+        "summary": "Track a satellite or a celestial body",
+        "description": "The Drive follows the next pass of the satellite or celestial body (the one in progress, if any): it waits at the rise azimuth, then follows until the set. With `passes` `every` (the default) it then waits for the next pass and follows it too, until it is stopped; with `one` it ends at the set. The server sends the commands, so it works with nothing left open. To start a Drive preset that follows something (its `follow` entry in the Drive configuration), send its `follow.az_ch` and `follow.el_ch`, and for a `follow.id` such as `s25544` the `norad_id` 25544, for `c_moon` the `body` `moon`. A new tracking replaces the one the Drive is following. Operators and above.",
+        "tags": [
+          "Satellites"
+        ],
+        "security": [
+          {
+            "apiToken": [
+              "station:control"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrackingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Tracking",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests allowed in the window",
+                "schema": {
+                  "description": "Requests allowed in the window",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current window",
+                "schema": {
+                  "description": "Requests left in the current window",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the window resets",
+                "schema": {
+                  "description": "Seconds until the window resets",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "X-Request-Id": {
+                "required": true,
+                "description": "Request id, also in the server logs",
+                "schema": {
+                  "type": "string",
+                  "description": "Request id, also in the server logs"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tracking"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid parameters or body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached; see Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (problem details)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "stopTracking",
+        "summary": "Stop tracking",
+        "description": "The Drive stops following; the antenna stays where it is (send Stop to halt a move). A `stop` or a new move of a tracked rotator also ends the tracking. Operators and above.",
+        "tags": [
+          "Satellites"
+        ],
+        "security": [
+          {
+            "apiToken": [
+              "station:control"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Stopped",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests allowed in the window",
+                "schema": {
+                  "description": "Requests allowed in the window",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current window",
+                "schema": {
+                  "description": "Requests left in the current window",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the window resets",
+                "schema": {
+                  "description": "Seconds until the window resets",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "X-Request-Id": {
+                "required": true,
+                "description": "Request id, also in the server logs",
+                "schema": {
+                  "type": "string",
+                  "description": "Request id, also in the server logs"
                 }
               }
             }

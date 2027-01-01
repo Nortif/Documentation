@@ -59,7 +59,7 @@ Para parar um rotor a partir do seu programa, envie `stop`: `call("POST", f"/dev
 
 ## Ir para uma predefinição
 
-As predefinições ficam guardadas no Drive e no Nortif Control. Este programa lê-as da configuração do Drive e vai para uma pelo nome.
+As predefinições ficam guardadas no Drive e no Nortif Control. Este programa lê-as da configuração do Drive e vai para uma pelo nome. Uma predefinição que segue um satélite ou um corpo celeste, como a Lua, inicia antes um seguimento: o Nortif Control roda então a antena passagem após passagem, até ser parado.
 
 Transferir: [preset.py](/examples/api/preset.py)
 
@@ -68,11 +68,15 @@ Transferir: [preset.py](/examples/api/preset.py)
 ```text
 $ python preset.py Japan
 01a27f22-5594-7492-bc6e-45c359a83ec3 sent
+$ python preset.py Moon
+tracking Moon - pass rises 2026-12-14T16:58:40.000Z at 71.3
 $ python preset.py Europe
-Europe? ['Japan', 'USA']
+Europe? ['Japan', 'Moon', 'USA']
 ```
 
 Uma predefinição pode mover os dois rotores; o comando fica `done` quando todos os rotores chegaram.
+
+Um seguimento termina com `stop`, ou com `call("DELETE", f"/devices/{DRIVE}/tracking")`, que deixa a antena onde está. `call("GET", f"/devices/{DRIVE}/tracking")` mostra o que o Drive está a seguir, com o nascimento e o ocaso da passagem: consulte [Seguimento](/pt/interfaces/control-api/tracking).
 
 ## Rodar para um locator
 

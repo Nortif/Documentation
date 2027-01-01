@@ -132,5 +132,38 @@
       }
     ],
     "next_cursor": null
+  },
+  "TrackingRequest": { "body": "moon", "az_ch": 1, "el_ch": 2 },
+  "Tracking": {
+    "device_id": "019a8b00-0000-7000-8000-0000000000d1",
+    "norad_id": null,
+    "body": "moon",
+    "name": "Moon",
+    "az_ch": 1,
+    "el_ch": 2,
+    "antenna": null,
+    "started_at": "2026-12-14T17:32:05.000Z",
+    "rise": "2026-12-14T16:58:40.000Z",
+    "rise_az": 71.3,
+    "set": "2026-12-15T06:41:12.000Z",
+    "passes": "every",
+    "last_set": null
+  },
+  "TrackingStatus": {
+    "tracking": {
+      "device_id": "019a8b00-0000-7000-8000-0000000000d1",
+      "norad_id": null,
+      "body": "moon",
+      "name": "Moon",
+      "az_ch": 1,
+      "el_ch": 2,
+      "antenna": null,
+      "started_at": "2026-12-14T17:32:05.000Z",
+      "rise": "2026-12-14T16:58:40.000Z",
+      "rise_az": 71.3,
+      "set": "2026-12-15T06:41:12.000Z",
+      "passes": "every",
+      "last_set": null
+    }
   }
 }
