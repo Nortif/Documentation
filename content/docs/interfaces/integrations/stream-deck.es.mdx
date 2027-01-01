@@ -42,7 +42,7 @@ El perfil tiene tres páginas. La tecla de arriba a la derecha es la tecla **Pá
 | **Presets** | Teclado (a Teclado) | Arriba, **Parar** y **Parking**; en el centro, las flechas y la posición; en la fila de abajo, los presets 1 a 5 del Drive. |
 | **Teclado** | Brújula (a Resumen) | Las cifras, el separador decimal y Borrar; **Ir** para el acimut e **Ir** para la elevación. |
 
-<StreamDeckShot name="keys-presets.es" alt="La página Presets: Parar, Parking y dos teclas libres, y el icono de teclado de la tecla Página siguiente; las flechas izquierda y derecha, la posición, las flechas arriba y abajo; los presets Europe, USA, Japan, Horizon y Summit" />
+<StreamDeckShot name="keys-presets.es" alt="La página Presets: Parar, Parking y dos teclas libres, y el icono de teclado de la tecla Página siguiente; las flechas izquierda y derecha, la posición, las flechas arriba y abajo; los presets Europe, USA, Park, Moon y Japan" />
 
 <StreamDeckShot name="keys-keypad.es" alt="La página Teclado: las cifras 7, 8, 9, Borrar y la tecla Página siguiente con una brújula; 4, 5, 6, el separador decimal e Ir para el acimut; 1, 2, 3, 0 e Ir para la elevación" />
 
@@ -71,7 +71,7 @@ Cada tecla usa el Drive de **Todas las teclas**. Para mover otro Drive con una t
 
 Elige el **Preset**. **Preset 1 del Drive** a **Preset 5 del Drive** toman los presets del Drive por su lugar en Nortif Control: la tecla sigue funcionando si cambias el nombre o los datos de un preset. Debajo, la lista muestra cada preset por su nombre. Los presets se crean y se editan en Nortif Control. La tecla muestra el icono del preset, su nombre, sus objetivos y los rotores que mueve (**AZ**, **EL**).
 
-Por lugar solo cuentan los presets fijos: Parking tiene su propia tecla, y un preset que sigue a un satélite o a la Luna solo se inicia en Nortif Control (una tecla con uno muestra **Solo en Nortif Control**). Si el Drive tiene menos presets, la tecla muestra **No existe ese preset**.
+Los lugares son los del Drive, en el orden en que el Drive muestra sus presets: el preset Parking y un preset que sigue a un satélite o a la Luna conservan el suyo. Una tecla con un preset que sigue algo inicia el seguimiento: Nortif Control gira entonces la antena paso a paso, hasta que pulses **Parar** o mandes la antena a otro sitio. Si el Drive tiene menos presets, la tecla muestra **No existe ese preset**.
 
 <StreamDeckShot name="preset.es" alt="Los ajustes de una tecla Preset: token de API, cuenta, Todas las teclas, estación Todas las teclas (Tower) y preset Preset 1 del Drive" />
 
@@ -153,8 +153,7 @@ Las teclas siguen al Drive en cuanto informa de un cambio, sin sondeos. Cuando u
 | **No encontrado** | La estación o el Drive ya no existe. Elige otro. |
 | **Drive desconectado** | El Drive no está conectado a Nortif Control. |
 | **Fallo** | Un rotor del Drive informa de un fallo. Bórralo en Nortif Control. |
-| **No existe ese preset** | El Drive tiene menos presets fijos que el lugar de la tecla (por ejemplo **Preset 5 del Drive** con tres presets). |
-| **Solo en Nortif Control** | El preset sigue a un satélite o a la Luna: inícialo en Nortif Control. |
+| **No existe ese preset** | El Drive tiene menos presets que el lugar de la tecla (por ejemplo **Preset 5 del Drive** con tres presets). |
 | **Sin preset Parking** | El Drive no tiene ningún preset con **Parking** activado. |
 | **Sin elevación** | Una tecla **Arriba**, **Abajo** o **Ir** de elevación en un Drive sin rotor de elevación. |
 
@@ -183,5 +182,6 @@ Cada token puede enviar 120 solicitudes y 60 comandos por minuto y mantener dos 
 | «Estación o Drive no encontrado» | La estación o el Drive se eliminó. Elige **Actualizar** y luego otro Drive. |
 | «Demasiadas solicitudes, vuelve a intentarlo en un momento» | Se alcanzaron los límites del token, a menudo porque otros programas también lo usan. Espera un momento, o da a cada programa su propio token. |
 | Falta un preset o un Drive nuevo en la lista | Elige **Actualizar**: las listas se vuelven a leer de Nortif Control. |
+| Una tecla de un preset de satélite o de la Luna muestra el triángulo de aviso | No hay nada que seguir: no aparece en las próximas 24 horas, o el satélite ya no está en el catálogo. Compruébalo en Nortif Control. |
 | **Ir** no envía el valor | El valor está fuera del rango del eje, o han pasado más de 15 segundos desde la última tecla: vuelve a escribirlo. |
 | La tecla muestra el triángulo de aviso al pulsarla | El movimiento no se envió o el Drive lo rechazó: el texto de la tecla suele decir por qué. La página de [errores](/es/interfaces/control-api/errors) explica los códigos de Nortif Control. |

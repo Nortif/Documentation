@@ -44,7 +44,7 @@ O perfil tem três páginas. A tecla no canto superior direito é a tecla **Next
 | **Presets** (predefinições) | Teclado (para Keypad) | Em cima, **Stop** e **Parking**; ao meio, as setas e a posição; na fila de baixo, as predefinições 1 a 5 do Drive. |
 | **Keypad** (teclado) | Bússola (para Overview) | Os algarismos, o separador decimal e Delete; **Go** para o azimute e **Go** para a elevação. |
 
-<StreamDeckShot name="keys-presets.en" alt="A página Presets: Stop, Parking e duas teclas livres, depois o ícone de teclado da tecla Next page; as setas para a esquerda e para a direita, a posição, as setas para cima e para baixo; as predefinições Europe, USA, Japan, Horizon e Summit" />
+<StreamDeckShot name="keys-presets.en" alt="A página Presets: Stop, Parking e duas teclas livres, depois o ícone de teclado da tecla Next page; as setas para a esquerda e para a direita, a posição, as setas para cima e para baixo; as predefinições Europe, USA, Park, Moon e Japan" />
 
 <StreamDeckShot name="keys-keypad.en" alt="A página Keypad: os algarismos 7, 8, 9, Delete e a tecla Next page com uma bússola; 4, 5, 6, o separador decimal e Go para o azimute; 1, 2, 3, 0 e Go para a elevação" />
 
@@ -73,7 +73,7 @@ Cada tecla usa o Drive de **All keys**. Para mover outro Drive com uma tecla, es
 
 Escolha o **Preset** (predefinição). **Preset 1 of the Drive** a **Preset 5 of the Drive** (predefinição 1 a 5 do Drive) tomam as predefinições do Drive pelo seu lugar no Nortif Control: a tecla continua a funcionar se mudar o nome ou os dados de uma predefinição. Por baixo, a lista mostra cada predefinição pelo nome. As predefinições criam-se e editam-se no Nortif Control. A tecla mostra o ícone da predefinição, o seu nome, os seus alvos e os rotores que move (**AZ**, **EL**).
 
-Por lugar só contam as predefinições fixas: o estacionamento tem a sua própria tecla, e uma predefinição que segue um satélite ou a Lua só se inicia no Nortif Control (uma tecla com uma delas mostra **Only in Nortif Control**, só no Nortif Control). Se o Drive tiver menos predefinições, a tecla mostra **No such preset** (predefinição inexistente).
+Os lugares são os do Drive, pela ordem em que o Drive lista as suas predefinições: a predefinição de estacionamento e uma predefinição que segue um satélite ou a Lua mantêm o seu. Uma tecla com uma predefinição que segue algo inicia o seguimento: o Nortif Control roda então a antena passagem após passagem, até premir **Stop** ou mandar a antena para outro lado. Se o Drive tiver menos predefinições, a tecla mostra **No such preset** (predefinição inexistente).
 
 <StreamDeckShot name="preset.en" alt="As definições de uma tecla Preset: API token, conta, All keys, estação All keys (Tower) e predefinição Preset 1 of the Drive" />
 
@@ -155,8 +155,7 @@ As teclas seguem o Drive logo que este comunica uma alteração, sem consultas p
 | **Not found** | A estação ou o Drive já não existe. Escolha outro. |
 | **Drive offline** | O Drive não está ligado ao Nortif Control. |
 | **Fault** | Um rotor do Drive comunica uma falha. Limpe-a no Nortif Control. |
-| **No such preset** | O Drive tem menos predefinições fixas do que o lugar da tecla pede (por exemplo **Preset 5 of the Drive** com três predefinições). |
-| **Only in Nortif Control** | A predefinição segue um satélite ou a Lua: inicie-a no Nortif Control. |
+| **No such preset** | O Drive tem menos predefinições do que o lugar da tecla pede (por exemplo **Preset 5 of the Drive** com três predefinições). |
 | **No Parking preset** | O Drive não tem nenhuma predefinição com **Estacionamento** ativado. |
 | **No elevation** | Uma tecla **Up**, **Down** ou **Go** para a elevação num Drive sem rotor de elevação. |
 
@@ -185,5 +184,6 @@ Cada token pode enviar 120 pedidos e 60 comandos por minuto e manter duas ligaç
 | "Station or Drive not found" | A estação ou o Drive foi removido. Escolha **Refresh** e depois outro Drive. |
 | "Too many requests, try again in a moment" | Os limites do token foram atingidos, muitas vezes porque outros programas também o usam. Espere um momento, ou dê a cada programa o seu próprio token. |
 | Falta uma predefinição ou um Drive novo na lista | Escolha **Refresh**: as listas são lidas de novo a partir do Nortif Control. |
+| A tecla de uma predefinição de satélite ou da Lua mostra o triângulo de aviso | Não há nada para seguir: o objeto não nasce nas próximas 24 horas, ou o satélite já não está no catálogo. Verifique-o no Nortif Control. |
 | **Go** não envia o valor | O valor está fora do intervalo do eixo, ou passaram mais de 15 segundos desde a última tecla: escreva-o de novo. |
 | A tecla mostra o triângulo de aviso ao carregar | O movimento não foi enviado ou o Drive recusou-o: normalmente o texto da tecla diz porquê. A página de [erros](/pt/interfaces/control-api/errors) explica os códigos do Nortif Control. |

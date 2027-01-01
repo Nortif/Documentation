@@ -44,7 +44,7 @@ Il profilo ha tre pagine. Il tasto in alto a destra è il tasto **Next page** (p
 | **Presets** | Tastierino (verso Keypad) | In alto, **Stop** e **Parking**; al centro, le frecce e la posizione; nella fila in basso, i preset da 1 a 5 del Drive. |
 | **Keypad** (tastierino) | Bussola (verso Overview) | Le cifre, il separatore decimale e Delete; **Go** per l’azimut e **Go** per l’elevazione. |
 
-<StreamDeckShot name="keys-presets.en" alt="La pagina Presets: Stop, Parking e due tasti liberi, poi l’icona del tastierino del tasto Next page; le frecce sinistra e destra, la posizione, le frecce su e giù; i preset Europe, USA, Japan, Horizon e Summit" />
+<StreamDeckShot name="keys-presets.en" alt="La pagina Presets: Stop, Parking e due tasti liberi, poi l’icona del tastierino del tasto Next page; le frecce sinistra e destra, la posizione, le frecce su e giù; i preset Europe, USA, Park, Moon e Japan" />
 
 <StreamDeckShot name="keys-keypad.en" alt="La pagina Keypad: le cifre 7, 8, 9, Delete e il tasto Next page con una bussola; 4, 5, 6, il separatore decimale e Go per l’azimut; 1, 2, 3, 0 e Go per l’elevazione" />
 
@@ -73,7 +73,7 @@ Ogni tasto usa il Drive di **All keys**. Per muovere un altro Drive con un tasto
 
 Scegli il **Preset**. Da **Preset 1 of the Drive** a **Preset 5 of the Drive** (preset 1 a 5 del Drive) prendono i preset del Drive secondo il loro posto in Nortif Control: il tasto continua a funzionare se rinomini o modifichi un preset. Sotto, l’elenco mostra ogni preset per nome. Crei e modifichi i preset in Nortif Control. Il tasto mostra l’icona del preset, il suo nome, i suoi obiettivi e i rotori che muove (**AZ**, **EL**).
 
-Per posto contano solo i preset fissi: il parcheggio ha il suo tasto, e un preset che segue un satellite o la Luna si avvia solo in Nortif Control (un tasto con uno di questi mostra **Only in Nortif Control**, solo in Nortif Control). Se il Drive ha meno preset, il tasto mostra **No such preset** (preset inesistente).
+I posti sono quelli del Drive, nell’ordine in cui il Drive elenca i suoi preset: il preset di parcheggio e un preset che segue un satellite o la Luna mantengono il loro. Un tasto con un preset che segue qualcosa avvia l’inseguimento: Nortif Control gira allora l’antenna passaggio dopo passaggio, finché non premi **Stop** o mandi l’antenna altrove. Se il Drive ha meno preset, il tasto mostra **No such preset** (preset inesistente).
 
 <StreamDeckShot name="preset.en" alt="Le impostazioni di un tasto Preset: API token, account, All keys, stazione All keys (Tower) e preset Preset 1 of the Drive" />
 
@@ -155,8 +155,7 @@ I tasti seguono il Drive appena segnala una modifica, senza interrogazioni perio
 | **Not found** | La stazione o il Drive non esiste più. Scegline un altro. |
 | **Drive offline** | Il Drive non è collegato a Nortif Control. |
 | **Fault** | Un rotore del Drive segnala un guasto. Azzeralo in Nortif Control. |
-| **No such preset** | Il Drive ha meno preset fissi di quanto chiede il posto del tasto (per esempio **Preset 5 of the Drive** con tre preset). |
-| **Only in Nortif Control** | Il preset segue un satellite o la Luna: avvialo in Nortif Control. |
+| **No such preset** | Il Drive ha meno preset di quanto chiede il posto del tasto (per esempio **Preset 5 of the Drive** con tre preset). |
 | **No Parking preset** | Il Drive non ha nessun preset con **Parcheggio** attivato. |
 | **No elevation** | Un tasto **Up**, **Down** o **Go** per l’elevazione su un Drive senza rotore di elevazione. |
 
@@ -185,5 +184,6 @@ Ogni token può inviare 120 richieste e 60 comandi al minuto e mantenere due con
 | "Station or Drive not found" | La stazione o il Drive è stato rimosso. Scegli **Refresh**, poi un altro Drive. |
 | "Too many requests, try again in a moment" | I limiti del token sono raggiunti, spesso perché anche altri programmi lo usano. Attendi un momento, o dai a ogni programma il suo token. |
 | Un nuovo preset o Drive manca nell’elenco | Scegli **Refresh**: gli elenchi vengono riletti da Nortif Control. |
+| Il tasto di un preset satellite o Luna mostra il triangolo di avviso | Non c’è nulla da inseguire: l’oggetto non sorge nelle prossime 24 ore, oppure il satellite non è più nel catalogo. Controllalo in Nortif Control. |
 | **Go** non invia il valore | Il valore è fuori dall’intervallo dell’asse, o sono passati più di 15 secondi dall’ultimo tasto: scrivilo di nuovo. |
 | Il tasto mostra il triangolo di avviso quando lo premi | Il movimento non è stato inviato o il Drive l’ha rifiutato: di solito il testo del tasto dice perché. La pagina [Errori](/it/interfaces/control-api/errors) spiega i codici di Nortif Control. |

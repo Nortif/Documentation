@@ -42,7 +42,7 @@ Le profil a trois pages. La touche en haut à droite est la touche **Page suivan
 | **Préréglages** | Pavé (vers Pavé numérique) | En haut, **Stop** et **Parking** ; au milieu, les flèches et la position ; sur la rangée du bas, les préréglages 1 à 5 du Drive. |
 | **Pavé numérique** | Boussole (vers Vue d’ensemble) | Les chiffres, le séparateur décimal et Effacer ; **Aller** pour l’azimut et **Aller** pour l’élévation. |
 
-<StreamDeckShot name="keys-presets.fr" alt="La page Préréglages : Stop, Parking et deux touches libres, puis l’icône de pavé de la touche Page suivante ; les flèches gauche et droite, la position, les flèches haut et bas ; les préréglages Europe, USA, Japan, Horizon et Summit" />
+<StreamDeckShot name="keys-presets.fr" alt="La page Préréglages : Stop, Parking et deux touches libres, puis l’icône de pavé de la touche Page suivante ; les flèches gauche et droite, la position, les flèches haut et bas ; les préréglages Europe, USA, Park, Moon et Japan" />
 
 <StreamDeckShot name="keys-keypad.fr" alt="La page Pavé numérique : les chiffres 7, 8, 9, Effacer et la touche Page suivante avec une boussole ; 4, 5, 6, le séparateur décimal et Aller pour l’azimut ; 1, 2, 3, 0 et Aller pour l’élévation" />
 
@@ -71,7 +71,7 @@ Chaque touche utilise le Drive de **Toutes les touches**. Pour faire tourner un 
 
 Choisissez le **Préréglage**. **Préréglage 1 du Drive** à **Préréglage 5 du Drive** prennent les préréglages du Drive selon leur place dans Nortif Control : la touche continue de fonctionner si vous renommez ou modifiez un préréglage. En dessous, la liste montre chaque préréglage par son nom. Vous créez et modifiez les préréglages dans Nortif Control. La touche affiche l’icône du préréglage, son nom, ses cibles et les rotors qu’il déplace (**AZ**, **EL**).
 
-Seuls les préréglages fixes comptent par place : Parking a sa propre touche, et un préréglage qui suit un satellite ou la Lune ne démarre que dans Nortif Control (une touche qui en a un affiche **Seulement dans Nortif Control**). Si le Drive a moins de préréglages, la touche affiche **Préréglage introuvable**.
+Les places sont celles du Drive, dans l’ordre où le Drive liste ses préréglages : le préréglage Parking et un préréglage qui suit un satellite ou la Lune gardent la leur. Une touche avec un préréglage qui suit quelque chose lance le suivi : Nortif Control tourne alors l’antenne passage après passage, jusqu’à ce que vous appuyiez sur **Stop** ou envoyiez l’antenne ailleurs. Si le Drive a moins de préréglages, la touche affiche **Préréglage introuvable**.
 
 <StreamDeckShot name="preset.fr" alt="Les réglages d’une touche Préréglage : jeton d’API, compte, Toutes les touches, station Toutes les touches (Tower) et préréglage Préréglage 1 du Drive" />
 
@@ -153,8 +153,7 @@ Les touches suivent le Drive dès qu’il signale un changement, sans interrogat
 | **Introuvable** | La station ou le Drive n’existe plus. Choisissez-en un autre. |
 | **Drive hors ligne** | Le Drive n’est pas connecté à Nortif Control. |
 | **Défaut** | Un rotor du Drive signale un défaut. Effacez-le dans Nortif Control. |
-| **Préréglage introuvable** | Le Drive a moins de préréglages fixes que la place de la touche (par exemple **Préréglage 5 du Drive** avec trois préréglages). |
-| **Seulement dans Nortif Control** | Le préréglage suit un satellite ou la Lune : lancez-le dans Nortif Control. |
+| **Préréglage introuvable** | Le Drive a moins de préréglages que la place de la touche (par exemple **Préréglage 5 du Drive** avec trois préréglages). |
 | **Aucun préréglage Parking** | Le Drive n’a aucun préréglage où **Parking** est activé. |
 | **Pas d’élévation** | Une touche **Haut**, **Bas** ou **Aller** d’élévation sur un Drive sans rotor d’élévation. |
 
@@ -183,5 +182,6 @@ Chaque jeton peut envoyer 120 requêtes et 60 commandes par minute et garder deu
 | « Station ou Drive introuvable » | La station ou le Drive a été supprimé. Choisissez **Actualiser**, puis un autre Drive. |
 | « Trop de requêtes, réessayez dans un instant » | Les limites du jeton sont atteintes, souvent parce que d’autres programmes l’utilisent aussi. Attendez un instant, ou donnez à chaque programme son propre jeton. |
 | Un nouveau préréglage ou Drive manque dans la liste | Choisissez **Actualiser** : les listes sont relues dans Nortif Control. |
+| Une touche de préréglage satellite ou Lune affiche le triangle d’avertissement | Il n’y a rien à suivre : l’objet ne se lève pas dans les prochaines 24 heures, ou le satellite n’est plus dans le catalogue. Vérifiez-le dans Nortif Control. |
 | **Aller** n’envoie pas la valeur | La valeur est hors de la plage de l’axe, ou plus de 15 secondes se sont écoulées depuis la dernière touche : saisissez-la à nouveau. |
 | La touche affiche le triangle d’avertissement quand on appuie | Le déplacement n’a pas été envoyé ou le Drive l’a refusé : le texte de la touche dit en général pourquoi. La page [Erreurs](/fr/interfaces/control-api/errors) explique les codes de Nortif Control. |

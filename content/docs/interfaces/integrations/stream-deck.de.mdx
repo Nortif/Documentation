@@ -42,7 +42,7 @@ Das Profil hat drei Seiten. Die Taste oben rechts ist die Taste **Nächste Seite
 | **Presets** | Tastenfeld (zu Tastenfeld) | Oben **Stopp** und **Parken**; in der Mitte die Pfeile und die Position; in der unteren Reihe die Presets 1 bis 5 des Drive. |
 | **Tastenfeld** | Kompass (zu Übersicht) | Die Ziffern, das Dezimaltrennzeichen und Löschen; **Los** für den Azimut und **Los** für die Elevation. |
 
-<StreamDeckShot name="keys-presets.de" alt="Die Seite Presets: Stopp, Parken und zwei freie Tasten, dann das Tastenfeld-Symbol der Taste Nächste Seite; die Pfeile links und rechts, die Position, die Pfeile hoch und runter; die Presets Europe, USA, Japan, Horizon und Summit" />
+<StreamDeckShot name="keys-presets.de" alt="Die Seite Presets: Stopp, Parken und zwei freie Tasten, dann das Tastenfeld-Symbol der Taste Nächste Seite; die Pfeile links und rechts, die Position, die Pfeile hoch und runter; die Presets Europe, USA, Park, Moon und Japan" />
 
 <StreamDeckShot name="keys-keypad.de" alt="Die Seite Tastenfeld: die Ziffern 7, 8, 9, Löschen und die Taste Nächste Seite mit einem Kompass; 4, 5, 6, das Dezimaltrennzeichen und Los für den Azimut; 1, 2, 3, 0 und Los für die Elevation" />
 
@@ -71,7 +71,7 @@ Jede Taste nutzt den Drive von **Alle Tasten**. Soll eine Taste einen anderen Dr
 
 Wählen Sie das **Preset**. **Preset 1 des Drive** bis **Preset 5 des Drive** nehmen die Presets des Drive nach ihrem Platz in Nortif Control: Die Taste funktioniert weiter, wenn Sie ein Preset umbenennen oder ändern. Darunter zeigt die Liste jedes Preset mit Namen. Sie legen Presets in Nortif Control an und bearbeiten sie dort. Die Taste zeigt das Symbol des Presets, seinen Namen, seine Ziele und die Rotoren, die es bewegt (**AZ**, **EL**).
 
-Nach Platz zählen nur feste Presets: Parken hat eine eigene Taste, und ein Preset, das einem Satelliten oder dem Mond folgt, startet nur in Nortif Control (eine Taste damit zeigt **Nur in Nortif Control**). Hat der Drive weniger Presets, zeigt die Taste **Kein solches Preset**.
+Die Plätze sind die des Drive, in der Reihenfolge, in der der Drive seine Presets auflistet: Das Preset Parken und ein Preset, das einem Satelliten oder dem Mond folgt, behalten ihren Platz. Eine Taste mit einem Preset, das etwas folgt, startet die Verfolgung: Nortif Control dreht die Antenne dann Überflug für Überflug, bis Sie **Stopp** drücken oder die Antenne woandershin schicken. Hat der Drive weniger Presets, zeigt die Taste **Kein solches Preset**.
 
 <StreamDeckShot name="preset.de" alt="Die Einstellungen einer Preset-Taste: API-Token, Konto, Alle Tasten, Station Alle Tasten (Tower) und Preset 1 des Drive" />
 
@@ -153,8 +153,7 @@ Die Tasten folgen dem Drive, sobald er eine Änderung meldet, ohne Abfragen. Kan
 | **Nicht gefunden** | Die Station oder der Drive existiert nicht mehr. Wählen Sie eine andere bzw. einen anderen. |
 | **Drive offline** | Der Drive ist nicht mit Nortif Control verbunden. |
 | **Fehler** | Ein Rotor des Drive meldet einen Fehler. Löschen Sie ihn in Nortif Control. |
-| **Kein solches Preset** | Der Drive hat weniger feste Presets, als der Platz der Taste verlangt (zum Beispiel **Preset 5 des Drive** bei drei Presets). |
-| **Nur in Nortif Control** | Das Preset folgt einem Satelliten oder dem Mond: Starten Sie es in Nortif Control. |
+| **Kein solches Preset** | Der Drive hat weniger Presets, als der Platz der Taste verlangt (zum Beispiel **Preset 5 des Drive** bei drei Presets). |
 | **Kein Preset Parken** | Der Drive hat kein Preset, bei dem **Parken** eingeschaltet ist. |
 | **Keine Elevation** | Eine Taste **Hoch**, **Runter** oder Los für die Elevation an einem Drive ohne Elevationsrotor. |
 
@@ -183,5 +182,6 @@ Jeder Token darf 120 Anfragen und 60 Befehle pro Minute senden und zwei Live-Ver
 | „Station oder Drive nicht gefunden“ | Die Station oder der Drive wurde entfernt. Wählen Sie **Aktualisieren** und dann einen anderen Drive. |
 | „Zu viele Anfragen, versuchen Sie es gleich noch einmal“ | Die Grenzen des Tokens sind erreicht, oft weil andere Programme ihn ebenfalls nutzen. Warten Sie einen Moment oder geben Sie jedem Programm einen eigenen Token. |
 | Ein neues Preset oder ein neuer Drive fehlt in der Liste | Wählen Sie **Aktualisieren**: Die Listen werden neu aus Nortif Control gelesen. |
+| Eine Taste mit einem Satelliten- oder Mond-Preset zeigt das Warndreieck | Es gibt nichts zu verfolgen: Das Objekt geht in den nächsten 24 Stunden nicht auf, oder der Satellit ist nicht mehr im Katalog. Prüfen Sie es in Nortif Control. |
 | **Los** sendet den Wert nicht | Der Wert liegt außerhalb des Bereichs der Achse, oder seit der letzten Taste sind mehr als 15 Sekunden vergangen: Geben Sie ihn erneut ein. |
 | Die Taste zeigt beim Drücken das Warndreieck | Die Bewegung wurde nicht gesendet oder der Drive hat sie abgelehnt: Der Text der Taste nennt meist den Grund. Die Seite [Fehler](/de/interfaces/control-api/errors) erklärt die Codes von Nortif Control. |

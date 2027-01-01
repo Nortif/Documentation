@@ -42,7 +42,7 @@ The profile has three pages. The top right key is the **Next page** key: it show
 | **Presets** | Keypad (to Keypad) | **Stop** and **Parking** at the top; the arrows and the position in the middle; the Drive's presets 1 to 5 in the bottom row. |
 | **Keypad** | Compass (to Overview) | The digits, the decimal separator and Delete; **Go** for the azimuth and **Go** for the elevation. |
 
-<StreamDeckShot name="keys-presets.en" alt="The Presets page: Stop, Parking and two free keys, then the keypad icon of the Next page key; the arrows left and right, the position, the arrows up and down; the presets Europe, USA, Japan, Horizon and Summit" />
+<StreamDeckShot name="keys-presets.en" alt="The Presets page: Stop, Parking and two free keys, then the keypad icon of the Next page key; the arrows left and right, the position, the arrows up and down; the presets Europe, USA, Park, Moon and Japan" />
 
 <StreamDeckShot name="keys-keypad.en" alt="The Keypad page: the digits 7, 8, 9, Delete and the Next page key with a compass; 4, 5, 6, the decimal separator and Go for the azimuth; 1, 2, 3, 0 and Go for the elevation" />
 
@@ -71,7 +71,7 @@ Every key uses the **All keys** Drive. To move another Drive with a key, choose 
 
 Choose the **Preset**. **Preset 1 of the Drive** to **Preset 5 of the Drive** take the Drive's presets by their place in Nortif Control: a key keeps working when you rename or change a preset. Below them, the list shows each preset by name. You create and edit presets in Nortif Control. The key shows the preset's icon, its name, its targets and the rotators it moves (**AZ**, **EL**).
 
-Only fixed presets count by place: Parking has its own key, and a preset that follows a satellite or the Moon starts only in Nortif Control (a key with one shows **Only in Nortif Control**). When the Drive has fewer presets, the key shows **No such preset**.
+The places are the Drive's own, in the order the Drive lists its presets: the Parking preset and a preset that follows a satellite or the Moon keep theirs. A key with a preset that follows something starts the tracking: Nortif Control then turns the antenna pass after pass, until you press **Stop** or send the antenna elsewhere. When the Drive has fewer presets, the key shows **No such preset**.
 
 <StreamDeckShot name="preset.en" alt="The settings of a Preset key: API token, account, All keys, Station All keys (Tower) and Preset 1 of the Drive" />
 
@@ -153,8 +153,7 @@ The keys follow the Drive as soon as it reports a change, with no polling. When 
 | **Not found** | The station or the Drive no longer exists. Choose another one. |
 | **Drive offline** | The Drive is not connected to Nortif Control. |
 | **Fault** | A rotator of the Drive reports a fault. Clear it in Nortif Control. |
-| **No such preset** | The Drive has fewer fixed presets than the key's place (for example **Preset 5 of the Drive** with three presets). |
-| **Only in Nortif Control** | The preset follows a satellite or the Moon: start it in Nortif Control. |
+| **No such preset** | The Drive has fewer presets than the key's place (for example **Preset 5 of the Drive** with three presets). |
 | **No Parking preset** | The Drive has no preset with **Parking** switched on. |
 | **No elevation** | An **Up**, **Down** or elevation **Go** key on a Drive without an elevation rotator. |
 
@@ -183,5 +182,6 @@ Each token may send 120 requests and 60 commands a minute and keep two live conn
 | "Station or Drive not found" | The station or the Drive was removed. Choose **Refresh**, then another Drive. |
 | "Too many requests, try again in a moment" | The token's limits are reached, often because other programs use it too. Wait a moment, or give each program its own token. |
 | A new preset or Drive is missing from the list | Choose **Refresh**: the lists are read again from Nortif Control. |
+| A satellite or Moon preset key shows the warning triangle | There is nothing to follow: it does not rise in the next 24 hours, or the satellite is no longer in the catalogue. Check it in Nortif Control. |
 | **Go** does not send the value | The value is outside the axis's range, or more than 15 seconds passed since the last key: type it again. |
 | The key shows the warning triangle when pressed | The move was not sent or the Drive refused it: the key's text usually says why. The [errors](/en/interfaces/control-api/errors) page explains Nortif Control's codes. |
